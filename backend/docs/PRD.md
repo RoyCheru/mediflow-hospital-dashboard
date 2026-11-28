@@ -337,6 +337,18 @@ P0
 NTF-5
 Staff alerts: aging claims, failed M-Pesa callbacks, unusual cash variance
 P1
+NTF-6
+In-app notifications for every role (bell and inbox, read and unread state, links to the related record), driven by real events with no placeholder data. Examples: the assigned doctor when a patient checks in; cashiers and receptionists when a visit is completed and the invoice is ready
+P0
+NTF-7
+Event routing rules (recipient roles, channels, enabled state) and thresholds are configurable by admin in Settings; notification templates (ADM-4) supply the message content
+P0
+NTF-8
+Admin-only configuration of email (SMTP), SMS and WhatsApp channels in Settings, with encrypted write-only secrets, connection test, test message, status display and a delivery log with retry. All changes are audit-logged
+P0
+NTF-9
+Queue-wait alerts: when a checked-in patient has waited past a warning threshold (default 10 minutes), notify the doctor, receptionists and admin; at a higher escalation threshold, notify admin and receptionists. Each alert fires once per patient per threshold and clears when the patient enters consultation
+P0
 7.8 Analytics and Reporting (ANL)
 ID
 Requirement
