@@ -307,10 +307,16 @@ BIL-15
 Capture of Paybill or Till payments matched by account reference
 P1
 BIL-16
-Payments, M-Pesa STK pushes and SHA claims only against finalized (or partially paid) invoices of completed visits; draft invoices and invoices of open visits are never payable by any role. Invoice states: draft, finalized, partially paid, paid, voided
+Payments, M-Pesa pushes and SHA claims are allowed only against finalized invoices. Draft invoices, and invoices of visits that are not completed, can never be paid by any role
 P0
 BIL-17
-The invoice finalizes automatically, in the same transaction, when the doctor completes the visit: prices are snapshotted, the official sequential invoice number is assigned and totals are fixed. No role can finalize an invoice directly. Finalized invoices are immutable; corrections go through void or refund with admin approval and a reason. An admin may force-complete a stuck visit with a mandatory, audit-logged reason, which finalizes the invoice the same way
+An invoice is finalized automatically when the doctor completes the visit; no cashier, receptionist or admin can finalize it directly. At finalization prices are fixed and the official sequential invoice number is assigned, and the invoice becomes immutable (corrections only through void or refund). An admin can force-complete a stuck visit with a mandatory, audit-logged reason
+P0
+BIL-18
+A single backend rule determines each visit's billing state (awaiting completion, ready for payment, partially paid, paid, needs reissue), and every screen shows that state. A visit has at most one active (non-voided) invoice
+P0
+BIL-19
+When the only invoice of a completed visit has been voided, an admin can reissue an invoice for that visit with a mandatory reason; the new invoice is linked to the voided one and the action is audit-logged. Unbilled visits lists only completed visits that lack an active invoice
 P0
 7.7 Notifications (NTF)
 ID
@@ -407,7 +413,7 @@ Dark-theme operations dashboard with gradient stat cards (patients, appointments
 • Visit (appointment, vitals, notes, diagnosis, plan, AI summary, summary approved flag)
 • Prescription and PrescriptionItem
 • Attachment (visit, type, storage key, uploader)
-• Invoice (number, patient, visit, total, balance, status, primary method)
+• Invoice (number assigned at finalization, patient, visit, total, balance, status: draft, finalized, partially_paid, paid or voided, primary method, link to the voided invoice it replaces)
 • InvoiceLine (service, quantity, unit price)
 • Transaction (invoice, method, amount, reference, status, recorded by, timestamp)
 • Claim (invoice, SHA member reference, claimed amount, approved amount, status, submitted at, rejection reason)
