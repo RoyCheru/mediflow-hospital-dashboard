@@ -70,9 +70,17 @@ class Config:
     TWILIO_ACCOUNT_SID = os.getenv("TWILIO_ACCOUNT_SID", "")
     TWILIO_AUTH_TOKEN = os.getenv("TWILIO_AUTH_TOKEN", "")
     TWILIO_WHATSAPP_FROM = os.getenv("TWILIO_WHATSAPP_FROM", "")
+    TWILIO_SMS_FROM = os.getenv("TWILIO_SMS_FROM", "")
+    SMTP_HOST = os.getenv("SMTP_HOST", "")
+    SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+    SMTP_USERNAME = os.getenv("SMTP_USERNAME", "")
+    SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
+    EMAIL_FROM_NAME = os.getenv("EMAIL_FROM_NAME", "MediFlow")
     EMAIL_PROVIDER = os.getenv("EMAIL_PROVIDER", "console")
     RESEND_API_KEY = os.getenv("RESEND_API_KEY", "")
     EMAIL_FROM = os.getenv("EMAIL_FROM", "no-reply@mediflow.local")
+    NOTIFICATION_WEBHOOK_SECRET = os.getenv("NOTIFICATION_WEBHOOK_SECRET", "")
+    NOTIFICATION_QUEUE_POLL_SECONDS = int(os.getenv("NOTIFICATION_QUEUE_POLL_SECONDS", "60"))
 
     LLM_MODE = os.getenv("LLM_MODE", "deterministic")
     ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
@@ -106,6 +114,7 @@ class TestConfig(Config):
     MPESA_MODE = "simulated"
     SHA_MODE = "simulated"
     MESSAGING_MODE = "console"
+    NOTIFICATION_WEBHOOK_SECRET = "test-notification-webhook-secret"
     LLM_MODE = "deterministic"
     STORAGE_BACKEND = "local"
     STORAGE_LOCAL_DIR = "/tmp/mediflow-test-storage"

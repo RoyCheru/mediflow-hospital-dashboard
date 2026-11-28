@@ -24,9 +24,13 @@ from app.clinical_records.models import (
 )
 from app.common.models import IdempotencyKey, NumberSequence, OutboxEvent
 from app.notifications.models import (
+    ChannelConfig,
     Notification,
     NotificationAttempt,
+    NotificationDelivery,
+    NotificationRule,
     NotificationTemplate,
+    SystemSetting,
 )
 from app.patients.models import ConsentRecord, PatientProfile
 from app.scheduling.models import (
@@ -57,9 +61,13 @@ __all__ = [
     "Invoice",
     "InvoiceAllocation",
     "InvoiceLine",
+    "ChannelConfig",
     "Notification",
     "NotificationAttempt",
+    "NotificationDelivery",
+    "NotificationRule",
     "NotificationTemplate",
+    "SystemSetting",
     "NumberSequence",
     "OutboxEvent",
     "PatientProfile",
