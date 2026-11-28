@@ -30,6 +30,23 @@ class Invoice(BaseModel, TimestampMixin):
             sqlite_where=db.text("status = 'DRAFT'"),
             postgresql_where=db.text("status = 'DRAFT'"),
         ),
+        # BIL-18: a visit (and its appointment) has at most one active invoice;
+        # a voided one may be replaced by a reissue.
+        db.Index(
+            "uq_invoices_active_visit",
+            "visit_id",
+            unique=True,
+            sqlite_where=db.text("status <> 'VOIDED' AND visit_id IS NOT NULL"),
+            postgresql_where=db.text("status <> 'VOIDED' AND visit_id IS NOT NULL"),
+        ),
+        db.Index(
+            "uq_invoices_active_appointment",
+            "appointment_id",
+            unique=True,
+            sqlite_where=db.text("status <> 'VOIDED' AND appointment_id IS NOT NULL"),
+            postgresql_where=db.text("status <> 'VOIDED' AND appointment_id IS NOT NULL"),
+        ),
+        db.UniqueConstraint("replaces_invoice_id", name="uq_invoices_replaces_invoice_id"),
         # BIL-17: the official number exists exactly when the invoice was finalized.
         # Drafts have none; voided drafts (patient never seen) may have none.
         db.CheckConstraint(
@@ -62,6 +79,12 @@ class Invoice(BaseModel, TimestampMixin):
         db.ForeignKey("visits.id"),
         nullable=True,
         index=True,
+    )
+    # The voided invoice this one replaces (admin "Reissue invoice", BIL-18).
+    replaces_invoice_id = db.Column(
+        db.Uuid(as_uuid=True),
+        db.ForeignKey("invoices.id", name="fk_invoices_replaces_invoice_id"),
+        nullable=True,
     )
     department_id = db.Column(db.Uuid(as_uuid=True), db.ForeignKey("departments.id"), nullable=True)
     issued_by_id = db.Column(db.Uuid(as_uuid=True), db.ForeignKey("users.id"), nullable=True)

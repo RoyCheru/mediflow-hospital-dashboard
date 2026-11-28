@@ -1,7 +1,7 @@
 import uuid
 from datetime import timezone
 
-from sqlalchemy import func, or_
+from sqlalchemy import func
 from sqlalchemy.orm import lazyload
 
 from app.billing.lifecycle import ensure_payable, payable_problem, set_invoice_status
@@ -15,6 +15,7 @@ from app.billing.models import (
     Transaction,
     VoidRequest,
 )
+from app.billing.state import invoice_billing_state
 from app.common.audit import record_audit
 from app.common.base import utcnow
 from app.common.enums import (
@@ -120,7 +121,27 @@ def serialize_invoice(invoice):
             }
             for allocation in invoice.allocations
         ],
+        "void_reason": invoice.void_reason,
+        "replaces_invoice_id": (
+            str(invoice.replaces_invoice_id) if invoice.replaces_invoice_id else None
+        ),
+        "replaced_by_invoice_id": _replaced_by(invoice),
+        # BIL-18: the single billing state; screens render these, never the status.
+        **_billing_fields(invoice_billing_state(invoice)),
     }
+
+
+def _billing_fields(state):
+    data = state.as_dict()
+    data.pop("visit_id")
+    return data
+
+
+def _replaced_by(invoice):
+    if invoice.status != InvoiceStatus.VOIDED:
+        return None
+    replacement = Invoice.query.filter_by(replaces_invoice_id=invoice.id).first()
+    return str(replacement.id) if replacement is not None else None
 
 
 def serialize_transaction(transaction):
@@ -249,56 +270,37 @@ def get_invoice_or_404(invoice_id):
 
 
 def ready_to_bill_query():
-    """Completed visits with no finalized invoice, newest first.
+    """Unbilled visits (BIL-18): completed visits with no active invoice, i.e.
+    billing state ``needs_reissue`` (voided bill, or none created by a failure).
 
-    A draft does not remove the visit from the work-list: the desk opens the
-    draft and finalizes it. A finalized (or partially paid, paid or refunded)
-    invoice does, until it is voided.
+    A visit with an active invoice, linked by ``visit_id`` or through its
+    appointment, never appears; visits awaiting completion do not either.
     """
-    from app.clinical_records.models import Visit
+    from app.billing.state import needs_reissue_visits_query
 
-    finalized = db.session.query(Invoice.visit_id).filter(
-        Invoice.visit_id.isnot(None),
-        Invoice.status.notin_([InvoiceStatus.VOIDED, InvoiceStatus.DRAFT]),
-    )
-    return Visit.query.filter(Visit.completed_at.isnot(None), ~Visit.id.in_(finalized)).order_by(
-        Visit.completed_at.desc()
-    )
-
-
-def _draft_for_visit(visit):
-    clauses = [Invoice.visit_id == visit.id]
-    if visit.appointment_id:
-        clauses.append(Invoice.appointment_id == visit.appointment_id)
-    return (
-        Invoice.query.filter(Invoice.status == InvoiceStatus.DRAFT, or_(*clauses))
-        .order_by(Invoice.created_at.desc())
-        .first()
-    )
+    return needs_reissue_visits_query()
 
 
 def serialize_ready_to_bill(visit):
-    """Work-list row: who to bill and the charge the encounter bill carries."""
+    """Unbilled-visit row: who was seen, the voided bill (if any) and the state."""
+    from app.billing.state import invoices_of_visit, visit_billing_state
+
     patient = visit.patient
     doctor_user = getattr(visit.doctor, "user", None) if visit.doctor else None
-    draft = _draft_for_visit(visit)
+    invoices = invoices_of_visit(visit)
+    state = visit_billing_state(visit, invoices)
+    voided = next((item for item in invoices if item.status == InvoiceStatus.VOIDED), None)
     try:
         default_line = _default_consultation_line(visit)
     except ApiError:
-        default_line = None  # unpriced service: the cashier must enter items manually
-
-    if draft is not None and draft.lines:
-        if len(draft.lines) == 1:
-            line = draft.lines[0]
-            expected_line = {
-                "description": line.description,
-                "unit_price_minor": line.line_total_minor,
-            }
-        else:
-            expected_line = {
-                "description": f"{len(draft.lines)} lines",
-                "unit_price_minor": draft.total_minor,
-            }
+        default_line = None  # unpriced service
+    # The charge a reissue would carry: the voided bill's total, else the
+    # consultation at today's price.
+    if voided is not None:
+        expected_line = {
+            "description": ", ".join(line.description for line in voided.lines) or "Voided bill",
+            "unit_price_minor": voided.total_minor,
+        }
     elif default_line is not None:
         expected_line = {
             "description": default_line["description"],
@@ -320,9 +322,25 @@ def serialize_ready_to_bill(visit):
         "doctor_name": _person_name(doctor_user),
         "department_name": getattr(visit.department, "name", None),
         "expected_line": expected_line,
-        "draft_invoice_id": str(draft.id) if draft is not None else None,
-        "draft_total_minor": draft.total_minor if draft is not None else None,
-        "draft_line_count": len(draft.lines) if draft is not None else 0,
+        "voided_invoice": _voided_summary(voided),
+        **state.as_dict(),
+    }
+
+
+def _voided_summary(invoice):
+    if invoice is None:
+        return None
+    decision = (
+        VoidRequest.query.filter_by(invoice_id=invoice.id, status=VoidRequestStatus.APPROVED)
+        .order_by(VoidRequest.decided_at.desc())
+        .first()
+    )
+    return {
+        "id": str(invoice.id),
+        "invoice_number": invoice.invoice_number,
+        "total_minor": invoice.total_minor,
+        "void_reason": invoice.void_reason,
+        "voided_at": _iso(_aware(decision.decided_at)) if decision is not None else None,
     }
 
 
@@ -643,14 +661,10 @@ def finalize_invoice(invoice, actor, commit=True):
 
 
 def find_invoice_for_visit(visit):
-    clauses = [Invoice.visit_id == visit.id]
-    if visit.appointment_id:
-        clauses.append(Invoice.appointment_id == visit.appointment_id)
-    return (
-        Invoice.query.filter(Invoice.status != InvoiceStatus.VOIDED, or_(*clauses))
-        .order_by(Invoice.created_at.desc())
-        .first()
-    )
+    """The visit's active invoice (by visit_id or its appointment), or None."""
+    from app.billing.state import active_invoice_of_visit
+
+    return active_invoice_of_visit(visit)
 
 
 def finalize_encounter_invoice(visit, actor):
@@ -662,6 +676,9 @@ def finalize_encounter_invoice(visit, actor):
     """
     invoice = find_invoice_for_visit(visit)
     if invoice is not None and invoice.status != InvoiceStatus.DRAFT:
+        if invoice.visit_id is None:
+            invoice.visit_id = visit.id  # BIL-18: never leave it linked by appointment only
+            db.session.flush()
         return invoice
 
     if invoice is None:
@@ -699,6 +716,123 @@ def finalize_encounter_invoice(visit, actor):
             invoice.lines.append(_invoice_line_from_spec(line))
     _recalculate_draft_totals(invoice)
     return finalize_invoice(invoice, actor, commit=False)
+
+
+REISSUE_MIN_REASON = 10
+
+
+def reissue_visit_invoice(visit, actor, reason):
+    """Admin-only replacement of a completed visit's voided bill (BIL-18).
+
+    Requires a completed visit with no active invoice (state needs_reissue) and a
+    reason. In one transaction: a new invoice for the same visit and appointment,
+    linked to the voided one by ``replaces_invoice_id``, carrying the voided
+    bill's services and quantities (or the consultation when there was no bill),
+    finalized through the normal path, so it gets the next official number and
+    today's prices (discounts are not carried over). Audited as invoice.reissue.
+    """
+    from sqlalchemy.exc import IntegrityError
+
+    from app.billing.state import NEEDS_REISSUE, invoices_of_visit, visit_billing_state
+    from app.clinical_records.models import Visit
+    from app.scheduling.models import Appointment as AppointmentModel
+
+    reason = (reason or "").strip()
+    if len(reason) < REISSUE_MIN_REASON:
+        raise bad_request(
+            "A reason is required to reissue an invoice",
+            {"reason": [f"At least {REISSUE_MIN_REASON} characters"]},
+        )
+    # Serialize concurrent reissues of the same encounter.
+    lock_row(Visit, visit.id)
+    if visit.appointment_id:
+        lock_row(AppointmentModel, visit.appointment_id)
+    invoices = invoices_of_visit(visit)
+    state = visit_billing_state(visit, invoices)
+    if visit.completed_at is None:
+        raise conflict(
+            "This visit is not completed: force-complete it instead of reissuing",
+            {"code": "VISIT_NOT_COMPLETED", "visit_id": str(visit.id)},
+        )
+    if state.billing_state != NEEDS_REISSUE:
+        raise conflict(
+            "This visit already has an active invoice; only a voided bill is reissued",
+            {
+                "code": "ACTIVE_INVOICE_EXISTS",
+                "visit_id": str(visit.id),
+                "active_invoice_id": str(state.active_invoice_id),
+                "billing_state": state.billing_state,
+            },
+        )
+    voided = next((item for item in invoices if item.status == InvoiceStatus.VOIDED), None)
+
+    invoice = Invoice(
+        patient_id=visit.patient_id,
+        visit_id=visit.id,
+        appointment_id=visit.appointment_id,
+        department_id=visit.department_id,
+        issued_by_id=actor.id,
+        status=InvoiceStatus.DRAFT,
+        replaces_invoice_id=voided.id if voided is not None else None,
+        primary_method=voided.primary_method if voided is not None else None,
+    )
+    source_lines = list(voided.lines) if voided is not None else []
+    for line in source_lines:
+        invoice.lines.append(
+            InvoiceLine(
+                service_id=line.service_id,
+                description=line.description,
+                service_code=line.service_code,
+                quantity=line.quantity,
+                unit_price_minor=line.unit_price_minor,
+                line_total_minor=line.line_total_minor,
+            )
+        )
+    if not source_lines:
+        line = _default_consultation_line(visit)
+        if line is not None:
+            invoice.lines.append(_invoice_line_from_spec(line))
+    try:
+        db.session.add(invoice)
+        db.session.flush()
+    except IntegrityError as error:  # a concurrent reissue won (uq_invoices_active_*)
+        db.session.rollback()
+        raise conflict(
+            "This visit already has an active invoice",
+            {"code": "ACTIVE_INVOICE_EXISTS", "visit_id": str(visit.id)},
+        ) from error
+    _recalculate_draft_totals(invoice)
+    invoice = finalize_invoice(invoice, actor, commit=False)
+    record_audit(
+        "invoice.reissue",
+        "invoice",
+        invoice.id,
+        actor=actor,
+        before={
+            "replaces_invoice_id": str(voided.id) if voided is not None else None,
+            "replaces_invoice_number": voided.invoice_number if voided is not None else None,
+            "void_reason": voided.void_reason if voided is not None else None,
+        },
+        after={
+            "visit_id": str(visit.id),
+            "invoice_number": invoice.invoice_number,
+            "total_minor": invoice.total_minor,
+            "reason": reason,
+            "lines": "copied from the voided invoice, priced at reissue"
+            if source_lines
+            else "consultation at the current price (no previous bill)",
+        },
+    )
+    if voided is not None:
+        record_audit(
+            "invoice.replaced",
+            "invoice",
+            voided.id,
+            actor=actor,
+            after={"replaced_by_invoice_id": str(invoice.id), "reason": reason},
+        )
+    db.session.commit()
+    return invoice
 
 
 def assert_can_edit_lines(invoice, actor):

@@ -13,7 +13,6 @@ from app.common.enums import (
     AppointmentSource,
     ClaimStatus,
     DiscountStatus,
-    InvoiceStatus,
     RefundStatus,
     TransactionStatus,
     VoidRequestStatus,
@@ -298,9 +297,13 @@ def pending_approvals():
 
 
 def invoice_totals():
+    from app.billing.state import payable_invoice_clause
+
     rows = (
         db.session.query(Invoice.status, func.count(Invoice.id), func.sum(Invoice.balance_minor))
-        .filter(Invoice.status.in_([InvoiceStatus.ISSUED, InvoiceStatus.PARTIALLY_PAID]))
+        # BIL-18: outstanding means payable by the billing-state rule (a bill
+        # finalized for a patient not yet seen is not outstanding).
+        .filter(payable_invoice_clause())
         .group_by(Invoice.status)
         .all()
     )

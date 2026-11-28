@@ -665,6 +665,89 @@ def seed_demo_activity(admin, doctor_user, doctor, departments, services, main_p
     legacy_invoice.appointment_id = legacy_appointment.id
     db.session.flush()
 
+    # One completed encounter per billing state (BIL-18), each invoice linked to
+    # its visit and appointment as the live workflow links them. (Drafts awaiting
+    # completion are today's checked-in and in-consultation encounters above.)
+    desk = reception or admin
+
+    def encounter_bill(patient, hours_ago, description, amount, status):
+        when = utcnow() - timedelta(hours=hours_ago)
+        appointment, visit = _completed_encounter(
+            patient, doctor, departments["GEN"], services["CONS-GEN"], when, desk
+        )
+        invoice = _invoice(
+            patient,
+            departments["GEN"],
+            description,
+            amount,
+            PaymentMethod.CASH,
+            when + timedelta(minutes=40),
+            status=status,
+        )
+        invoice.visit_id = visit.id
+        invoice.appointment_id = appointment.id
+        db.session.flush()
+        return visit, invoice
+
+    def approve_void(invoice, reason, hours_ago):
+        invoice.status = InvoiceStatus.VOIDED
+        invoice.void_reason = reason
+        db.session.add(
+            VoidRequest(
+                invoice_id=invoice.id,
+                reason=reason,
+                requested_by_id=desk.id,
+                status=VoidRequestStatus.APPROVED,
+                reviewed_by_id=admin.id,
+                decision_reason="Checked against the visit record",
+                decided_at=utcnow() - timedelta(hours=hours_ago),
+            )
+        )
+        db.session.flush()
+
+    # ready_for_payment: finalized at completion, nothing paid yet.
+    encounter_bill(patients[4], 5, "General consultation", 250000, InvoiceStatus.ISSUED)
+    # partially_paid and paid.
+    _visit, part_paid = encounter_bill(
+        patients[5], 9, "General consultation and dressing", 300000, InvoiceStatus.ISSUED
+    )
+    _transaction(part_paid, PaymentMethod.CASH, 100000, utcnow() - timedelta(hours=8), desk)
+    _visit, fully_paid = encounter_bill(
+        patients[6], 26, "General consultation", 250000, InvoiceStatus.ISSUED
+    )
+    _transaction(fully_paid, PaymentMethod.CASH, 250000, utcnow() - timedelta(hours=25), desk)
+    # needs_reissue: the bill was voided after the visit and not yet replaced.
+    _visit, awaiting_reissue = encounter_bill(
+        patients[7], 30, "General consultation", 250000, InvoiceStatus.ISSUED
+    )
+    approve_void(awaiting_reissue, "Billed under the wrong department", 28)
+    # Voided and reissued: an admin replaced the voided bill (replaces_invoice_id).
+    reissued_visit, replaced = encounter_bill(
+        patients[1], 50, "General consultation", 250000, InvoiceStatus.ISSUED
+    )
+    approve_void(replaced, "Consultation entered twice on the bill", 48)
+    reissued = _invoice(
+        patients[1],
+        departments["GEN"],
+        "General consultation",
+        250000,
+        PaymentMethod.CASH,
+        utcnow() - timedelta(hours=47),
+        status=InvoiceStatus.ISSUED,
+    )
+    reissued.visit_id = reissued_visit.id
+    reissued.appointment_id = reissued_visit.appointment_id
+    reissued.replaces_invoice_id = replaced.id
+    db.session.flush()
+    record_audit(
+        "invoice.reissue",
+        "invoice",
+        reissued.id,
+        actor=admin,
+        before={"replaces_invoice_id": str(replaced.id)},
+        after={"visit_id": str(reissued_visit.id), "reason": "Seeded reissue after a void"},
+    )
+
     # Stored invoice totals must always agree with the recorded transactions;
     # derive them the same way the billing service does.
     from app.billing.service import recompute_invoice

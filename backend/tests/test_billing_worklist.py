@@ -40,15 +40,25 @@ def test_completion_bills_the_visit_and_a_void_puts_it_back_for_reissue(client, 
         "unit_price_minor": 500000,
     }
     assert row["patient"]["name"] and row["doctor_name"]
+    assert (row["billing_state"], row["reason_code"]) == ("needs_reissue", "INVOICE_VOIDED")
+    assert row["voided_invoice"]["id"] == invoice["id"]
 
-    # The reissue is an admin force-complete with a reason; it gets a new number.
-    reissued = client.post(
+    # BIL-18: force-complete is only for open visits; the reissue is its own
+    # admin action with a reason, and it gets a new number.
+    refused = client.post(
         f"/api/v1/admin/visits/{visit['id']}/force-complete",
         json={"reason": "Reissue after void: wrong service"},
         headers=auth(tokens["admin"]),
     )
-    assert reissued.status_code == 200, reissued.get_json()
-    new_invoice = reissued.get_json()["data"]["invoice"]
+    assert refused.status_code == 409
+    reissued = client.post(
+        f"/api/v1/admin/visits/{visit['id']}/reissue-invoice",
+        json={"reason": "Reissue after void: wrong service"},
+        headers=auth(tokens["admin"]),
+    )
+    assert reissued.status_code == 201, reissued.get_json()
+    new_invoice = reissued.get_json()["data"]
+    assert new_invoice["replaces_invoice_id"] == invoice["id"]
     assert new_invoice["id"] != invoice["id"] and new_invoice["status"] == "ISSUED"
     assert new_invoice["invoice_number"] != invoice["invoice_number"]
     assert visit["id"] not in _visit_ids(_ready(client, tokens))

@@ -167,13 +167,15 @@ def create_visit(appointment, data, doctor_user):
     db.session.flush()
 
     from app.billing.models import Invoice
-    from app.common.enums import InvoiceStatus
 
-    draft = Invoice.query.filter_by(
-        appointment_id=appointment.id, status=InvoiceStatus.DRAFT
+    # Link the appointment's active bill to the visit, whatever its status: a
+    # bill finalized before the visit existed (legacy desk flow) must not stay
+    # linked by appointment only (BIL-18 root cause).
+    bill = Invoice.query.filter(
+        Invoice.appointment_id == appointment.id, Invoice.status != InvoiceStatus.VOIDED
     ).first()
-    if draft is not None and draft.visit_id is None:
-        draft.visit_id = visit.id
+    if bill is not None and bill.visit_id is None:
+        bill.visit_id = visit.id
         db.session.flush()
 
     record_audit(
@@ -316,9 +318,14 @@ def complete_visit(visit, doctor_user):
 
 
 def force_complete_visit(visit, admin_user, reason):
-    """Admin completes a stuck visit (or finalizes a completed visit's leftover
-    draft) with a mandatory reason; same transaction as a doctor's completion."""
-    from app.billing.service import find_invoice_for_visit
+    """Admin completes a stuck (not completed) visit with a mandatory reason; same
+    transaction as a doctor's completion.
+
+    A completed visit is refused: its voided bill is replaced through "Reissue
+    invoice" (BIL-18). The only exception is legacy data, a completed visit whose
+    draft was never finalized, which this finalizes.
+    """
+    from app.billing.state import visit_billing_state
 
     reason = (reason or "").strip()
     if len(reason) < FORCE_COMPLETE_MIN_REASON:
@@ -326,14 +333,22 @@ def force_complete_visit(visit, admin_user, reason):
             "A reason is required to force-complete a visit",
             {"reason": [f"At least {FORCE_COMPLETE_MIN_REASON} characters"]},
         )
-    invoice = find_invoice_for_visit(visit)
-    if visit.completed_at is not None and (
-        invoice is not None and invoice.status != InvoiceStatus.DRAFT
-    ):
-        raise conflict(
-            "This visit is already completed and its invoice finalized",
-            {"visit_id": str(visit.id), "invoice_number": invoice.invoice_number},
-        )
+    if visit.completed_at is not None:
+        state = visit_billing_state(visit)
+        if state.reason_code != "DRAFT_AFTER_COMPLETION":
+            hint = (
+                " Use Reissue invoice to replace its voided bill."
+                if state.billing_state == "needs_reissue"
+                else ""
+            )
+            raise conflict(
+                f"This visit is already completed.{hint}",
+                {
+                    "code": "VISIT_ALREADY_COMPLETED",
+                    "visit_id": str(visit.id),
+                    "billing_state": state.billing_state,
+                },
+            )
     return complete_encounter(visit, admin_user, reason=reason)
 
 

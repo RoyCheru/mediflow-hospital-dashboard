@@ -100,6 +100,31 @@ def get_visit_invoice(visit_id):
     return ok(service.serialize_invoice(invoice))
 
 
+@bp.get("/visits/<uuid:visit_id>/billing-state")
+@auth_required(Role.DOCTOR, *BILLING)
+def get_visit_billing_state(visit_id):
+    """The visit's billing state (BIL-18), the same rule every billing screen uses."""
+    from app.billing.state import invoices_of_visit, visit_billing_state
+
+    visit = get_visit_or_404(visit_id)
+    _assert_doctor_owns(current_user(), visit=visit)
+    invoices = invoices_of_visit(visit)
+    data = visit_billing_state(visit, invoices).as_dict()
+    data["invoices"] = [
+        {
+            "id": str(item.id),
+            "invoice_number": item.invoice_number,
+            "status": item.status.value,
+            "replaces_invoice_id": (
+                str(item.replaces_invoice_id) if item.replaces_invoice_id else None
+            ),
+            "void_reason": item.void_reason,
+        }
+        for item in invoices
+    ]
+    return ok(data)
+
+
 @bp.post("/visits/<uuid:visit_id>/invoices/finalize")
 @auth_required()
 def finalize_visit_invoice(visit_id):
@@ -195,6 +220,12 @@ def list_invoices():
                 {"status": [", ".join(item.value for item in InvoiceStatus)]},
             ) from exc
         query = query.filter(Invoice.status.in_(statuses))
+    if request.args.get("payable") in {"true", "false"}:
+        # BIL-18: "awaiting payment" is the billing state, not the stored status.
+        from app.billing.state import payable_invoice_clause
+
+        clause = payable_invoice_clause()
+        query = query.filter(clause if request.args["payable"] == "true" else ~clause)
     if request.args.get("patient_id") and user.role != Role.PATIENT:
         from uuid import UUID
 

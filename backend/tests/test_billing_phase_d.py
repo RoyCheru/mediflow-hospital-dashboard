@@ -252,5 +252,14 @@ def test_ready_to_bill_lists_only_completed_visits_left_in_draft(client, tokens,
     ).get_json()["data"]["items"]
     ids_on_list = {item["visit_id"] for item in ready}
     assert done["id"] not in ids_on_list
-    row = next(item for item in ready if item["visit_id"] == legacy_visit["id"])
-    assert row["draft_invoice_id"] == str(_drafts(legacy_appointment["id"])[0].id)
+    # BIL-18: the list holds only visits with no active invoice; a leftover draft
+    # is an active invoice, reported as awaiting completion (force-complete).
+    assert legacy_visit["id"] not in ids_on_list
+    state = client.get(
+        f"/api/v1/visits/{legacy_visit['id']}/billing-state", headers=auth(tokens["reception"])
+    ).get_json()["data"]
+    assert (state["billing_state"], state["reason_code"]) == (
+        "awaiting_completion",
+        "DRAFT_AFTER_COMPLETION",
+    )
+    assert state["active_invoice_id"] == str(_drafts(legacy_appointment["id"])[0].id)

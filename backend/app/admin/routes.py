@@ -64,7 +64,13 @@ def list_visits():
     }
     column = columns.get(field, Visit.started_at)
     query = query.order_by(column.desc() if descending else column.asc())
-    return ok(paginated(query, serialize_visit))
+    from app.billing.state import visit_billing_state
+
+    def row(visit):
+        # BIL-18: the visit's billing state decides force-complete vs reissue.
+        return {**serialize_visit(visit), **visit_billing_state(visit).as_dict()}
+
+    return ok(paginated(query, row))
 
 
 @bp.get("/admin/ai-interactions")
@@ -118,6 +124,21 @@ def force_complete_visit(visit_id):
     data = serialize_visit(visit, include_clinical=False)
     data["invoice"] = serialize_invoice(invoice) if invoice is not None else None
     return ok(data)
+
+
+@bp.post("/admin/visits/<uuid:visit_id>/reissue-invoice")
+@auth_required(Role.ADMIN)
+def reissue_invoice(visit_id):
+    """Replace a completed visit's voided bill with a new invoice (BIL-18)."""
+    from app.billing.service import reissue_visit_invoice, serialize_invoice
+    from app.clinical_records.service import get_visit_or_404
+    from app.common.decorators import current_user
+    from app.common.responses import created
+
+    visit = get_visit_or_404(visit_id)
+    payload = request.get_json(silent=True) or {}
+    invoice = reissue_visit_invoice(visit, current_user(), payload.get("reason"))
+    return created(serialize_invoice(invoice))
 
 
 @bp.get("/admin/reports/invoice-violations")

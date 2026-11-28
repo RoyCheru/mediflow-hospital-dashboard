@@ -22,7 +22,7 @@ ALLOWED_TRANSITIONS = {
     S.VOIDED: set(),
 }
 
-PAYABLE_STATUSES = {S.ISSUED, S.PARTIALLY_PAID}
+PAYABLE_STATUSES = {S.ISSUED, S.PARTIALLY_PAID}  # stored statuses that can be payable
 
 
 def set_invoice_status(invoice, new_status):
@@ -79,22 +79,15 @@ def encounter_of(invoice):
 def payable_problem(invoice):
     """Why money cannot be taken against this invoice, or None when it can.
 
-    Payable means finalized (or partially paid) and, when the invoice belongs to
-    an encounter, that encounter's visit is completed. An invoice tied to an
-    appointment whose patient was never seen is not payable.
+    Decided by the single billing-state rule (app.billing.state, BIL-18): payable
+    means the invoice is the visit's active bill and its state is
+    ready_for_payment or partially_paid (finalized, visit completed).
     """
     if invoice is None:
         return "Invoice not found"
-    if invoice.status == S.DRAFT:
-        return "Awaiting visit completion: the invoice is still a draft"
-    if invoice.status not in PAYABLE_STATUSES:
-        return f"The invoice is {invoice.status.value.lower().replace('_', ' ')}"
-    visit, appointment = encounter_of(invoice)
-    if visit is not None and visit.completed_at is None:
-        return "The visit is not completed"
-    if visit is None and appointment is not None:
-        return "The patient has not been seen: no completed visit for this appointment"
-    return None
+    from app.billing.state import invoice_billing_state
+
+    return invoice_billing_state(invoice).message
 
 
 def ensure_payable(invoice, action, hint=None):
@@ -113,8 +106,8 @@ def invoice_rule_violations():
     Nothing is changed: rows are listed for a person to review. Categories:
     money recorded on a draft, money recorded or still collectable while the
     visit is not completed (or the patient was never seen), a non-draft invoice
-    without an official number, and open drafts of cancelled/no-show
-    appointments.
+    without an official number, open drafts of cancelled/no-show appointments,
+    and (BIL-18) more than one active invoice per visit or appointment.
     """
     from sqlalchemy import func
 
@@ -171,4 +164,20 @@ def invoice_rule_violations():
                 add(invoice, "payment_before_visit_completed", f"Payments recorded; {reason}")
             elif invoice.status in PAYABLE_STATUSES:
                 add(invoice, "payable_before_visit_completed", f"Awaiting payment; {reason}")
+
+    for column in (Invoice.visit_id, Invoice.appointment_id):
+        duplicated = (
+            db.session.query(column)
+            .filter(column.isnot(None), Invoice.status != S.VOIDED)
+            .group_by(column)
+            .having(func.count(Invoice.id) > 1)
+        )
+        for invoice in Invoice.query.filter(
+            column.in_(duplicated), Invoice.status != S.VOIDED
+        ).order_by(Invoice.created_at):
+            add(
+                invoice,
+                "multiple_active_invoices",
+                f"More than one active invoice for the same {column.key.replace('_id', '')}",
+            )
     return rows
