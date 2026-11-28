@@ -108,7 +108,7 @@ test("patient journey: register, walk-in, consult, bill, pay, reconcile", async 
   // 3. The cashier finds the bill awaiting payment, collects cash and prints a receipt.
   const cashier = await signedIn(browser, request, "cashier@mediflow.test", "Cashier12345!");
   await cashier.goto("/cashier/invoices");
-  await expect(cashier.getByLabel("Status")).toHaveValue("ISSUED,PARTIALLY_PAID", {
+  await expect(cashier.getByLabel("Status")).toHaveValue("PAYABLE", {
     timeout: 90_000,
   });
   await cashier.getByLabel("Search invoices").fill(firstName);
@@ -136,5 +136,8 @@ test("patient journey: register, walk-in, consult, bill, pay, reconcile", async 
   await cashier.goto("/cashier/reconciliation");
   const expected = cashier.getByLabel("Cash expected");
   await expect(expected).toBeVisible({ timeout: 90_000 });
-  expect(kes(await expected.textContent())).toBeGreaterThanOrEqual(amount);
+  // The panel shows Ksh 0 until the summary loads; poll for the loaded value.
+  await expect
+    .poll(async () => kes(await expected.textContent()), { timeout: 30_000 })
+    .toBeGreaterThanOrEqual(amount);
 });

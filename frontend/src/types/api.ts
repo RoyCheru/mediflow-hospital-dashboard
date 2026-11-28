@@ -140,6 +140,60 @@ export type Invoice = {
   created_at: string;
   lines: InvoiceLine[];
   allocations: InvoiceAllocation[];
+  void_reason: string | null;
+  replaces_invoice_id: string | null;
+  replaced_by_invoice_id: string | null;
+} & BillingStateFields;
+
+/**
+ * BIL-18: the single billing state computed by the server (app/billing/state.py).
+ * Screens render it; they never derive payable or unbilled from `status`.
+ */
+export type BillingState =
+  | "awaiting_completion"
+  | "ready_for_payment"
+  | "partially_paid"
+  | "paid"
+  | "no_charge"
+  | "refunded"
+  | "needs_reissue"
+  | "voided";
+
+export type BillingReasonCode =
+  | "NO_INVOICE_YET"
+  | "DRAFT_OPEN"
+  | "DRAFT_AFTER_COMPLETION"
+  | "FINALIZED_BEFORE_COMPLETION"
+  | "NOT_SEEN"
+  | "FINALIZED"
+  | "BALANCE_DUE"
+  | "PAID"
+  | "NOTHING_DUE"
+  | "ZERO_TOTAL"
+  | "REFUNDED"
+  | "INVOICE_VOIDED"
+  | "NO_INVOICE"
+  | "VOIDED"
+  | "REPLACED"
+  | "NOT_ACTIVE";
+
+export type BillingStateFields = {
+  billing_state: BillingState;
+  reason_code: BillingReasonCode;
+  active_invoice_id: string | null;
+  payable: boolean;
+  void_pending: boolean;
+};
+
+export type VisitBillingState = BillingStateFields & {
+  visit_id: string;
+  invoices: {
+    id: string;
+    invoice_number: string | null;
+    status: InvoiceStatus;
+    replaces_invoice_id: string | null;
+    void_reason: string | null;
+  }[];
 };
 
 export type Transaction = {
@@ -775,7 +829,11 @@ export type ReadyToBillVisit = {
   doctor_name: string | null;
   department_name: string | null;
   expected_line: { description: string; unit_price_minor: number } | null;
-  draft_invoice_id: string | null;
-  draft_total_minor: number | null;
-  draft_line_count: number;
-};
+  voided_invoice: {
+    id: string;
+    invoice_number: string | null;
+    total_minor: number;
+    void_reason: string | null;
+    voided_at: string | null;
+  } | null;
+} & BillingStateFields;

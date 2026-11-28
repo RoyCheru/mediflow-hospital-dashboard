@@ -33,12 +33,11 @@ import {
   recordPayment,
   requestDiscount,
 } from "@/lib/api/billing";
-import { claimKeys, createClaim, runEligibilityCheck } from "@/lib/api/claims";
+import { createClaim, runEligibilityCheck } from "@/lib/api/claims";
 import { kesToMinor, newIdempotencyKey, payerShares } from "@/lib/billingShares";
 import {
   formatDateTime,
   formatKshMinor,
-  invoiceStatusHint,
   invoiceStatusLabel,
   paymentMethodLabel,
   titleize,
@@ -52,6 +51,8 @@ import type {
   PaymentMethod,
   Transaction,
 } from "@/types/api";
+import { invalidateBillingViews } from "@/lib/billingQueries";
+import { billingStateLabel, billingStateMessage } from "@/lib/billingState";
 
 type Panel = "none" | "payment" | "sha" | "discount";
 type DeskMethod = Extract<PaymentMethod, "CASH" | "CARD" | "BANK" | "MPESA">;
@@ -100,12 +101,11 @@ export function InvoiceCheckout({
   });
   const invoice = invoiceQuery.data;
   const shares = invoice ? payerShares(invoice) : null;
-  const closed = invoice ? ["VOIDED", "REFUNDED", "PAID"].includes(invoice.status) : true;
-  const isDraft = invoice?.status === "DRAFT";
+  // BIL-18: the server decides; the desk never derives payability from the status.
+  const payable = invoice?.payable ?? false;
 
   const refresh = () => {
-    void queryClient.invalidateQueries({ queryKey: billingKeys.all });
-    void queryClient.invalidateQueries({ queryKey: claimKeys.all });
+    invalidateBillingViews(queryClient); // includes claims (under "admin")
   };
 
   const openPayment = (current: Invoice, method: DeskMethod = "CASH") => {
@@ -264,7 +264,7 @@ export function InvoiceCheckout({
     <Modal
       open
       onClose={onClose}
-      title={invoice?.invoice_number ?? (isDraft ? "Draft invoice" : "Invoice")}
+      title={invoice ? (invoice.invoice_number ?? "Draft invoice") : "Invoice"}
       subtitle={
         invoice
           ? [
@@ -286,9 +286,9 @@ export function InvoiceCheckout({
           <Button variant="outline" onClick={onClose}>
             Close
           </Button>
-          {/* Drafts are read-only: invoices finalize only when the visit is
-              completed (BIL-17), and only finalized invoices take payment (BIL-16). */}
-          {invoice && !closed && !isDraft && (
+          {/* Only an invoice the server reports as payable takes money (BIL-16/18):
+              finalized, its visit completed, and the visit's active bill. */}
+          {invoice && payable && (
             <>
               <Button variant="outline" onClick={() => setPanel("discount")}>
                 <BadgePercent /> Discount
@@ -310,23 +310,22 @@ export function InvoiceCheckout({
         <ErrorBlock error={invoiceQuery.error} onRetry={() => void invoiceQuery.refetch()} />
       ) : invoice && shares ? (
         <div className="space-y-4">
-          {isDraft && (
+          {payable ? (
+            <p className="text-sm font-semibold text-success">
+              {billingStateLabel(invoice.billing_state)}
+            </p>
+          ) : (
             <div
               role="status"
               className="flex items-start gap-2 rounded-xl border border-border bg-secondary/60 p-3 text-sm"
             >
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
               <p>
-                <span className="font-semibold">Awaiting visit completion.</span> This bill is still
-                a draft. It is finalized, numbered and opened for payment when the doctor completes
-                the visit.
+                <span className="font-semibold">{billingStateLabel(invoice.billing_state)}.</span>{" "}
+                {billingStateMessage(invoice)}
+                {invoice.void_reason ? ` Void reason: ${invoice.void_reason}.` : ""}
               </p>
             </div>
-          )}
-          {!isDraft && (invoice.status === "ISSUED" || invoice.status === "PARTIALLY_PAID") && (
-            <p className="text-sm font-semibold text-success">
-              {invoiceStatusHint(invoice.status)}
-            </p>
           )}
           <div className="grid gap-3 sm:grid-cols-5">
             <DetailRow label="Total" value={formatKshMinor(invoice.total_minor)} />

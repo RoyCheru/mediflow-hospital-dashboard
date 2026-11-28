@@ -3,33 +3,37 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import { Badge, DetailRow, Field, textareaCls } from "@/components/kit";
+import { ReissueInvoice } from "@/components/admin/ReissueInvoice";
 import { Button } from "@/components/ui/button";
-import { ApiError } from "@/lib/api/client";
-import { clinicalKeys, getVisitInvoice } from "@/lib/api/clinical";
+import { billingKeys, getVisitBillingState } from "@/lib/api/billing";
 import { forceCompleteVisit } from "@/lib/api/visits";
-import { invoiceStatusHint, invoiceStatusLabel } from "@/lib/format";
+import { invalidateBillingViews } from "@/lib/billingQueries";
+import { billingStateLabel, billingStateMessage, billingStateTone } from "@/lib/billingState";
 import type { Visit } from "@/types/api";
 
 const MIN_REASON = 10;
 
 /**
- * The visit's bill, and the admin "Force-complete visit" action (BIL-17). It is
- * offered while the visit is open, or when a completed visit has no finalized
- * bill (left in draft, or voided and awaiting a reissue). The reason is
- * mandatory and audit-logged; the server finalizes the bill in the same step.
+ * The visit's bill state (BIL-18, from the server) and the admin action it
+ * allows: "Force-complete visit" while the visit is not completed (BIL-17), or
+ * "Reissue invoice" when a completed visit's bill was voided (needs_reissue).
+ * Reasons are mandatory and audit-logged; the server enforces every rule.
  */
 export function ForceCompleteVisit({ visit }: { visit: Visit }) {
   const queryClient = useQueryClient();
   const [reason, setReason] = useState("");
   const [open, setOpen] = useState(false);
   const bill = useQuery({
-    queryKey: clinicalKeys.visitInvoice(visit.id),
-    queryFn: () => getVisitInvoice(visit.id),
-    retry: (count, error) => !(error instanceof ApiError && error.status === 404) && count < 2,
+    queryKey: billingKeys.visitState(visit.id),
+    queryFn: () => getVisitBillingState(visit.id),
   });
-  const noBill = bill.error instanceof ApiError && bill.error.status === 404;
-  const draft = bill.data?.status === "DRAFT";
-  const canForce = !visit.completed_at || draft || noBill;
+  const state = bill.data;
+  const canForce =
+    state?.billing_state === "awaiting_completion" &&
+    (!visit.completed_at || state.reason_code === "DRAFT_AFTER_COMPLETION");
+  const canReissue = state?.billing_state === "needs_reissue";
+  const active = state?.invoices.find((item) => item.id === state.active_invoice_id);
+  const voided = state?.invoices.find((item) => item.status === "VOIDED");
 
   const force = useMutation({
     mutationFn: () => forceCompleteVisit(visit.id, reason.trim()),
@@ -41,8 +45,7 @@ export function ForceCompleteVisit({ visit }: { visit: Visit }) {
       );
       setOpen(false);
       setReason("");
-      void queryClient.invalidateQueries({ queryKey: ["admin"] });
-      void queryClient.invalidateQueries({ queryKey: ["clinical"] });
+      invalidateBillingViews(queryClient);
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -51,21 +54,27 @@ export function ForceCompleteVisit({ visit }: { visit: Visit }) {
     <section aria-label="Visit bill" className="space-y-3 rounded-xl border border-border p-3">
       <div className="flex flex-wrap items-center gap-2">
         <p className="text-sm font-semibold">Bill</p>
-        {bill.data ? (
+        {state ? (
           <>
-            <Badge>{invoiceStatusLabel(bill.data.status)}</Badge>
+            <Badge tone={billingStateTone(state.billing_state)}>
+              {billingStateLabel(state.billing_state)}
+            </Badge>
             <span className="text-xs text-muted-foreground">
-              {[bill.data.invoice_number, invoiceStatusHint(bill.data.status)]
+              {[active?.invoice_number, billingStateMessage(state, "admin")]
                 .filter(Boolean)
                 .join(" · ")}
             </span>
           </>
         ) : (
-          <span className="text-xs text-muted-foreground">
-            {noBill ? "No bill for this visit" : "Loading…"}
-          </span>
+          <span className="text-xs text-muted-foreground">Loading…</span>
         )}
       </div>
+      {canReissue && voided?.void_reason && (
+        <p className="text-xs text-muted-foreground">
+          Voided {voided.invoice_number ?? "bill"}: {voided.void_reason}
+        </p>
+      )}
+      {canReissue && <ReissueInvoice visitId={visit.id} voidedNumber={voided?.invoice_number} />}
       {canForce && !open && (
         <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
           <ShieldAlert /> Force-complete visit

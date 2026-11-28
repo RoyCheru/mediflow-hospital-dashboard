@@ -9,6 +9,7 @@ import {
   CreditCard,
   Eye,
   FileClock,
+  FileWarning,
   ShieldCheck,
   Wallet,
 } from "lucide-react";
@@ -52,14 +53,14 @@ import {
 } from "@/lib/api/billing";
 import { getInvoiceTotals } from "@/lib/api/dashboard";
 import { newIdempotencyKey } from "@/lib/billingShares";
-import { isPayableStatus } from "@/lib/invoices";
+import { invalidateBillingViews } from "@/lib/billingQueries";
+import { billingStateLabel, billingStateMessage, billingStateTone } from "@/lib/billingState";
+import { ReadyToBillPanel } from "@/components/billing/ReadyToBillPanel";
 import { listDepartments } from "@/lib/api/management";
 import {
   formatDate,
   formatDateTime,
   formatKshMinor,
-  invoiceStatusHint,
-  invoiceStatusLabel,
   paymentMethodLabel,
   titleize,
 } from "@/lib/format";
@@ -87,9 +88,10 @@ export const Route = createFileRoute("/admin/billing")({
   component: Page,
 });
 
-type Tab = "invoices" | "payments" | "approvals" | "reconciliation";
+type Tab = "invoices" | "attention" | "payments" | "approvals" | "reconciliation";
 const tabs: { id: Tab; label: string; icon: typeof Wallet }[] = [
   { id: "invoices", label: "Invoices", icon: FileClock },
+  { id: "attention", label: "Needs attention", icon: FileWarning },
   { id: "payments", label: "Payments", icon: Banknote },
   { id: "approvals", label: "Approvals", icon: ShieldCheck },
   { id: "reconciliation", label: "Reconciliation", icon: Wallet },
@@ -197,7 +199,7 @@ function Page() {
     staleTime: 15_000,
     enabled: tab === "approvals",
   });
-  const invalidateBilling = () => queryClient.invalidateQueries({ queryKey: billingKeys.all });
+  const invalidateBilling = () => invalidateBillingViews(queryClient);
 
   const paymentMutation = useMutation({
     mutationFn: async () => {
@@ -246,7 +248,7 @@ function Page() {
         notes: "",
         key: newIdempotencyKey(),
       });
-      void invalidateBilling();
+      invalidateBilling();
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -263,8 +265,7 @@ function Page() {
       toast.success(decision?.approve ? "Approval accepted" : "Request rejected");
       setDecision(null);
       setDecisionReason("");
-      void invalidateBilling();
-      void queryClient.invalidateQueries({ queryKey: ["admin", "dashboard"] });
+      invalidateBilling();
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -460,7 +461,9 @@ function Page() {
                       <td className={td}>{formatKshMinor(invoice.total_minor)}</td>
                       <td className={td}>{formatKshMinor(invoice.balance_minor)}</td>
                       <td className={td}>
-                        <Badge>{invoiceStatusLabel(invoice.status)}</Badge>
+                        <Badge tone={billingStateTone(invoice.billing_state)}>
+                          {billingStateLabel(invoice.billing_state)}
+                        </Badge>
                       </td>
                       <td className={cn(td, "text-muted-foreground")}>
                         {formatDate(invoice.created_at)}
@@ -771,6 +774,8 @@ function Page() {
         </div>
       )}
 
+      {tab === "attention" && <ReadyToBillPanel />}
+
       {tab === "reconciliation" && <CashReconciliationPanel />}
 
       <Modal
@@ -805,19 +810,13 @@ function Page() {
                 });
                 setPaymentOpen(true);
               }}
-              disabled={
-                !invoiceQuery.data ||
-                !isPayableStatus(invoiceQuery.data.status) ||
-                (invoiceQuery.data.balance_minor ?? 0) <= 0
-              }
+              disabled={!invoiceQuery.data?.payable}
             >
               <CreditCard /> Record payment
             </Button>
-            {invoiceQuery.data && !isPayableStatus(invoiceQuery.data.status) && (
+            {invoiceQuery.data && !invoiceQuery.data.payable && (
               <p className="basis-full text-right text-xs text-muted-foreground">
-                {invoiceQuery.data.status === "DRAFT"
-                  ? "Awaiting visit completion: payments open when the doctor completes the visit."
-                  : `No payment can be recorded: ${invoiceStatusHint(invoiceQuery.data.status).toLowerCase()}.`}
+                No payment can be recorded: {billingStateMessage(invoiceQuery.data, "admin")}
               </p>
             )}
           </>
@@ -857,13 +856,21 @@ function Page() {
               </table>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <Badge>{invoiceStatusLabel(invoiceQuery.data.status)}</Badge>
+              <Badge tone={billingStateTone(invoiceQuery.data.billing_state)}>
+                {billingStateLabel(invoiceQuery.data.billing_state)}
+              </Badge>
               {invoiceQuery.data.primary_method && (
                 <Badge tone="muted">{paymentMethodLabel(invoiceQuery.data.primary_method)}</Badge>
               )}
               <span className="text-xs text-muted-foreground">
                 Issued {formatDateTime(invoiceQuery.data.issued_at)}
               </span>
+              <p className="basis-full text-xs text-muted-foreground">
+                {billingStateMessage(invoiceQuery.data, "admin")}
+                {invoiceQuery.data.void_reason
+                  ? ` Void reason: ${invoiceQuery.data.void_reason}.`
+                  : ""}
+              </p>
             </div>
           </div>
         ) : null}

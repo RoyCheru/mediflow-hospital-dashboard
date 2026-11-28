@@ -41,6 +41,7 @@ import type {
   VisitUpdateInput,
   VisitVitals,
 } from "@/types/api";
+import { invalidateBillingViews } from "@/lib/billingQueries";
 
 export const Route = createFileRoute("/doctor/consultations/$visitId")({
   head: () => ({ meta: [{ title: "Consultation — MediFlow" }] }),
@@ -164,7 +165,7 @@ function ConsultationPage() {
       const { invoice, ...visitData } = updated;
       queryClient.setQueryData(clinicalKeys.visit(visitId), visitData);
       if (invoice) queryClient.setQueryData(clinicalKeys.visitInvoice(visitId), invoice);
-      void queryClient.invalidateQueries({ queryKey: ["clinical"] });
+      invalidateBillingViews(queryClient); // completion finalizes the bill
       setConfirmOpen(false);
       toast.success(
         invoice

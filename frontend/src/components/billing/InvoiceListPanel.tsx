@@ -16,7 +16,8 @@ import { ErrorBlock, LoadingRows } from "@/components/DataState";
 import { Button } from "@/components/ui/button";
 import { billingKeys, listInvoices } from "@/lib/api/billing";
 import { payerShares } from "@/lib/billingShares";
-import { formatDate, formatKshMinor, invoiceStatusHint, invoiceStatusLabel } from "@/lib/format";
+import { billingStateLabel, billingStateMessage, billingStateTone } from "@/lib/billingState";
+import { formatDate, formatKshMinor, invoiceStatusLabel } from "@/lib/format";
 import { AWAITING_PAYMENT, encounterRef } from "@/lib/invoices";
 import { cn } from "@/lib/utils";
 import { ListPagination } from "./ListPagination";
@@ -46,7 +47,9 @@ export function InvoiceListPanel({
     page,
     page_size: 10,
     q: q || undefined,
-    status: status === "All" ? undefined : status,
+    // "Awaiting payment" is the server's billing state (payable), not a status.
+    status: status === "All" || status === AWAITING_PAYMENT ? undefined : status,
+    payable: status === AWAITING_PAYMENT ? "true" : undefined,
   };
   const invoicesQuery = useQuery({
     queryKey: billingKeys.invoices(params),
@@ -148,9 +151,11 @@ export function InvoiceListPanel({
                     <td className={td}>{formatKshMinor(shares.patientDue)}</td>
                     <td className={td}>{formatKshMinor(shares.payerPending)}</td>
                     <td className={td}>
-                      <Badge>{invoiceStatusLabel(invoice.status)}</Badge>
+                      <Badge tone={billingStateTone(invoice.billing_state)}>
+                        {billingStateLabel(invoice.billing_state)}
+                      </Badge>
                       <p className="mt-1 text-xs text-muted-foreground">
-                        {invoiceStatusHint(invoice.status)}
+                        {billingStateMessage(invoice)}
                       </p>
                     </td>
                     <td className={td}>

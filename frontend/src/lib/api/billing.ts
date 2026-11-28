@@ -9,6 +9,7 @@ import type {
   PaymentIntent,
   ReadyToBillVisit,
   Refund,
+  VisitBillingState,
   Transaction,
   VoidRequest,
 } from "@/types/api";
@@ -25,8 +26,19 @@ export const billingKeys = {
   cashSummary: (params?: ListParams) => ["admin", "billing", "cash-summary", params] as const,
   reconciliationQueue: ["admin", "billing", "reconciliation-queue"] as const,
   readyToBill: (params?: ListParams) => ["admin", "billing", "ready-to-bill", params] as const,
+  visitState: (visitId: string) => ["admin", "billing", "visit-state", visitId] as const,
   discounts: (params?: ListParams) => ["admin", "billing", "discounts", params] as const,
 };
+
+/** BIL-18: the visit's billing state, the same rule every billing screen uses. */
+export function getVisitBillingState(visitId: string) {
+  return api.get<VisitBillingState>(`/visits/${visitId}/billing-state`);
+}
+
+/** Admin only: replace a completed visit's voided bill with a new invoice. */
+export function reissueVisitInvoice(visitId: string, reason: string) {
+  return api.post<Invoice>(`/admin/visits/${visitId}/reissue-invoice`, { reason });
+}
 
 export function listReadyToBill(params?: ListParams) {
   return api.get<Paginated<ReadyToBillVisit>>("/billing/ready-to-bill", params);

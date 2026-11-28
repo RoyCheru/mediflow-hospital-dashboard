@@ -2,17 +2,24 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Badge, EmptyState, Panel, td, th, tableWrap, tbodyRow, theadRow } from "@/components/kit";
 import { ErrorBlock, LoadingRows } from "@/components/DataState";
+import { ReissueInvoice } from "@/components/admin/ReissueInvoice";
 import { billingKeys, listReadyToBill } from "@/lib/api/billing";
+import { useAuth } from "@/lib/auth";
+import { billingStateLabel, billingStateMessage, billingStateTone } from "@/lib/billingState";
 import { formatDateTime, formatKshMinor } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { ListPagination } from "./ListPagination";
 
 /**
- * Completed visits without a finalized invoice. Completing a visit finalizes its
- * bill (BIL-17), so this lists only legacy drafts and voided bills awaiting a
- * reissue; neither is finalized here: an admin force-completes the visit.
+ * Unbilled visits (BIL-18): completed visits with no active invoice, because
+ * their bill was voided or never created. The server decides membership and the
+ * state (billing state needs_reissue); a visit with an active invoice never
+ * appears. Reception and cashier see a read-only status; an admin reissues.
  */
 export function ReadyToBillPanel() {
+  const { user } = useAuth();
+  const isAdmin = user?.role === "ADMIN";
+  const audience = isAdmin ? "admin" : "desk";
   const [page, setPage] = useState(1);
   const params = { page, page_size: 10 };
   const readyQuery = useQuery({
@@ -24,7 +31,7 @@ export function ReadyToBillPanel() {
   const rows = readyQuery.data?.items ?? [];
 
   return (
-    <Panel title="Visits without a finalized bill">
+    <Panel title="Completed visits without an active invoice">
       <div className={cn(tableWrap)}>
         <table className="w-full">
           <thead>
@@ -32,26 +39,28 @@ export function ReadyToBillPanel() {
               <th className={th}>Completed</th>
               <th className={th}>Patient</th>
               <th className={th}>Doctor</th>
-              <th className={th}>Department</th>
-              <th className={th}>Charge</th>
-              <th className={th}>Action</th>
+              <th className={th}>Voided invoice</th>
+              <th className={th}>Status</th>
             </tr>
           </thead>
           <tbody>
             {readyQuery.isLoading ? (
               <tr>
-                <td colSpan={6} className="p-0">
+                <td colSpan={5} className="p-0">
                   <LoadingRows rows={4} className="p-3" />
                 </td>
               </tr>
             ) : readyQuery.error ? (
               <tr>
-                <td colSpan={6} className="p-3">
+                <td colSpan={5} className="p-3">
                   <ErrorBlock error={readyQuery.error} onRetry={() => void readyQuery.refetch()} />
                 </td>
               </tr>
             ) : rows.length === 0 ? (
-              <EmptyState cols={6} message="No completed visits are waiting to be billed." />
+              <EmptyState
+                cols={5}
+                message="Every completed visit has an active invoice. Nothing needs reissuing."
+              />
             ) : (
               rows.map((visit) => (
                 <tr key={visit.visit_id} className={tbodyRow}>
@@ -61,26 +70,39 @@ export function ReadyToBillPanel() {
                     <p className="text-xs text-muted-foreground">{visit.patient.number ?? ""}</p>
                     {visit.patient.has_sha_number && <Badge tone="sha">SHA</Badge>}
                   </td>
-                  <td className={td}>{visit.doctor_name ?? "—"}</td>
-                  <td className={td}>{visit.department_name ?? "—"}</td>
                   <td className={td}>
-                    {visit.expected_line ? (
+                    {visit.doctor_name ?? "—"}
+                    <p className="text-xs text-muted-foreground">{visit.department_name ?? ""}</p>
+                  </td>
+                  <td className={td}>
+                    {visit.voided_invoice ? (
                       <>
-                        {formatKshMinor(visit.expected_line.unit_price_minor)}
+                        {visit.voided_invoice.invoice_number ?? "Draft"} ·{" "}
+                        {formatKshMinor(visit.voided_invoice.total_minor)}
                         <p className="text-xs text-muted-foreground">
-                          {visit.expected_line.description}
+                          Void reason: {visit.voided_invoice.void_reason ?? "not recorded"}
+                          {visit.voided_invoice.voided_at
+                            ? ` · ${formatDateTime(visit.voided_invoice.voided_at)}`
+                            : ""}
                         </p>
                       </>
                     ) : (
-                      "No priced service"
+                      "None"
                     )}
                   </td>
-                  <td className={td}>
-                    <span className="text-xs text-muted-foreground">
-                      {visit.draft_invoice_id
-                        ? "Bill still a draft: an admin force-completes the visit to issue it"
-                        : "Bill cancelled: an admin force-completes the visit to reissue it"}
-                    </span>
+                  <td className={cn(td, "space-y-2")}>
+                    <Badge tone={billingStateTone(visit.billing_state)}>
+                      {billingStateLabel(visit.billing_state)}
+                    </Badge>
+                    <p className="text-xs text-muted-foreground">
+                      {billingStateMessage(visit, audience)}
+                    </p>
+                    {isAdmin && visit.billing_state === "needs_reissue" && (
+                      <ReissueInvoice
+                        visitId={visit.visit_id}
+                        voidedNumber={visit.voided_invoice?.invoice_number}
+                      />
+                    )}
                   </td>
                 </tr>
               ))

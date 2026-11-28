@@ -101,7 +101,7 @@ async function openNewInvoice(page: Page, patientName: string) {
   });
   await page.getByLabel("Search invoices").fill(patientName.split(" ")[0] ?? patientName);
   const row = page.getByRole("row").filter({ hasText: patientName });
-  await expect(row.getByText("Ready for payment")).toBeVisible();
+  await expect(row.getByText("Ready for payment", { exact: true })).toBeVisible();
   await row.getByRole("button", { name: "Open" }).click();
   return page.getByRole("dialog", { name: /^INV-/ });
 }
@@ -164,7 +164,8 @@ test("SHA covers part of a visit and the patient pays the co-pay in cash", async
   await checkout.getByRole("button", { name: "Record payment" }).click();
   await expect(page.getByText(/Payment recorded\. Change: Ksh\s?100\b/)).toBeVisible();
   await expect(checkout.getByText(/Patient share .* · Paid/)).toBeVisible();
-  await expect(checkout.getByText("Partially Paid")).toBeVisible(); // SHA portion outstanding
+  // SHA portion outstanding: the server's billing state.
+  await expect(checkout.getByText("Partially paid · balance due", { exact: true })).toBeVisible();
 });
 
 test("inactive SHA prompts for another method and sends an M-Pesa STK push", async ({
@@ -212,7 +213,7 @@ test("a draft cannot be paid until the doctor completes the visit", async ({ pag
   await page.getByLabel("Status").selectOption("DRAFT");
   await page.getByLabel("Search invoices").fill(patient.split(" ")[0] ?? patient);
   const draftRow = page.getByRole("row").filter({ hasText: patient });
-  await expect(draftRow.getByText("Awaiting visit completion")).toBeVisible();
+  await expect(draftRow.getByText("Awaiting visit completion", { exact: true })).toBeVisible();
   await draftRow.getByRole("button", { name: "Open" }).click();
 
   const draft = page.getByRole("dialog", { name: "Draft invoice" });
@@ -241,9 +242,9 @@ test("a draft cannot be paid until the doctor completes the visit", async ({ pag
 
   // The doctor completes the visit: the invoice is finalized and ready for payment.
   await completeVisitOf(request, patient);
-  await page.getByLabel("Status").selectOption("ISSUED,PARTIALLY_PAID");
+  await page.getByLabel("Status").selectOption("PAYABLE");
   const checkout = await openNewInvoice(page, patient);
-  await expect(checkout.getByText("Ready for payment")).toBeVisible();
+  await expect(checkout.getByText("Ready for payment", { exact: true })).toBeVisible();
   await checkout.getByRole("button", { name: "Collect payment" }).click();
   const amount = await checkout.getByLabel("Amount (KES)").inputValue();
   await checkout.getByLabel("Tendered (KES)").fill(amount);

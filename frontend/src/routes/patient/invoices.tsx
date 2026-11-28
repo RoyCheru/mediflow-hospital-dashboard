@@ -24,7 +24,7 @@ import { getMyInvoices } from "@/lib/api/patient";
 import { errorMessage } from "@/lib/api/client";
 import { formatDateTime, formatKshMinor, titleize } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { isPayableStatus } from "@/lib/invoices";
+import { billingStateLabel, billingStateTone } from "@/lib/billingState";
 
 export const Route = createFileRoute("/patient/invoices")({
   head: () => ({ meta: [{ title: "Invoices & Payments — MediFlow" }] }),
@@ -124,7 +124,9 @@ function PatientInvoicesPage() {
                     <td className={td}>{formatKshMinor(invoice.total_minor)}</td>
                     <td className={td}>{formatKshMinor(invoice.balance_minor)}</td>
                     <td className={td}>
-                      <Badge>{titleize(invoice.status)}</Badge>
+                      <Badge tone={billingStateTone(invoice.billing_state)}>
+                        {billingStateLabel(invoice.billing_state)}
+                      </Badge>
                     </td>
                     <td className={td}>
                       <button
@@ -158,21 +160,19 @@ function PatientInvoicesPage() {
             >
               Close
             </button>
-            {detail.data &&
-              detail.data.balance_minor > 0 &&
-              isPayableStatus(detail.data.status) && (
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
-                  onClick={() => {
-                    setAmount(String(detail.data.balance_minor / 100));
-                    setPaymentKey(newIdempotencyKey());
-                    setPaymentOpen(true);
-                  }}
-                >
-                  <Receipt className="h-4 w-4" /> Pay by M-Pesa
-                </button>
-              )}
+            {detail.data?.payable && (
+              <button
+                type="button"
+                className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+                onClick={() => {
+                  setAmount(String(detail.data.balance_minor / 100));
+                  setPaymentKey(newIdempotencyKey());
+                  setPaymentOpen(true);
+                }}
+              >
+                <Receipt className="h-4 w-4" /> Pay by M-Pesa
+              </button>
+            )}
             {detail.data && (
               <button
                 type="button"

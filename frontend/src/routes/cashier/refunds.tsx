@@ -32,6 +32,7 @@ import { kesToMinor, newIdempotencyKey } from "@/lib/billingShares";
 import { formatDateTime, formatKshMinor, paymentMethodLabel, titleize } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Invoice, Refund, Transaction, VoidRequest } from "@/types/api";
+import { invalidateBillingViews } from "@/lib/billingQueries";
 
 export const Route = createFileRoute("/cashier/refunds")({
   head: () => ({ meta: [{ title: "Refunds & Voids — MediFlow" }] }),
@@ -225,7 +226,7 @@ function RequestDialog({ target, onClose }: { target: NonNullable<Target>; onClo
           ? "Refund requested · awaiting admin approval"
           : "Void requested · awaiting admin approval",
       );
-      void queryClient.invalidateQueries({ queryKey: billingKeys.all });
+      invalidateBillingViews(queryClient);
       onClose();
     },
     onError: (error: Error) => toast.error(error.message),

@@ -137,3 +137,124 @@ Nothing was changed. INV-2026-000018 keeps `visit_id = NULL`. The fix resolves t
 - `test_finalized_invoice_linked_by_appointment_is_not_unbilled`: Amina's sequence (desk finalization, then visit, then completion). It fails today at "visit not in Unbilled visits": the visit is listed while the cashier sees ISSUED.
 - `test_every_billing_view_reports_the_same_state`, `test_voided_bill_needs_reissue_then_admin_reissues`, `test_only_admin_reissues[...]`, `test_a_second_active_invoice_for_a_visit_is_rejected`: the target behavior.
 - `test_seeded_visits_with_an_active_invoice_are_not_unbilled`: the demo seed now includes an Amina-style legacy encounter (`demo_seed.py`, "Legacy encounter"). It is listed today.
+
+## Fix
+
+### Root cause, fixed
+
+1. **Linking.** `create_visit` now links the appointment's active invoice to the new visit **whatever its status** (it linked drafts only). `finalize_encounter_invoice` writes `visit_id` onto an already-finalized bill before returning (it returned first). New encounters can no longer end up linked by appointment only.
+2. **One rule.** `backend/app/billing/state.py` is the single billing-state service. It matches invoices to a visit by `visit_id` **or** the visit's appointment, so existing rows like INV-2026-000018 resolve correctly **without being rewritten**.
+3. **Wording.** The "Bill cancelled: an admin force-completes the visit to reissue it" sentence and its draft twin are gone. Every message is generated from the server's `billing_state` and `reason_code`.
+
+### The single billing state (rule 1 and 2)
+
+`visit_billing_state(visit)` and `invoice_billing_state(invoice)` return `billing_state`, `reason_code`, `active_invoice_id`, `payable` and `void_pending`.
+
+| billing_state | Stored status, visit | reason_code | Payable |
+|---|---|---|---|
+| `awaiting_completion` | visit open, DRAFT, or no invoice yet | `DRAFT_OPEN`, `NO_INVOICE_YET` | no |
+| | visit open, ISSUED (legacy desk finalization) | `FINALIZED_BEFORE_COMPLETION` | no |
+| | appointment with no visit, finalized | `NOT_SEEN` | no |
+| | visit completed, DRAFT never finalized (legacy, 0 rows) | `DRAFT_AFTER_COMPLETION` | no |
+| `ready_for_payment` | ISSUED, visit completed, balance > 0 | `FINALIZED` | yes |
+| `partially_paid` | PARTIALLY_PAID, visit completed | `BALANCE_DUE` | yes |
+| `paid` | PAID, or ISSUED with nothing left | `PAID`, `NOTHING_DUE` | no |
+| `no_charge` | ISSUED at zero total | `ZERO_TOTAL` | no |
+| `refunded` (added; the spec's list had no state for it) | REFUNDED | `REFUNDED` | no |
+| `needs_reissue` | visit completed, no active invoice | `INVOICE_VOIDED` (bill voided), `NO_INVOICE` (none created: a failure) | no |
+| `voided` (invoice-level only) | this invoice VOIDED | `VOIDED`, or `REPLACED` when reissued (`active_invoice_id` = the replacement) | no |
+
+There is no "cancelled" invoice status in this codebase: cancellation is VOIDED.
+
+Consumers:
+- The payment guard (`lifecycle.payable_problem`) now returns `invoice_billing_state(invoice).message`. Every payment path uses it: cash, card, bank, STK, allocations, SHA claim, settlement and resubmission, and reconciliation.
+- `find_invoice_for_visit` delegates to `state.active_invoice_of_visit`.
+- Reception's Unbilled visits uses `state.needs_reissue_visits_query`.
+- `GET /invoices?payable=true` and the dashboard outstanding totals use `state.payable_invoice_clause`. This SQL form of the rule is tested to agree with the Python rule on every seeded invoice.
+
+API additions:
+- Every invoice payload (lists, detail, patient view): `billing_state`, `reason_code`, `active_invoice_id`, `payable`, `void_pending`, `void_reason`, `replaces_invoice_id`, `replaced_by_invoice_id`.
+- Unbilled-visit rows: the same fields plus `voided_invoice` (number, total, void reason, voided at).
+- Admin visit rows: the same state fields.
+- New `GET /visits/:id/billing-state`, for doctor-owners and billing roles.
+
+### One active invoice per visit (rule 3)
+
+Migration `0007_one_active_invoice` adds:
+- `invoices.replaces_invoice_id`: a foreign key to `invoices`, unique, so a voided invoice is replaced at most once.
+- Partial unique indexes `uq_invoices_active_visit` (`visit_id`) and `uq_invoices_active_appointment` (`appointment_id`), both `WHERE status <> 'VOIDED'`.
+
+The migration is reversible. It refuses to run when any visit or appointment already has two active invoices: it names the rows, points to `flask invoice-violations` / `GET /admin/reports/invoice-violations` (which gains a `multiple_active_invoices` rule), and changes nothing. The dev database has 0 such rows.
+
+Like the earlier migrations, it is idempotent, because `0001_initial` builds a fresh database from the current models. Verified on seeded Postgres: `0001 → 0007`, `0007 → 0006 → 0007`, and a second active invoice rejected by `uq_invoices_active_visit`.
+
+**Downgrade caveat:** downgrading drops the `replaces_invoice_id` column, so reissue links recorded since the upgrade are lost (the invoices themselves are kept). The round trip on seeded Postgres showed exactly this: the seeded link was gone after re-upgrading. Do not downgrade a database that has reissues you need to keep.
+
+Known gap: an invoice linked by `visit_id` only and another by `appointment_id` only, for the same encounter, would satisfy both indexes. Only legacy data could produce that, and the service checks both links before creating an invoice (reissue, and completion via `find_invoice_for_visit`).
+
+### Reissue invoice (rule 5)
+
+`POST /admin/visits/:id/reissue-invoice` with `{reason}` (at least 10 characters):
+- Admin only (403 for everyone else).
+- Requires a completed visit (409 `VISIT_NOT_COMPLETED`, "force-complete it instead").
+- Requires no active invoice (409 `ACTIVE_INVOICE_EXISTS`).
+- The visit and appointment rows are locked; a race that slips through hits the unique index and returns 409.
+
+In one transaction it creates an invoice for the same visit and appointment with `replaces_invoice_id` set to the voided one, then finalizes it through the normal `finalize_invoice`. The new invoice gets the next official number and the `invoice.finalize` audit.
+
+**Line choice (recorded):** the reissue copies the voided invoice's **services, descriptions and quantities**, and finalization **snapshots today's prices** for lines that reference a service. A line without a service keeps its amount. A visit that never had a bill gets the consultation line at today's price. **Discounts are not carried over**; they need a fresh request and approval. Finalization stays a single code path. If the void was for wrong services, the admin cannot edit lines during reissue; that would need a new feature (noted below).
+
+Audit:
+- `invoice.reissue` on the new invoice: replaced id and number, void reason, reason, visit, total and the line choice.
+- `invoice.replaced` on the voided invoice.
+
+Force-complete now refuses a completed visit with 409 `VISIT_ALREADY_COMPLETED`. When the bill was voided, the message says "Use Reissue invoice". The single legacy exception is a completed visit whose draft was never finalized (`DRAFT_AFTER_COMPLETION`, 0 rows in dev), which force-complete still finalizes.
+
+### Unbilled visits (rule 4): kept, narrowed
+
+The section is kept because it has a real purpose: completed, seen patients with no active bill. It now lists only `needs_reissue` visits, titled "Completed visits without an active invoice".
+- Reception and cashier see it read-only: "Invoice was voided. Waiting for an admin to reissue it." with the void reason, or "No invoice was created for this visit. Waiting for an admin to issue one."
+- Admin sees the same list as **Needs attention** on the admin Billing page, plus in the admin visit view, with the **Reissue invoice** action.
+- Visits awaiting completion no longer appear there; they show in the invoice list as "Awaiting visit completion".
+
+### Frontend
+
+The screens render the server's `billing_state`, `reason_code` and `payable`, and derive nothing:
+- Removed: `isPayableStatus`, `invoiceStatusHint` (which mapped ISSUED straight to "Ready for payment"), and the status checks in `InvoiceCheckout`, admin Billing, patient invoices and `ForceCompleteVisit`.
+- New `lib/billingState.ts` holds the wording per audience (desk, admin, patient).
+- The "Awaiting payment" filter is now `payable=true` (value `PAYABLE`), so a finalized invoice of a patient not yet seen is no longer listed as awaiting payment.
+- The stored-status label for VOIDED is now "Voided" (was "Cancelled").
+
+Staleness, found and fixed: completing a visit from the consulting room refreshed only `["clinical"]` queries. New `lib/billingQueries.ts` (`invalidateBillingViews`) refreshes the admin, clinical, doctor and patient query roots; all billing, dashboard, claims and visit lists live under them. It runs after:
+- payments (desk and admin), and void, refund and discount decisions;
+- reissue, completion (consulting room and doctor bill panel) and force-complete;
+- reconciliation and refunds.
+
+### Not changed (noted for later)
+
+- INV-2026-000018 (Amina): left as is (`visit_id` NULL). It is correctly `ready_for_payment` now, and the Unbilled list no longer shows it.
+- INV-2026-000007: PAID, with a void request still PENDING. The billing state reports `void_pending: true` and staff see "A void request is waiting for an admin decision". The request can never be approved while money is collected, so an admin should reject it.
+- Reissue with edited lines (if the void was for wrong services) is a separate feature.
+- Invoice lists compute the state per row (a few queries per invoice; lists are paginated at 10 to 50 rows).
+
+## Verification
+
+| Check | Result |
+|---|---|
+| Step 1 reproductions (`test_billing_state.py`, 9 tests) | Verified failing on commit `0d6bd22` in an isolated worktree (strict xfail); now passing, markers removed |
+| Consistency: every seeded visit gives the same `billing_state` and `active_invoice_id` from reception, cashier and admin (visit and invoice endpoints); Unbilled visits holds exactly the `needs_reissue` ones; seed covers awaiting_completion, ready_for_payment, partially_paid, paid and needs_reissue | pass |
+| SQL payable filter equals the Python rule on every seeded invoice, and `GET /invoices?payable=true` returns exactly those | pass |
+| Amina scenario: voided → Unbilled visits (reception) and not payable (cashier: 409); admin reissues → off the list, ready for payment, `replaces_invoice_id` linked, `invoice.reissue` and `invoice.replaced` audited | pass (API and Playwright) |
+| Authorization: reissue and force-complete as reception, cashier, doctor, patient → 403 | pass |
+| Reissue validation: open visit 409 `VISIT_NOT_COMPLETED`; active invoice 409 `ACTIVE_INVOICE_EXISTS`; short reason 400; second reissue 409 | pass |
+| Force-complete on a completed visit → 409 `VISIT_ALREADY_COMPLETED` ("Use Reissue invoice") | pass |
+| Constraint: second active invoice for a visit rejected (SQLite and Postgres); 4 concurrent reissues on Postgres → 1 created, 3 × 409 | pass |
+| Migration 0007: SQLite round trip and refusal over duplicates; Postgres fresh `0001 → 0007`, seeded `0007 → 0006 → 0007` | pass |
+| Backend suite, SQLite | all pass. Two older tests were updated because they asserted the behavior this fix removes: a leftover draft on the Unbilled list, and reissue via force-complete |
+| Billing tests on Postgres (53, incl. concurrency) | pass |
+| Playwright on Postgres, 39 tests incl. new `billing-state.spec.ts` | 39/39. Three older specs were updated: new wording (2), and the patient journey's cash check now polls instead of reading the `Ksh 0` placeholder before the summary loads (a pre-existing race) |
+| Frontend type-check, lint (9 old warnings), vitest (40), build | pass |
+
+### To run this branch locally
+
+The dev database is still at `0006`. Before starting the backend on this branch, run `flask db upgrade`: the dev data has no duplicate active invoices, so 0007 applies.

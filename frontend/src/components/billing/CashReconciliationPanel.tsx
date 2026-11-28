@@ -35,6 +35,7 @@ import {
 } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { PaymentIntent, Transaction } from "@/types/api";
+import { invalidateBillingViews } from "@/lib/billingQueries";
 
 /** Counted cash in minor units; zero is a valid count. Null when blank or invalid. */
 function countedMinor(value: string): number | null {
@@ -94,7 +95,7 @@ export function CashReconciliationPanel() {
           : `Cash reconciliation saved · variance ${formatKshMinor(item.variance_minor)}`,
       );
       setForm({ counted: "", notes: "" });
-      void queryClient.invalidateQueries({ queryKey: billingKeys.all });
+      invalidateBillingViews(queryClient);
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -256,7 +257,7 @@ function ParkedPaymentRow({ transaction }: { transaction: Transaction }) {
       }),
     onSuccess: (_, resolution) => {
       toast.success(resolution === "SUCCESS" ? "Payment accepted" : "Payment marked failed");
-      void queryClient.invalidateQueries({ queryKey: billingKeys.all });
+      invalidateBillingViews(queryClient);
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -320,7 +321,7 @@ function ParkedIntentRow({ intent }: { intent: PaymentIntent }) {
           ? "Payment request confirmed and posted"
           : "Payment request marked failed",
       );
-      void queryClient.invalidateQueries({ queryKey: billingKeys.all });
+      invalidateBillingViews(queryClient);
     },
     onError: (error: Error) => toast.error(error.message),
   });

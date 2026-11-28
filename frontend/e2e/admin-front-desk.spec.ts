@@ -231,7 +231,7 @@ test("admin force-completes a stuck visit with a required reason; it is audited"
   await row.getByRole("button", { name: "View" }).click();
 
   const bill = page.getByRole("region", { name: "Visit bill" });
-  await expect(bill.getByText("Draft")).toBeVisible();
+  await expect(bill.getByText("Awaiting visit completion")).toBeVisible();
   await bill.getByRole("button", { name: "Force-complete visit" }).click();
   const form = page.getByRole("form", { name: "Force-complete visit" });
   await form.getByRole("button", { name: "Force-complete" }).click();
@@ -307,5 +307,9 @@ test("admin cannot record a payment on a draft invoice", async ({ page, request 
   await expect(row).toBeVisible({ timeout: 90_000 });
   await row.getByRole("button", { name: "View" }).click();
   await expect(page.getByRole("button", { name: "Record payment" })).toBeDisabled();
-  await expect(page.getByText(/Awaiting visit completion: payments open/)).toBeVisible();
+  await expect(
+    page.getByText(
+      /No payment can be recorded: Draft: the bill is finalized when the doctor completes the visit/,
+    ),
+  ).toBeVisible();
 });

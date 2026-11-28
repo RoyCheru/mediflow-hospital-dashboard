@@ -11,6 +11,7 @@ import { clinicalKeys, completeVisit, getVisitInvoice } from "@/lib/api/clinical
 import { listServices, managementKeys } from "@/lib/api/management";
 import { formatKshMinor, invoiceStatusLabel } from "@/lib/format";
 import type { Invoice } from "@/types/api";
+import { invalidateBillingViews } from "@/lib/billingQueries";
 
 /**
  * The encounter bill in the consulting room. The doctor orders services from the
@@ -46,7 +47,7 @@ export function EncounterBillPanel({
 
   const onChanged = (invoice: Invoice) => {
     queryClient.setQueryData(clinicalKeys.visitInvoice(visitId), invoice);
-    void queryClient.invalidateQueries({ queryKey: ["admin", "billing"] });
+    invalidateBillingViews(queryClient);
   };
   const add = useMutation({
     mutationFn: (invoiceId: string) => {
