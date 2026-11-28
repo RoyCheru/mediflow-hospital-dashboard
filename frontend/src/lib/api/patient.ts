@@ -2,7 +2,6 @@ import { api } from "@/lib/api/client";
 import type {
   Invoice,
   ListParams,
-  Notification,
   Paginated,
   Patient,
   Prescription,
@@ -14,7 +13,6 @@ export const patientKeys = {
   timeline: ["patient", "timeline"] as const,
   prescriptions: ["patient", "prescriptions"] as const,
   invoices: (params?: ListParams) => ["patient", "invoices", params] as const,
-  notifications: (params?: ListParams) => ["patient", "notifications", params] as const,
 };
 
 export function getMyProfile() {
@@ -45,8 +43,4 @@ export function getMyPrescriptions() {
 
 export function getMyInvoices(params?: ListParams) {
   return api.get<Paginated<Invoice>>("/patients/me/invoices", params);
-}
-
-export function listMyNotifications(params?: ListParams) {
-  return api.get<Paginated<Notification>>("/notifications", params);
 }

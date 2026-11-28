@@ -1,12 +1,18 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Bell, CheckCheck, ChevronDown, LogOut, Settings, UserRound } from "lucide-react";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { useAuth } from "@/lib/auth";
 import { updateMe } from "@/lib/api/auth";
 import { errorMessage } from "@/lib/api/client";
-import { listMyNotifications } from "@/lib/api/patient";
+import {
+  listMyNotifications,
+  markAllNotificationsRead,
+  markNotificationRead,
+  notificationKeys,
+  unreadNotificationCount,
+} from "@/lib/api/notifications";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
@@ -36,9 +42,9 @@ export function TopBarActions({
   links: TopBarLinks;
 }) {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { user, logout, refreshUser } = useAuth();
   const [alertsOpen, setAlertsOpen] = useState(false);
-  const [readIds, setReadIds] = useState<Set<string>>(new Set());
   const [profileOpen, setProfileOpen] = useState(false);
   const [profileDraft, setProfileDraft] = useState({
     first_name: "",
@@ -48,12 +54,20 @@ export function TopBarActions({
   });
 
   const notifications = useQuery({
-    queryKey: ["topbar", "notifications"],
+    queryKey: notificationKeys.mine({ page_size: 8 }),
     queryFn: () => listMyNotifications({ page_size: 8 }),
-    staleTime: 30_000,
+    refetchInterval: () => (document.hasFocus() ? 25_000 : false),
+    refetchIntervalInBackground: false,
+    staleTime: 10_000,
+  });
+  const unreadQuery = useQuery({
+    queryKey: notificationKeys.unread,
+    queryFn: unreadNotificationCount,
+    refetchInterval: () => (document.hasFocus() ? 25_000 : false),
+    refetchIntervalInBackground: false,
   });
   const items = notifications.data?.items ?? [];
-  const unread = items.filter((item) => !readIds.has(item.id)).length;
+  const unread = unreadQuery.data?.count ?? items.filter((item) => !item.is_read).length;
   const name = user?.full_name || "MediFlow user";
 
   const saveProfile = useMutation({
@@ -82,12 +96,20 @@ export function TopBarActions({
     setProfileOpen(true);
   }
 
-  function markRead(ids: string[]) {
-    setReadIds((current) => {
-      const next = new Set(current);
-      ids.forEach((id) => next.add(id));
-      return next;
-    });
+  const markRead = useMutation({
+    mutationFn: markNotificationRead,
+    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["notifications"] }),
+  });
+  const markAll = useMutation({
+    mutationFn: markAllNotificationsRead,
+    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["notifications"] }),
+  });
+
+  function targetFor(entityType: string | null): string {
+    if (entityType === "claim") return links.claims;
+    if (entityType === "invoice" || entityType === "payment_intent") return links.billing;
+    if (entityType === "appointment") return links.appointments;
+    return links.notifications;
   }
 
   function sendProfile(event: FormEvent) {
@@ -138,7 +160,7 @@ export function TopBarActions({
               aria-label="Mark all as read"
               title="Mark all as read"
               disabled={!unread}
-              onClick={() => markRead(items.map((item) => item.id))}
+              onClick={() => markAll.mutate()}
             >
               <CheckCheck />
             </Button>
@@ -152,13 +174,13 @@ export function TopBarActions({
           ) : (
             <div className="divide-y divide-border">
               {items.map((item) => {
-                const read = readIds.has(item.id);
+                const read = item.is_read;
                 return (
                   <Link
                     key={item.id}
-                    to={links.notifications}
+                    to={targetFor(item.entity_type)}
                     onClick={() => {
-                      markRead([item.id]);
+                      if (!item.is_read) markRead.mutate(item.id);
                       setAlertsOpen(false);
                     }}
                     className={cn(
@@ -173,9 +195,11 @@ export function TopBarActions({
                       )}
                     />
                     <div>
-                      <p className="text-sm font-semibold">{titleize(item.template_key)}</p>
-                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                        {titleize(item.channel)} · {titleize(item.status)}
+                      <p className="text-sm font-semibold">
+                        {item.title ?? titleize(item.event_type ?? item.template_key)}
+                      </p>
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                        {item.body ?? `${titleize(item.channel)} · ${titleize(item.status)}`}
                       </p>
                       <p className="mt-2 text-[11px] text-muted-foreground">
                         {formatDateTime(item.created_at)}

@@ -578,6 +578,15 @@ export type NotificationStatus =
 export type Notification = {
   id: string;
   channel: NotificationChannel;
+  event_type: string | null;
+  title: string | null;
+  body: string | null;
+  entity_type: string | null;
+  entity_id: string | null;
+  severity: string;
+  read_at: string | null;
+  resolved_at: string | null;
+  is_read: boolean;
   template_key: string;
   status: NotificationStatus;
   attempts: number;
@@ -591,6 +600,65 @@ export type Notification = {
     error_class: string | null;
     attempted_at: string;
   }[];
+};
+
+export type NotificationRule = {
+  id: string;
+  event_type: string;
+  name: string;
+  description: string | null;
+  recipient_roles: Role[];
+  channels: NotificationChannel[];
+  template_key: string | null;
+  enabled: boolean;
+  severity: string;
+  threshold_minutes: number | null;
+  escalation_minutes: number | null;
+  aging_days: number[] | null;
+  reminder_offsets: number[] | null;
+  quiet_hours_exempt: boolean;
+};
+
+export type NotificationChannelConfig = {
+  channel: NotificationChannel;
+  provider: string;
+  settings: Record<string, unknown>;
+  enabled: boolean;
+  configured: boolean;
+  configured_secrets: string[];
+  last_success_at: string | null;
+  last_error: string | null;
+};
+
+export type NotificationDelivery = {
+  id: string;
+  notification_id: string | null;
+  patient_id: string | null;
+  channel: NotificationChannel;
+  template_key: string;
+  status: NotificationStatus;
+  attempts: number;
+  provider_reference: string | null;
+  last_error: string | null;
+  scheduled_at: string | null;
+  next_attempt_at: string | null;
+  sent_at: string | null;
+  delivered_at: string | null;
+  created_at: string | null;
+};
+
+export type NotificationSettings = {
+  queue_warning_minutes: number;
+  queue_escalation_minutes: number;
+  reminder_offsets: number[];
+  claim_aging_days: number[];
+  quiet_hours_start: string;
+  quiet_hours_end: string;
+  retry_max_attempts: number;
+  retry_backoff_seconds: number;
+  retention_days: number;
+  default_sender_name: string;
+  default_sender_email: string;
 };
 
 export type NotificationTemplate = {
