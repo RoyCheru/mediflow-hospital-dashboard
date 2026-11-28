@@ -301,6 +301,10 @@ def complete_encounter(visit, actor, reason=None):
                 },
             )
         db.session.commit()
+        from app.notifications.emitters import invoice_issued, visit_completed
+
+        visit_completed(visit, invoice)
+        invoice_issued(invoice, visit)
     except Exception:
         db.session.rollback()
         raise
@@ -395,6 +399,9 @@ def create_prescription(visit, data, doctor_user):
         after={"items": len(data["items"])},
     )
     db.session.commit()
+    from app.notifications.emitters import prescription_issued
+
+    prescription_issued(visit, prescription)
     return prescription
 
 
@@ -439,6 +446,9 @@ def create_attachment(visit, file_storage, attachment_type, doctor_user):
         after={"file_name": attachment.file_name, "type": attachment_type.value},
     )
     db.session.commit()
+    from app.notifications.emitters import attachment_uploaded
+
+    attachment_uploaded(visit, attachment)
     return attachment
 
 

@@ -657,6 +657,13 @@ def finalize_invoice(invoice, actor, commit=True):
     )
     if commit:
         db.session.commit()
+        if invoice.visit_id is not None:
+            from app.clinical_records.models import Visit
+            from app.notifications.emitters import invoice_issued
+
+            visit = Visit.query.get(invoice.visit_id)
+            if visit is not None:
+                invoice_issued(invoice, visit)
     return invoice
 
 
@@ -832,6 +839,9 @@ def reissue_visit_invoice(visit, actor, reason):
             after={"replaced_by_invoice_id": str(invoice.id), "reason": reason},
         )
     db.session.commit()
+    from app.notifications.emitters import invoice_reissued
+
+    invoice_reissued(invoice, visit)
     return invoice
 
 
@@ -1218,6 +1228,9 @@ def record_payment(invoice, data, actor):
         after={"amount_minor": amount, "method": method.value},
     )
     db.session.commit()
+    from app.notifications.emitters import payment_received
+
+    payment_received(invoice, transaction, actor=actor)
     return transaction
 
 
@@ -1379,14 +1392,6 @@ def handle_mpesa_callback(payload):
             db.session.add(transaction)
         if problem:
             intent.status = PaymentIntentStatus.UNCONFIRMED
-            alert_admins(
-                "mpesa_failed_alert",
-                {
-                    "checkout_id": checkout_id or "",
-                    "invoice_id": str(intent.invoice_id),
-                    "status": f"{intent.status.value} ({problem})",
-                },
-            )
         else:
             intent.status = PaymentIntentStatus.SUCCESS
             invoice.primary_method = PaymentMethod.MPESA
@@ -1407,24 +1412,8 @@ def handle_mpesa_callback(payload):
             )
     elif result_code in {1032, 1037, 2001}:
         intent.status = PaymentIntentStatus.UNCONFIRMED
-        alert_admins(
-            "mpesa_failed_alert",
-            {
-                "checkout_id": checkout_id or "",
-                "invoice_id": str(intent.invoice_id),
-                "status": intent.status.value,
-            },
-        )
     else:
         intent.status = PaymentIntentStatus.FAILED
-        alert_admins(
-            "mpesa_failed_alert",
-            {
-                "checkout_id": checkout_id or "",
-                "invoice_id": str(intent.invoice_id),
-                "status": intent.status.value,
-            },
-        )
     record_audit(
         "payment.callback",
         "payment_intent",
@@ -1432,6 +1421,15 @@ def handle_mpesa_callback(payload):
         after={"status": intent.status.value, "result_code": result_code},
     )
     db.session.commit()
+    from app.notifications.emitters import mpesa_attention, payment_received
+
+    invoice = Invoice.query.get(intent.invoice_id)
+    if intent.status == PaymentIntentStatus.SUCCESS and invoice is not None:
+        transaction = Transaction.query.filter_by(payment_intent_id=intent.id).first()
+        if transaction is not None:
+            payment_received(invoice, transaction)
+    elif intent.status in {PaymentIntentStatus.UNCONFIRMED, PaymentIntentStatus.FAILED}:
+        mpesa_attention(intent, intent.status.value)
     return {"ResultCode": 0, "ResultDesc": "Accepted"}
 
 
@@ -1497,6 +1495,9 @@ def create_void_request(data, actor):
         after={"reason": item.reason},
     )
     db.session.commit()
+    from app.notifications.emitters import void_requested
+
+    void_requested(item)
     return item
 
 
@@ -1538,6 +1539,9 @@ def decide_void(request_id, data, actor):
         after={"status": item.status.value, "reason": item.decision_reason},
     )
     db.session.commit()
+    from app.notifications.emitters import void_decided
+
+    void_decided(item)
     return item
 
 
@@ -1694,6 +1698,14 @@ def resolve_payment_intent(intent, data, actor):
         },
     )
     db.session.commit()
+    from app.notifications.emitters import mpesa_attention, payment_received
+
+    if intent.status == PaymentIntentStatus.SUCCESS:
+        transaction = Transaction.query.filter_by(payment_intent_id=intent.id).first()
+        if transaction is not None:
+            payment_received(invoice, transaction, actor=actor)
+    else:
+        mpesa_attention(intent, intent.status.value, data.get("notes"))
     return intent
 
 
@@ -1803,33 +1815,39 @@ def cash_reconciliation(data, actor):
         actor=actor,
         after={"expected": expected, "counted": counted, "variance": variance},
     )
-    if variance != 0:
-        alert_admins(
-            "cash_variance_alert",
-            {
-                "business_date": business_date.isoformat(),
-                "variance": f"{variance / 100:.2f}",
-            },
-        )
     db.session.commit()
+    if variance != 0:
+        from app.notifications.emitters import cash_variance
+
+        cash_variance(item)
     return item
 
 
 def alert_admins(template_key, payload):
-    """Queue an in-app notification for every active admin."""
-
+    """Create a modern in-app alert for every active admin."""
     from app.auth.models import User
-    from app.common.enums import NotificationChannel, Role, UserStatus
-    from app.notifications.models import Notification
+    from app.common.enums import NotificationChannel, NotificationStatus, Role, UserStatus
+    from app.notifications.models import Notification, NotificationTemplate
+    from app.notifications.service import render_text
 
+    template = NotificationTemplate.query.filter_by(
+        key=template_key, channel=NotificationChannel.IN_APP, is_active=True
+    ).first()
+    title = render_text(template.subject or template.name, payload) if template else template_key
+    body = render_text(template.body, payload) if template else template_key
     admins = User.query.filter_by(role=Role.ADMIN, status=UserStatus.ACTIVE).all()
     for admin in admins:
         db.session.add(
             Notification(
                 recipient_user_id=admin.id,
+                event_type=template_key,
+                title=title,
+                body=body,
                 channel=NotificationChannel.IN_APP,
                 template_key=template_key,
                 payload=payload,
+                status=NotificationStatus.SENT,
+                sent_at=utcnow(),
             )
         )
 

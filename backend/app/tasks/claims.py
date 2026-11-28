@@ -1,43 +1,46 @@
 from datetime import timedelta
 
-from flask import current_app
-
 from app.common.base import as_utc, utcnow
-from app.common.enums import ClaimStatus, NotificationChannel, Role
-from app.extensions import db
+from app.common.enums import ClaimStatus
 from app.tasks.celery_app import celery
 
 
 @celery.task(name="app.tasks.claims.check_aging")
 def check_aging():
-    from app.auth.models import User
     from app.claims.models import Claim
-    from app.notifications.models import Notification
+    from app.notifications import service
+    from app.notifications.emitters import notify
+    from app.notifications.models import NotificationRule
 
-    thresholds = current_app.config.get("CLAIM_AGING_DAYS", [14, 30, 60])
+    rule = NotificationRule.query.filter_by(event_type="claim.aging").first()
+    thresholds = (
+        rule.aging_days
+        if rule and rule.aging_days
+        else (service.get_setting("claim_aging_days", [14, 30, 60]) or [14, 30, 60])
+    )
     oldest = min(thresholds) if thresholds else 14
     cutoff = utcnow() - timedelta(days=oldest)
     claims = Claim.query.filter(
         Claim.status.in_([ClaimStatus.SUBMITTED, ClaimStatus.UNDER_REVIEW]),
         Claim.submitted_at <= cutoff,
     ).all()
-    admins = User.query.filter_by(role=Role.ADMIN).all()
     created = 0
     for claim in claims:
         age = (utcnow() - as_utc(claim.submitted_at)).days
-        for admin in admins:
-            db.session.add(
-                Notification(
-                    recipient_user_id=admin.id,
-                    channel=NotificationChannel.IN_APP,
-                    template_key="claim_aging_alert",
-                    payload={
-                        "claim_id": str(claim.id),
-                        "age_days": age,
-                        "amount_minor": claim.claimed_amount_minor,
-                    },
-                )
+        band = next((value for value in sorted(thresholds, reverse=True) if age >= value), oldest)
+        created += len(
+            notify(
+                "claim.aging",
+                claim,
+                {
+                    "entity_type": "claim",
+                    "entity_id": str(claim.id),
+                    "claim_id": str(claim.id),
+                    "invoice_id": str(claim.invoice_id),
+                    "age_days": age,
+                    "severity": "WARNING",
+                    "dedupe_key": f"claim.aging:{claim.id}:{band}",
+                },
             )
-            created += 1
-    db.session.commit()
+        )
     return {"claims": len(claims), "notifications": created}

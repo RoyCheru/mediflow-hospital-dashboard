@@ -238,6 +238,9 @@ def create_appointment():
 
     def produce():
         appointment = service.create_appointment(data, user, patient_id, source=source)
+        from app.notifications.emitters import appointment_event
+
+        appointment_event("appointment.booked", appointment)
         return service.serialize_appointment(appointment)
 
     return idempotent_create(f"appointments.create:{user.id}", data, produce)
@@ -259,6 +262,11 @@ def create_walk_in():
     def produce():
         appointment, position, duplicates = service.create_walk_in_appointment(data, user)
         ensure_check_in_eligibility(appointment, user)
+        from app.notifications.emitters import queue_checked_in, urgent
+
+        queue_checked_in(appointment)
+        if appointment.urgency.value != "ROUTINE":
+            urgent(appointment)
         payer = payer_summaries_for_appointments([appointment]).get(str(appointment.id))
         payload = service.serialize_appointment(appointment, payer=payer)
         payload["queue_position"] = position
@@ -392,6 +400,10 @@ def update_appointment(appointment_id):
     if "status" in data and data["status"] != appointment.status:
         service.transition(appointment, data["status"], current_user())
     db.session.commit()
+    from app.notifications.emitters import urgent
+
+    if appointment.urgency.value != "ROUTINE":
+        urgent(appointment)
     return ok(service.serialize_appointment(appointment))
 
 
@@ -412,6 +424,11 @@ def check_in(appointment_id):
     ensure_draft_invoice_for_appointment(appointment, current_user())
     ensure_check_in_eligibility(appointment, current_user())
     payer = payer_summaries_for_appointments([appointment]).get(str(appointment.id))
+    from app.notifications.emitters import queue_checked_in, urgent
+
+    queue_checked_in(appointment)
+    if appointment.urgency.value != "ROUTINE":
+        urgent(appointment)
     return ok(service.serialize_appointment(appointment, payer=payer))
 
 
@@ -443,6 +460,9 @@ def cancel_appointment(appointment_id):
             raise forbidden()
     data = CancelSchema().load(request.get_json(silent=True) or {})
     appointment = service.cancel(appointment, user, data.get("reason"), user.role)
+    from app.notifications.emitters import appointment_event
+
+    appointment_event("appointment.cancelled", appointment)
     return ok(service.serialize_appointment(appointment))
 
 
@@ -459,6 +479,9 @@ def reschedule_appointment(appointment_id):
             raise forbidden()
     data = RescheduleSchema().load(request.get_json(silent=True) or {})
     replacement = service.reschedule(appointment, data["scheduled_start"], user, data.get("reason"))
+    from app.notifications.emitters import appointment_event
+
+    appointment_event("appointment.rescheduled", replacement)
     return created(service.serialize_appointment(replacement))
 
 

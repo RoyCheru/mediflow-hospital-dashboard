@@ -93,10 +93,16 @@ def authenticate(identifier, password, ip_address=None, user_agent=None):
         raise unauthorized("Account is temporarily locked")
     if not verify_password(user.password_hash, password):
         user.failed_login_attempts = (user.failed_login_attempts or 0) + 1
+        locked = False
         if user.failed_login_attempts >= current_app.config["LOGIN_MAX_ATTEMPTS"]:
             user.locked_until = now + timedelta(minutes=current_app.config["LOGIN_LOCKOUT_MINUTES"])
             user.failed_login_attempts = 0
+            locked = True
         db.session.commit()
+        if locked:
+            from app.notifications.emitters import security_event
+
+            security_event("Account temporarily locked after repeated failed logins", user.id)
         raise unauthorized("Invalid credentials")
     if user.status != UserStatus.ACTIVE:
         raise unauthorized("Account is not active")

@@ -26,8 +26,6 @@ from app.common.enums import (
     CashReconciliationStatus,
     ClaimStatus,
     InvoiceStatus,
-    NotificationChannel,
-    NotificationStatus,
     PaymentMethod,
     RefundStatus,
     Role,
@@ -39,7 +37,6 @@ from app.common.enums import (
 from app.common.security import hash_password
 from app.common.sequences import next_sequence_value
 from app.extensions import db
-from app.notifications.models import Notification
 from app.patients.service import create_patient_profile
 from app.scheduling.models import (
     Appointment,
@@ -865,42 +862,7 @@ def seed_demo_activity(admin, doctor_user, doctor, departments, services, main_p
         )
     )
 
-    # Notification log and AI interactions.
-    for index, patient in enumerate(patients[:6]):
-        channel = [
-            NotificationChannel.WHATSAPP,
-            NotificationChannel.EMAIL,
-            NotificationChannel.SMS,
-        ][index % 3]
-        status = [
-            NotificationStatus.SENT,
-            NotificationStatus.DELIVERED,
-            NotificationStatus.FAILED,
-            NotificationStatus.QUEUED,
-        ][index % 4]
-        db.session.add(
-            Notification(
-                patient_id=patient.id,
-                recipient_user_id=patient.user_id,
-                channel=channel,
-                template_key=[
-                    "booking_confirmation",
-                    "invoice_receipt",
-                    "appointment_reminder_24h",
-                ][index % 3],
-                recipient_address=patient.phone
-                if channel != NotificationChannel.EMAIL
-                else patient.email,
-                status=status,
-                attempts=1 if status != NotificationStatus.QUEUED else 0,
-                sent_at=utcnow() - timedelta(hours=index + 1)
-                if status in {NotificationStatus.SENT, NotificationStatus.DELIVERED}
-                else None,
-                last_error="Simulated provider timeout"
-                if status == NotificationStatus.FAILED
-                else None,
-            )
-        )
+    # Real notifications are produced after the demo transaction commits.
 
     for index, (feature, status) in enumerate(
         [
@@ -942,3 +904,38 @@ def seed_demo_activity(admin, doctor_user, doctor, departments, services, main_p
         )
 
     db.session.commit()
+
+    from app.notifications.service import notify
+
+    for appointment in (
+        Appointment.query.filter(
+            Appointment.doctor_id == doctor.id,
+            Appointment.status.in_(
+                [AppointmentStatus.CHECKED_IN, AppointmentStatus.IN_CONSULTATION]
+            ),
+        )
+        .order_by(Appointment.created_at.desc())
+        .limit(5)
+        .all()
+    ):
+        notify(
+            "queue.checked_in",
+            appointment,
+            {
+                "entity_type": "appointment",
+                "entity_id": str(appointment.id),
+                "recipient_user_ids": [doctor_user.id],
+                "patient_id": str(appointment.patient_id),
+                "source": appointment.source.value,
+                "urgency": appointment.urgency.value,
+                "patient_name": " ".join(
+                    part
+                    for part in (
+                        appointment.patient.first_name if appointment.patient else "",
+                        appointment.patient.last_name if appointment.patient else "",
+                    )
+                    if part
+                ),
+                "patient_number": appointment.patient.patient_number if appointment.patient else "",
+            },
+        )

@@ -25,7 +25,7 @@ celery.conf.update(
     beat_schedule={
         "dispatch-due-notifications": {
             "task": "app.tasks.notifications.dispatch_due",
-            "schedule": 300.0,
+            "schedule": float(flask_app.config["NOTIFICATION_QUEUE_POLL_SECONDS"]),
         },
         "process-outbox": {
             "task": "app.tasks.outbox.process",
@@ -33,6 +33,22 @@ celery.conf.update(
         },
         "claim-aging-check": {
             "task": "app.tasks.claims.check_aging",
+            "schedule": 86400.0,
+        },
+        "queue-wait-scan": {
+            "task": "app.tasks.notifications.queue_wait_scan",
+            "schedule": 60.0,
+        },
+        "appointment-reminders": {
+            "task": "app.tasks.notifications.appointment_reminders",
+            "schedule": 300.0,
+        },
+        "notification-retention": {
+            "task": "app.tasks.notifications.archive_old",
+            "schedule": 86400.0,
+        },
+        "cash-reconciliation-check": {
+            "task": "app.tasks.notifications.cash_reconciliation_check",
             "schedule": 86400.0,
         },
     },

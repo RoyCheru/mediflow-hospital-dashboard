@@ -685,6 +685,9 @@ def transition_claim(claim, data, actor):
         after={"status": new_status.value},
     )
     db.session.commit()
+    from app.notifications.emitters import claim_status_changed
+
+    claim_status_changed(claim)
     return claim
 
 
