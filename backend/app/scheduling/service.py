@@ -2,7 +2,7 @@ from datetime import datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from flask import current_app
-from sqlalchemy import and_, or_
+from sqlalchemy import or_
 
 from app.common.audit import record_audit
 from app.common.base import utcnow
@@ -925,6 +925,9 @@ def _effective_time(appointment):
 def queue(doctor_id=None, target_date=None, department_id=None):
     target_date = target_date or hospital_today()
     start, end = hospital_day_bounds(target_date)
+    from app.scheduling.today import effective_time_between
+
+    # Same day rule as today's schedule, so the queue is always a subset of it.
     query = Appointment.query.filter(
         Appointment.status.in_(
             {
@@ -932,18 +935,7 @@ def queue(doctor_id=None, target_date=None, department_id=None):
                 AppointmentStatus.IN_CONSULTATION,
             }
         ),
-        or_(
-            and_(
-                Appointment.source != AppointmentSource.WALK_IN,
-                Appointment.scheduled_start >= start,
-                Appointment.scheduled_start < end,
-            ),
-            and_(
-                Appointment.source == AppointmentSource.WALK_IN,
-                Appointment.arrived_at >= start,
-                Appointment.arrived_at < end,
-            ),
-        ),
+        effective_time_between(start, end),
     )
     if doctor_id is not None:
         from uuid import UUID

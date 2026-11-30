@@ -323,6 +323,10 @@ def list_appointments():
                 ),
             )
         )
+    from app.scheduling.today import apply_range, parse_range, range_meta
+
+    range_name = parse_range(request.args.get("range"))
+    query = apply_range(query, range_name, status_filtered=bool(request.args.get("status")))
     if request.args.get("q"):
         from app.patients.models import PatientProfile
 
@@ -361,7 +365,10 @@ def list_appointments():
     }
     column = sort_map.get(sort_field, effective_time)
     query = query.order_by(column.desc() if descending else column.asc())
-    return ok(paginated(query, service.serialize_appointment))
+    result = paginated(query, service.serialize_appointment)
+    if range_name is not None:
+        result.update(range_meta(range_name))
+    return ok(result)
 
 
 @bp.get("/appointments/<uuid:appointment_id>")

@@ -8,18 +8,11 @@ Appointments had no way to narrow the list to today.
 
 from datetime import timedelta, timezone
 
-import pytest
-
 from app.common.enums import AppointmentSource, AppointmentStatus
 from app.common.time import hospital_today
 from app.extensions import db
 from tests.helpers import auth
 from tests.test_admin_views import _create_appointment, _local_datetime
-
-# Removed when the fix lands; strict so an accidental pass is reported.
-NOT_YET = pytest.mark.xfail(
-    strict=True, reason="APT-11 is not implemented yet (Step 1 reproduction)"
-)
 
 
 def _amina(ids, today=None, hour=10, minute=0, **overrides):
@@ -54,7 +47,6 @@ def test_repro_widget_lists_it_but_the_live_queue_does_not(client, tokens, ids):
     assert str(amina.id) not in queued
 
 
-@NOT_YET
 def test_all_appointments_today_range(client, tokens, ids):
     today = hospital_today()
     amina = _amina(ids)
@@ -89,7 +81,6 @@ def test_all_appointments_today_range(client, tokens, ids):
     )
 
 
-@NOT_YET
 def test_ranges_tomorrow_this_week_and_past(client, tokens, ids):
     today = hospital_today()
     amina = _amina(ids)
@@ -111,7 +102,6 @@ def test_ranges_tomorrow_this_week_and_past(client, tokens, ids):
     assert str(amina.id) in week and str(next_month.id) not in week
 
 
-@NOT_YET
 def test_today_boundaries_around_local_midnight(client, tokens, ids):
     today = hospital_today()
     first = _amina(ids, hour=0, minute=0)
@@ -128,7 +118,6 @@ def test_today_boundaries_around_local_midnight(client, tokens, ids):
     assert not {str(before.id), str(after.id)} & returned
 
 
-@NOT_YET
 def test_widget_counts_by_status(client, tokens, ids):
     _amina(ids)
     _amina(ids, hour=11, status=AppointmentStatus.NO_SHOW)
@@ -150,7 +139,6 @@ def test_widget_counts_by_status(client, tokens, ids):
     assert counts["total"] == 3
 
 
-@NOT_YET
 def test_live_queue_reports_todays_appointments_when_empty(client, tokens, ids):
     _amina(ids)
     db.session.commit()
@@ -161,7 +149,6 @@ def test_live_queue_reports_todays_appointments_when_empty(client, tokens, ids):
     assert queue["today_counts"]["total"] == 1
 
 
-@NOT_YET
 def test_reception_and_doctor_can_list_today(client, tokens, ids):
     amina = _amina(ids)
     yesterday = _amina(ids, today=hospital_today() - timedelta(days=1), hour=11)

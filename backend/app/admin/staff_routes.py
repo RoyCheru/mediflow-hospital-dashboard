@@ -68,6 +68,7 @@ def list_admin_appointments():
         department_id=request.args.get("department_id"),
         q=request.args.get("q"),
         sort=request.args.get("sort") or "-slot",
+        range_name=request.args.get("range"),
     )
     return jsonify(result), 200
 

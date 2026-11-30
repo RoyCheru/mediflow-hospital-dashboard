@@ -227,32 +227,27 @@ def _stat_cards(today):
 
 
 def _today_schedule(today, limit=8):
-    start, end = _day_bounds(today)
+    """Today's schedule for the widget: any status except cancelled (APT-11)."""
+    from app.scheduling.today import apply_range
+
     effective_time = func.coalesce(
         Appointment.scheduled_start,
         Appointment.arrived_at,
         Appointment.created_at,
     )
     appointments = (
-        Appointment.query.filter(
-            or_(
-                and_(
-                    Appointment.source != AppointmentSource.WALK_IN,
-                    Appointment.scheduled_start >= start,
-                    Appointment.scheduled_start < end,
-                ),
-                and_(
-                    Appointment.source == AppointmentSource.WALK_IN,
-                    Appointment.arrived_at >= start,
-                    Appointment.arrived_at < end,
-                ),
-            )
-        )
+        apply_range(Appointment.query, "today", today=today)
         .order_by(effective_time.asc())
         .limit(limit)
         .all()
     )
     return [serialize_appointment(item) for item in appointments]
+
+
+def _today_counts(today):
+    from app.scheduling.today import today_counts
+
+    return today_counts(today=today)
 
 
 def _recent_claims(limit=5):
@@ -274,6 +269,7 @@ def dashboard_summary(today=None):
         "revenue_trend": _revenue_trend(target),
         "payment_split": _payment_split(month_start, next_month_start),
         "today_schedule": _today_schedule(target),
+        "today_counts": _today_counts(target),
         "recent_claims": _recent_claims(),
         "recent_audit": _recent_audit(),
     }
