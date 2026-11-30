@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarPlus } from "lucide-react";
@@ -9,13 +9,17 @@ import { LiveQueuePanel } from "@/components/admin/LiveQueuePanel";
 import { BookingDialog } from "@/components/frontdesk/BookingDialog";
 import { queueRefetchInterval } from "@/lib/queuePolling";
 import { adminViewKeys, getAdminQueue } from "@/lib/api/adminViews";
+import { parseRange, type AppointmentRange } from "@/lib/appointmentRanges";
 import { cn } from "@/lib/utils";
 
 type AppointmentsTab = "all" | "queue";
+type AppointmentsSearch = { tab: AppointmentsTab; range?: AppointmentRange };
 
 export const Route = createFileRoute("/admin/appointments")({
-  validateSearch: (search: Record<string, unknown>): { tab: AppointmentsTab } => ({
+  // The range is part of the URL and validated on load; Today is the default.
+  validateSearch: (search: Record<string, unknown>): AppointmentsSearch => ({
     tab: search["tab"] === "queue" ? "queue" : "all",
+    range: parseRange(search["range"]),
   }),
   head: () => ({
     meta: [
@@ -31,7 +35,8 @@ export const Route = createFileRoute("/admin/appointments")({
 });
 
 function Page() {
-  const { tab } = Route.useSearch();
+  const { tab, range = "today" } = Route.useSearch();
+  const navigate = useNavigate({ from: "/admin/appointments" });
   const [bookingOpen, setBookingOpen] = useState(false);
 
   const queueSummary = useQuery({
@@ -50,7 +55,7 @@ function Page() {
     <div>
       <PageHeader
         title="Appointments"
-        subtitle="All appointments across every date, plus today's live queue."
+        subtitle="Today's schedule and every other date, plus the live queue of checked-in patients."
         actions={
           <Button onClick={() => setBookingOpen(true)}>
             <CalendarPlus /> Book / walk-in
@@ -68,7 +73,7 @@ function Page() {
           <Link
             key={id}
             to="/admin/appointments"
-            search={{ tab: id }}
+            search={id === "all" ? { tab: id, range } : { tab: id }}
             className={cn(
               "inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-colors",
               tab === id
@@ -84,7 +89,13 @@ function Page() {
       {tab === "queue" ? (
         <LiveQueuePanel />
       ) : (
-        <AllAppointments onBook={() => setBookingOpen(true)} />
+        <AllAppointments
+          range={range}
+          onRangeChange={(next) =>
+            void navigate({ search: { tab: "all", range: next }, replace: true })
+          }
+          onBook={() => setBookingOpen(true)}
+        />
       )}
 
       <BookingDialog open={bookingOpen} onClose={() => setBookingOpen(false)} />

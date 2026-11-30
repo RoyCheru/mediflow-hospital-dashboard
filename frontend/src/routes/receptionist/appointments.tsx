@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CalendarPlus, CheckCircle2, Clock, Search, XCircle } from "lucide-react";
@@ -19,6 +19,8 @@ import {
   textareaCls,
 } from "@/components/kit";
 import { EmptyBlock, ErrorBlock, LoadingRows } from "@/components/DataState";
+import { AppointmentRangeChips } from "@/components/AppointmentRangeChips";
+import { parseRange, rangeSummary, type AppointmentRange } from "@/lib/appointmentRanges";
 import { Button } from "@/components/ui/button";
 import { BookingDialog, type BookingKind } from "@/components/frontdesk/BookingDialog";
 import {
@@ -39,6 +41,10 @@ import { cn } from "@/lib/utils";
 import type { Appointment } from "@/types/api";
 
 export const Route = createFileRoute("/receptionist/appointments")({
+  // Today is the default; the range is in the URL and validated on load (APT-11).
+  validateSearch: (search: Record<string, unknown>): { range?: AppointmentRange } => ({
+    range: parseRange(search["range"]),
+  }),
   head: () => ({ meta: [{ title: "Appointments — MediFlow" }] }),
   component: ReceptionAppointmentsPage,
 });
@@ -53,6 +59,12 @@ const statuses = [
 ];
 
 function ReceptionAppointmentsPage() {
+  const { range = "today" } = Route.useSearch();
+  const navigate = useNavigate({ from: "/receptionist/appointments" });
+  const setRange = (next: AppointmentRange) => {
+    setDate("");
+    void navigate({ search: { range: next }, replace: true });
+  };
   const queryClient = useQueryClient();
   const [booking, setBooking] = useState<BookingKind | null>(null);
   const [q, setQ] = useState("");
@@ -65,6 +77,8 @@ function ReceptionAppointmentsPage() {
 
   const params = {
     q: q.trim() || undefined,
+    // A specific date replaces the quick range.
+    range: date ? "all" : range,
     date: date || undefined,
     status: status === "All" ? undefined : status,
     page_size: 50,
@@ -136,7 +150,16 @@ function ReceptionAppointmentsPage() {
           </Button>
         }
       />
-      <Panel>
+      <Panel
+        title={
+          date
+            ? `${formatDate(date)} · ${appointments.data?.meta.total ?? 0} appointments`
+            : rangeSummary(range, appointments.data?.meta.total)
+        }
+      >
+        <div className="mb-3">
+          <AppointmentRangeChips value={date ? "all" : range} onChange={setRange} />
+        </div>
         <div className="mb-4 grid gap-3 xl:grid-cols-4">
           <div className="relative xl:col-span-2">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />

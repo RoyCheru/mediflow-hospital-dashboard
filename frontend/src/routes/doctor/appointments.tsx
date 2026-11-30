@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarDays, ListOrdered } from "lucide-react";
@@ -15,12 +15,18 @@ import {
   theadRow,
 } from "@/components/kit";
 import { EmptyBlock, ErrorBlock, LoadingRows } from "@/components/DataState";
+import { AppointmentRangeChips } from "@/components/AppointmentRangeChips";
+import { parseRange, rangeSummary, type AppointmentRange } from "@/lib/appointmentRanges";
 import { Button } from "@/components/ui/button";
 import { listAppointments } from "@/lib/api/management";
 import { appointmentTimeShort, formatDate, titleize } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/doctor/appointments")({
+  // Today is the default; the range is in the URL and validated on load (APT-11).
+  validateSearch: (search: Record<string, unknown>): { range?: AppointmentRange } => ({
+    range: parseRange(search["range"]),
+  }),
   head: () => ({ meta: [{ title: "Appointments — MediFlow" }] }),
   component: DoctorAppointmentsPage,
 });
@@ -35,9 +41,17 @@ const statuses = [
 ];
 
 function DoctorAppointmentsPage() {
+  const { range = "today" } = Route.useSearch();
+  const navigate = useNavigate({ from: "/doctor/appointments" });
+  const setRange = (next: AppointmentRange) => {
+    setDate("");
+    void navigate({ search: { range: next }, replace: true });
+  };
   const [date, setDate] = useState("");
   const [status, setStatus] = useState("All");
   const params = {
+    // A specific date replaces the quick range.
+    range: date ? "all" : range,
     date: date || undefined,
     status: status === "All" ? undefined : status,
     page_size: 50,
@@ -63,7 +77,16 @@ function DoctorAppointmentsPage() {
           </Button>
         }
       />
-      <Panel>
+      <Panel
+        title={
+          date
+            ? `${formatDate(date)} · ${appointments.data?.meta.total ?? 0} appointments`
+            : rangeSummary(range, appointments.data?.meta.total)
+        }
+      >
+        <div className="mb-3">
+          <AppointmentRangeChips value={date ? "all" : range} onChange={setRange} />
+        </div>
         <div className="mb-4 flex flex-wrap items-end gap-3">
           <label className="block text-sm">
             <span className="mb-1.5 block text-muted-foreground">Date</span>

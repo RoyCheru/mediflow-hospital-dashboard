@@ -19,6 +19,7 @@ import {
   theadRow,
 } from "@/components/kit";
 import { ErrorBlock, LoadingRows } from "@/components/DataState";
+import { AppointmentRangeChips } from "@/components/AppointmentRangeChips";
 import { Button } from "@/components/ui/button";
 import { adminViewKeys, listAdminAppointments, listAdminStaff } from "@/lib/api/adminViews";
 import { checkInAppointment, listDepartments, updateAppointment } from "@/lib/api/management";
@@ -29,6 +30,7 @@ import {
   formatKshMinor,
   titleize,
 } from "@/lib/format";
+import { rangeSummary, type AppointmentRange } from "@/lib/appointmentRanges";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import type { AdminAppointment, AppointmentStatus, Urgency } from "@/types/api";
@@ -59,7 +61,15 @@ function sourceTone(source: string): "warning" | "info" | "muted" | "success" {
   return "muted";
 }
 
-export function AllAppointments({ onBook }: { onBook: () => void }) {
+export function AllAppointments({
+  range,
+  onRangeChange,
+  onBook,
+}: {
+  range: AppointmentRange;
+  onRangeChange: (range: AppointmentRange) => void;
+  onBook: () => void;
+}) {
   const [q, setQ] = useState("");
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
@@ -81,6 +91,7 @@ export function AllAppointments({ onBook }: { onBook: () => void }) {
   const params = {
     page,
     page_size: 15,
+    range,
     q: q || undefined,
     date_from: dateFrom || undefined,
     date_to: dateTo || undefined,
@@ -146,6 +157,18 @@ export function AllAppointments({ onBook }: { onBook: () => void }) {
     fn();
     setPage(1);
   };
+  const chooseRange = (next: AppointmentRange) => {
+    // A quick range replaces any custom From/To dates.
+    setDateFrom("");
+    setDateTo("");
+    setPage(1);
+    onRangeChange(next);
+  };
+  const chooseDate = (fn: () => void) => {
+    // Custom dates apply on top of "All dates", not inside a quick range.
+    resetPage(fn);
+    if (range !== "all") onRangeChange("all");
+  };
 
   const rows = appointments.data?.data ?? [];
   const scheduled = rows.filter((item) => item.status === "SCHEDULED").length;
@@ -187,13 +210,16 @@ export function AllAppointments({ onBook }: { onBook: () => void }) {
       </div>
 
       <Panel
-        title="All Appointments"
+        title={`All Appointments · ${rangeSummary(range, appointments.data?.meta.total)}`}
         action={
           <Button onClick={onBook}>
             <CalendarPlus /> Book / walk-in
           </Button>
         }
       >
+        <div className="mb-3">
+          <AppointmentRangeChips value={range} onChange={chooseRange} />
+        </div>
         <div className="grid gap-3 xl:grid-cols-4">
           <div className="relative xl:col-span-2">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -208,7 +234,7 @@ export function AllAppointments({ onBook }: { onBook: () => void }) {
             <input
               type="date"
               value={dateFrom}
-              onChange={(event) => resetPage(() => setDateFrom(event.target.value))}
+              onChange={(event) => chooseDate(() => setDateFrom(event.target.value))}
               className={inputCls}
             />
           </Field>
@@ -216,7 +242,7 @@ export function AllAppointments({ onBook }: { onBook: () => void }) {
             <input
               type="date"
               value={dateTo}
-              onChange={(event) => resetPage(() => setDateTo(event.target.value))}
+              onChange={(event) => chooseDate(() => setDateTo(event.target.value))}
               className={inputCls}
             />
           </Field>

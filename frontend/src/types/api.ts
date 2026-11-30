@@ -44,6 +44,20 @@ export type PaginationMeta = {
 export type Paginated<T> = {
   items: T[];
   meta: PaginationMeta;
+  /** Set when the list was narrowed by a quick date range (APT-11). */
+  range?: string | null;
+  date_from?: string | null;
+  date_to?: string | null;
+};
+
+/** Today's appointments per status, cancelled left out (APT-11). */
+export type TodayCounts = {
+  SCHEDULED: number;
+  CHECKED_IN: number;
+  IN_CONSULTATION: number;
+  COMPLETED: number;
+  NO_SHOW: number;
+  total: number;
 };
 
 export type ListParams = {
@@ -82,6 +96,7 @@ export type DashboardSummary = {
   };
   payment_split: { method: string; amount_minor: number; percentage: number }[];
   today_schedule: Appointment[];
+  today_counts: TodayCounts;
   recent_claims: Claim[];
   recent_audit: AuditEntry[];
 };
@@ -713,6 +728,10 @@ export type AdminListMeta = {
   page_size: number;
   total: number;
   pages: number;
+  range?: string | null;
+  date_from?: string | null;
+  date_to?: string | null;
+  timezone?: string;
 };
 
 export type AdminList<T> = {
@@ -768,6 +787,7 @@ export type AdminQueue = {
   generated_at: string;
   waiting_threshold_minutes: number;
   total_waiting: number;
+  today_counts: TodayCounts;
   doctors: AdminQueueDoctor[];
 };
 
