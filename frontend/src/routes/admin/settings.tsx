@@ -1,7 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { BadgeCheck, Bell, LogOut, Server, Settings, ShieldCheck, Users } from "lucide-react";
+import {
+  BadgeCheck,
+  Bell,
+  CalendarClock,
+  LogOut,
+  Server,
+  Settings,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 import {
   Badge,
   DetailRow,
@@ -19,6 +28,7 @@ import { Button } from "@/components/ui/button";
 import { API_URL } from "@/lib/api/client";
 import { listUsers, managementKeys, updateUser } from "@/lib/api/management";
 import { NotificationSettingsSection } from "@/components/notifications/NotificationSettings";
+import { AppointmentRulesSection } from "@/components/admin/AppointmentRulesSection";
 import { useAuth } from "@/lib/auth";
 import { titleize } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -42,7 +52,7 @@ export const Route = createFileRoute("/admin/settings")({
 function Page() {
   const { user, logout } = useAuth();
   const queryClient = useQueryClient();
-  const [tab, setTab] = useState<"profile" | "users" | "notifications">("profile");
+  const [tab, setTab] = useState<"profile" | "users" | "notifications" | "appointments">("profile");
 
   const usersQuery = useQuery({
     queryKey: managementKeys.users({ page_size: 20, sort: "-created_at" }),
@@ -69,7 +79,7 @@ function Page() {
       />
 
       <div className="mb-6 flex flex-wrap gap-2">
-        {(["profile", "users", "notifications"] as const).map((value) => (
+        {(["profile", "users", "notifications", "appointments"] as const).map((value) => (
           <button
             key={value}
             onClick={() => setTab(value)}
@@ -84,14 +94,18 @@ function Page() {
               <Settings className="h-4 w-4" />
             ) : value === "users" ? (
               <Users className="h-4 w-4" />
-            ) : (
+            ) : value === "notifications" ? (
               <Bell className="h-4 w-4" />
+            ) : (
+              <CalendarClock className="h-4 w-4" />
             )}
             {value === "profile"
               ? "Profile & security"
               : value === "users"
                 ? "Staff access"
-                : "Notifications"}
+                : value === "notifications"
+                  ? "Notifications"
+                  : "Appointment rules"}
           </button>
         ))}
       </div>
@@ -151,6 +165,8 @@ function Page() {
         </div>
       ) : tab === "notifications" ? (
         <NotificationSettingsSection />
+      ) : tab === "appointments" ? (
+        <AppointmentRulesSection />
       ) : (
         <Panel title="Staff access">
           {usersQuery.isLoading ? (

@@ -484,6 +484,30 @@ export type Appointment = {
   /** Present on queue rows and appointment detail: the visit opened for this appointment. */
   visit_id?: string | null;
   visit_completed_at?: string | null;
+  /** Set when staff overrode an automatic no-show (APT-13). */
+  no_show_overridden_at?: string | null;
+  no_show_overridden_by_id?: string | null;
+};
+
+export type NoShowOverrideTarget = "CHECKED_IN" | "SCHEDULED";
+
+/** One append-only status change (APT-12/13). actor_type "system" is the no-show job. */
+export type AppointmentStatusChange = {
+  id: string;
+  appointment_id: string;
+  from_status: AppointmentStatus | null;
+  to_status: AppointmentStatus;
+  actor_type: "system" | "user";
+  actor_user_id: string | null;
+  actor_name: string | null;
+  actor_role: string | null;
+  reason: string | null;
+  created_at: string;
+};
+
+export type AppointmentSettings = {
+  no_show_auto_enabled: boolean;
+  no_show_grace_minutes: number;
 };
 
 export type Visit = {
@@ -756,6 +780,7 @@ export type AdminAppointment = {
   started_at: string | null;
   completed_at: string | null;
   created_at: string;
+  no_show_overridden_at?: string | null;
   payer?: PayerSummary;
   copay_due_minor?: number;
 };

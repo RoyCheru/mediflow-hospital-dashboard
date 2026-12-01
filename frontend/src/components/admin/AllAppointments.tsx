@@ -20,6 +20,9 @@ import {
 } from "@/components/kit";
 import { ErrorBlock, LoadingRows } from "@/components/DataState";
 import { AppointmentRangeChips } from "@/components/AppointmentRangeChips";
+import { AppointmentStatusTimeline } from "@/components/AppointmentStatusTimeline";
+import { OverrideNoShowDialog } from "@/components/OverrideNoShowDialog";
+import { overrideTargets } from "@/lib/noShowOverride";
 import { Button } from "@/components/ui/button";
 import { adminViewKeys, listAdminAppointments, listAdminStaff } from "@/lib/api/adminViews";
 import { checkInAppointment, listDepartments, updateAppointment } from "@/lib/api/management";
@@ -81,6 +84,7 @@ export function AllAppointments({
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<AdminAppointment | null>(null);
   const [target, setTarget] = useState<AdminAppointment | null>(null);
+  const [overrideTarget, setOverrideTarget] = useState<AdminAppointment | null>(null);
   const [updateForm, setUpdateForm] = useState({
     status: "SCHEDULED" as AppointmentStatus,
     urgency: "ROUTINE" as Urgency,
@@ -394,6 +398,17 @@ export function AllAppointments({
                           Check in
                         </Button>
                       )}
+                      {appointment.status === "NO_SHOW" &&
+                        overrideTargets("ADMIN", appointment.slot ?? appointment.arrived_at)
+                          .length > 0 && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => setOverrideTarget(appointment)}
+                          >
+                            Override no-show
+                          </Button>
+                        )}
                       <Button
                         size="sm"
                         variant="outline"
@@ -477,7 +492,25 @@ export function AllAppointments({
             {selected.notes && <DetailRow label="Notes" value={selected.notes} />}
           </div>
         )}
+        {selected && <AppointmentStatusTimeline appointmentId={selected.id} />}
       </Modal>
+
+      <OverrideNoShowDialog
+        target={
+          overrideTarget
+            ? {
+                id: overrideTarget.id,
+                patientName: overrideTarget.patient.name,
+                when: overrideTarget.slot ?? overrideTarget.arrived_at,
+              }
+            : null
+        }
+        targets={overrideTargets(
+          "ADMIN",
+          overrideTarget ? (overrideTarget.slot ?? overrideTarget.arrived_at) : null,
+        )}
+        onClose={() => setOverrideTarget(null)}
+      />
 
       <Modal
         open={Boolean(target)}

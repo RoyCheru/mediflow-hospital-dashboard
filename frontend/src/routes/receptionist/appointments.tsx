@@ -23,6 +23,8 @@ import { AppointmentRangeChips } from "@/components/AppointmentRangeChips";
 import { parseRange, rangeSummary, type AppointmentRange } from "@/lib/appointmentRanges";
 import { Button } from "@/components/ui/button";
 import { BookingDialog, type BookingKind } from "@/components/frontdesk/BookingDialog";
+import { OverrideNoShowDialog } from "@/components/OverrideNoShowDialog";
+import { overrideTargets } from "@/lib/noShowOverride";
 import {
   cancelAppointment,
   checkInAppointment,
@@ -74,6 +76,7 @@ function ReceptionAppointmentsPage() {
   const [newStart, setNewStart] = useState("");
   const [reason, setReason] = useState("");
   const [cancelTarget, setCancelTarget] = useState<Appointment | null>(null);
+  const [overrideTarget, setOverrideTarget] = useState<Appointment | null>(null);
 
   const params = {
     q: q.trim() || undefined,
@@ -236,6 +239,17 @@ function ReceptionAppointmentsPage() {
                           <CheckCircle2 /> Check in
                         </Button>
                       )}
+                      {item.status === "NO_SHOW" &&
+                        overrideTargets("RECEPTIONIST", item.scheduled_start ?? item.arrived_at)
+                          .length > 0 && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => setOverrideTarget(item)}
+                          >
+                            Override no-show
+                          </Button>
+                        )}
                       {["SCHEDULED", "CHECKED_IN"].includes(item.status) && (
                         <>
                           <Button
@@ -273,6 +287,23 @@ function ReceptionAppointmentsPage() {
       {booking && (
         <BookingDialog key={booking} open initialKind={booking} onClose={() => setBooking(null)} />
       )}
+
+      <OverrideNoShowDialog
+        target={
+          overrideTarget
+            ? {
+                id: overrideTarget.id,
+                patientName: overrideTarget.patient_name,
+                when: overrideTarget.scheduled_start ?? overrideTarget.arrived_at,
+              }
+            : null
+        }
+        targets={overrideTargets(
+          "RECEPTIONIST",
+          overrideTarget ? (overrideTarget.scheduled_start ?? overrideTarget.arrived_at) : null,
+        )}
+        onClose={() => setOverrideTarget(null)}
+      />
 
       <Modal
         open={Boolean(cancelTarget)}
