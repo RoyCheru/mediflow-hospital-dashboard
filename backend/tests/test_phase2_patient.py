@@ -26,12 +26,24 @@ def test_self_registration_returns_a_working_verification_token(client):
 
 def test_patient_can_update_own_profile_and_read_prescriptions(client, tokens, ids):
     _, visit = create_visit_flow(client, tokens, ids)
+    # Prescriptions reference the drug catalog (PHM-1).
+    drug = client.post(
+        "/api/v1/pharmacy/drugs",
+        json={
+            "generic_name": "Paracetamol",
+            "strength": "500 mg",
+            "dosage_form": "tablet",
+            "price_minor": 500,
+        },
+        headers=auth(tokens["admin"]),
+    ).get_json()["data"]
     prescribed = client.post(
         f"/api/v1/visits/{visit['id']}/prescriptions",
         json={
             "items": [
                 {
-                    "drug_name": "Paracetamol",
+                    "drug_id": drug["id"],
+                    "quantity": 9,
                     "dose": "500 mg",
                     "frequency": "Three times daily",
                     "duration": "3 days",
@@ -56,7 +68,7 @@ def test_patient_can_update_own_profile_and_read_prescriptions(client, tokens, i
     )
     assert prescriptions.status_code == 200, prescriptions.get_json()
     assert any(
-        item["drug_name"] == "Paracetamol"
+        item["drug_name"] == "Paracetamol 500 mg tablet"
         for prescription in prescriptions.get_json()["data"]["items"]
         for item in prescription["items"]
     )

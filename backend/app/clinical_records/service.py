@@ -13,7 +13,7 @@ from app.clinical_records.models import (
 from app.common.audit import record_audit
 from app.common.base import utcnow
 from app.common.enums import AppointmentStatus, InvoiceStatus
-from app.common.errors import bad_request, conflict, forbidden, not_found
+from app.common.errors import bad_request, conflict, forbidden, not_found, unprocessable
 from app.common.outbox import enqueue_event
 from app.extensions import db
 from app.integrations.documents import get_document_renderer
@@ -82,6 +82,10 @@ def serialize_prescription(prescription):
                 "route": item.route,
                 "instructions": item.instructions,
                 "quantity": item.quantity,
+                "drug_id": str(item.drug_id) if item.drug_id else None,
+                "drug_strength": item.drug_strength,
+                "drug_form": item.drug_form,
+                "unit_price_minor": item.unit_price_minor,
             }
             for item in prescription.items
         ],
@@ -368,20 +372,36 @@ def create_prescription(visit, data, doctor_user):
         notes=data.get("notes"),
         issued_at=utcnow(),
     )
+    from app.pharmacy.models import Drug
+    from app.pharmacy.service import current_drug_price
+
     for item in data["items"]:
+        drug = db.session.get(Drug, item["drug_id"])
+        if drug is None or not drug.is_active:
+            raise unprocessable(
+                "Choose an active drug from the catalog",
+                {"drug_id": [f"{item['drug_id']} is not an active catalog drug"]},
+            )
+        price = current_drug_price(drug.id)
         prescription.items.append(
             PrescriptionItem(
-                drug_name=item["drug_name"],
+                drug_id=drug.id,
+                # Copies, so a later catalog or price change never alters this item.
+                drug_name=drug.display_name,
+                drug_strength=drug.strength,
+                drug_form=drug.dosage_form,
+                unit_price_minor=int(price.price_minor) if price else None,
                 dose=item["dose"],
                 frequency=item["frequency"],
                 duration=item["duration"],
                 route=item.get("route"),
                 instructions=item.get("instructions"),
-                quantity=item.get("quantity"),
+                quantity=item["quantity"],
             )
         )
     db.session.add(prescription)
     db.session.flush()
+    _bill_prescribed_drugs(visit, prescription, doctor_user)
     enqueue_event(
         "prescription.issued",
         "prescription",
@@ -403,6 +423,52 @@ def create_prescription(visit, data, doctor_user):
 
     prescription_issued(visit, prescription)
     return prescription
+
+
+def _bill_prescribed_drugs(visit, prescription, actor):
+    """Add each priced catalog item to the visit's open draft bill (PHM-5).
+
+    The line carries the price at prescribing; finalization re-prices only
+    service lines, so it never changes afterwards. Without an open draft (a
+    completed visit) nothing is billed here.
+    """
+    from app.billing.models import InvoiceLine
+    from app.billing.service import _recalculate_draft_totals
+    from app.billing.state import active_invoice_of_visit
+    from app.common.enums import InvoiceStatus
+
+    invoice = active_invoice_of_visit(visit)
+    if invoice is None or invoice.status != InvoiceStatus.DRAFT:
+        return None
+    added = []
+    for item in prescription.items:
+        if item.drug_id is None or item.unit_price_minor is None:
+            continue
+        line = InvoiceLine(
+            drug_id=item.drug_id,
+            prescription_item_id=item.id,
+            description=item.drug_name,
+            service_code="DRUG",
+            quantity=item.quantity,
+            unit_price_minor=item.unit_price_minor,
+            line_total_minor=item.quantity * item.unit_price_minor,
+        )
+        invoice.lines.append(line)
+        added.append(line)
+    if added:
+        db.session.flush()
+        _recalculate_draft_totals(invoice)
+        record_audit(
+            "invoice.line_add",
+            "invoice",
+            invoice.id,
+            actor=actor,
+            after={
+                "drug_lines": [line.description for line in added],
+                "prescription_id": str(prescription.id),
+            },
+        )
+    return invoice
 
 
 def create_attachment(visit, file_storage, attachment_type, doctor_user):

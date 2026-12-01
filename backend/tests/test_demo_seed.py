@@ -100,3 +100,26 @@ def test_seed_covers_every_invoice_state_consistently(seeded_app):
     assert in_progress and all(encounter_of(d)[0].completed_at is None for d in in_progress)
     # The seed itself breaks none of the BIL-16/17 rules.
     assert invoice_rule_violations() == []
+
+
+def test_seed_covers_every_pharmacy_state(seeded_app):
+    """PHM seed: in stock, low, out, near expiry, expired, a price change, catalog
+    prescriptions and dispenses, with a ledger that reconciles."""
+    from app.clinical_records.models import PrescriptionItem
+    from app.pharmacy import service
+    from app.pharmacy.models import BatchStatus, DispensingRecord, Drug, DrugPrice, StockBatch
+
+    with seeded_app.app_context():
+        statuses = {
+            drug.generic_name: service.stock_summary(drug)["status"] for drug in Drug.query.all()
+        }
+        assert statuses["Omeprazole"] == "OUT_OF_STOCK"
+        assert statuses["Ibuprofen"] == "LOW"
+        assert "IN_STOCK" in statuses.values() and "EXPIRING_SOON" in statuses.values()
+        assert StockBatch.query.filter_by(status=BatchStatus.EXPIRED).count() == 1
+        assert DrugPrice.query.filter(DrugPrice.effective_to.isnot(None)).count() == 1
+        assert PrescriptionItem.query.filter(PrescriptionItem.drug_id.isnot(None)).count() >= 3
+        assert DispensingRecord.query.count() >= 2
+        assert service.reconciliation_report()["mismatches"] == []
+        kinds = {alert.kind for alert in service.list_alerts(admin=True)}
+        assert {"LOW_STOCK", "EXPIRED", "EXPIRY_CRITICAL", "EXPIRY_WARNING"} <= kinds

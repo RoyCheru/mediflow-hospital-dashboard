@@ -14,8 +14,6 @@ from app.common.base import utcnow
 from app.extensions import db
 from tests.helpers import auth, create_invoice_flow, create_visit_flow
 
-NOT_YET = pytest.mark.xfail(strict=True, reason="pharmacy task not implemented yet (Step 1)")
-
 
 def _change_service_price(client, tokens, service_id, amount_minor, reason=None):
     body = {"amount_minor": amount_minor}
@@ -46,14 +44,25 @@ def test_finalized_invoice_keeps_its_prices_after_a_price_change(client, tokens,
 
 
 def test_prescription_items_keep_their_own_copy_of_the_drug(client, tokens, ids):
-    """Guard: a prescription item stores the drug name as text, not a live join."""
+    """Guard (updated with PHM-1): items reference the catalog and keep a copy of
+    its name, so a later catalog change never alters a written prescription."""
+    drug = client.post(
+        "/api/v1/pharmacy/drugs",
+        json={
+            "generic_name": "Paracetamol",
+            "strength": "500 mg",
+            "dosage_form": "tablet",
+            "price_minor": 500,
+        },
+        headers=auth(tokens["admin"]),
+    ).get_json()["data"]
     _, visit = create_visit_flow(client, tokens, ids)
     response = client.post(
         f"/api/v1/visits/{visit['id']}/prescriptions",
         json={
             "items": [
                 {
-                    "drug_name": "Paracetamol 500 mg tablet",
+                    "drug_id": drug["id"],
                     "dose": "1 tablet",
                     "frequency": "Three times daily",
                     "duration": "3 days",
@@ -68,7 +77,6 @@ def test_prescription_items_keep_their_own_copy_of_the_drug(client, tokens, ids)
     assert item["drug_name"] == "Paracetamol 500 mg tablet"
 
 
-@NOT_YET
 def test_a_service_price_change_requires_a_reason(client, tokens, ids):
     missing = _change_service_price(client, tokens, ids["service_id"], 600000)
     assert missing.status_code == 422
@@ -101,13 +109,11 @@ def test_prescription_items_can_reference_a_catalog_drug(app):
     assert hasattr(PrescriptionItem, "drug_id")
 
 
-@NOT_YET
 def test_pharmacy_endpoints_exist(client, tokens):
     response = client.get("/api/v1/pharmacy/drugs", headers=auth(tokens["admin"]))
     assert response.status_code == 200
 
 
-@NOT_YET
 def test_storage_settings_exist_and_mask_secrets(client, tokens):
     response = client.get("/api/v1/admin/integrations/storage", headers=auth(tokens["admin"]))
     assert response.status_code == 200

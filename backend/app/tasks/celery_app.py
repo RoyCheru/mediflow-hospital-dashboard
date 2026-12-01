@@ -15,6 +15,7 @@ celery = Celery(
         "app.tasks.claims",
         "app.tasks.documents",
         "app.tasks.appointments",
+        "app.tasks.pharmacy",
     ],
 )
 celery.conf.update(
@@ -34,6 +35,16 @@ celery.conf.update(
         },
         "claim-aging-check": {
             "task": "app.tasks.claims.check_aging",
+            "schedule": 86400.0,
+        },
+        # Idempotent and keyed to the hospital day; hourly so the day change in
+        # the hospital time zone is picked up within the hour.
+        "pharmacy-expiry-check": {
+            "task": "app.tasks.pharmacy.expiry_check",
+            "schedule": 3600.0,
+        },
+        "pharmacy-reconciliation": {
+            "task": "app.tasks.pharmacy.reconcile",
             "schedule": 86400.0,
         },
         "appointment-no-show": {

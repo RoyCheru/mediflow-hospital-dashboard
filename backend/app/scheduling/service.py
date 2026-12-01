@@ -300,13 +300,23 @@ def update_service(service, data, actor):
 
 
 def add_service_price(service, data, actor):
+    """Close the current price and open the new one in one transaction (PHM-5).
+
+    Invoices already finalized keep their own line prices; drafts pick up the
+    new price at finalization (BIL-17).
+    """
+    lock_row(Service, service.id)
     previous = current_price(service.id)
+    starts = data.get("effective_from") or utcnow()
     if previous is not None:
-        previous.effective_to = data.get("effective_from") or utcnow()
+        previous.effective_to = starts
+        db.session.flush()
     price = ServicePrice(
         service_id=service.id,
         amount_minor=data["amount_minor"],
-        effective_from=data.get("effective_from") or utcnow(),
+        effective_from=starts,
+        reason=data["reason"].strip(),
+        changed_by_id=getattr(actor, "id", None),
     )
     db.session.add(price)
     record_audit(
@@ -314,7 +324,8 @@ def add_service_price(service, data, actor):
         "service_price",
         price.id,
         actor=actor,
-        after={"amount_minor": price.amount_minor},
+        before={"amount_minor": previous.amount_minor if previous else None},
+        after={"amount_minor": price.amount_minor, "reason": price.reason},
     )
     db.session.commit()
     return price

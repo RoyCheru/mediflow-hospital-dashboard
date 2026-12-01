@@ -187,13 +187,24 @@ def register_cli(app):
             services=services,
             main_patient=patient,
         )
+        from app.pharmacy.seed import seed_pharmacy
+
+        seed_pharmacy()
 
         click.echo("Demo users created:")
         click.echo("  admin@mediflow.test / Admin12345!")
         click.echo("  doctor@mediflow.test / Doctor12345!")
         click.echo("  reception@mediflow.test / Reception12345!")
         click.echo("  cashier@mediflow.test / Cashier12345!")
+        click.echo("  pharmacist@mediflow.test / Pharmacist12345!")
         click.echo("  patient@mediflow.test / Patient12345!")
+
+    @app.cli.command("seed-pharmacy")
+    def seed_pharmacy_command():
+        """Add the demo pharmacy (pharmacist, drugs, stock) to an existing database."""
+        from app.pharmacy.seed import seed_pharmacy
+
+        click.echo(seed_pharmacy())
 
     @app.cli.command("create-admin")
     @click.option("--email", required=True)
@@ -244,6 +255,20 @@ def register_cli(app):
         click.echo(f"Marked {len(marked)} appointment(s) as no-show")
         for item in marked:
             click.echo(str(item))
+
+    @app.cli.command("pharmacy-expiry-check")
+    def pharmacy_expiry_check_command():
+        """Mark expired batches and raise expiry alerts once (PHM-6)."""
+        from app.pharmacy.service import run_expiry_check
+
+        click.echo(run_expiry_check())
+
+    @app.cli.command("pharmacy-reconcile")
+    def pharmacy_reconcile_command():
+        """Compare cached stock with the ledger and alert on mismatches (PHM-8)."""
+        from app.pharmacy.service import run_reconciliation
+
+        click.echo(run_reconciliation())
 
     @app.cli.command("process-outbox")
     def process_outbox():

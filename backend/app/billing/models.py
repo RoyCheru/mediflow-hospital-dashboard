@@ -147,6 +147,22 @@ class InvoiceLine(BaseModel, CreatedAtMixin):
     quantity = db.Column(db.Integer, nullable=False, default=1)
     unit_price_minor = db.Column(db.BigInteger, nullable=False)
     line_total_minor = db.Column(db.BigInteger, nullable=False)
+    # PHM-5: a drug line keeps the price at prescribing; finalization re-prices
+    # only service lines, so these never change after they are written.
+    drug_id = db.Column(
+        db.Uuid(as_uuid=True),
+        db.ForeignKey("drugs.id", ondelete="RESTRICT", name="fk_invoice_lines_drug_id"),
+        nullable=True,
+    )
+    prescription_item_id = db.Column(
+        db.Uuid(as_uuid=True),
+        db.ForeignKey(
+            "prescription_items.id",
+            ondelete="RESTRICT",
+            name="fk_invoice_lines_prescription_item_id",
+        ),
+        nullable=True,
+    )
 
     invoice = db.relationship("Invoice", back_populates="lines")
 

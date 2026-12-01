@@ -5,7 +5,8 @@ PHM-1..8, ADM-6, ADM-7:
   effective_to once), stock_batches (quantity_on_hand >= 0), stock_movements,
   dispensing_records and pharmacy_dispensing_audit_log (append-only),
   pharmacy_alerts, storage_configs (encrypted secrets).
-* prescription_items gain a catalog reference (drug_id) and snapshot columns.
+* prescription_items gain a catalog reference (drug_id) and snapshot columns;
+  invoice_lines gain drug_id and prescription_item_id for drug lines.
 * service_prices gain reason and changed_by_id, and at most one current row
   per service (refuses to run if the data already breaks that).
 
@@ -106,6 +107,24 @@ def upgrade():
     if "ix_prescription_items_drug_id" not in _indexes(bind, "prescription_items"):
         op.create_index("ix_prescription_items_drug_id", "prescription_items", ["drug_id"])
 
+    columns = _columns(bind, "invoice_lines") if "invoice_lines" in _tables(bind) else None
+    if columns is not None:
+        with op.batch_alter_table("invoice_lines") as batch:
+            if "drug_id" not in columns:
+                batch.add_column(sa.Column("drug_id", sa.Uuid(), nullable=True))
+                batch.create_foreign_key(
+                    "fk_invoice_lines_drug_id", "drugs", ["drug_id"], ["id"], ondelete="RESTRICT"
+                )
+            if "prescription_item_id" not in columns:
+                batch.add_column(sa.Column("prescription_item_id", sa.Uuid(), nullable=True))
+                batch.create_foreign_key(
+                    "fk_invoice_lines_prescription_item_id",
+                    "prescription_items",
+                    ["prescription_item_id"],
+                    ["id"],
+                    ondelete="RESTRICT",
+                )
+
     columns = _columns(bind, "service_prices")
     with op.batch_alter_table("service_prices") as batch:
         if "reason" not in columns:
@@ -149,6 +168,16 @@ def downgrade():
             batch.drop_column("changed_by_id")
         if "reason" in columns:
             batch.drop_column("reason")
+
+    if "invoice_lines" in tables:
+        columns = _columns(bind, "invoice_lines")
+        with op.batch_alter_table("invoice_lines") as batch:
+            if "prescription_item_id" in columns:
+                batch.drop_constraint("fk_invoice_lines_prescription_item_id", type_="foreignkey")
+                batch.drop_column("prescription_item_id")
+            if "drug_id" in columns:
+                batch.drop_constraint("fk_invoice_lines_drug_id", type_="foreignkey")
+                batch.drop_column("drug_id")
 
     if "ix_prescription_items_drug_id" in _indexes(bind, "prescription_items"):
         op.drop_index("ix_prescription_items_drug_id", table_name="prescription_items")
