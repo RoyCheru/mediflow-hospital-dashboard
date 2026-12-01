@@ -229,11 +229,16 @@ test("live queue API only returns today's rows in hospital time", async ({ reque
   }
 });
 
-test("dashboard schedule links to the live queue tab", async ({ page, request }) => {
+test("dashboard schedule links to today's appointments, not the live queue", async ({
+  page,
+  request,
+}) => {
+  // APT-11: the queue holds only checked-in patients; the widget opens Today.
   await loginViaApi(page, request, "admin@mediflow.test", "Admin12345!");
-  await page.locator('a[href="/admin/appointments?tab=queue"]').first().click();
-  await expect(page).toHaveURL(/\/admin\/appointments\?tab=queue$/);
-  await expect(page.getByRole("heading", { name: "Live Queue" })).toBeVisible();
+  await page.getByRole("link", { name: "See all", exact: true }).click();
+  await expect(page).toHaveURL(/\/admin\/appointments\?.*range=today/);
+  await expect(page.getByRole("button", { name: "Today", pressed: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /All Appointments · Today/ })).toBeVisible();
 });
 
 test("admin edits existing working hours and the update is audit-logged", async ({

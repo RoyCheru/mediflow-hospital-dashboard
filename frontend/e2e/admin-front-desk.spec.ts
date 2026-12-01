@@ -138,6 +138,8 @@ test("admin checks in a booked patient from All Appointments", async ({ page, re
   await expect(
     page.getByRole("heading", { name: "Appointments", exact: true, level: 1 }),
   ).toBeVisible({ timeout: 90_000 });
+  // The list opens on Today (APT-11); booked patients may be on any date.
+  await page.getByRole("button", { name: "All dates" }).click();
   await page.getByLabel("Status").selectOption("SCHEDULED");
   const checkIn = page.getByRole("button", { name: "Check in" }).first();
   await expect(checkIn).toBeVisible();
