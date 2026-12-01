@@ -218,6 +218,25 @@ def register_cli(app):
         count = dispatch_due()
         click.echo(f"Dispatched {count} notifications")
 
+    @app.cli.command("mark-no-shows")
+    @click.option(
+        "--now",
+        "now_value",
+        default=None,
+        help="ISO timestamp to run as (a controllable clock for tests); default now.",
+    )
+    def mark_no_shows_command(now_value):
+        """Run the automatic no-show job once (APT-12)."""
+        from datetime import datetime
+
+        from app.scheduling.no_show import mark_due_no_shows
+
+        now = datetime.fromisoformat(now_value) if now_value else None
+        marked = mark_due_no_shows(now=now)
+        click.echo(f"Marked {len(marked)} appointment(s) as no-show")
+        for item in marked:
+            click.echo(str(item))
+
     @app.cli.command("process-outbox")
     def process_outbox():
         from app.common.base import utcnow

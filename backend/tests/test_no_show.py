@@ -18,11 +18,6 @@ from app.extensions import db
 from tests.helpers import auth
 from tests.test_admin_views import _create_appointment, _local_datetime
 
-# Removed when the fix lands; strict so an accidental pass is reported.
-NOT_YET = pytest.mark.xfail(
-    strict=True, reason="APT-12/APT-13 and AUD-4 are not implemented yet (Step 1 reproduction)"
-)
-
 # 10:00 on Monday 7 January 2030 in Nairobi (UTC+3), which is 07:00 UTC.
 SLOT = datetime(2030, 1, 7, 10, 0, tzinfo=ZoneInfo("Africa/Nairobi"))
 
@@ -80,7 +75,6 @@ def _set(client, tokens, **values):
 # --- the automatic transition -------------------------------------------------
 
 
-@NOT_YET
 def test_flips_exactly_at_slot_plus_grace(ids):
     appointment = _booked(ids)
 
@@ -91,7 +85,6 @@ def test_flips_exactly_at_slot_plus_grace(ids):
     assert _status(appointment.id) == AppointmentStatus.NO_SHOW
 
 
-@NOT_YET
 def test_writes_system_history_and_audit(ids):
     from app.audit.models import AuditLog
 
@@ -111,7 +104,6 @@ def test_writes_system_history_and_audit(ids):
     assert entry.after["from"] == "SCHEDULED" and entry.after["to"] == "NO_SHOW"
 
 
-@NOT_YET
 def test_skips_arrived_finished_and_walk_in_appointments(ids):
     late = SLOT + timedelta(hours=3)
     skipped = [
@@ -134,7 +126,6 @@ def test_skips_arrived_finished_and_walk_in_appointments(ids):
         assert _status(item.id) == before[item.id]
 
 
-@NOT_YET
 def test_idempotent(ids):
     appointment = _booked(ids)
     assert _run(SLOT + timedelta(hours=1)) == [appointment.id]
@@ -142,7 +133,6 @@ def test_idempotent(ids):
     assert len(_history(appointment.id)) == 1
 
 
-@NOT_YET
 def test_a_stale_check_in_never_overwrites_the_no_show(client, tokens, ids):
     from app.scheduling.models import Appointment
 
@@ -161,7 +151,6 @@ def test_a_stale_check_in_never_overwrites_the_no_show(client, tokens, ids):
     assert len(_history(appointment.id)) == 1
 
 
-@NOT_YET
 def test_check_in_first_wins(client, tokens, ids):
     appointment = _booked(ids, start=_local_datetime(hospital_today(), 0, 0))
     response = client.post(
@@ -172,7 +161,6 @@ def test_check_in_first_wins(client, tokens, ids):
     assert _status(appointment.id) == AppointmentStatus.CHECKED_IN
 
 
-@NOT_YET
 def test_grace_setting_applies_on_the_next_run(client, tokens, ids):
     appointment = _booked(ids)
     _set(client, tokens, no_show_grace_minutes=60)
@@ -180,7 +168,6 @@ def test_grace_setting_applies_on_the_next_run(client, tokens, ids):
     assert _run(SLOT + timedelta(minutes=60)) == [appointment.id]
 
 
-@NOT_YET
 def test_disabled_toggle_stops_the_job(client, tokens, ids):
     appointment = _booked(ids)
     _set(client, tokens, no_show_auto_enabled=False)
@@ -190,7 +177,6 @@ def test_disabled_toggle_stops_the_job(client, tokens, ids):
     assert _run(SLOT + timedelta(hours=5)) == [appointment.id]
 
 
-@NOT_YET
 def test_overridden_appointments_are_never_re_marked(client, tokens, ids):
     appointment = _booked(ids)
     _run(SLOT + timedelta(hours=1))
@@ -204,7 +190,6 @@ def test_overridden_appointments_are_never_re_marked(client, tokens, ids):
     assert _status(appointment.id) == AppointmentStatus.SCHEDULED
 
 
-@NOT_YET
 def test_the_slot_is_an_instant_in_hospital_time(ids):
     # 10:00 in Nairobi is 07:00 UTC; with 30 minutes' grace it flips at 07:30 UTC.
     appointment = _booked(ids)
@@ -213,7 +198,6 @@ def test_the_slot_is_an_instant_in_hospital_time(ids):
     assert _run(datetime(2030, 1, 7, 7, 30, tzinfo=timezone.utc)) == [appointment.id]
 
 
-@NOT_YET
 def test_side_effects(client, tokens, ids):
     from app.admin.staff_service import admin_queue
     from app.billing.models import Invoice
@@ -245,7 +229,30 @@ def test_side_effects(client, tokens, ids):
     assert {item.severity for item in alerts} == {"INFO"}
 
 
-@NOT_YET
+def test_a_deferred_reminder_is_not_sent_after_a_no_show(ids):
+    from app.common.enums import NotificationChannel, NotificationStatus
+    from app.notifications.models import NotificationDelivery
+    from app.notifications.service import dispatch_delivery
+
+    appointment = _booked(ids)
+    delivery = NotificationDelivery(
+        patient_id=ids["patient_id"],
+        channel=NotificationChannel.SMS,
+        template_key="appointment_reminder_2h",
+        recipient_address="0700000005",
+        payload={"entity_type": "appointment", "entity_id": str(appointment.id)},
+        status=NotificationStatus.QUEUED,
+        dedupe_key=f"reminder-test:{appointment.id}",
+    )
+    db.session.add(delivery)
+    db.session.commit()
+    _run(SLOT + timedelta(hours=1))
+
+    result = dispatch_delivery(delivery.id)
+    assert result.status == NotificationStatus.CANCELLED
+    assert result.attempts == 0
+
+
 def test_risk_score_counts_automatic_no_shows(client, tokens, ids):
     _booked(ids)
     _run(SLOT + timedelta(hours=1))
@@ -274,7 +281,6 @@ def _override(client, token, appointment_id, target="CHECKED_IN", reason="Arrive
     )
 
 
-@NOT_YET
 def test_reception_checks_in_a_same_day_no_show(client, tokens, ids):
     from app.admin.staff_service import admin_queue
     from app.audit.models import AuditLog
@@ -310,7 +316,6 @@ def test_reception_checks_in_a_same_day_no_show(client, tokens, ids):
     }
 
 
-@NOT_YET
 def test_reception_cannot_override_another_day_or_restore(client, tokens, ids):
     past = _booked(ids)
     _run(SLOT + timedelta(hours=1))
@@ -322,7 +327,6 @@ def test_reception_cannot_override_another_day_or_restore(client, tokens, ids):
     assert _status(today.id) == AppointmentStatus.NO_SHOW
 
 
-@NOT_YET
 def test_admin_restores_any_date_but_checks_in_same_day_only(client, tokens, ids):
     past = _booked(ids)
     _run(SLOT + timedelta(hours=1))
@@ -336,7 +340,6 @@ def test_admin_restores_any_date_but_checks_in_same_day_only(client, tokens, ids
     assert _override(client, tokens["admin"], today.id).status_code == 200
 
 
-@NOT_YET
 @pytest.mark.parametrize("role", ["doctor", "cashier", "patient"])
 def test_other_roles_are_forbidden(client, tokens, ids, role):
     appointment = _no_show_today(ids)
@@ -344,7 +347,6 @@ def test_other_roles_are_forbidden(client, tokens, ids, role):
     assert _status(appointment.id) == AppointmentStatus.NO_SHOW
 
 
-@NOT_YET
 @pytest.mark.parametrize("reason", [None, "", "          ", "  short   ", "123456789"])
 def test_reason_is_required(client, tokens, ids, reason):
     appointment = _no_show_today(ids)
@@ -360,14 +362,12 @@ def test_reason_is_required(client, tokens, ids, reason):
     assert _status(appointment.id) == AppointmentStatus.NO_SHOW
 
 
-@NOT_YET
 def test_only_no_show_can_be_overridden(client, tokens, ids):
     appointment = _booked(ids, start=_local_datetime(hospital_today(), 0, 0))
     assert _override(client, tokens["admin"], appointment.id).status_code == 409
     assert _override(client, tokens["admin"], appointment.id, target="COMPLETED").status_code == 422
 
 
-@NOT_YET
 def test_override_rolls_back_as_one(client, tokens, ids, monkeypatch):
     appointment = _no_show_today(ids)
 
@@ -375,15 +375,14 @@ def test_override_rolls_back_as_one(client, tokens, ids, monkeypatch):
         raise RuntimeError("audit store unavailable")
 
     monkeypatch.setattr("app.scheduling.no_show.record_audit", boom)
-    client.application.config["PROPAGATE_EXCEPTIONS"] = False
-    response = _override(client, tokens["reception"], appointment.id)
-    assert response.status_code == 500
+    # Under TESTING the app re-raises unexpected errors instead of returning 500.
+    with pytest.raises(RuntimeError, match="audit store unavailable"):
+        _override(client, tokens["reception"], appointment.id)
     db.session.rollback()
     assert _status(appointment.id) == AppointmentStatus.NO_SHOW
     assert len(_history(appointment.id)) == 1
 
 
-@NOT_YET
 def test_status_history_endpoint(client, tokens, ids):
     appointment = _no_show_today(ids)
     _override(client, tokens["reception"], appointment.id)
@@ -406,7 +405,6 @@ def test_status_history_endpoint(client, tokens, ids):
 # --- settings -------------------------------------------------------------------
 
 
-@NOT_YET
 def test_settings_defaults_validation_and_audit(client, tokens):
     from app.audit.models import AuditLog
 
@@ -434,7 +432,6 @@ def test_settings_defaults_validation_and_audit(client, tokens):
     assert entry.after == {"no_show_grace_minutes": 45}
 
 
-@NOT_YET
 @pytest.mark.parametrize("role", ["reception", "doctor", "cashier", "patient"])
 def test_settings_are_admin_only(client, tokens, role):
     headers = auth(tokens[role])
@@ -468,7 +465,6 @@ def _assert_refused(statement, params):
     assert "append-only" in str(caught.value)
 
 
-@NOT_YET
 def test_audit_rows_cannot_be_updated_or_deleted_by_sql(app):
     audit_id = _first_audit_id()
     params = {"id": audit_id.hex if db.engine.dialect.name == "sqlite" else audit_id}
@@ -480,7 +476,6 @@ def test_audit_rows_cannot_be_updated_or_deleted_by_sql(app):
     assert AuditLog.query.filter_by(id=audit_id).one().action == "test.entry"
 
 
-@NOT_YET
 def test_status_history_rows_cannot_be_updated_or_deleted_by_sql(ids):
     from app.scheduling.models import AppointmentStatusHistory
 
@@ -497,7 +492,6 @@ def test_status_history_rows_cannot_be_updated_or_deleted_by_sql(ids):
     "postgresql" not in os.getenv("MEDIFLOW_TEST_DATABASE_URL", ""),
     reason="TRUNCATE triggers exist only on Postgres",
 )
-@NOT_YET
 def test_audit_table_cannot_be_truncated(app):
     _first_audit_id()
     with pytest.raises(Exception) as caught:
@@ -516,3 +510,78 @@ def test_existing_audit_writes_still_work(client, tokens, ids):
     )
     assert response.status_code == 200
     assert AuditLog.query.count() > before
+
+
+@pytest.mark.skipif(
+    "postgresql" not in os.getenv("MEDIFLOW_TEST_DATABASE_URL", ""),
+    reason="row locks and concurrent transactions need Postgres",
+)
+@pytest.mark.parametrize("first", ["check_in", "job"])
+def test_concurrent_check_in_and_job_stay_consistent(app, ids, first):
+    """Whichever write wins, status and history agree and nothing is overwritten."""
+    import threading
+
+    from app.auth.models import User
+    from app.common.locking import lock_row
+    from app.scheduling.models import Appointment
+    from app.scheduling.service import transition
+
+    appointment = _booked(ids, start=_local_datetime(hospital_today(), 0, 0))
+    appointment_id = appointment.id
+    due = appointment.scheduled_start.astimezone(timezone.utc)
+    reception_id = User.query.filter_by(email="reception@test.local").one().id
+    db.session.remove()
+
+    holding = threading.Event()
+    outcomes = {}
+
+    def check_in():
+        from app.common.errors import ApiError
+
+        with app.app_context():
+            try:
+                row = db.session.get(Appointment, appointment_id)
+                if first == "check_in":
+                    lock_row(Appointment, appointment_id)
+                    holding.set()
+                    threading.Event().wait(0.5)  # the job's UPDATE now waits on this lock
+                else:
+                    holding.wait()
+                    threading.Event().wait(0.5)
+                transition(row, AppointmentStatus.CHECKED_IN, db.session.get(User, reception_id))
+                outcomes["check_in"] = "ok"
+            except ApiError as error:
+                outcomes["check_in"] = error.status_code
+            finally:
+                db.session.remove()
+
+    def job():
+        from app.scheduling.no_show import mark_due_no_shows
+
+        with app.app_context():
+            try:
+                if first == "check_in":
+                    holding.wait()
+                    outcomes["job"] = mark_due_no_shows(now=due + timedelta(hours=1))
+                else:
+                    outcomes["job"] = mark_due_no_shows(now=due + timedelta(hours=1))
+                    holding.set()
+            finally:
+                db.session.remove()
+
+    threads = [threading.Thread(target=check_in), threading.Thread(target=job)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+
+    final = _status(appointment_id)
+    history = [(row.from_status, row.to_status) for row in _history(appointment_id)]
+    if first == "check_in":
+        assert outcomes == {"check_in": "ok", "job": []}
+        assert final == AppointmentStatus.CHECKED_IN
+        assert history == [("SCHEDULED", "CHECKED_IN")]
+    else:
+        assert outcomes == {"check_in": 409, "job": [appointment_id]}
+        assert final == AppointmentStatus.NO_SHOW
+        assert history == [("SCHEDULED", "NO_SHOW")]

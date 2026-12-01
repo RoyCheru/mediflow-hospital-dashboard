@@ -149,6 +149,12 @@ DEFAULT_TEMPLATES = [
         "{patient_name}'s appointment with {doctor_name} was cancelled.",
     ),
     (
+        "appointment_no_show",
+        "Appointment marked no-show",
+        "{patient_name} did not arrive for the {slot_time} appointment with {doctor_name}; "
+        "marked no-show after {grace_minutes} minutes.",
+    ),
+    (
         "attachment_uploaded",
         "New lab result or scan",
         "A new {attachment_type} was uploaded for {patient_name}.",
@@ -299,6 +305,15 @@ DEFAULT_RULES = [
         "recipient_roles": [Role.DOCTOR.value, Role.RECEPTIONIST.value],
         "channels": [IN_APP],
         "template_key": "appointment_cancelled",
+        "quiet_hours_exempt": True,
+    },
+    {
+        "event_type": "appointment.no_show",
+        "name": "Appointment marked no-show automatically",
+        "recipient_roles": [Role.RECEPTIONIST.value, Role.ADMIN.value],
+        "channels": [IN_APP],
+        "template_key": "appointment_no_show",
+        "severity": "INFO",
         "quiet_hours_exempt": True,
     },
     {

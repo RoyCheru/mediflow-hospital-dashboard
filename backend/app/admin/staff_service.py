@@ -92,6 +92,7 @@ def serialize_admin_appointment(appointment, payer=None):
         "started_at": _iso(_aware(appointment.started_at)),
         "completed_at": _iso(_aware(appointment.completed_at)),
         "created_at": _iso(_aware(appointment.created_at)),
+        "no_show_overridden_at": _iso(_aware(appointment.no_show_overridden_at)),
     }
     if payer is not None:
         data["payer"] = payer

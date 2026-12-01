@@ -537,6 +537,19 @@ def _set_channel_failure(config, error):
     db.session.add(config)
 
 
+def _stale_appointment_reminder(delivery):
+    if not (delivery.template_key or "").startswith("appointment_reminder"):
+        return False
+    payload = delivery.payload or {}
+    if payload.get("entity_type") != "appointment" or not payload.get("entity_id"):
+        return False
+    from app.common.enums import AppointmentStatus
+    from app.scheduling.models import Appointment
+
+    appointment = db.session.get(Appointment, _uuid(payload["entity_id"]))
+    return appointment is not None and appointment.status != AppointmentStatus.SCHEDULED
+
+
 def dispatch_delivery(delivery_id):
     delivery = NotificationDelivery.query.get(delivery_id)
     if delivery is None:
@@ -547,6 +560,12 @@ def dispatch_delivery(delivery_id):
     if delivery.next_attempt_at and as_utc(delivery.next_attempt_at) > now:
         return delivery
     if delivery.scheduled_at and as_utc(delivery.scheduled_at) > now:
+        return delivery
+    if _stale_appointment_reminder(delivery):
+        # A reminder deferred (e.g. by quiet hours) past a no-show or cancellation.
+        delivery.status = NotificationStatus.CANCELLED
+        delivery.last_error = "Appointment is no longer scheduled"
+        db.session.commit()
         return delivery
     config = get_channel_config(delivery.channel)
     if config is None or not config.enabled:

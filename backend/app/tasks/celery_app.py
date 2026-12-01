@@ -14,6 +14,7 @@ celery = Celery(
         "app.tasks.outbox",
         "app.tasks.claims",
         "app.tasks.documents",
+        "app.tasks.appointments",
     ],
 )
 celery.conf.update(
@@ -34,6 +35,10 @@ celery.conf.update(
         "claim-aging-check": {
             "task": "app.tasks.claims.check_aging",
             "schedule": 86400.0,
+        },
+        "appointment-no-show": {
+            "task": "app.tasks.appointments.mark_no_shows",
+            "schedule": 60.0,
         },
         "queue-wait-scan": {
             "task": "app.tasks.notifications.queue_wait_scan",

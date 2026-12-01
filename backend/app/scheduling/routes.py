@@ -522,3 +522,46 @@ def get_queue():
             ]
         }
     )
+
+
+@bp.post("/appointments/<uuid:appointment_id>/no-show-override")
+@auth_required(Role.RECEPTIONIST, Role.ADMIN)
+def override_no_show(appointment_id):
+    from app.scheduling.no_show import override_no_show as override
+
+    payload = request.get_json(silent=True) or {}
+    appointment = override(appointment_id, payload, current_user())
+    from app.claims.service import payer_summaries_for_appointments
+
+    payer = payer_summaries_for_appointments([appointment]).get(str(appointment.id))
+    return ok(service.serialize_appointment(appointment, payer=payer))
+
+
+@bp.get("/appointments/<uuid:appointment_id>/status-history")
+@auth_required(Role.RECEPTIONIST, Role.ADMIN, Role.DOCTOR)
+def appointment_status_history(appointment_id):
+    from app.scheduling.no_show import serialize_status_history, status_history
+
+    appointment = Appointment.query.get(appointment_id)
+    if appointment is None:
+        raise not_found("Appointment not found")
+    user = current_user()
+    if user.role == Role.DOCTOR and appointment.doctor_id != _doctor_for_user(user).id:
+        raise forbidden()
+    return ok({"items": [serialize_status_history(row) for row in status_history(appointment.id)]})
+
+
+@bp.get("/admin/appointment-settings")
+@auth_required(Role.ADMIN)
+def get_appointment_settings():
+    from app.scheduling.settings import get_appointment_settings as read
+
+    return ok(read())
+
+
+@bp.patch("/admin/appointment-settings")
+@auth_required(Role.ADMIN)
+def update_appointment_settings():
+    from app.scheduling.settings import update_appointment_settings as update
+
+    return ok(update(request.get_json(silent=True), current_user()))

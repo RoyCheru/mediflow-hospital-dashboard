@@ -176,6 +176,10 @@ def serialize_appointment(appointment, payer=None, visit_links=None):
         if appointment.follow_up_of_visit_id
         else None,
         "created_at": _iso(_aware(appointment.created_at)),
+        "no_show_overridden_at": _iso(_aware(appointment.no_show_overridden_at)),
+        "no_show_overridden_by_id": str(appointment.no_show_overridden_by_id)
+        if appointment.no_show_overridden_by_id
+        else None,
     }
     if payer is not None:
         data["payer"] = payer
@@ -804,16 +808,29 @@ def create_walk_in_appointment(data, actor):
 
 
 def transition(appointment, new_status, actor, reason=None, commit=True):
+    # Re-read the status under a row lock: the automatic no-show job (or another
+    # desk) may have changed it since this request loaded the row.
+    lock_row(Appointment, appointment.id)
+    db.session.refresh(appointment, ["status"])
     if new_status == appointment.status:
         return appointment
     if new_status == AppointmentStatus.NO_SHOW and appointment.source == AppointmentSource.WALK_IN:
         raise conflict("Walk-in appointments cannot be marked as no-show")
     allowed = TRANSITIONS.get(appointment.status, set())
     if new_status not in allowed:
+        if appointment.status == AppointmentStatus.NO_SHOW:
+            raise conflict(
+                "This appointment was marked as a no-show. Use Override no-show, with a "
+                "reason, to check the patient in.",
+                {"status": appointment.status.value},
+            )
         raise conflict(
             f"Cannot move appointment from {appointment.status.value} to {new_status.value}"
         )
     now = utcnow()
+    from app.scheduling.no_show import record_status_change
+
+    record_status_change(appointment.id, appointment.status, new_status, actor=actor, reason=reason)
     appointment.status = new_status
     if new_status == AppointmentStatus.CHECKED_IN:
         appointment.checked_in_at = now
@@ -881,6 +898,15 @@ def reschedule(appointment, new_start, actor, reason=None):
     lock_row(DoctorProfile, appointment.doctor_id)
     if not _assert_slot_free(appointment.doctor_id, new_start, end, exclude_id=appointment.id):
         raise conflict("That appointment slot is already booked")
+    from app.scheduling.no_show import record_status_change
+
+    record_status_change(
+        appointment.id,
+        appointment.status,
+        AppointmentStatus.CANCELLED,
+        actor=actor,
+        reason=reason or "RESCHEDULED",
+    )
     appointment.status = AppointmentStatus.CANCELLED
     appointment.cancelled_at = utcnow()
     appointment.cancellation_reason = reason or "RESCHEDULED"
