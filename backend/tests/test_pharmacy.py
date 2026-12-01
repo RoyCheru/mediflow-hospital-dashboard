@@ -841,3 +841,15 @@ def test_opposite_batch_orders_do_not_deadlock(app, client, ptokens, ids, pharma
     assert outcomes.count("adjusted") == 2, outcomes
     assert outcomes.count("ok") == 3, outcomes  # 12 + 2 on hand, 12 dispensed
     assert _on_hand(first["id"]) + _on_hand(second["id"]) == 2
+
+
+def test_channel_errors_never_store_a_secret(app):
+    from app.notifications.models import ChannelConfig
+    from app.notifications.service import _set_channel_failure
+
+    config = ChannelConfig.query.filter_by(channel="SMS").one()
+    config.secrets = json.dumps({"auth_token": "tw-token-xyz"})
+    db.session.commit()
+    _set_channel_failure(config, RuntimeError("401 for token tw-token-xyz"))
+    assert "tw-token-xyz" not in config.last_error
+    assert "[redacted]" in config.last_error

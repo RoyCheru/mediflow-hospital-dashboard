@@ -532,8 +532,24 @@ def resolve_notifications(entity_type, entity_id, event_prefix=None):
     return count
 
 
+ENV_SECRET_KEYS = ("SMTP_PASSWORD", "SMTP_USERNAME", "TWILIO_AUTH_TOKEN", "TWILIO_ACCOUNT_SID")
+
+
+def redacted_error(error, config=None):
+    """Provider error text with every known credential removed (stored and shown)."""
+    from flask import current_app
+
+    text = str(error)
+    values = list(_channel_secrets(config).values())
+    values += [current_app.config.get(key) for key in ENV_SECRET_KEYS]
+    for value in values:
+        if value and len(str(value)) >= 3:
+            text = text.replace(str(value), "[redacted]")
+    return text[:500]
+
+
 def _set_channel_failure(config, error):
-    config.last_error = str(error)[:500]
+    config.last_error = redacted_error(error, config)
     db.session.add(config)
 
 
@@ -652,7 +668,7 @@ def _queue_fallback_delivery(delivery):
 
 
 def _complete_delivery_failure(delivery, config, error):
-    delivery.last_error = str(error)[:500]
+    delivery.last_error = redacted_error(error, config)
     if config is not None:
         _set_channel_failure(config, error)
     max_attempts = max(int(get_setting("retry_max_attempts", 3) or 0), 1)
