@@ -106,6 +106,14 @@ def register_cli(app):
             "Peter",
             "Kariuki",
         )
+        make_user(
+            "pharmacist@mediflow.test",
+            "0700000007",
+            "Pharmacist12345!",
+            Role.PHARMACIST,
+            "Faith",
+            "Achieng",
+        )
         patient_user = make_user(
             "patient@mediflow.test",
             "0700000005",

@@ -1,7 +1,7 @@
 from uuid import uuid4
 
 from app.common.base import BaseModel, CreatedAtMixin, TimestampMixin, utcnow
-from app.common.crypto import EncryptedText
+from app.common.crypto import EncryptedText, SecretText
 from app.common.enums import (
     NotificationAttemptStatus,
     NotificationChannel,
@@ -178,7 +178,8 @@ class ChannelConfig(BaseModel, TimestampMixin):
     channel = db.Column(db.String(16), nullable=False, unique=True, index=True)
     provider = db.Column(db.String(40), nullable=False)
     settings = db.Column(db.JSON, nullable=False, default=dict)
-    secrets = db.Column(EncryptedText, nullable=True)
+    # Never stored in plaintext: SecretText refuses to write without a key.
+    secrets = db.Column(SecretText, nullable=True)
     enabled = db.Column(db.Boolean, nullable=False, default=False)
     last_success_at = db.Column(db.DateTime(timezone=True), nullable=True)
     last_error = db.Column(db.Text, nullable=True)

@@ -23,6 +23,7 @@ from app.clinical_records.models import (
     Visit,
 )
 from app.common.models import IdempotencyKey, NumberSequence, OutboxEvent
+from app.integrations.models import StorageConfig
 from app.notifications.models import (
     ChannelConfig,
     Notification,
@@ -33,6 +34,15 @@ from app.notifications.models import (
     SystemSetting,
 )
 from app.patients.models import ConsentRecord, PatientProfile
+from app.pharmacy.models import (
+    DispensingRecord,
+    Drug,
+    DrugPrice,
+    PharmacyAlert,
+    PharmacyDispensingAuditLog,
+    StockBatch,
+    StockMovement,
+)
 from app.scheduling.models import (
     Appointment,
     AvailabilityException,
@@ -85,4 +95,12 @@ __all__ = [
     "VerificationToken",
     "Visit",
     "VoidRequest",
+    "StorageConfig",
+    "DispensingRecord",
+    "Drug",
+    "DrugPrice",
+    "PharmacyAlert",
+    "PharmacyDispensingAuditLog",
+    "StockBatch",
+    "StockMovement",
 ]

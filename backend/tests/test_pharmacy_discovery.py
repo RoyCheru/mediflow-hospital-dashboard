@@ -74,7 +74,6 @@ def test_a_service_price_change_requires_a_reason(client, tokens, ids):
     assert missing.status_code == 422
 
 
-@NOT_YET
 def test_only_one_current_price_per_service(app, ids):
     from app.scheduling.models import ServicePrice
 
@@ -90,14 +89,12 @@ def test_only_one_current_price_per_service(app, ids):
     db.session.rollback()
 
 
-@NOT_YET
 def test_a_pharmacist_role_exists():
     from app.common.enums import Role
 
     assert Role("PHARMACIST")
 
 
-@NOT_YET
 def test_prescription_items_can_reference_a_catalog_drug(app):
     from app.clinical_records.models import PrescriptionItem
 
@@ -117,7 +114,6 @@ def test_storage_settings_exist_and_mask_secrets(client, tokens):
     assert "secret_key" not in response.get_json()["data"]
 
 
-@NOT_YET
 def test_secrets_are_never_stored_in_plaintext_without_a_key(app):
     """EncryptedText falls back to plaintext when ENCRYPTION_KEY is unset."""
     from app.notifications.models import ChannelConfig

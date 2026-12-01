@@ -58,7 +58,17 @@ class Service(BaseModel, TimestampMixin):
 
 class ServicePrice(BaseModel, TimestampMixin):
     __tablename__ = "service_prices"
-    __table_args__ = (db.Index("ix_service_prices_effective", "service_id", "effective_from"),)
+    __table_args__ = (
+        db.Index("ix_service_prices_effective", "service_id", "effective_from"),
+        # PHM-5: exactly one current price per service.
+        db.Index(
+            "uq_service_prices_current",
+            "service_id",
+            unique=True,
+            postgresql_where=db.text("effective_to IS NULL"),
+            sqlite_where=db.text("effective_to IS NULL"),
+        ),
+    )
 
     service_id = db.Column(
         db.Uuid(as_uuid=True),
@@ -70,6 +80,13 @@ class ServicePrice(BaseModel, TimestampMixin):
     currency = db.Column(db.String(3), nullable=False, default="KES")
     effective_from = db.Column(db.DateTime(timezone=True), nullable=False, default=utcnow)
     effective_to = db.Column(db.DateTime(timezone=True), nullable=True)
+    # Required for new changes (PHM-5); NULL on rows created before it.
+    reason = db.Column(db.Text, nullable=True)
+    changed_by_id = db.Column(
+        db.Uuid(as_uuid=True),
+        db.ForeignKey("users.id", name="fk_service_prices_changed_by_id"),
+        nullable=True,
+    )
 
     service = db.relationship("Service", back_populates="prices")
 

@@ -44,3 +44,23 @@ class EncryptedText(TypeDecorator):
             return fernet.decrypt(value[len(PREFIX) :].encode()).decode()
         except InvalidToken:
             return value
+
+
+class MissingEncryptionKey(RuntimeError):
+    pass
+
+
+class SecretText(EncryptedText):
+    """EncryptedText for integration secrets: refuses to store anything when no
+    valid ENCRYPTION_KEY is configured, instead of falling back to plaintext."""
+
+    cache_ok = True
+
+    def process_bind_param(self, value, dialect):
+        if value is None:
+            return None
+        if _fernet() is None:
+            raise MissingEncryptionKey(
+                "Set a valid ENCRYPTION_KEY before storing integration secrets"
+            )
+        return super().process_bind_param(value, dialect)
