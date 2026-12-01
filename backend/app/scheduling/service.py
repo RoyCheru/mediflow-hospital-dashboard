@@ -283,6 +283,8 @@ def create_service(data, actor):
             service_id=service.id,
             amount_minor=data["amount_minor"],
             effective_from=utcnow(),
+            reason="Initial price",
+            changed_by_id=getattr(actor, "id", None),
         )
     )
     record_audit("service.create", "service", service.id, actor=actor)
