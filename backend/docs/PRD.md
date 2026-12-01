@@ -215,6 +215,15 @@ P0
 APT-10
 Availability view per doctor on the Doctors and Staff page: weekly pattern, time off, today's status and next available slot. Admin can edit availability on a staff member's behalf, and each edit is audit-logged
 P0
+APT-11
+Today's schedule view: All Appointments has quick date ranges (Today, Tomorrow, This week, Past, All dates) in the URL, with Today as the default; today is computed on the server in the hospital time zone and excludes cancelled appointments unless filtered by status. The dashboard "Today's schedule" widget links to it and shows counts per status, and an empty Live Queue shows how many appointments are expected today with a link to the Today view. Reception and doctors get the same Today view
+P0
+APT-12
+Automatic no-show: a scheduled appointment whose slot start plus a configurable grace period (admin setting, default 30 minutes, 5 to 240) has passed moves to no-show through a scheduled job; checked-in, in-consultation, completed, cancelled and walk-in appointments are never touched, and an overridden appointment is never re-marked. Each change writes a status history row and an audit entry, voids any draft invoice, and notifies reception and admin
+P0
+APT-13
+No-show override by reception (check in, same day only) and admin (restore to scheduled for any date, check in same day) with a mandatory reason of at least 10 characters; the status change, status history row and immutable audit entry are written in one transaction, and the appointment shows a status timeline
+P0
 7.4 Consultation and Records (EMR)
 ID
 Requirement
@@ -382,7 +391,7 @@ AUD-3
 Admin audit page with filters (user, action, role, date range) and CSV export
 P0
 AUD-4
-Database permissions that prevent the application from updating or deleting audit rows
+Database permissions that prevent the application from updating or deleting audit rows. Implemented: database triggers refuse UPDATE, DELETE and TRUNCATE on the audit log and the appointment status history (a separate non-owner runtime role remains a deployment step)
 P1
 7.10 Administration (ADM)
 ID
