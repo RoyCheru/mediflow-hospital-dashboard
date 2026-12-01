@@ -22,6 +22,9 @@ import { formatDate, formatDateTime, titleize } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/doctor/patients")({
+  // ?patient=<id> opens that patient's record (linked from the dashboard search).
+  validateSearch: (search: Record<string, unknown>): { patient?: string } =>
+    typeof search["patient"] === "string" ? { patient: search["patient"] } : {},
   head: () => ({ meta: [{ title: "My Patients — MediFlow" }] }),
   component: DoctorPatientsPage,
 });
@@ -29,7 +32,8 @@ export const Route = createFileRoute("/doctor/patients")({
 function DoctorPatientsPage() {
   const [q, setQ] = useState("");
   const [page, setPage] = useState(1);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const { patient: linkedPatient } = Route.useSearch();
+  const [selectedId, setSelectedId] = useState<string | null>(linkedPatient ?? null);
   const params = { q: q.trim() || undefined, page, page_size: 15, sort: "name" };
   const patients = useQuery({
     queryKey: ["doctor", "patients", params],

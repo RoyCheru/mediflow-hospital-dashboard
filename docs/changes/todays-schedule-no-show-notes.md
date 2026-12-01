@@ -396,9 +396,23 @@ they stayed `SCHEDULED` indefinitely.
 
 ## Other bugs noticed (not fixed)
 
-- The doctor dashboard's "Today's schedule" list (`/doctor`) is sample data
-  (`todaySchedule` in `src/lib/doctor-data.ts`), not the doctor's real
-  appointments.
+- ~~The doctor dashboard showed sample data.~~ **Fixed in a follow-up commit.**
+  The four panels that were tagged "Sample data" now read real records:
+  - **My week**: consultations per day from `/visits/mine`, and the week's
+    totals from `/reports/my-stats`.
+  - **Quick patient search**: the doctor's own patients from `/patients`; each
+    result opens the record on My Patients (`?patient=<id>`).
+  - **Schedule & availability**: today's shift and slot length from
+    `/doctors/me/availability`, today's open slots from `/availability`, my
+    appointments today from `/appointments?range=today`, and upcoming time
+    off.
+  - **New results**: the doctor's `attachment.uploaded` notifications.
+
+  The sample stores `src/lib/data.ts` and `src/lib/doctor-data.ts`, and
+  `PatientRecordDialog` (which rendered only sample patients), are deleted.
+  The remaining "Page scaffold ready" placeholder pages (cashier dashboard,
+  doctor AI, settings pages) show no records. The in-memory demo
+  conversations in `TopBarActions` stay, as AGENTS.md requires.
 - `GET /availability` falls back to `date.today()` (server date, not the
   hospital day) when no date is given (`scheduling/routes.py`).
 - Several screens compute "today" in the browser (`hospitalTodayIso()`) and

@@ -1,7 +1,6 @@
 import { cn } from "@/lib/utils";
 import { TrendingDown, TrendingUp, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import type { AuditType } from "@/lib/data";
 import { X } from "lucide-react";
 
 export function Panel({
@@ -328,6 +327,9 @@ export function DetailRow({ label, value }: { label: string; value: ReactNode })
     </div>
   );
 }
+
+export type AuditType =
+  "void" | "delete" | "edit" | "approve" | "create" | "login" | "export" | "read" | "ai";
 
 export const auditColor: Record<AuditType, { bg: string; text: string; label: string }> = {
   void: { bg: "bg-destructive/15", text: "text-destructive", label: "Void" },
