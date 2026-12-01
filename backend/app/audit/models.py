@@ -2,6 +2,7 @@ from uuid import uuid4
 
 from sqlalchemy import event
 
+from app.common.append_only import make_append_only
 from app.common.base import BaseModel, utcnow
 from app.extensions import db
 
@@ -43,3 +44,7 @@ def _prevent_audit_update(mapper, connection, target):
 @event.listens_for(AuditLog, "before_delete")
 def _prevent_audit_delete(mapper, connection, target):
     raise ValueError("Audit records are append-only and cannot be deleted")
+
+
+# AUD-4: the database refuses UPDATE, DELETE (and TRUNCATE on Postgres) too.
+make_append_only(AuditLog.__table__)
