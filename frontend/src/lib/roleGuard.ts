@@ -3,7 +3,7 @@ import { getStoredSession } from "@/lib/auth-storage";
 import type { Role } from "@/types/api";
 
 export type RoleHome =
-  "/admin" | "/doctor" | "/receptionist" | "/cashier" | "/patient" | "/unauthorized";
+  "/admin" | "/doctor" | "/receptionist" | "/cashier" | "/pharmacy" | "/patient" | "/unauthorized";
 
 /** Where each role lands after sign-in. Roles without a live area stay on /unauthorized. */
 export function homeForRole(role: Role): RoleHome {
@@ -11,6 +11,7 @@ export function homeForRole(role: Role): RoleHome {
   if (role === "DOCTOR") return "/doctor";
   if (role === "RECEPTIONIST") return "/receptionist";
   if (role === "CASHIER") return "/cashier";
+  if (role === "PHARMACIST") return "/pharmacy";
   if (role === "PATIENT") return "/patient";
   return "/unauthorized";
 }

@@ -51,7 +51,7 @@ export const Route = createFileRoute("/admin/staff")({
   component: Page,
 });
 
-const roles: Role[] = ["ADMIN", "DOCTOR", "RECEPTIONIST", "CASHIER"];
+const roles: Role[] = ["ADMIN", "DOCTOR", "RECEPTIONIST", "CASHIER", "PHARMACIST"];
 const statuses: UserStatus[] = ["ACTIVE", "INACTIVE", "SUSPENDED", "PENDING_VERIFICATION"];
 
 const blankStaff = {

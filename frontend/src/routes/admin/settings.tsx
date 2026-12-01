@@ -5,6 +5,8 @@ import {
   BadgeCheck,
   Bell,
   CalendarClock,
+  Cloud,
+  Pill,
   LogOut,
   Server,
   Settings,
@@ -29,6 +31,8 @@ import { API_URL } from "@/lib/api/client";
 import { listUsers, managementKeys, updateUser } from "@/lib/api/management";
 import { NotificationSettingsSection } from "@/components/notifications/NotificationSettings";
 import { AppointmentRulesSection } from "@/components/admin/AppointmentRulesSection";
+import { DrugPricesSection } from "@/components/admin/DrugPricesSection";
+import { StorageSettingsCard } from "@/components/admin/StorageSettingsCard";
 import { useAuth } from "@/lib/auth";
 import { titleize } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -52,7 +56,9 @@ export const Route = createFileRoute("/admin/settings")({
 function Page() {
   const { user, logout } = useAuth();
   const queryClient = useQueryClient();
-  const [tab, setTab] = useState<"profile" | "users" | "notifications" | "appointments">("profile");
+  const [tab, setTab] = useState<
+    "profile" | "users" | "notifications" | "appointments" | "drug-prices" | "integrations"
+  >("profile");
 
   const usersQuery = useQuery({
     queryKey: managementKeys.users({ page_size: 20, sort: "-created_at" }),
@@ -79,7 +85,16 @@ function Page() {
       />
 
       <div className="mb-6 flex flex-wrap gap-2">
-        {(["profile", "users", "notifications", "appointments"] as const).map((value) => (
+        {(
+          [
+            "profile",
+            "users",
+            "notifications",
+            "appointments",
+            "drug-prices",
+            "integrations",
+          ] as const
+        ).map((value) => (
           <button
             key={value}
             onClick={() => setTab(value)}
@@ -96,8 +111,12 @@ function Page() {
               <Users className="h-4 w-4" />
             ) : value === "notifications" ? (
               <Bell className="h-4 w-4" />
-            ) : (
+            ) : value === "appointments" ? (
               <CalendarClock className="h-4 w-4" />
+            ) : value === "drug-prices" ? (
+              <Pill className="h-4 w-4" />
+            ) : (
+              <Cloud className="h-4 w-4" />
             )}
             {value === "profile"
               ? "Profile & security"
@@ -105,7 +124,11 @@ function Page() {
                 ? "Staff access"
                 : value === "notifications"
                   ? "Notifications"
-                  : "Appointment rules"}
+                  : value === "appointments"
+                    ? "Appointment rules"
+                    : value === "drug-prices"
+                      ? "Drug prices"
+                      : "Integrations"}
           </button>
         ))}
       </div>
@@ -167,6 +190,10 @@ function Page() {
         <NotificationSettingsSection />
       ) : tab === "appointments" ? (
         <AppointmentRulesSection />
+      ) : tab === "drug-prices" ? (
+        <DrugPricesSection />
+      ) : tab === "integrations" ? (
+        <StorageSettingsCard />
       ) : (
         <Panel title="Staff access">
           {usersQuery.isLoading ? (

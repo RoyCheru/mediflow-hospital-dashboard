@@ -14,7 +14,9 @@ import {
   HandCoins,
   LayoutGrid,
   ListOrdered,
+  PackageSearch,
   Pill,
+  TriangleAlert,
   Receipt,
   ScrollText,
   Settings,
@@ -27,7 +29,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export type Role = "admin" | "doctor" | "receptionist" | "cashier" | "patient";
+export type Role = "admin" | "doctor" | "receptionist" | "cashier" | "pharmacist" | "patient";
 
 export type NavItem = {
   to: string;
@@ -72,6 +74,7 @@ const adminNavigation: RoleNavigation = {
         { to: "/admin/visits", label: "Clinical Visits", icon: ClipboardList },
         { to: "/admin/staff", label: "Doctors & Staff", icon: Stethoscope },
         { to: "/admin/departments", label: "Departments & Services", icon: Building2 },
+        { to: "/admin/pharmacy", label: "Pharmacy", icon: Pill },
       ],
     },
     {
@@ -215,6 +218,35 @@ const cashierNavigation: RoleNavigation = {
   },
 };
 
+const pharmacistNavigation: RoleNavigation = {
+  role: "pharmacist",
+  label: "Pharmacist",
+  home: "/pharmacy",
+  groups: [
+    {
+      label: "Pharmacy",
+      items: [
+        { to: "/pharmacy", label: "Inventory", icon: PackageSearch },
+        { to: "/pharmacy/dispensing", label: "Dispensing Queue", icon: Pill },
+        { to: "/pharmacy/log", label: "Dispensing Log", icon: ScrollText },
+        { to: "/pharmacy/alerts", label: "Stock Alerts", icon: TriangleAlert },
+      ],
+    },
+    {
+      label: "System",
+      items: [{ to: "/pharmacy/notifications", label: "Notifications", icon: Bell }],
+    },
+  ],
+  topBar: {
+    claims: "/pharmacy/dispensing",
+    appointments: "/pharmacy/dispensing",
+    departments: "/pharmacy",
+    notifications: "/pharmacy/notifications",
+    billing: "/pharmacy/log",
+    settings: "/pharmacy",
+  },
+};
+
 const patientNavigation: RoleNavigation = {
   role: "patient",
   label: "Patient",
@@ -261,6 +293,7 @@ export const roleNavigation: Record<Role, RoleNavigation> = {
   doctor: doctorNavigation,
   receptionist: receptionistNavigation,
   cashier: cashierNavigation,
+  pharmacist: pharmacistNavigation,
   patient: patientNavigation,
 };
 
@@ -269,5 +302,6 @@ export const roleHome: Record<Role, string> = {
   doctor: doctorNavigation.home,
   receptionist: receptionistNavigation.home,
   cashier: cashierNavigation.home,
+  pharmacist: pharmacistNavigation.home,
   patient: patientNavigation.home,
 };

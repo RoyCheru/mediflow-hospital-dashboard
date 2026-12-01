@@ -93,7 +93,7 @@ export function updateService(id: string, body: Record<string, unknown>) {
   return api.patch<Service>(`/admin/services/${id}`, body);
 }
 
-export function addServicePrice(id: string, body: { amount_minor: number }) {
+export function addServicePrice(id: string, body: { amount_minor: number; reason: string }) {
   return api.post(`/admin/services/${id}/prices`, body);
 }
 

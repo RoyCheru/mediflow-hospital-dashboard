@@ -32,9 +32,11 @@ import {
   uploadAttachment,
 } from "@/lib/api/clinical";
 import { getAppointment, getPatient, listServices } from "@/lib/api/management";
+import { pharmacyKeys, searchAvailability } from "@/lib/api/pharmacy";
 import { formatDate, formatDateTime, formatTime, titleize } from "@/lib/format";
 import { errorMessage } from "@/lib/api/client";
 import type {
+  DrugAvailability,
   Attachment,
   PrescriptionItemInput,
   Visit,
@@ -363,13 +365,33 @@ function ConsultationPage() {
   );
 }
 
-const EMPTY_ITEM: PrescriptionItemInput = {
-  drug_name: "",
+type PrescriptionForm = {
+  drug_id: string;
+  drug_label: string;
+  dose: string;
+  frequency: string;
+  duration: string;
+  instructions: string;
+  quantity: string;
+};
+
+const EMPTY_ITEM: PrescriptionForm = {
+  drug_id: "",
+  drug_label: "",
   dose: "",
   frequency: "",
   duration: "",
   instructions: "",
-  quantity: null,
+  quantity: "",
+};
+
+const AVAILABILITY: Record<
+  DrugAvailability["availability"],
+  { label: string; tone: "success" | "warning" | "danger" }
+> = {
+  IN_STOCK: { label: "In stock", tone: "success" },
+  LOW: { label: "Low stock", tone: "warning" },
+  OUT_OF_STOCK: { label: "Out of stock", tone: "danger" },
 };
 
 function PrescriptionsPanel({ visitId }: { visitId: string }) {
@@ -378,29 +400,45 @@ function PrescriptionsPanel({ visitId }: { visitId: string }) {
     queryKey: clinicalKeys.prescriptions(visitId),
     queryFn: () => listPrescriptions(visitId),
   });
-  const [item, setItem] = useState<PrescriptionItemInput>(EMPTY_ITEM);
+  const [item, setItem] = useState<PrescriptionForm>(EMPTY_ITEM);
+  const [search, setSearch] = useState("");
+  const term = search.trim();
+  // PHM-1: doctors pick from the catalog and see availability only, never quantities.
+  const catalog = useQuery({
+    queryKey: pharmacyKeys.availability(term),
+    queryFn: () => searchAvailability(term),
+    enabled: term.length >= 2 && !item.drug_id,
+    staleTime: 30_000,
+  });
   const add = useMutation({
-    mutationFn: () =>
-      createPrescription(visitId, {
-        items: [
-          {
-            ...item,
-            instructions: item.instructions?.trim() ? item.instructions : null,
-          },
-        ],
-      }),
+    mutationFn: () => {
+      const payload: PrescriptionItemInput = {
+        drug_id: item.drug_id,
+        dose: item.dose,
+        frequency: item.frequency,
+        duration: item.duration,
+        quantity: Number(item.quantity),
+        instructions: item.instructions.trim() ? item.instructions : null,
+      };
+      return createPrescription(visitId, { items: [payload] });
+    },
     onSuccess: () => {
       setItem(EMPTY_ITEM);
+      setSearch("");
       void queryClient.invalidateQueries({ queryKey: clinicalKeys.prescriptions(visitId) });
+      void queryClient.invalidateQueries({ queryKey: ["clinical"] });
       toast.success("Prescription added");
     },
     onError: (error: Error) => toast.error(error.message),
   });
-  const ready = [item.drug_name, item.dose, item.frequency, item.duration].every(
-    (value) => value.trim() !== "",
-  );
-  const set = (key: keyof PrescriptionItemInput) => (value: string) =>
-    setItem({ ...item, [key]: key === "quantity" ? (value === "" ? null : Number(value)) : value });
+  const quantity = Number(item.quantity);
+  const ready =
+    Boolean(item.drug_id) &&
+    [item.dose, item.frequency, item.duration].every((value) => value.trim() !== "") &&
+    Number.isInteger(quantity) &&
+    quantity > 0;
+  const set = (key: keyof PrescriptionForm) => (value: string) =>
+    setItem({ ...item, [key]: value });
 
   const rows = prescriptions.data?.items.flatMap((prescription) => prescription.items) ?? [];
 
@@ -445,12 +483,59 @@ function PrescriptionsPanel({ visitId }: { visitId: string }) {
         }}
       >
         <Field label="Drug">
-          <input
-            className={inputCls}
-            value={item.drug_name}
-            onChange={(event) => set("drug_name")(event.target.value)}
-          />
+          {item.drug_id ? (
+            <div className="flex items-center gap-2">
+              <span className="flex-1 truncate rounded-xl bg-secondary px-3 py-2 text-sm font-medium">
+                {item.drug_label}
+              </span>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => setItem({ ...item, drug_id: "", drug_label: "" })}
+              >
+                Change
+              </Button>
+            </div>
+          ) : (
+            <input
+              className={inputCls}
+              placeholder="Search the drug catalog"
+              aria-label="Search drug catalog"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+          )}
         </Field>
+        {!item.drug_id && term.length >= 2 && (
+          <ul className="max-h-48 space-y-1 overflow-y-auto" aria-label="Catalog results">
+            {catalog.isLoading ? (
+              <li className="text-xs text-muted-foreground">Searching…</li>
+            ) : (catalog.data?.items.length ?? 0) === 0 ? (
+              <li className="text-xs text-muted-foreground">No catalog drug matches.</li>
+            ) : (
+              catalog.data?.items.map((drug) => (
+                <li key={drug.id}>
+                  <button
+                    type="button"
+                    className="flex w-full items-center gap-2 rounded-lg bg-secondary/60 px-3 py-2 text-left text-sm hover:bg-accent/60"
+                    onClick={() =>
+                      setItem({ ...item, drug_id: drug.id, drug_label: drug.display_name })
+                    }
+                  >
+                    <span className="min-w-0 flex-1 truncate">
+                      {drug.display_name}
+                      {drug.brand_name ? ` (${drug.brand_name})` : ""}
+                    </span>
+                    <Badge tone={AVAILABILITY[drug.availability].tone}>
+                      {AVAILABILITY[drug.availability].label}
+                    </Badge>
+                  </button>
+                </li>
+              ))
+            )}
+          </ul>
+        )}
         <div className="grid grid-cols-2 gap-3">
           <Field label="Dose">
             <input
@@ -481,7 +566,7 @@ function PrescriptionsPanel({ visitId }: { visitId: string }) {
               type="number"
               min={1}
               className={inputCls}
-              value={item.quantity ?? ""}
+              value={item.quantity}
               onChange={(event) => set("quantity")(event.target.value)}
             />
           </Field>
@@ -490,7 +575,7 @@ function PrescriptionsPanel({ visitId }: { visitId: string }) {
           <input
             className={inputCls}
             placeholder="After meals"
-            value={item.instructions ?? ""}
+            value={item.instructions}
             onChange={(event) => set("instructions")(event.target.value)}
           />
         </Field>

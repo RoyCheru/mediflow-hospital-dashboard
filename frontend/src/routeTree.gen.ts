@@ -16,6 +16,7 @@ import { Route as CashierRouteRouteImport } from './routes/cashier/route'
 import { Route as DoctorRouteRouteImport } from './routes/doctor/route'
 import { Route as ForbiddenRouteImport } from './routes/forbidden'
 import { Route as PatientRouteRouteImport } from './routes/patient/route'
+import { Route as PharmacyRouteRouteImport } from './routes/pharmacy/route'
 import { Route as ReceptionistRouteRouteImport } from './routes/receptionist/route'
 import { Route as UnauthorizedRouteImport } from './routes/unauthorized'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
@@ -28,6 +29,7 @@ import { Route as AdminClaimsRouteImport } from './routes/admin/claims'
 import { Route as AdminDepartmentsRouteImport } from './routes/admin/departments'
 import { Route as AdminNotificationsRouteImport } from './routes/admin/notifications'
 import { Route as AdminPatientsRouteImport } from './routes/admin/patients'
+import { Route as AdminPharmacyRouteImport } from './routes/admin/pharmacy'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as AdminStaffRouteImport } from './routes/admin/staff'
 import { Route as AdminVisitsRouteImport } from './routes/admin/visits'
@@ -63,6 +65,11 @@ import { Route as PatientRecordsRouteImport } from './routes/patient/records'
 import { Route as PatientResultsRouteImport } from './routes/patient/results'
 import { Route as PatientSettingsRouteImport } from './routes/patient/settings'
 import { Route as PatientTriageRouteImport } from './routes/patient/triage'
+import { Route as PharmacyIndexRouteImport } from './routes/pharmacy/index'
+import { Route as PharmacyAlertsRouteImport } from './routes/pharmacy/alerts'
+import { Route as PharmacyDispensingRouteImport } from './routes/pharmacy/dispensing'
+import { Route as PharmacyLogRouteImport } from './routes/pharmacy/log'
+import { Route as PharmacyNotificationsRouteImport } from './routes/pharmacy/notifications'
 import { Route as ReceptionistIndexRouteImport } from './routes/receptionist/index'
 import { Route as ReceptionistAppointmentsRouteImport } from './routes/receptionist/appointments'
 import { Route as ReceptionistBillingRouteImport } from './routes/receptionist/billing'
@@ -107,6 +114,11 @@ const ForbiddenRoute = ForbiddenRouteImport.update({
 const PatientRouteRoute = PatientRouteRouteImport.update({
   id: '/patient',
   path: '/patient',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PharmacyRouteRoute = PharmacyRouteRouteImport.update({
+  id: '/pharmacy',
+  path: '/pharmacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReceptionistRouteRoute = ReceptionistRouteRouteImport.update({
@@ -167,6 +179,11 @@ const AdminNotificationsRoute = AdminNotificationsRouteImport.update({
 const AdminPatientsRoute = AdminPatientsRouteImport.update({
   id: '/patients',
   path: '/patients',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminPharmacyRoute = AdminPharmacyRouteImport.update({
+  id: '/pharmacy',
+  path: '/pharmacy',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminSettingsRoute = AdminSettingsRouteImport.update({
@@ -344,6 +361,31 @@ const PatientTriageRoute = PatientTriageRouteImport.update({
   path: '/triage',
   getParentRoute: () => PatientRouteRoute,
 } as any)
+const PharmacyIndexRoute = PharmacyIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PharmacyRouteRoute,
+} as any)
+const PharmacyAlertsRoute = PharmacyAlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => PharmacyRouteRoute,
+} as any)
+const PharmacyDispensingRoute = PharmacyDispensingRouteImport.update({
+  id: '/dispensing',
+  path: '/dispensing',
+  getParentRoute: () => PharmacyRouteRoute,
+} as any)
+const PharmacyLogRoute = PharmacyLogRouteImport.update({
+  id: '/log',
+  path: '/log',
+  getParentRoute: () => PharmacyRouteRoute,
+} as any)
+const PharmacyNotificationsRoute = PharmacyNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => PharmacyRouteRoute,
+} as any)
 const ReceptionistIndexRoute = ReceptionistIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -406,6 +448,7 @@ export interface FileRoutesByFullPath {
   '/cashier': typeof CashierRouteRouteWithChildren
   '/doctor': typeof DoctorRouteRouteWithChildren
   '/patient': typeof PatientRouteRouteWithChildren
+  '/pharmacy': typeof PharmacyRouteRouteWithChildren
   '/receptionist': typeof ReceptionistRouteRouteWithChildren
   '/forbidden': typeof ForbiddenRoute
   '/unauthorized': typeof UnauthorizedRoute
@@ -418,6 +461,7 @@ export interface FileRoutesByFullPath {
   '/admin/departments': typeof AdminDepartmentsRoute
   '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/patients': typeof AdminPatientsRoute
+  '/admin/pharmacy': typeof AdminPharmacyRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/staff': typeof AdminStaffRoute
   '/admin/visits': typeof AdminVisitsRoute
@@ -449,6 +493,10 @@ export interface FileRoutesByFullPath {
   '/patient/results': typeof PatientResultsRoute
   '/patient/settings': typeof PatientSettingsRoute
   '/patient/triage': typeof PatientTriageRoute
+  '/pharmacy/alerts': typeof PharmacyAlertsRoute
+  '/pharmacy/dispensing': typeof PharmacyDispensingRoute
+  '/pharmacy/log': typeof PharmacyLogRoute
+  '/pharmacy/notifications': typeof PharmacyNotificationsRoute
   '/receptionist/appointments': typeof ReceptionistAppointmentsRoute
   '/receptionist/billing': typeof ReceptionistBillingRoute
   '/receptionist/claims': typeof ReceptionistClaimsRoute
@@ -461,6 +509,7 @@ export interface FileRoutesByFullPath {
   '/cashier/': typeof CashierIndexRoute
   '/doctor/': typeof DoctorIndexRoute
   '/patient/': typeof PatientIndexRoute
+  '/pharmacy/': typeof PharmacyIndexRoute
   '/receptionist/': typeof ReceptionistIndexRoute
   '/doctor/consultations/$visitId': typeof DoctorConsultationsVisitIdRoute
   '/doctor/consultations/': typeof DoctorConsultationsIndexRoute
@@ -478,6 +527,7 @@ export interface FileRoutesByTo {
   '/admin/departments': typeof AdminDepartmentsRoute
   '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/patients': typeof AdminPatientsRoute
+  '/admin/pharmacy': typeof AdminPharmacyRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/staff': typeof AdminStaffRoute
   '/admin/visits': typeof AdminVisitsRoute
@@ -509,6 +559,10 @@ export interface FileRoutesByTo {
   '/patient/results': typeof PatientResultsRoute
   '/patient/settings': typeof PatientSettingsRoute
   '/patient/triage': typeof PatientTriageRoute
+  '/pharmacy/alerts': typeof PharmacyAlertsRoute
+  '/pharmacy/dispensing': typeof PharmacyDispensingRoute
+  '/pharmacy/log': typeof PharmacyLogRoute
+  '/pharmacy/notifications': typeof PharmacyNotificationsRoute
   '/receptionist/appointments': typeof ReceptionistAppointmentsRoute
   '/receptionist/billing': typeof ReceptionistBillingRoute
   '/receptionist/claims': typeof ReceptionistClaimsRoute
@@ -521,6 +575,7 @@ export interface FileRoutesByTo {
   '/cashier': typeof CashierIndexRoute
   '/doctor': typeof DoctorIndexRoute
   '/patient': typeof PatientIndexRoute
+  '/pharmacy': typeof PharmacyIndexRoute
   '/receptionist': typeof ReceptionistIndexRoute
   '/doctor/consultations/$visitId': typeof DoctorConsultationsVisitIdRoute
   '/doctor/consultations': typeof DoctorConsultationsIndexRoute
@@ -533,6 +588,7 @@ export interface FileRoutesById {
   '/cashier': typeof CashierRouteRouteWithChildren
   '/doctor': typeof DoctorRouteRouteWithChildren
   '/patient': typeof PatientRouteRouteWithChildren
+  '/pharmacy': typeof PharmacyRouteRouteWithChildren
   '/receptionist': typeof ReceptionistRouteRouteWithChildren
   '/forbidden': typeof ForbiddenRoute
   '/unauthorized': typeof UnauthorizedRoute
@@ -545,6 +601,7 @@ export interface FileRoutesById {
   '/admin/departments': typeof AdminDepartmentsRoute
   '/admin/notifications': typeof AdminNotificationsRoute
   '/admin/patients': typeof AdminPatientsRoute
+  '/admin/pharmacy': typeof AdminPharmacyRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/staff': typeof AdminStaffRoute
   '/admin/visits': typeof AdminVisitsRoute
@@ -576,6 +633,10 @@ export interface FileRoutesById {
   '/patient/results': typeof PatientResultsRoute
   '/patient/settings': typeof PatientSettingsRoute
   '/patient/triage': typeof PatientTriageRoute
+  '/pharmacy/alerts': typeof PharmacyAlertsRoute
+  '/pharmacy/dispensing': typeof PharmacyDispensingRoute
+  '/pharmacy/log': typeof PharmacyLogRoute
+  '/pharmacy/notifications': typeof PharmacyNotificationsRoute
   '/receptionist/appointments': typeof ReceptionistAppointmentsRoute
   '/receptionist/billing': typeof ReceptionistBillingRoute
   '/receptionist/claims': typeof ReceptionistClaimsRoute
@@ -588,6 +649,7 @@ export interface FileRoutesById {
   '/cashier/': typeof CashierIndexRoute
   '/doctor/': typeof DoctorIndexRoute
   '/patient/': typeof PatientIndexRoute
+  '/pharmacy/': typeof PharmacyIndexRoute
   '/receptionist/': typeof ReceptionistIndexRoute
   '/doctor/consultations/$visitId': typeof DoctorConsultationsVisitIdRoute
   '/doctor/consultations/': typeof DoctorConsultationsIndexRoute
@@ -601,6 +663,7 @@ export interface FileRouteTypes {
     | '/cashier'
     | '/doctor'
     | '/patient'
+    | '/pharmacy'
     | '/receptionist'
     | '/forbidden'
     | '/unauthorized'
@@ -613,6 +676,7 @@ export interface FileRouteTypes {
     | '/admin/departments'
     | '/admin/notifications'
     | '/admin/patients'
+    | '/admin/pharmacy'
     | '/admin/settings'
     | '/admin/staff'
     | '/admin/visits'
@@ -644,6 +708,10 @@ export interface FileRouteTypes {
     | '/patient/results'
     | '/patient/settings'
     | '/patient/triage'
+    | '/pharmacy/alerts'
+    | '/pharmacy/dispensing'
+    | '/pharmacy/log'
+    | '/pharmacy/notifications'
     | '/receptionist/appointments'
     | '/receptionist/billing'
     | '/receptionist/claims'
@@ -656,6 +724,7 @@ export interface FileRouteTypes {
     | '/cashier/'
     | '/doctor/'
     | '/patient/'
+    | '/pharmacy/'
     | '/receptionist/'
     | '/doctor/consultations/$visitId'
     | '/doctor/consultations/'
@@ -673,6 +742,7 @@ export interface FileRouteTypes {
     | '/admin/departments'
     | '/admin/notifications'
     | '/admin/patients'
+    | '/admin/pharmacy'
     | '/admin/settings'
     | '/admin/staff'
     | '/admin/visits'
@@ -704,6 +774,10 @@ export interface FileRouteTypes {
     | '/patient/results'
     | '/patient/settings'
     | '/patient/triage'
+    | '/pharmacy/alerts'
+    | '/pharmacy/dispensing'
+    | '/pharmacy/log'
+    | '/pharmacy/notifications'
     | '/receptionist/appointments'
     | '/receptionist/billing'
     | '/receptionist/claims'
@@ -716,6 +790,7 @@ export interface FileRouteTypes {
     | '/cashier'
     | '/doctor'
     | '/patient'
+    | '/pharmacy'
     | '/receptionist'
     | '/doctor/consultations/$visitId'
     | '/doctor/consultations'
@@ -727,6 +802,7 @@ export interface FileRouteTypes {
     | '/cashier'
     | '/doctor'
     | '/patient'
+    | '/pharmacy'
     | '/receptionist'
     | '/forbidden'
     | '/unauthorized'
@@ -739,6 +815,7 @@ export interface FileRouteTypes {
     | '/admin/departments'
     | '/admin/notifications'
     | '/admin/patients'
+    | '/admin/pharmacy'
     | '/admin/settings'
     | '/admin/staff'
     | '/admin/visits'
@@ -770,6 +847,10 @@ export interface FileRouteTypes {
     | '/patient/results'
     | '/patient/settings'
     | '/patient/triage'
+    | '/pharmacy/alerts'
+    | '/pharmacy/dispensing'
+    | '/pharmacy/log'
+    | '/pharmacy/notifications'
     | '/receptionist/appointments'
     | '/receptionist/billing'
     | '/receptionist/claims'
@@ -782,6 +863,7 @@ export interface FileRouteTypes {
     | '/cashier/'
     | '/doctor/'
     | '/patient/'
+    | '/pharmacy/'
     | '/receptionist/'
     | '/doctor/consultations/$visitId'
     | '/doctor/consultations/'
@@ -794,6 +876,7 @@ export interface RootRouteChildren {
   CashierRouteRoute: typeof CashierRouteRouteWithChildren
   DoctorRouteRoute: typeof DoctorRouteRouteWithChildren
   PatientRouteRoute: typeof PatientRouteRouteWithChildren
+  PharmacyRouteRoute: typeof PharmacyRouteRouteWithChildren
   ReceptionistRouteRoute: typeof ReceptionistRouteRouteWithChildren
   ForbiddenRoute: typeof ForbiddenRoute
   UnauthorizedRoute: typeof UnauthorizedRoute
@@ -848,6 +931,13 @@ declare module '@tanstack/react-router' {
       path: '/patient'
       fullPath: '/patient'
       preLoaderRoute: typeof PatientRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pharmacy': {
+      id: '/pharmacy'
+      path: '/pharmacy'
+      fullPath: '/pharmacy'
+      preLoaderRoute: typeof PharmacyRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/receptionist': {
@@ -932,6 +1022,13 @@ declare module '@tanstack/react-router' {
       path: '/patients'
       fullPath: '/admin/patients'
       preLoaderRoute: typeof AdminPatientsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/pharmacy': {
+      id: '/admin/pharmacy'
+      path: '/pharmacy'
+      fullPath: '/admin/pharmacy'
+      preLoaderRoute: typeof AdminPharmacyRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/settings': {
@@ -1179,6 +1276,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PatientTriageRouteImport
       parentRoute: typeof PatientRouteRoute
     }
+    '/pharmacy/': {
+      id: '/pharmacy/'
+      path: '/'
+      fullPath: '/pharmacy/'
+      preLoaderRoute: typeof PharmacyIndexRouteImport
+      parentRoute: typeof PharmacyRouteRoute
+    }
+    '/pharmacy/alerts': {
+      id: '/pharmacy/alerts'
+      path: '/alerts'
+      fullPath: '/pharmacy/alerts'
+      preLoaderRoute: typeof PharmacyAlertsRouteImport
+      parentRoute: typeof PharmacyRouteRoute
+    }
+    '/pharmacy/dispensing': {
+      id: '/pharmacy/dispensing'
+      path: '/dispensing'
+      fullPath: '/pharmacy/dispensing'
+      preLoaderRoute: typeof PharmacyDispensingRouteImport
+      parentRoute: typeof PharmacyRouteRoute
+    }
+    '/pharmacy/log': {
+      id: '/pharmacy/log'
+      path: '/log'
+      fullPath: '/pharmacy/log'
+      preLoaderRoute: typeof PharmacyLogRouteImport
+      parentRoute: typeof PharmacyRouteRoute
+    }
+    '/pharmacy/notifications': {
+      id: '/pharmacy/notifications'
+      path: '/notifications'
+      fullPath: '/pharmacy/notifications'
+      preLoaderRoute: typeof PharmacyNotificationsRouteImport
+      parentRoute: typeof PharmacyRouteRoute
+    }
     '/receptionist/': {
       id: '/receptionist/'
       path: '/'
@@ -1262,6 +1394,7 @@ interface AdminRouteRouteChildren {
   AdminDepartmentsRoute: typeof AdminDepartmentsRoute
   AdminNotificationsRoute: typeof AdminNotificationsRoute
   AdminPatientsRoute: typeof AdminPatientsRoute
+  AdminPharmacyRoute: typeof AdminPharmacyRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminStaffRoute: typeof AdminStaffRoute
   AdminVisitsRoute: typeof AdminVisitsRoute
@@ -1278,6 +1411,7 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminDepartmentsRoute: AdminDepartmentsRoute,
   AdminNotificationsRoute: AdminNotificationsRoute,
   AdminPatientsRoute: AdminPatientsRoute,
+  AdminPharmacyRoute: AdminPharmacyRoute,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminStaffRoute: AdminStaffRoute,
   AdminVisitsRoute: AdminVisitsRoute,
@@ -1396,6 +1530,26 @@ const PatientRouteRouteWithChildren = PatientRouteRoute._addFileChildren(
   PatientRouteRouteChildren,
 )
 
+interface PharmacyRouteRouteChildren {
+  PharmacyAlertsRoute: typeof PharmacyAlertsRoute
+  PharmacyDispensingRoute: typeof PharmacyDispensingRoute
+  PharmacyLogRoute: typeof PharmacyLogRoute
+  PharmacyNotificationsRoute: typeof PharmacyNotificationsRoute
+  PharmacyIndexRoute: typeof PharmacyIndexRoute
+}
+
+const PharmacyRouteRouteChildren: PharmacyRouteRouteChildren = {
+  PharmacyAlertsRoute: PharmacyAlertsRoute,
+  PharmacyDispensingRoute: PharmacyDispensingRoute,
+  PharmacyLogRoute: PharmacyLogRoute,
+  PharmacyNotificationsRoute: PharmacyNotificationsRoute,
+  PharmacyIndexRoute: PharmacyIndexRoute,
+}
+
+const PharmacyRouteRouteWithChildren = PharmacyRouteRoute._addFileChildren(
+  PharmacyRouteRouteChildren,
+)
+
 interface ReceptionistRouteRouteChildren {
   ReceptionistAppointmentsRoute: typeof ReceptionistAppointmentsRoute
   ReceptionistBillingRoute: typeof ReceptionistBillingRoute
@@ -1428,6 +1582,7 @@ const rootRouteChildren: RootRouteChildren = {
   CashierRouteRoute: CashierRouteRouteWithChildren,
   DoctorRouteRoute: DoctorRouteRouteWithChildren,
   PatientRouteRoute: PatientRouteRouteWithChildren,
+  PharmacyRouteRoute: PharmacyRouteRouteWithChildren,
   ReceptionistRouteRoute: ReceptionistRouteRouteWithChildren,
   ForbiddenRoute: ForbiddenRoute,
   UnauthorizedRoute: UnauthorizedRoute,

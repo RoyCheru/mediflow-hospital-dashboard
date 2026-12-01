@@ -54,12 +54,14 @@ function targetFor(role: Role, entityType: string | null): string {
     if (role === "PATIENT") return "/patient/appointments";
     return "/receptionist/appointments";
   }
+  if (entityType === "drug") return role === "ADMIN" ? "/admin/pharmacy" : "/pharmacy/alerts";
   if (entityType === "cash_reconciliation")
     return role === "ADMIN" ? "/admin/billing" : "/cashier/reconciliation";
   if (role === "ADMIN") return "/admin/notifications";
   if (role === "DOCTOR") return "/doctor/notifications";
   if (role === "CASHIER") return "/cashier/notifications";
   if (role === "PATIENT") return "/patient/notifications";
+  if (role === "PHARMACIST") return "/pharmacy/notifications";
   return "/receptionist/notifications";
 }
 

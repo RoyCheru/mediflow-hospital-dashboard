@@ -1,4 +1,4 @@
-export type Role = "ADMIN" | "DOCTOR" | "RECEPTIONIST" | "CASHIER" | "PATIENT";
+export type Role = "ADMIN" | "DOCTOR" | "RECEPTIONIST" | "CASHIER" | "PATIENT" | "PHARMACIST";
 export type UserStatus = "ACTIVE" | "INACTIVE" | "SUSPENDED" | "PENDING_VERIFICATION";
 
 export type AuthUser = {
@@ -561,15 +561,22 @@ export type PrescriptionItem = {
   route: string | null;
   instructions: string | null;
   quantity: number | null;
+  /** PHM-1: catalog reference and the copy kept at prescribing (null on legacy items). */
+  drug_id?: string | null;
+  drug_strength?: string | null;
+  drug_form?: string | null;
+  unit_price_minor?: number | null;
 };
 
-export type PrescriptionItemInput = Omit<
-  PrescriptionItem,
-  "id" | "route" | "instructions" | "quantity"
-> & {
+/** New items must name a catalog drug and a quantity (PHM-1). */
+export type PrescriptionItemInput = {
+  drug_id: string;
+  dose: string;
+  frequency: string;
+  duration: string;
+  quantity: number;
   route?: string | null;
   instructions?: string | null;
-  quantity?: number | null;
 };
 
 export type Attachment = {
@@ -950,3 +957,207 @@ export type ReadyToBillVisit = {
     voided_at: string | null;
   } | null;
 } & BillingStateFields;
+
+// --- Pharmacy (PHM-1..8, ADM-6, ADM-7) ---------------------------------------------
+
+export type StockStatus = "IN_STOCK" | "LOW" | "OUT_OF_STOCK" | "EXPIRING_SOON";
+export type BatchStatus = "ACTIVE" | "QUARANTINED" | "EXPIRED" | "DEPLETED";
+
+export type DrugStock = {
+  available: number;
+  on_hand: number;
+  nearest_expiry: string | null;
+  status: StockStatus;
+};
+
+export type Drug = {
+  id: string;
+  generic_name: string;
+  brand_name: string | null;
+  strength: string;
+  dosage_form: string;
+  display_name: string;
+  unit_of_measure: string;
+  category: string | null;
+  reorder_level: number;
+  requires_prescription: boolean;
+  is_active: boolean;
+  price_minor: number | null;
+  price_changed_at: string | null;
+  identity_locked: boolean;
+  created_at: string | null;
+  stock?: DrugStock;
+};
+
+export type DrugPrice = {
+  id: string;
+  drug_id: string;
+  price_minor: number;
+  effective_from: string | null;
+  effective_to: string | null;
+  reason: string;
+  changed_by: string | null;
+};
+
+export type StockBatch = {
+  id: string;
+  drug_id: string;
+  drug_name: string | null;
+  batch_number: string;
+  supplier: string | null;
+  received_date: string;
+  expiry_date: string;
+  days_to_expiry: number;
+  quantity_received: number;
+  quantity_on_hand: number;
+  unit_cost_minor: number;
+  status: BatchStatus;
+  dispensable: boolean;
+  created_at: string | null;
+};
+
+export type StockMovement = {
+  id: string;
+  batch_id: string;
+  drug_id: string;
+  movement_type: string;
+  quantity_delta: number;
+  reason: string | null;
+  reference_type: string | null;
+  reference_id: string | null;
+  actor: string | null;
+  created_at: string | null;
+};
+
+export type DrugDetail = Drug & {
+  batches: StockBatch[];
+  movements: StockMovement[];
+  prices: DrugPrice[];
+};
+
+export type DrugAvailability = {
+  id: string;
+  display_name: string;
+  generic_name: string;
+  brand_name: string | null;
+  strength: string;
+  dosage_form: string;
+  requires_prescription: boolean;
+  availability: "IN_STOCK" | "LOW" | "OUT_OF_STOCK";
+  price_minor: number | null;
+};
+
+export type DispensePlanRow = {
+  batch_id: string;
+  batch_number: string;
+  expiry_date: string;
+  quantity: number;
+};
+
+export type QueueItem = {
+  id: string;
+  drug_id: string | null;
+  drug_name: string;
+  strength: string | null;
+  form: string | null;
+  dose: string;
+  frequency: string;
+  duration: string;
+  prescribed: number | null;
+  dispensed: number;
+  remaining: number;
+  in_catalog: boolean;
+  available: number | null;
+  plan: DispensePlanRow[];
+};
+
+export type QueuePrescription = {
+  prescription_id: string;
+  issued_at: string | null;
+  patient_id: string | null;
+  patient_name: string | null;
+  patient_number: string | null;
+  allergies: string | null;
+  items: QueueItem[];
+};
+
+export type DispenseResult = {
+  prescription_id: string;
+  prescription_item_id: string;
+  drug_id: string;
+  quantity: number;
+  unit_price_minor: number;
+  remaining: number;
+  replayed: boolean;
+  allocations: (DispensePlanRow & { dispensing_record_id: string })[];
+};
+
+export type DispensingLogRow = {
+  id: string;
+  drug_id: string;
+  drug_name: string | null;
+  batch_number: string;
+  qty: number;
+  patient_id: string;
+  patient_name: string | null;
+  prescription_id: string;
+  prescription_item_id: string;
+  dispensed_by: string;
+  dispensed_by_name: string | null;
+  timestamp: string | null;
+  dispensing_record_id: string;
+  unit_price_snapshot: number;
+  reversal_of: string | null;
+};
+
+export type PharmacyAlert = {
+  id: string;
+  kind: "LOW_STOCK" | "EXPIRY_WARNING" | "EXPIRY_CRITICAL" | "EXPIRED" | "RECONCILIATION";
+  drug_id: string;
+  drug_name: string | null;
+  batch_id: string | null;
+  detail: {
+    available?: number;
+    reorder_level?: number;
+    batch_number?: string;
+    expiry_date?: string;
+    days?: number;
+    quantity?: number;
+    cached_on_hand?: number;
+    ledger_on_hand?: number;
+    difference?: number;
+  };
+  opened_at: string | null;
+  resolved_at: string | null;
+};
+
+export type ReconciliationReport = {
+  checked_batches: number;
+  generated_at: string | null;
+  mismatches: {
+    batch_id: string;
+    drug_id: string;
+    drug_name: string | null;
+    batch_number: string;
+    cached_on_hand: number;
+    ledger_on_hand: number;
+    difference: number;
+  }[];
+};
+
+export type StorageSettings = {
+  provider: string;
+  endpoint: string | null;
+  bucket: string | null;
+  region: string | null;
+  use_tls: boolean;
+  enabled: boolean;
+  access_key_configured: boolean;
+  access_key_hint: string | null;
+  secret_key_configured: boolean;
+  configured: boolean;
+  status: "NOT_CONFIGURED" | "UNTESTED" | "TESTED" | "CONNECTED" | "ERROR";
+  last_tested_at: string | null;
+  last_success_at: string | null;
+  last_error: string | null;
+};
