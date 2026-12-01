@@ -22,7 +22,7 @@ MediFlow replaces this with one system of record and one billing model that work
 • G7: Keep a complete, tamper-resistant audit trail of sensitive actions.
 • G8: Give admins and doctors live visibility into revenue and operational metrics.
 3.2 Non-Goals (v1)
-• Inpatient ward and bed management, pharmacy stock, and laboratory information systems.
+• Inpatient ward and bed management, and laboratory information systems. (Pharmacy stock moved into scope; see 7.11.)
 • Live production integration with SHA systems (v1 uses an adapter with a simulated implementation; see Section 10).
 • Full HL7/FHIR interoperability (a single FHIR-style export endpoint is a stretch goal).
 • Native mobile apps (the web app is responsive instead).
@@ -106,6 +106,28 @@ No
 No
 No
 Yes
+Pharmacy (PHM) capabilities, with the Pharmacist role added for them. The columns read Patient, Doctor, Receptionist, Admin; the Pharmacist column follows in the text.
+Manage drugs, receive and adjust stock, change drug prices
+No
+No
+No
+Yes
+Dispense and reverse dispenses
+No
+No
+No
+Reverse only (separation of duties: admin never dispenses)
+Search the drug catalog and see availability (in stock, low, out)
+No
+Yes (read-only, when prescribing)
+No
+Yes
+Dispensing log and stock reconciliation
+No
+No
+No
+Yes
+Pharmacist: manages drugs, receives, adjusts and writes off stock, changes drug selling prices, dispenses, reverses dispenses with a reason, and sees alerts and the dispensing log. No access to billing, claims or clinical notes. Cashiers and receptionists have no pharmacy access.
 All rules are enforced in the API. Hiding a button in the UI never counts as access control.
 6. Key User Journeys
 6.1 Walk-in patient paying with SHA
@@ -412,6 +434,40 @@ P1
 ADM-5
 Working hours and time off for non-doctor staff (receptionists, cashiers), visible to admin on the Doctors and Staff page
 P1
+ADM-6
+Drug Prices settings (admin): current selling price of every drug, last change, full history, edit with a mandatory reason, CSV export
+P0
+ADM-7
+MinIO (S3-compatible) storage settings: endpoint, access key, secret key, bucket, region, TLS; secrets encrypted at rest, write-only and masked, changes need the admin's password and are audit-logged; connection test and status
+P0
+7.11 Pharmacy (PHM)
+ID
+Requirement
+Priority
+PHM-1
+Drug catalog: generic and brand name, strength, dosage form, unit, category, reorder level, prescription-only flag; identity fields are immutable once a drug is prescribed or stocked, and drugs are deactivated, never deleted. Doctors prescribe from the catalog
+P0
+PHM-2
+Batch stock with supplier, expiry date, quantity and unit cost; receipts, adjustments (with reason) and expiry write-offs go through an append-only stock ledger, and the cached quantity on hand can never go below zero
+P0
+PHM-3
+Dispensing against a prescription item is atomic, first-expiry-first-out across batches, row-locked and never drives stock negative; it never exceeds the prescribed quantity, never uses expired or quarantined batches, fails whole when stock is short, and is idempotent. Only pharmacists dispense
+P0
+PHM-4
+Append-only pharmacy dispensing audit log, one row per batch touched: drug, batch number, quantity, patient, prescription, dispensing user and a database timestamp; filterable and exportable
+P0
+PHM-5
+Effective-dated selling prices for drugs and services with a reason for each change; a price change applies only from that moment and never alters historical invoices or prescriptions
+P0
+PHM-6
+Low-stock alerts (once per crossing of the reorder level, cleared on restock) and expiry alerts (warning and critical windows, default 90 and 30 days); batches past expiry are marked expired and excluded from dispensing. Alerts go to pharmacists and admin
+P0
+PHM-7
+Reversal of a dispense with a mandatory reason; the original records are never edited
+P1
+PHM-8
+Stock reconciliation report and daily job comparing each batch's cached quantity with its ledger; mismatches are reported to admin, never auto-corrected
+P1
 8. Role Dashboards
 Patient
 Upcoming appointments, book or reschedule, AI triage chat, medical history and prescriptions, uploaded results, invoices and payment, notification preferences.
@@ -424,6 +480,9 @@ Dark-theme operations dashboard with gradient stat cards (patients, appointments
 • Billing and Claims: All Invoices, SHA Claims Tracker, Reconciliation.
 • Audit Log: filterable, searchable, exportable.
 • Appointments, with two tabs: All Appointments (every date, with filters) and Live Queue (today only, all doctors, read-only monitoring). Plus Patients, Doctors and Staff (with an availability view per person), Departments, Analytics and Settings.
+• Pharmacy: inventory, stock alerts, dispensing log and reconciliation (no dispensing); Settings gains Drug Prices and MinIO storage.
+Pharmacist
+Inventory with stock status (in stock, low, out, expiring), receive and adjust stock, expired-batch write-off, a dispensing queue of prescriptions awaiting dispensing with first-expiry-first-out batch allocation, the dispensing log, and low-stock and expiry alerts.
 9. Data Model (Key Entities)
 • User (id, email, password hash, role, status, last login)
 • PatientProfile (patient number, demographics, allergies, conditions, SHA number, next of kin, consent flags)
@@ -432,7 +491,8 @@ Dark-theme operations dashboard with gradient stat cards (patients, appointments
 • AvailabilityRule and AvailabilityException (for doctors; the same structure holds working hours and time off for other staff)
 • Appointment (patient, doctor, service, slot (empty for walk-ins), arrived_at, status, source: online, reception, walk-in or follow-up, no-show score)
 • Visit (appointment, vitals, notes, diagnosis, plan, AI summary, summary approved flag)
-• Prescription and PrescriptionItem
+• Prescription and PrescriptionItem (item references a catalog drug and keeps a copy of its name, strength, form and price at prescribing)
+• Drug, DrugPrice (effective-dated), StockBatch, StockMovement (append-only ledger), DispensingRecord, PharmacyDispensingAuditLog (append-only)
 • Attachment (visit, type, storage key, uploader)
 • Invoice (number assigned at finalization, patient, visit, total, balance, status: draft, finalized, partially_paid, paid or voided, primary method, link to the voided invoice it replaces)
 • InvoiceLine (service, quantity, unit price)
