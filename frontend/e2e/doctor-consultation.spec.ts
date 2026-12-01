@@ -100,10 +100,15 @@ test("doctor starts, documents and completes a visit from the queue", async ({ p
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.getByText("Consultation saved")).toBeVisible();
 
-  await page.getByLabel("Drug").fill("Amoxicillin");
+  // PHM-1: the drug comes from the catalog; the doctor sees availability only.
+  await page.getByLabel("Search drug catalog").fill("Amoxicillin");
+  const result = page.getByRole("list", { name: "Catalog results" }).getByRole("button").first();
+  await expect(result).toContainText(/In stock|Low stock|Out of stock/);
+  await result.click();
   await page.getByLabel("Dose").fill("500 mg");
   await page.getByLabel("Frequency").fill("Three times daily");
   await page.getByLabel("Duration").fill("5 days");
+  await page.getByLabel("Quantity").fill("15");
   await page.getByRole("button", { name: "Add prescription" }).click();
   await expect(page.getByRole("list", { name: "Prescribed drugs" })).toContainText("Amoxicillin");
 

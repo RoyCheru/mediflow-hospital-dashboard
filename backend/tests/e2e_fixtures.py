@@ -64,8 +64,49 @@ def past_due_today(last_name):
         }
 
 
+def expired_batch(drug_id, batch_number, quantity="10"):
+    """An expired batch (with its receipt in the ledger); the API refuses past expiry."""
+    from uuid import UUID
+
+    from app import create_app
+    from app.common.time import hospital_today
+    from app.extensions import db
+    from app.pharmacy.models import BatchStatus, MovementType, StockBatch, StockMovement
+
+    app = create_app()
+    with app.app_context():
+        quantity = int(quantity)
+        batch = StockBatch(
+            drug_id=UUID(drug_id),
+            batch_number=batch_number,
+            supplier="E2E",
+            received_date=hospital_today() - timedelta(days=400),
+            expiry_date=hospital_today() - timedelta(days=1),
+            quantity_received=quantity,
+            quantity_on_hand=quantity,
+            unit_cost_minor=100,
+            status=BatchStatus.EXPIRED,
+        )
+        db.session.add(batch)
+        db.session.flush()
+        db.session.add(
+            StockMovement(
+                batch_id=batch.id,
+                drug_id=batch.drug_id,
+                movement_type=MovementType.RECEIPT,
+                quantity_delta=quantity,
+                reason="E2E fixture",
+            )
+        )
+        db.session.commit()
+        return {"batch_id": str(batch.id)}
+
+
+FIXTURES = {"past-due-today": past_due_today, "expired-batch": expired_batch}
+
+
 if __name__ == "__main__":
     command, *args = sys.argv[1:]
-    if command != "past-due-today":
+    if command not in FIXTURES:
         raise SystemExit(f"Unknown fixture: {command}")
-    print(json.dumps(past_due_today(*args)))
+    print(json.dumps(FIXTURES[command](*args)))
