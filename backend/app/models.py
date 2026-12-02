@@ -41,6 +41,7 @@ from app.lab.models import (
     LabUnitConversion,
     LoincTerm,
 )
+from app.lab.order_models import LabOrder, LabOrderItem, Specimen
 from app.notifications.models import (
     ChannelConfig,
     Notification,
@@ -135,4 +136,7 @@ __all__ = [
     "LabUnit",
     "LabUnitConversion",
     "LoincTerm",
+    "LabOrder",
+    "LabOrderItem",
+    "Specimen",
 ]

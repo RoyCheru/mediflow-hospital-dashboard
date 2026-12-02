@@ -47,6 +47,14 @@ class Invoice(BaseModel, TimestampMixin):
             postgresql_where=db.text("status <> 'VOIDED' AND appointment_id IS NOT NULL"),
         ),
         db.UniqueConstraint("replaces_invoice_id", name="uq_invoices_replaces_invoice_id"),
+        # LAB-6: a lab order has at most one active (non-voided) invoice.
+        db.Index(
+            "uq_invoices_active_lab_order",
+            "lab_order_id",
+            unique=True,
+            sqlite_where=db.text("status <> 'VOIDED' AND lab_order_id IS NOT NULL"),
+            postgresql_where=db.text("status <> 'VOIDED' AND lab_order_id IS NOT NULL"),
+        ),
         # BIL-17: the official number exists exactly when the invoice was finalized.
         # Drafts have none; voided drafts (patient never seen) may have none.
         db.CheckConstraint(
@@ -84,6 +92,12 @@ class Invoice(BaseModel, TimestampMixin):
     replaces_invoice_id = db.Column(
         db.Uuid(as_uuid=True),
         db.ForeignKey("invoices.id", name="fk_invoices_replaces_invoice_id"),
+        nullable=True,
+    )
+    # LAB-6, BIL-17: a lab order's own invoice (never the consultation invoice).
+    lab_order_id = db.Column(
+        db.Uuid(as_uuid=True),
+        db.ForeignKey("lab_orders.id", name="fk_invoices_lab_order_id", ondelete="RESTRICT"),
         nullable=True,
     )
     department_id = db.Column(db.Uuid(as_uuid=True), db.ForeignKey("departments.id"), nullable=True)
