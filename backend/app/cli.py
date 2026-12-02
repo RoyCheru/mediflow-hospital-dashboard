@@ -114,6 +114,33 @@ def register_cli(app):
             "Faith",
             "Achieng",
         )
+        for email, phone, password, role, first, last in (
+            (
+                "labmanager@mediflow.test",
+                "0700000021",
+                "LabManager12345!",
+                Role.LAB_MANAGER,
+                "Lydia",
+                "Mutua",
+            ),
+            (
+                "senior.lab@mediflow.test",
+                "0700000022",
+                "SeniorLab12345!",
+                Role.SENIOR_LAB_TECHNOLOGIST,
+                "Brian",
+                "Kiprop",
+            ),
+            (
+                "labtech@mediflow.test",
+                "0700000023",
+                "LabTech12345!",
+                Role.LAB_TECHNICIAN,
+                "Mercy",
+                "Atieno",
+            ),
+        ):
+            make_user(email, phone, password, role, first, last)
         patient_user = make_user(
             "patient@mediflow.test",
             "0700000005",
@@ -199,6 +226,9 @@ def register_cli(app):
         click.echo("  reception@mediflow.test / Reception12345!")
         click.echo("  cashier@mediflow.test / Cashier12345!")
         click.echo("  pharmacist@mediflow.test / Pharmacist12345!")
+        click.echo("  labmanager@mediflow.test / LabManager12345!")
+        click.echo("  senior.lab@mediflow.test / SeniorLab12345!")
+        click.echo("  labtech@mediflow.test / LabTech12345!")
         click.echo("  patient@mediflow.test / Patient12345!")
 
     @app.cli.command("seed-pharmacy")
