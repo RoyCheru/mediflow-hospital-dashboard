@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Badge, DetailRow, Field, PageHeader, Panel, inputCls } from "@/components/kit";
 import { ErrorBlock, LoadingRows } from "@/components/DataState";
+import { RoleGate } from "@/components/RoleGate";
 import { Button } from "@/components/ui/button";
 import { errorMessage } from "@/lib/api/client";
 import {
@@ -16,7 +17,7 @@ import {
   updateLabSettings,
 } from "@/lib/api/lab";
 import { useAuth } from "@/lib/auth";
-import { canEditLabSettings, canViewLabSettings } from "@/lib/labAccess";
+import { canEditLabSettings } from "@/lib/labAccess";
 import { formatDateTime } from "@/lib/format";
 import { requireRole } from "@/lib/roleGuard";
 
@@ -28,9 +29,17 @@ export const Route = createFileRoute("/lab/settings")({
 });
 
 function SettingsPage() {
+  // The route guard covers client navigation; RoleGate also covers a direct load.
+  return (
+    <RoleGate roles={["LAB_MANAGER", "ADMIN"]}>
+      <SettingsContent />
+    </RoleGate>
+  );
+}
+
+function SettingsContent() {
   const { user } = useAuth();
   const editable = canEditLabSettings(user?.role);
-  if (!canViewLabSettings(user?.role)) return null;
   return (
     <div>
       <PageHeader
