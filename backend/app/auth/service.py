@@ -289,6 +289,9 @@ def create_staff(data, actor):
         Role.CASHIER,
         Role.ADMIN,
         Role.PHARMACIST,
+        Role.LAB_TECHNICIAN,
+        Role.SENIOR_LAB_TECHNOLOGIST,
+        Role.LAB_MANAGER,
     }:
         raise unprocessable("Role is not a staff role")
     email = (data.get("email") or "").lower() or None

@@ -24,6 +24,23 @@ from app.clinical_records.models import (
 )
 from app.common.models import IdempotencyKey, NumberSequence, OutboxEvent
 from app.integrations.models import StorageConfig
+from app.lab.models import (
+    LabCatalogVersion,
+    LabCoagCalibration,
+    LabDepartment,
+    LabFormula,
+    LabFormulaTestCase,
+    LabInterpretationRule,
+    LabPanel,
+    LabPanelTest,
+    LabParameter,
+    LabReferenceRange,
+    LabSpecimenType,
+    LabTest,
+    LabUnit,
+    LabUnitConversion,
+    LoincTerm,
+)
 from app.notifications.models import (
     ChannelConfig,
     Notification,
@@ -103,4 +120,19 @@ __all__ = [
     "PharmacyDispensingAuditLog",
     "StockBatch",
     "StockMovement",
+    "LabCatalogVersion",
+    "LabCoagCalibration",
+    "LabDepartment",
+    "LabFormula",
+    "LabFormulaTestCase",
+    "LabInterpretationRule",
+    "LabPanel",
+    "LabPanelTest",
+    "LabParameter",
+    "LabReferenceRange",
+    "LabSpecimenType",
+    "LabTest",
+    "LabUnit",
+    "LabUnitConversion",
+    "LoincTerm",
 ]
