@@ -62,6 +62,8 @@ function targetFor(role: Role, entityType: string | null): string {
   if (role === "CASHIER") return "/cashier/notifications";
   if (role === "PATIENT") return "/patient/notifications";
   if (role === "PHARMACIST") return "/pharmacy/notifications";
+  if (role === "LAB_TECHNICIAN" || role === "SENIOR_LAB_TECHNOLOGIST" || role === "LAB_MANAGER")
+    return "/lab/notifications";
   return "/receptionist/notifications";
 }
 

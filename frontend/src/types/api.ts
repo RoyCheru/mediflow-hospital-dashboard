@@ -1,4 +1,13 @@
-export type Role = "ADMIN" | "DOCTOR" | "RECEPTIONIST" | "CASHIER" | "PATIENT" | "PHARMACIST";
+export type Role =
+  | "ADMIN"
+  | "DOCTOR"
+  | "RECEPTIONIST"
+  | "CASHIER"
+  | "PATIENT"
+  | "PHARMACIST"
+  | "LAB_TECHNICIAN"
+  | "SENIOR_LAB_TECHNOLOGIST"
+  | "LAB_MANAGER";
 export type UserStatus = "ACTIVE" | "INACTIVE" | "SUSPENDED" | "PENDING_VERIFICATION";
 
 export type AuthUser = {

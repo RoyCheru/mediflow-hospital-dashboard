@@ -1,0 +1,252 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { Badge, DetailRow, Field, PageHeader, Panel, inputCls } from "@/components/kit";
+import { ErrorBlock, LoadingRows } from "@/components/DataState";
+import { Button } from "@/components/ui/button";
+import { errorMessage } from "@/lib/api/client";
+import {
+  addCalibration,
+  getLabSettings,
+  getLoincStatus,
+  labKeys,
+  listCalibrations,
+  setCalibrationActive,
+  updateLabSettings,
+} from "@/lib/api/lab";
+import { useAuth } from "@/lib/auth";
+import { canEditLabSettings, canViewLabSettings } from "@/lib/labAccess";
+import { formatDateTime } from "@/lib/format";
+import { requireRole } from "@/lib/roleGuard";
+
+export const Route = createFileRoute("/lab/settings")({
+  // Lab settings: the lab manager edits; the admin views (LAB-1).
+  beforeLoad: requireRole(["LAB_MANAGER", "ADMIN"]),
+  head: () => ({ meta: [{ title: "Lab settings — MediFlow" }] }),
+  component: SettingsPage,
+});
+
+function SettingsPage() {
+  const { user } = useAuth();
+  const editable = canEditLabSettings(user?.role);
+  if (!canViewLabSettings(user?.role)) return null;
+  return (
+    <div>
+      <PageHeader
+        title="Lab settings"
+        subtitle={editable ? "Lab policy and calibrations." : "Read-only for admins."}
+      />
+      <div className="grid gap-6 xl:grid-cols-2">
+        <PolicyCard editable={editable} />
+        <LoincCard />
+        <CalibrationsCard editable={editable} />
+      </div>
+    </div>
+  );
+}
+
+function PolicyCard({ editable }: { editable: boolean }) {
+  const queryClient = useQueryClient();
+  const settings = useQuery({ queryKey: labKeys.settings, queryFn: getLabSettings });
+  const save = useMutation({
+    mutationFn: (value: boolean) => updateLabSettings({ require_separate_verifier: value }),
+    onSuccess: (data) => {
+      queryClient.setQueryData(labKeys.settings, data);
+      toast.success("Lab settings saved");
+    },
+    onError: (failure: unknown) => toast.error(errorMessage(failure)),
+  });
+  return (
+    <Panel title="Verification policy">
+      {settings.isLoading ? (
+        <LoadingRows rows={2} />
+      ) : settings.error ? (
+        <ErrorBlock error={settings.error} />
+      ) : (
+        <label className="flex items-start gap-3 text-sm">
+          <input
+            type="checkbox"
+            className="mt-1"
+            disabled={!editable || save.isPending}
+            checked={settings.data?.require_separate_verifier ?? true}
+            onChange={(event) => save.mutate(event.target.checked)}
+            aria-label="Require a separate verifier"
+          />
+          <span>
+            <span className="font-semibold">Require a separate verifier</span>
+            <span className="mt-1 block text-xs text-muted-foreground">
+              On (recommended): a result must be verified by a different user from the one who
+              performed it. Turn off only in single-technician labs; then one technician may perform
+              and verify, and every such case will be audit-logged (LAB-1). Takes effect when result
+              verification arrives in a later phase. LDL method: {settings.data?.ldl_method}.
+            </span>
+          </span>
+        </label>
+      )}
+    </Panel>
+  );
+}
+
+function LoincCard() {
+  const status = useQuery({ queryKey: labKeys.loincStatus, queryFn: getLoincStatus });
+  const data = status.data;
+  return (
+    <Panel
+      title="LOINC table"
+      action={
+        data && (
+          <Badge tone={data.imported ? "success" : "muted"}>
+            {data.imported ? "Imported" : "Not imported"}
+          </Badge>
+        )
+      }
+    >
+      {data ? (
+        <div className="space-y-2 text-sm">
+          <div className="grid gap-2 sm:grid-cols-2">
+            <DetailRow label="Version" value={data.version ?? "—"} />
+            <DetailRow label="Terms" value={String(data.term_count)} />
+            <DetailRow
+              label="Imported"
+              value={data.imported_at ? formatDateTime(data.imported_at) : "—"}
+            />
+            <DetailRow
+              label="Excluded (third-party copyright)"
+              value={String(data.excluded_copyright_rows ?? "—")}
+            />
+            <DetailRow label="Items pending" value={String(data.item_counts.pending ?? 0)} />
+            <DetailRow label="Items ambiguous" value={String(data.item_counts.ambiguous ?? 0)} />
+          </div>
+          {!data.imported && (
+            <p className="text-xs text-muted-foreground">
+              Download the LOINC table from loinc.org (free account), then run
+              <code className="mx-1">flask lab-import-loinc /path/to/Loinc.csv</code> and
+              <code className="mx-1">flask lab-map-loinc</code>.
+            </p>
+          )}
+          <p className="text-[11px] text-muted-foreground">{data.notice}</p>
+        </div>
+      ) : (
+        <LoadingRows rows={2} />
+      )}
+    </Panel>
+  );
+}
+
+function CalibrationsCard({ editable }: { editable: boolean }) {
+  const queryClient = useQueryClient();
+  const list = useQuery({ queryKey: labKeys.calibrations, queryFn: listCalibrations });
+  const [form, setForm] = useState({
+    analyzer: "",
+    reagent: "",
+    reagent_lot: "",
+    isi: "",
+    mean_normal_pt: "",
+  });
+  const [error, setError] = useState<string | null>(null);
+  const refresh = () => void queryClient.invalidateQueries({ queryKey: labKeys.calibrations });
+  const add = useMutation({
+    mutationFn: () =>
+      addCalibration({
+        analyzer: form.analyzer,
+        reagent: form.reagent || null,
+        reagent_lot: form.reagent_lot,
+        isi: Number(form.isi),
+        mean_normal_pt: Number(form.mean_normal_pt),
+      }),
+    onSuccess: () => {
+      toast.success("Calibration added");
+      setForm({ analyzer: "", reagent: "", reagent_lot: "", isi: "", mean_normal_pt: "" });
+      setError(null);
+      refresh();
+    },
+    onError: (failure: unknown) => setError(errorMessage(failure)),
+  });
+  const toggle = useMutation({
+    mutationFn: (item: { id: string; is_active: boolean }) =>
+      setCalibrationActive(item.id, !item.is_active),
+    onSuccess: refresh,
+  });
+  return (
+    <Panel title="INR calibrations (per analyzer and reagent lot)">
+      <p className="mb-2 text-xs text-muted-foreground">
+        INR = (PT / mean normal PT) ^ ISI. No defaults are shipped: until an active calibration
+        exists, INR shows "not calculable". The newest active calibration is used.
+      </p>
+      <ul className="space-y-1 text-sm" aria-label="Calibrations">
+        {(list.data?.items ?? []).map((item) => (
+          <li
+            key={item.id}
+            className="flex items-center gap-2 rounded-lg bg-secondary/50 px-2 py-1"
+          >
+            <span className="flex-1">
+              {item.analyzer} · lot {item.reagent_lot} · ISI {item.isi} · MNPT {item.mean_normal_pt}{" "}
+              s
+            </span>
+            <Badge tone={item.is_active ? "success" : "muted"}>
+              {item.is_active ? "Active" : "Inactive"}
+            </Badge>
+            {editable && (
+              <Button size="sm" variant="ghost" onClick={() => toggle.mutate(item)}>
+                {item.is_active ? "Deactivate" : "Activate"}
+              </Button>
+            )}
+          </li>
+        ))}
+      </ul>
+      {editable && (
+        <form
+          aria-label="Add calibration"
+          className="mt-3 grid gap-2 sm:grid-cols-3"
+          onSubmit={(event) => {
+            event.preventDefault();
+            add.mutate();
+          }}
+        >
+          <Field label="Analyzer">
+            <input
+              className={inputCls}
+              value={form.analyzer}
+              onChange={(e) => setForm({ ...form, analyzer: e.target.value })}
+            />
+          </Field>
+          <Field label="Reagent">
+            <input
+              className={inputCls}
+              value={form.reagent}
+              onChange={(e) => setForm({ ...form, reagent: e.target.value })}
+            />
+          </Field>
+          <Field label="Reagent lot">
+            <input
+              className={inputCls}
+              value={form.reagent_lot}
+              onChange={(e) => setForm({ ...form, reagent_lot: e.target.value })}
+            />
+          </Field>
+          <Field label="ISI">
+            <input
+              className={inputCls}
+              value={form.isi}
+              onChange={(e) => setForm({ ...form, isi: e.target.value })}
+            />
+          </Field>
+          <Field label="Mean normal PT (s)">
+            <input
+              className={inputCls}
+              value={form.mean_normal_pt}
+              onChange={(e) => setForm({ ...form, mean_normal_pt: e.target.value })}
+            />
+          </Field>
+          <div className="flex items-end">
+            <Button type="submit" disabled={add.isPending}>
+              Add
+            </Button>
+          </div>
+        </form>
+      )}
+      {error && <p className="mt-2 text-sm text-destructive">{error}</p>}
+    </Panel>
+  );
+}

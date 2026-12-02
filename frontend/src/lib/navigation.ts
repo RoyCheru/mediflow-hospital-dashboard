@@ -11,6 +11,7 @@ import {
   CreditCard,
   FileText,
   FlaskConical,
+  ClipboardCheck,
   HandCoins,
   LayoutGrid,
   ListOrdered,
@@ -29,7 +30,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export type Role = "admin" | "doctor" | "receptionist" | "cashier" | "pharmacist" | "patient";
+export type Role =
+  "admin" | "doctor" | "receptionist" | "cashier" | "pharmacist" | "lab" | "patient";
 
 export type NavItem = {
   to: string;
@@ -75,6 +77,7 @@ const adminNavigation: RoleNavigation = {
         { to: "/admin/staff", label: "Doctors & Staff", icon: Stethoscope },
         { to: "/admin/departments", label: "Departments & Services", icon: Building2 },
         { to: "/admin/pharmacy", label: "Pharmacy", icon: Pill },
+        { to: "/lab", label: "Laboratory", icon: FlaskConical },
       ],
     },
     {
@@ -247,6 +250,36 @@ const pharmacistNavigation: RoleNavigation = {
   },
 };
 
+/** LAB-1: lab roles. Only built features are listed (catalog phase). */
+const labNavigation: RoleNavigation = {
+  role: "lab",
+  label: "Laboratory",
+  home: "/lab",
+  groups: [
+    {
+      label: "Laboratory",
+      items: [
+        { to: "/lab", label: "Overview", icon: LayoutGrid },
+        { to: "/lab/catalog", label: "Test catalog", icon: FlaskConical },
+        { to: "/lab/approvals", label: "Approvals", icon: ClipboardCheck },
+        { to: "/lab/settings", label: "Lab settings", icon: Settings },
+      ],
+    },
+    {
+      label: "System",
+      items: [{ to: "/lab/notifications", label: "Notifications", icon: Bell }],
+    },
+  ],
+  topBar: {
+    claims: "/lab/catalog",
+    appointments: "/lab/catalog",
+    departments: "/lab/catalog",
+    notifications: "/lab/notifications",
+    billing: "/lab/catalog",
+    settings: "/lab/settings",
+  },
+};
+
 const patientNavigation: RoleNavigation = {
   role: "patient",
   label: "Patient",
@@ -294,6 +327,7 @@ export const roleNavigation: Record<Role, RoleNavigation> = {
   receptionist: receptionistNavigation,
   cashier: cashierNavigation,
   pharmacist: pharmacistNavigation,
+  lab: labNavigation,
   patient: patientNavigation,
 };
 
@@ -303,5 +337,6 @@ export const roleHome: Record<Role, string> = {
   receptionist: receptionistNavigation.home,
   cashier: cashierNavigation.home,
   pharmacist: pharmacistNavigation.home,
+  lab: labNavigation.home,
   patient: patientNavigation.home,
 };

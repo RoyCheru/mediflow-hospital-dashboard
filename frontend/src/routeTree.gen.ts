@@ -15,6 +15,7 @@ import { Route as AuthRouteRouteImport } from './routes/auth/route'
 import { Route as CashierRouteRouteImport } from './routes/cashier/route'
 import { Route as DoctorRouteRouteImport } from './routes/doctor/route'
 import { Route as ForbiddenRouteImport } from './routes/forbidden'
+import { Route as LabRouteRouteImport } from './routes/lab/route'
 import { Route as PatientRouteRouteImport } from './routes/patient/route'
 import { Route as PharmacyRouteRouteImport } from './routes/pharmacy/route'
 import { Route as ReceptionistRouteRouteImport } from './routes/receptionist/route'
@@ -55,6 +56,11 @@ import { Route as DoctorPatientsRouteImport } from './routes/doctor/patients'
 import { Route as DoctorQueueRouteImport } from './routes/doctor/queue'
 import { Route as DoctorReportsRouteImport } from './routes/doctor/reports'
 import { Route as DoctorSettingsRouteImport } from './routes/doctor/settings'
+import { Route as LabIndexRouteImport } from './routes/lab/index'
+import { Route as LabApprovalsRouteImport } from './routes/lab/approvals'
+import { Route as LabCatalogRouteImport } from './routes/lab/catalog'
+import { Route as LabNotificationsRouteImport } from './routes/lab/notifications'
+import { Route as LabSettingsRouteImport } from './routes/lab/settings'
 import { Route as PatientIndexRouteImport } from './routes/patient/index'
 import { Route as PatientAppointmentsRouteImport } from './routes/patient/appointments'
 import { Route as PatientBookRouteImport } from './routes/patient/book'
@@ -80,6 +86,8 @@ import { Route as ReceptionistQueueRouteImport } from './routes/receptionist/que
 import { Route as ReceptionistSettingsRouteImport } from './routes/receptionist/settings'
 import { Route as DoctorConsultationsIndexRouteImport } from './routes/doctor/consultations.index'
 import { Route as DoctorConsultationsVisitIdRouteImport } from './routes/doctor/consultations.$visitId'
+import { Route as LabPanelsPanelIdRouteImport } from './routes/lab/panels.$panelId'
+import { Route as LabTestsTestIdRouteImport } from './routes/lab/tests.$testId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -109,6 +117,11 @@ const DoctorRouteRoute = DoctorRouteRouteImport.update({
 const ForbiddenRoute = ForbiddenRouteImport.update({
   id: '/forbidden',
   path: '/forbidden',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LabRouteRoute = LabRouteRouteImport.update({
+  id: '/lab',
+  path: '/lab',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PatientRouteRoute = PatientRouteRouteImport.update({
@@ -311,6 +324,31 @@ const DoctorSettingsRoute = DoctorSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => DoctorRouteRoute,
 } as any)
+const LabIndexRoute = LabIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LabRouteRoute,
+} as any)
+const LabApprovalsRoute = LabApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
+  getParentRoute: () => LabRouteRoute,
+} as any)
+const LabCatalogRoute = LabCatalogRouteImport.update({
+  id: '/catalog',
+  path: '/catalog',
+  getParentRoute: () => LabRouteRoute,
+} as any)
+const LabNotificationsRoute = LabNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => LabRouteRoute,
+} as any)
+const LabSettingsRoute = LabSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => LabRouteRoute,
+} as any)
 const PatientIndexRoute = PatientIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -440,6 +478,16 @@ const DoctorConsultationsVisitIdRoute =
     path: '/consultations/$visitId',
     getParentRoute: () => DoctorRouteRoute,
   } as any)
+const LabPanelsPanelIdRoute = LabPanelsPanelIdRouteImport.update({
+  id: '/panels/$panelId',
+  path: '/panels/$panelId',
+  getParentRoute: () => LabRouteRoute,
+} as any)
+const LabTestsTestIdRoute = LabTestsTestIdRouteImport.update({
+  id: '/tests/$testId',
+  path: '/tests/$testId',
+  getParentRoute: () => LabRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -447,6 +495,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRouteRouteWithChildren
   '/cashier': typeof CashierRouteRouteWithChildren
   '/doctor': typeof DoctorRouteRouteWithChildren
+  '/lab': typeof LabRouteRouteWithChildren
   '/patient': typeof PatientRouteRouteWithChildren
   '/pharmacy': typeof PharmacyRouteRouteWithChildren
   '/receptionist': typeof ReceptionistRouteRouteWithChildren
@@ -484,6 +533,10 @@ export interface FileRoutesByFullPath {
   '/doctor/queue': typeof DoctorQueueRoute
   '/doctor/reports': typeof DoctorReportsRoute
   '/doctor/settings': typeof DoctorSettingsRoute
+  '/lab/approvals': typeof LabApprovalsRoute
+  '/lab/catalog': typeof LabCatalogRoute
+  '/lab/notifications': typeof LabNotificationsRoute
+  '/lab/settings': typeof LabSettingsRoute
   '/patient/appointments': typeof PatientAppointmentsRoute
   '/patient/book': typeof PatientBookRoute
   '/patient/invoices': typeof PatientInvoicesRoute
@@ -508,10 +561,13 @@ export interface FileRoutesByFullPath {
   '/auth/': typeof AuthIndexRoute
   '/cashier/': typeof CashierIndexRoute
   '/doctor/': typeof DoctorIndexRoute
+  '/lab/': typeof LabIndexRoute
   '/patient/': typeof PatientIndexRoute
   '/pharmacy/': typeof PharmacyIndexRoute
   '/receptionist/': typeof ReceptionistIndexRoute
   '/doctor/consultations/$visitId': typeof DoctorConsultationsVisitIdRoute
+  '/lab/panels/$panelId': typeof LabPanelsPanelIdRoute
+  '/lab/tests/$testId': typeof LabTestsTestIdRoute
   '/doctor/consultations/': typeof DoctorConsultationsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -550,6 +606,10 @@ export interface FileRoutesByTo {
   '/doctor/queue': typeof DoctorQueueRoute
   '/doctor/reports': typeof DoctorReportsRoute
   '/doctor/settings': typeof DoctorSettingsRoute
+  '/lab/approvals': typeof LabApprovalsRoute
+  '/lab/catalog': typeof LabCatalogRoute
+  '/lab/notifications': typeof LabNotificationsRoute
+  '/lab/settings': typeof LabSettingsRoute
   '/patient/appointments': typeof PatientAppointmentsRoute
   '/patient/book': typeof PatientBookRoute
   '/patient/invoices': typeof PatientInvoicesRoute
@@ -574,10 +634,13 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthIndexRoute
   '/cashier': typeof CashierIndexRoute
   '/doctor': typeof DoctorIndexRoute
+  '/lab': typeof LabIndexRoute
   '/patient': typeof PatientIndexRoute
   '/pharmacy': typeof PharmacyIndexRoute
   '/receptionist': typeof ReceptionistIndexRoute
   '/doctor/consultations/$visitId': typeof DoctorConsultationsVisitIdRoute
+  '/lab/panels/$panelId': typeof LabPanelsPanelIdRoute
+  '/lab/tests/$testId': typeof LabTestsTestIdRoute
   '/doctor/consultations': typeof DoctorConsultationsIndexRoute
 }
 export interface FileRoutesById {
@@ -587,6 +650,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRouteRouteWithChildren
   '/cashier': typeof CashierRouteRouteWithChildren
   '/doctor': typeof DoctorRouteRouteWithChildren
+  '/lab': typeof LabRouteRouteWithChildren
   '/patient': typeof PatientRouteRouteWithChildren
   '/pharmacy': typeof PharmacyRouteRouteWithChildren
   '/receptionist': typeof ReceptionistRouteRouteWithChildren
@@ -624,6 +688,10 @@ export interface FileRoutesById {
   '/doctor/queue': typeof DoctorQueueRoute
   '/doctor/reports': typeof DoctorReportsRoute
   '/doctor/settings': typeof DoctorSettingsRoute
+  '/lab/approvals': typeof LabApprovalsRoute
+  '/lab/catalog': typeof LabCatalogRoute
+  '/lab/notifications': typeof LabNotificationsRoute
+  '/lab/settings': typeof LabSettingsRoute
   '/patient/appointments': typeof PatientAppointmentsRoute
   '/patient/book': typeof PatientBookRoute
   '/patient/invoices': typeof PatientInvoicesRoute
@@ -648,10 +716,13 @@ export interface FileRoutesById {
   '/auth/': typeof AuthIndexRoute
   '/cashier/': typeof CashierIndexRoute
   '/doctor/': typeof DoctorIndexRoute
+  '/lab/': typeof LabIndexRoute
   '/patient/': typeof PatientIndexRoute
   '/pharmacy/': typeof PharmacyIndexRoute
   '/receptionist/': typeof ReceptionistIndexRoute
   '/doctor/consultations/$visitId': typeof DoctorConsultationsVisitIdRoute
+  '/lab/panels/$panelId': typeof LabPanelsPanelIdRoute
+  '/lab/tests/$testId': typeof LabTestsTestIdRoute
   '/doctor/consultations/': typeof DoctorConsultationsIndexRoute
 }
 export interface FileRouteTypes {
@@ -662,6 +733,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cashier'
     | '/doctor'
+    | '/lab'
     | '/patient'
     | '/pharmacy'
     | '/receptionist'
@@ -699,6 +771,10 @@ export interface FileRouteTypes {
     | '/doctor/queue'
     | '/doctor/reports'
     | '/doctor/settings'
+    | '/lab/approvals'
+    | '/lab/catalog'
+    | '/lab/notifications'
+    | '/lab/settings'
     | '/patient/appointments'
     | '/patient/book'
     | '/patient/invoices'
@@ -723,10 +799,13 @@ export interface FileRouteTypes {
     | '/auth/'
     | '/cashier/'
     | '/doctor/'
+    | '/lab/'
     | '/patient/'
     | '/pharmacy/'
     | '/receptionist/'
     | '/doctor/consultations/$visitId'
+    | '/lab/panels/$panelId'
+    | '/lab/tests/$testId'
     | '/doctor/consultations/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -765,6 +844,10 @@ export interface FileRouteTypes {
     | '/doctor/queue'
     | '/doctor/reports'
     | '/doctor/settings'
+    | '/lab/approvals'
+    | '/lab/catalog'
+    | '/lab/notifications'
+    | '/lab/settings'
     | '/patient/appointments'
     | '/patient/book'
     | '/patient/invoices'
@@ -789,10 +872,13 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cashier'
     | '/doctor'
+    | '/lab'
     | '/patient'
     | '/pharmacy'
     | '/receptionist'
     | '/doctor/consultations/$visitId'
+    | '/lab/panels/$panelId'
+    | '/lab/tests/$testId'
     | '/doctor/consultations'
   id:
     | '__root__'
@@ -801,6 +887,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/cashier'
     | '/doctor'
+    | '/lab'
     | '/patient'
     | '/pharmacy'
     | '/receptionist'
@@ -838,6 +925,10 @@ export interface FileRouteTypes {
     | '/doctor/queue'
     | '/doctor/reports'
     | '/doctor/settings'
+    | '/lab/approvals'
+    | '/lab/catalog'
+    | '/lab/notifications'
+    | '/lab/settings'
     | '/patient/appointments'
     | '/patient/book'
     | '/patient/invoices'
@@ -862,10 +953,13 @@ export interface FileRouteTypes {
     | '/auth/'
     | '/cashier/'
     | '/doctor/'
+    | '/lab/'
     | '/patient/'
     | '/pharmacy/'
     | '/receptionist/'
     | '/doctor/consultations/$visitId'
+    | '/lab/panels/$panelId'
+    | '/lab/tests/$testId'
     | '/doctor/consultations/'
   fileRoutesById: FileRoutesById
 }
@@ -875,6 +969,7 @@ export interface RootRouteChildren {
   AuthRouteRoute: typeof AuthRouteRouteWithChildren
   CashierRouteRoute: typeof CashierRouteRouteWithChildren
   DoctorRouteRoute: typeof DoctorRouteRouteWithChildren
+  LabRouteRoute: typeof LabRouteRouteWithChildren
   PatientRouteRoute: typeof PatientRouteRouteWithChildren
   PharmacyRouteRoute: typeof PharmacyRouteRouteWithChildren
   ReceptionistRouteRoute: typeof ReceptionistRouteRouteWithChildren
@@ -924,6 +1019,13 @@ declare module '@tanstack/react-router' {
       path: '/forbidden'
       fullPath: '/forbidden'
       preLoaderRoute: typeof ForbiddenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lab': {
+      id: '/lab'
+      path: '/lab'
+      fullPath: '/lab'
+      preLoaderRoute: typeof LabRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/patient': {
@@ -1206,6 +1308,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DoctorSettingsRouteImport
       parentRoute: typeof DoctorRouteRoute
     }
+    '/lab/': {
+      id: '/lab/'
+      path: '/'
+      fullPath: '/lab/'
+      preLoaderRoute: typeof LabIndexRouteImport
+      parentRoute: typeof LabRouteRoute
+    }
+    '/lab/approvals': {
+      id: '/lab/approvals'
+      path: '/approvals'
+      fullPath: '/lab/approvals'
+      preLoaderRoute: typeof LabApprovalsRouteImport
+      parentRoute: typeof LabRouteRoute
+    }
+    '/lab/catalog': {
+      id: '/lab/catalog'
+      path: '/catalog'
+      fullPath: '/lab/catalog'
+      preLoaderRoute: typeof LabCatalogRouteImport
+      parentRoute: typeof LabRouteRoute
+    }
+    '/lab/notifications': {
+      id: '/lab/notifications'
+      path: '/notifications'
+      fullPath: '/lab/notifications'
+      preLoaderRoute: typeof LabNotificationsRouteImport
+      parentRoute: typeof LabRouteRoute
+    }
+    '/lab/settings': {
+      id: '/lab/settings'
+      path: '/settings'
+      fullPath: '/lab/settings'
+      preLoaderRoute: typeof LabSettingsRouteImport
+      parentRoute: typeof LabRouteRoute
+    }
     '/patient/': {
       id: '/patient/'
       path: '/'
@@ -1381,6 +1518,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DoctorConsultationsVisitIdRouteImport
       parentRoute: typeof DoctorRouteRoute
     }
+    '/lab/panels/$panelId': {
+      id: '/lab/panels/$panelId'
+      path: '/panels/$panelId'
+      fullPath: '/lab/panels/$panelId'
+      preLoaderRoute: typeof LabPanelsPanelIdRouteImport
+      parentRoute: typeof LabRouteRoute
+    }
+    '/lab/tests/$testId': {
+      id: '/lab/tests/$testId'
+      path: '/tests/$testId'
+      fullPath: '/lab/tests/$testId'
+      preLoaderRoute: typeof LabTestsTestIdRouteImport
+      parentRoute: typeof LabRouteRoute
+    }
   }
 }
 
@@ -1500,6 +1651,30 @@ const DoctorRouteRouteWithChildren = DoctorRouteRoute._addFileChildren(
   DoctorRouteRouteChildren,
 )
 
+interface LabRouteRouteChildren {
+  LabApprovalsRoute: typeof LabApprovalsRoute
+  LabCatalogRoute: typeof LabCatalogRoute
+  LabNotificationsRoute: typeof LabNotificationsRoute
+  LabSettingsRoute: typeof LabSettingsRoute
+  LabIndexRoute: typeof LabIndexRoute
+  LabPanelsPanelIdRoute: typeof LabPanelsPanelIdRoute
+  LabTestsTestIdRoute: typeof LabTestsTestIdRoute
+}
+
+const LabRouteRouteChildren: LabRouteRouteChildren = {
+  LabApprovalsRoute: LabApprovalsRoute,
+  LabCatalogRoute: LabCatalogRoute,
+  LabNotificationsRoute: LabNotificationsRoute,
+  LabSettingsRoute: LabSettingsRoute,
+  LabIndexRoute: LabIndexRoute,
+  LabPanelsPanelIdRoute: LabPanelsPanelIdRoute,
+  LabTestsTestIdRoute: LabTestsTestIdRoute,
+}
+
+const LabRouteRouteWithChildren = LabRouteRoute._addFileChildren(
+  LabRouteRouteChildren,
+)
+
 interface PatientRouteRouteChildren {
   PatientAppointmentsRoute: typeof PatientAppointmentsRoute
   PatientBookRoute: typeof PatientBookRoute
@@ -1581,6 +1756,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRouteRoute: AuthRouteRouteWithChildren,
   CashierRouteRoute: CashierRouteRouteWithChildren,
   DoctorRouteRoute: DoctorRouteRouteWithChildren,
+  LabRouteRoute: LabRouteRouteWithChildren,
   PatientRouteRoute: PatientRouteRouteWithChildren,
   PharmacyRouteRoute: PharmacyRouteRouteWithChildren,
   ReceptionistRouteRoute: ReceptionistRouteRouteWithChildren,
