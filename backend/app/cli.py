@@ -187,9 +187,11 @@ def register_cli(app):
             services=services,
             main_patient=patient,
         )
+        from app.lab.seed import seed_lab_catalog
         from app.pharmacy.seed import seed_pharmacy
 
         seed_pharmacy()
+        seed_lab_catalog()
 
         click.echo("Demo users created:")
         click.echo("  admin@mediflow.test / Admin12345!")
@@ -269,6 +271,52 @@ def register_cli(app):
         from app.pharmacy.service import run_reconciliation
 
         click.echo(run_reconciliation())
+
+    @app.cli.command("seed-lab-catalog")
+    @click.option("--file", "path", default=None, help="Seed file (default: the bundled JSON).")
+    def seed_lab_catalog_command(path):
+        """Load the routine lab test library as drafts; never overwrites lab edits."""
+        from app.lab.seed import seed_lab_catalog
+
+        report = seed_lab_catalog(path)
+        for key, items in report.items():
+            click.echo(f"{key}: {len(items)}")
+            for item in items if key == "skipped" else []:
+                click.echo(f"  {item}")
+
+    @app.cli.command("lab-import-loinc")
+    @click.argument("path", type=click.Path(exists=True, dir_okay=False))
+    @click.option("--version", default=None, help="LOINC release, e.g. 2.80 (else inferred).")
+    def lab_import_loinc_command(path, version):
+        """Import the official LOINC table (Loinc.csv) you downloaded from loinc.org."""
+        from app.lab.loinc import import_loinc
+
+        info = import_loinc(path, version)
+        click.echo(
+            f"LOINC {info['version']}: {info['rows']} rows read, {info['table_count']} in table, "
+            f"{info['excluded_copyright_rows']} with external copyright notices (excluded from "
+            "the picker and mapping)"
+        )
+
+    @app.cli.command("lab-map-loinc")
+    @click.option("--report", "report_path", default=None, help="Write the full report as JSON.")
+    def lab_map_loinc_command(report_path):
+        """Resolve seeded LOINC hints: one match = mapped, none = pending, many = ambiguous."""
+        import json
+
+        from app.lab.loinc import map_loinc
+
+        report = map_loinc()
+        for key in ("mapped", "ambiguous", "pending"):
+            click.echo(f"{key}: {len(report[key])}")
+        for item in report["ambiguous"]:
+            names = ", ".join(c["loinc"] for c in item["candidates"])
+            click.echo(f"  ambiguous {item['item']}: {names}")
+        if report.get("note"):
+            click.echo(report["note"])
+        if report_path:
+            with open(report_path, "w", encoding="utf-8") as handle:
+                json.dump(report, handle, indent=2)
 
     @app.cli.command("process-outbox")
     def process_outbox():

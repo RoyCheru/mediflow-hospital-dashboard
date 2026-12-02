@@ -1,0 +1,3587 @@
+{
+ "version": 1,
+ "note": "Seed default, requires lab validation. Every test, range, critical limit, formula and rule loads as a DRAFT for the lab manager to review (docs/changes/lab-seed-review.md). No LOINC numbers are included: loinc_hint fields are lookup hints resolved against the imported LOINC table.",
+ "departments": [
+  {
+   "code": "HAEM",
+   "name": "Hematology",
+   "order": 1
+  },
+  {
+   "code": "BIOCHEM",
+   "name": "Biochemistry",
+   "order": 2
+  },
+  {
+   "code": "PARA",
+   "name": "Parasitology and infectious",
+   "order": 3
+  },
+  {
+   "code": "URINE",
+   "name": "Urinalysis",
+   "order": 4
+  },
+  {
+   "code": "SERO",
+   "name": "Serology",
+   "order": 5
+  },
+  {
+   "code": "COAG",
+   "name": "Coagulation",
+   "order": 6
+  },
+  {
+   "code": "IMMUNO",
+   "name": "Immunoassay and endocrinology",
+   "order": 7
+  }
+ ],
+ "specimen_types": [
+  {
+   "code": "EDTA_WB",
+   "name": "EDTA whole blood",
+   "container": "Lavender/purple top (K2/K3 EDTA)"
+  },
+  {
+   "code": "SERUM",
+   "name": "Serum",
+   "container": "Red or gold top (plain or SST)"
+  },
+  {
+   "code": "PLASMA_HEP",
+   "name": "Heparin plasma",
+   "container": "Green top (lithium heparin)"
+  },
+  {
+   "code": "PLASMA_FLUOR",
+   "name": "Fluoride oxalate plasma",
+   "container": "Grey top (glucose)"
+  },
+  {
+   "code": "CITRATE",
+   "name": "Citrated plasma",
+   "container": "Light blue top (3.2% sodium citrate), fill to the line"
+  },
+  {
+   "code": "CAP_BLOOD",
+   "name": "Capillary whole blood",
+   "container": "Finger prick"
+  },
+  {
+   "code": "URINE",
+   "name": "Urine (random)",
+   "container": "Sterile urine container, midstream"
+  },
+  {
+   "code": "STOOL",
+   "name": "Stool",
+   "container": "Stool container"
+  }
+ ],
+ "units": [
+  {
+   "code": "g/L",
+   "ucum": "g/L"
+  },
+  {
+   "code": "g/dL",
+   "ucum": "g/dL"
+  },
+  {
+   "code": "10^9/L",
+   "ucum": "10*9/L"
+  },
+  {
+   "code": "10^12/L",
+   "ucum": "10*12/L"
+  },
+  {
+   "code": "L/L",
+   "ucum": "L/L"
+  },
+  {
+   "code": "fL",
+   "ucum": "fL"
+  },
+  {
+   "code": "pg",
+   "ucum": "pg"
+  },
+  {
+   "code": "%",
+   "ucum": "%"
+  },
+  {
+   "code": "mm/h",
+   "ucum": "mm/h"
+  },
+  {
+   "code": "s",
+   "ucum": "s"
+  },
+  {
+   "code": "mmol/L",
+   "ucum": "mmol/L"
+  },
+  {
+   "code": "mg/dL",
+   "ucum": "mg/dL"
+  },
+  {
+   "code": "umol/L",
+   "ucum": "umol/L"
+  },
+  {
+   "code": "U/L",
+   "ucum": "U/L"
+  },
+  {
+   "code": "mmol/mol",
+   "ucum": "mmol/mol"
+  },
+  {
+   "code": "mg/L",
+   "ucum": "mg/L"
+  },
+  {
+   "code": "mIU/L",
+   "ucum": "m[IU]/L"
+  },
+  {
+   "code": "pmol/L",
+   "ucum": "pmol/L"
+  },
+  {
+   "code": "mL/min/1.73m2",
+   "ucum": "mL/min/{1.73_m2}"
+  },
+  {
+   "code": "/uL",
+   "ucum": "/uL"
+  },
+  {
+   "code": "/hpf",
+   "ucum": "/[HPF]"
+  }
+ ],
+ "conversions": [
+  {
+   "analyte": "creatinine",
+   "from_unit": "umol/L",
+   "to_unit": "mg/dL",
+   "factor": 0.011312217194570135,
+   "note": "1 mg/dL = 88.4 umol/L"
+  },
+  {
+   "analyte": "glucose",
+   "from_unit": "mmol/L",
+   "to_unit": "mg/dL",
+   "factor": 18.016,
+   "note": "glucose molar mass 180.16 g/mol"
+  },
+  {
+   "analyte": "cholesterol",
+   "from_unit": "mmol/L",
+   "to_unit": "mg/dL",
+   "factor": 38.67,
+   "note": "total, HDL, LDL, non-HDL"
+  },
+  {
+   "analyte": "triglycerides",
+   "from_unit": "mmol/L",
+   "to_unit": "mg/dL",
+   "factor": 88.57
+  },
+  {
+   "analyte": "bilirubin",
+   "from_unit": "umol/L",
+   "to_unit": "mg/dL",
+   "factor": 0.05847953216374269
+  },
+  {
+   "analyte": "uric_acid",
+   "from_unit": "umol/L",
+   "to_unit": "mg/dL",
+   "factor": 0.016812373907195696
+  },
+  {
+   "analyte": "urea",
+   "from_unit": "mmol/L",
+   "to_unit": "mg/dL",
+   "factor": 2.801,
+   "note": "urea nitrogen (BUN)"
+  },
+  {
+   "analyte": "hba1c",
+   "from_unit": "%",
+   "to_unit": "mmol/mol",
+   "factor": 10.929,
+   "offset": -23.5,
+   "note": "IFCC = (NGSP - 2.15) x 10.929"
+  },
+  {
+   "analyte": "",
+   "from_unit": "g/L",
+   "to_unit": "g/dL",
+   "factor": 0.1
+  }
+ ],
+ "tests": [
+  {
+   "key": "malaria_rdt",
+   "code": "MAL-RDT",
+   "name": "Malaria rapid diagnostic test (Pf / Pan)",
+   "department": "PARA",
+   "specimen": "CAP_BLOOD",
+   "alternate_specimens": [
+    "EDTA_WB"
+   ],
+   "tat_routine_minutes": 30,
+   "tat_stat_minutes": 15,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "pf",
+     "name": "P. falciparum (HRP2)",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "coded",
+     "value_set": [
+      {
+       "value": "Negative",
+       "normal": true
+      },
+      {
+       "value": "Positive",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Plasmodium falciparum Ag",
+      "system": "Bld",
+      "scale": "Ord"
+     }
+    },
+    {
+     "code": "pan",
+     "name": "Plasmodium Pan (pLDH)",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "coded",
+     "value_set": [
+      {
+       "value": "Negative",
+       "normal": true
+      },
+      {
+       "value": "Positive",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Plasmodium sp Ag",
+      "system": "Bld",
+      "scale": "Ord"
+     }
+    },
+    {
+     "code": "control_line",
+     "name": "Control line valid",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "text",
+     "ranges": [],
+     "loinc_hint": null
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "malaria_slide",
+   "code": "MAL-BS",
+   "name": "Malaria blood slide (species and density)",
+   "department": "PARA",
+   "specimen": "EDTA_WB",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 60,
+   "tat_stat_minutes": 30,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "species",
+     "name": "Species",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "coded",
+     "value_set": [
+      {
+       "value": "No parasites seen",
+       "normal": true
+      },
+      {
+       "value": "P. falciparum",
+       "normal": false
+      },
+      {
+       "value": "P. vivax",
+       "normal": false
+      },
+      {
+       "value": "P. ovale",
+       "normal": false
+      },
+      {
+       "value": "P. malariae",
+       "normal": false
+      },
+      {
+       "value": "Mixed infection",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Plasmodium sp identified",
+      "system": "Bld",
+      "scale": "Nom",
+      "method": "Light microscopy"
+     }
+    },
+    {
+     "code": "density",
+     "name": "Parasite density",
+     "unit": "/uL",
+     "ucum": "/uL",
+     "decimals": 0,
+     "result_type": "numeric",
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Plasmodium sp",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "NCnc",
+      "method": "Light microscopy"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0,
+     "plausibility_high": 2000000
+    },
+    {
+     "code": "stages",
+     "name": "Stages seen",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "text",
+     "ranges": [],
+     "loinc_hint": null
+    }
+   ],
+   "rules": [
+    {
+     "condition": "species != 'No parasites seen'",
+     "text": "Malaria parasites seen. Report species and density to the clinician.",
+     "severity": "abnormal"
+    }
+   ]
+  },
+  {
+   "key": "stool_microscopy",
+   "code": "STOOL-ME",
+   "name": "Stool microscopy (ova, cysts, parasites)",
+   "department": "PARA",
+   "specimen": "STOOL",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 120,
+   "tat_stat_minutes": 60,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "appearance",
+     "name": "Macroscopic appearance",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "text",
+     "ranges": [],
+     "loinc_hint": null
+    },
+    {
+     "code": "ova_cysts",
+     "name": "Ova and cysts",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "coded",
+     "value_set": [
+      {
+       "value": "No ova or cysts seen",
+       "normal": true
+      },
+      {
+       "value": "Ova or cysts seen",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Ova and parasites identified",
+      "system": "Stool",
+      "scale": "Nom",
+      "method": "Light microscopy"
+     }
+    },
+    {
+     "code": "organisms",
+     "name": "Organisms identified",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "text",
+     "ranges": [],
+     "loinc_hint": null
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "h_pylori",
+   "code": "HPYL",
+   "name": "H. pylori antigen (stool) or antibody (serum)",
+   "department": "PARA",
+   "specimen": "STOOL",
+   "alternate_specimens": [
+    "SERUM"
+   ],
+   "tat_routine_minutes": 60,
+   "tat_stat_minutes": 30,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": "Specify the method on validation (stool antigen preferred for active infection).",
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "result",
+     "name": "H. pylori",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "coded",
+     "value_set": [
+      {
+       "value": "Negative",
+       "normal": true
+      },
+      {
+       "value": "Positive",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Helicobacter pylori Ag",
+      "system": "Stool",
+      "scale": "Ord"
+     }
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "typhoid",
+   "code": "TYPH",
+   "name": "Typhoid (Salmonella Typhi) rapid test",
+   "department": "PARA",
+   "specimen": "SERUM",
+   "alternate_specimens": [
+    "STOOL"
+   ],
+   "tat_routine_minutes": 60,
+   "tat_stat_minutes": 30,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": "Widal-only testing is not recommended; record the kit used during validation.",
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "result",
+     "name": "S. Typhi",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "coded",
+     "value_set": [
+      {
+       "value": "Negative",
+       "normal": true
+      },
+      {
+       "value": "Positive",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Salmonella typhi Ab",
+      "system": "Ser",
+      "scale": "Ord"
+     }
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "brucella_rapid",
+   "code": "BRUC-RDT",
+   "name": "Brucella rapid test",
+   "department": "PARA",
+   "specimen": "SERUM",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 60,
+   "tat_stat_minutes": 30,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "result",
+     "name": "Brucella antibody",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "coded",
+     "value_set": [
+      {
+       "value": "Negative",
+       "normal": true
+      },
+      {
+       "value": "Positive",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Brucella sp Ab",
+      "system": "Ser",
+      "scale": "Ord"
+     }
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "brucella_titre",
+   "code": "BRUC-SAT",
+   "name": "Brucella agglutination titre",
+   "department": "PARA",
+   "specimen": "SERUM",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 240,
+   "tat_stat_minutes": 120,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": "Titre significance threshold must be set by the lab (seed marks 1:80 and above abnormal as a placeholder).",
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "titre",
+     "name": "Brucella agglutination titre",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "titre",
+     "value_set": [
+      {
+       "value": "<1:20",
+       "normal": true
+      },
+      {
+       "value": "1:20",
+       "normal": true
+      },
+      {
+       "value": "1:40",
+       "normal": true
+      },
+      {
+       "value": "1:80",
+       "normal": false
+      },
+      {
+       "value": "1:160",
+       "normal": false
+      },
+      {
+       "value": ">=1:320",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Brucella sp Ab",
+      "system": "Ser",
+      "scale": "Qn",
+      "property": "Titr"
+     }
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "cbc",
+   "code": "FHG",
+   "name": "Full haemogram (CBC with differential)",
+   "department": "HAEM",
+   "specimen": "EDTA_WB",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 60,
+   "tat_stat_minutes": 30,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "wbc",
+     "name": "White blood cells",
+     "unit": "10^9/L",
+     "ucum": "10*9/L",
+     "decimals": 2,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 4.0,
+       "high": 11.0,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Leukocytes",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "NCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0.1,
+     "plausibility_high": 500
+    },
+    {
+     "code": "rbc",
+     "name": "Red blood cells",
+     "unit": "10^12/L",
+     "ucum": "10*12/L",
+     "decimals": 2,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "male",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 4.5,
+       "high": 5.5,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      },
+      {
+       "sex": "female",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 3.8,
+       "high": 4.8,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Erythrocytes",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "NCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0.5,
+     "plausibility_high": 10
+    },
+    {
+     "code": "hb",
+     "name": "Haemoglobin",
+     "unit": "g/L",
+     "ucum": "g/L",
+     "decimals": 0,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "male",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 130,
+       "high": 170,
+       "critical_low": 70,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. Critical limits: Seed default, requires lab validation. Commonly cited critical limit; set according to local critical-value policy."
+      },
+      {
+       "sex": "female",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 120,
+       "high": 150,
+       "critical_low": 70,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. Critical limits: Seed default, requires lab validation. Commonly cited critical limit; set according to local critical-value policy."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Hemoglobin",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "MCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 20,
+     "plausibility_high": 250,
+     "delta_mode": "absolute",
+     "delta_value": 20,
+     "delta_window_hours": 72
+    },
+    {
+     "code": "hct",
+     "name": "Haematocrit",
+     "unit": "L/L",
+     "ucum": "L/L",
+     "decimals": 2,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "male",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 0.4,
+       "high": 0.5,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      },
+      {
+       "sex": "female",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 0.36,
+       "high": 0.46,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Hematocrit",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "VFr"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0.05,
+     "plausibility_high": 0.8
+    },
+    {
+     "code": "mcv",
+     "name": "MCV",
+     "unit": "fL",
+     "ucum": "fL",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 83,
+       "high": 101,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "MCV",
+      "system": "RBC",
+      "scale": "Qn",
+      "property": "EntVol"
+     },
+     "visibility": "printed",
+     "plausibility_low": 40,
+     "plausibility_high": 150
+    },
+    {
+     "code": "mch",
+     "name": "MCH",
+     "unit": "pg",
+     "ucum": "pg",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 27,
+       "high": 32,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "MCH",
+      "system": "RBC",
+      "scale": "Qn",
+      "property": "EntMass"
+     },
+     "visibility": "printed",
+     "plausibility_low": 10,
+     "plausibility_high": 50
+    },
+    {
+     "code": "mchc",
+     "name": "MCHC",
+     "unit": "g/L",
+     "ucum": "g/L",
+     "decimals": 0,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 315,
+       "high": 345,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "MCHC",
+      "system": "RBC",
+      "scale": "Qn",
+      "property": "MCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 200,
+     "plausibility_high": 450
+    },
+    {
+     "code": "rdw",
+     "name": "RDW-CV",
+     "unit": "%",
+     "ucum": "%",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 11.6,
+       "high": 14.0,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Erythrocyte distribution width",
+      "system": "RBC",
+      "scale": "Qn",
+      "property": "Ratio"
+     },
+     "visibility": "printed",
+     "plausibility_low": 5,
+     "plausibility_high": 40
+    },
+    {
+     "code": "plt",
+     "name": "Platelets",
+     "unit": "10^9/L",
+     "ucum": "10*9/L",
+     "decimals": 0,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 150,
+       "high": 410,
+       "critical_low": 20,
+       "critical_high": 1000,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. Critical limits: Seed default, requires lab validation. Commonly cited critical limit; set according to local critical-value policy."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Platelets",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "NCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 1,
+     "plausibility_high": 3000
+    },
+    {
+     "code": "mpv",
+     "name": "MPV",
+     "unit": "fL",
+     "ucum": "fL",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Platelet mean volume",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "EntVol"
+     },
+     "visibility": "printed",
+     "plausibility_low": 4,
+     "plausibility_high": 20
+    },
+    {
+     "code": "neut_pct",
+     "name": "Neutrophils %",
+     "unit": "%",
+     "ucum": "%",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Neutrophils/100 leukocytes",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "NFr"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0,
+     "plausibility_high": 100
+    },
+    {
+     "code": "lymph_pct",
+     "name": "Lymphocytes %",
+     "unit": "%",
+     "ucum": "%",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Lymphocytes/100 leukocytes",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "NFr"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0,
+     "plausibility_high": 100
+    },
+    {
+     "code": "mono_pct",
+     "name": "Monocytes %",
+     "unit": "%",
+     "ucum": "%",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Monocytes/100 leukocytes",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "NFr"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0,
+     "plausibility_high": 100
+    },
+    {
+     "code": "eos_pct",
+     "name": "Eosinophils %",
+     "unit": "%",
+     "ucum": "%",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Eosinophils/100 leukocytes",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "NFr"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0,
+     "plausibility_high": 100
+    },
+    {
+     "code": "baso_pct",
+     "name": "Basophils %",
+     "unit": "%",
+     "ucum": "%",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Basophils/100 leukocytes",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "NFr"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0,
+     "plausibility_high": 100
+    },
+    {
+     "code": "neut_abs",
+     "name": "Neutrophils (absolute)",
+     "unit": "10^9/L",
+     "ucum": "10*9/L",
+     "decimals": 2,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 2.0,
+       "high": 7.0,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Neutrophils",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "NCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0,
+     "plausibility_high": 200
+    },
+    {
+     "code": "lymph_abs",
+     "name": "Lymphocytes (absolute)",
+     "unit": "10^9/L",
+     "ucum": "10*9/L",
+     "decimals": 2,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 1.0,
+       "high": 3.0,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Lymphocytes",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "NCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0,
+     "plausibility_high": 200
+    },
+    {
+     "code": "mono_abs",
+     "name": "Monocytes (absolute)",
+     "unit": "10^9/L",
+     "ucum": "10*9/L",
+     "decimals": 2,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 0.2,
+       "high": 1.0,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Monocytes",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "NCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0,
+     "plausibility_high": 50
+    },
+    {
+     "code": "eos_abs",
+     "name": "Eosinophils (absolute)",
+     "unit": "10^9/L",
+     "ucum": "10*9/L",
+     "decimals": 2,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 0.02,
+       "high": 0.5,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Eosinophils",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "NCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0,
+     "plausibility_high": 50
+    },
+    {
+     "code": "baso_abs",
+     "name": "Basophils (absolute)",
+     "unit": "10^9/L",
+     "ucum": "10*9/L",
+     "decimals": 2,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 0.02,
+       "high": 0.1,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Basophils",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "NCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0,
+     "plausibility_high": 10
+    }
+   ],
+   "rules": [
+    {
+     "condition": "abs(neut_pct + lymph_pct + mono_pct + eos_pct + baso_pct - 100) > 1",
+     "text": "Differential percentages do not total 100%. Check the count before verifying.",
+     "severity": "abnormal"
+    },
+    {
+     "condition": "flag_hb == 'critical_low'",
+     "text": "Haemoglobin below the critical limit. Communicate to the clinician.",
+     "severity": "critical"
+    },
+    {
+     "condition": "flag_plt == 'critical_low' or flag_plt == 'critical_high'",
+     "text": "Platelet count at a critical limit. Communicate to the clinician.",
+     "severity": "critical"
+    }
+   ]
+  },
+  {
+   "key": "esr",
+   "code": "ESR",
+   "name": "Erythrocyte sedimentation rate (Westergren)",
+   "department": "HAEM",
+   "specimen": "EDTA_WB",
+   "alternate_specimens": [
+    "CITRATE"
+   ],
+   "tat_routine_minutes": 90,
+   "tat_stat_minutes": 60,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "esr",
+     "name": "ESR",
+     "unit": "mm/h",
+     "ucum": "mm/h",
+     "decimals": 0,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "male",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": 50,
+       "low": 0,
+       "high": 15,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. Under 50 years; rises with age."
+      },
+      {
+       "sex": "female",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": 50,
+       "low": 0,
+       "high": 20,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. Under 50 years; rises with age."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Erythrocyte sedimentation rate",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "Vel",
+      "method": "Westergren"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0,
+     "plausibility_high": 200
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "blood_group",
+   "code": "BG-RH",
+   "name": "Blood group and Rh(D)",
+   "department": "HAEM",
+   "specimen": "EDTA_WB",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 60,
+   "tat_stat_minutes": 20,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "abo",
+     "name": "ABO group",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "coded",
+     "value_set": [
+      {
+       "value": "A",
+       "normal": true
+      },
+      {
+       "value": "B",
+       "normal": true
+      },
+      {
+       "value": "AB",
+       "normal": true
+      },
+      {
+       "value": "O",
+       "normal": true
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "ABO group",
+      "system": "Bld",
+      "scale": "Nom"
+     }
+    },
+    {
+     "code": "rhd",
+     "name": "Rh(D)",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "coded",
+     "value_set": [
+      {
+       "value": "Positive",
+       "normal": true
+      },
+      {
+       "value": "Negative",
+       "normal": true
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Rh [Type]",
+      "system": "Bld",
+      "scale": "Nom"
+     }
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "sickling",
+   "code": "SICKLE",
+   "name": "Sickling test",
+   "department": "HAEM",
+   "specimen": "EDTA_WB",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 120,
+   "tat_stat_minutes": 60,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": "A positive sickling (solubility) test does not distinguish trait from disease; confirm by Hb electrophoresis.",
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "result",
+     "name": "Sickling",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "coded",
+     "value_set": [
+      {
+       "value": "Negative",
+       "normal": true
+      },
+      {
+       "value": "Positive",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Hemoglobin S",
+      "system": "Bld",
+      "scale": "Ord"
+     }
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "pt_inr",
+   "code": "PT-INR",
+   "name": "Prothrombin time and INR",
+   "department": "COAG",
+   "specimen": "CITRATE",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 90,
+   "tat_stat_minutes": 45,
+   "is_sensitive": false,
+   "patient_preparation": "Record anticoagulant therapy. Fill the citrate tube to the line; process within 4 hours.",
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "pt",
+     "name": "Prothrombin time",
+     "unit": "s",
+     "ucum": "s",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Coagulation tissue factor induced",
+      "system": "PPP",
+      "scale": "Qn",
+      "property": "Time"
+     },
+     "visibility": "printed",
+     "plausibility_low": 5,
+     "plausibility_high": 200
+    },
+    {
+     "code": "inr",
+     "name": "INR",
+     "unit": null,
+     "ucum": "{INR}",
+     "decimals": 2,
+     "result_type": "calculated",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 0.8,
+       "high": 1.2,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. Not on anticoagulants; therapeutic targets are clinical."
+      }
+     ],
+     "formula": {
+      "method": "WHO INR",
+      "expression": "pow(pt / mean_normal_pt, isi)",
+      "applicability": null,
+      "applicability_message": null,
+      "output_unit": null,
+      "output_decimals": 2,
+      "required_settings": [
+       "mean_normal_pt",
+       "isi"
+      ],
+      "test_cases": [
+       {
+        "description": "PT 24 s, MNPT 12 s, ISI 1.0: 2.00",
+        "inputs": {
+         "pt": 24,
+         "settings": {
+          "mean_normal_pt": 12,
+          "isi": 1.0
+         }
+        },
+        "expected": 2.0,
+        "tolerance": 0.01
+       },
+       {
+        "description": "Calibration not configured: not calculable",
+        "inputs": {
+         "pt": 24
+        },
+        "expected": null
+       }
+      ]
+     },
+     "loinc_hint": {
+      "component": "INR",
+      "system": "PPP",
+      "scale": "Qn",
+      "property": "RelTime"
+     }
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "aptt",
+   "code": "APTT",
+   "name": "Activated partial thromboplastin time",
+   "department": "COAG",
+   "specimen": "CITRATE",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 90,
+   "tat_stat_minutes": 45,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": "Reference interval is reagent- and analyzer-specific: set it during validation.",
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "aptt",
+     "name": "APTT",
+     "unit": "s",
+     "ucum": "s",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [],
+     "loinc_hint": {
+      "component": "aPTT",
+      "system": "PPP",
+      "scale": "Qn",
+      "property": "Time"
+     },
+     "visibility": "printed",
+     "plausibility_low": 10,
+     "plausibility_high": 300
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "rbs",
+   "code": "RBS",
+   "name": "Random blood sugar",
+   "department": "BIOCHEM",
+   "specimen": "PLASMA_FLUOR",
+   "alternate_specimens": [
+    "CAP_BLOOD",
+    "SERUM"
+   ],
+   "tat_routine_minutes": 30,
+   "tat_stat_minutes": 15,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "glucose",
+     "name": "Glucose (random)",
+     "unit": "mmol/L",
+     "ucum": "mmol/L",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 3.9,
+       "high": 7.8,
+       "critical_low": 2.5,
+       "critical_high": 25.0,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. Critical limits: Seed default, requires lab validation. Commonly cited critical limit; set according to local critical-value policy."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Glucose",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "SCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0.5,
+     "plausibility_high": 60,
+     "delta_mode": "absolute",
+     "delta_value": 5,
+     "delta_window_hours": 24
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "fbs",
+   "code": "FBS",
+   "name": "Fasting blood sugar",
+   "department": "BIOCHEM",
+   "specimen": "PLASMA_FLUOR",
+   "alternate_specimens": [
+    "CAP_BLOOD",
+    "SERUM"
+   ],
+   "tat_routine_minutes": 30,
+   "tat_stat_minutes": 15,
+   "is_sensitive": false,
+   "patient_preparation": "Fast for at least 8 hours (water allowed).",
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "glucose",
+     "name": "Glucose (fasting)",
+     "unit": "mmol/L",
+     "ucum": "mmol/L",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 3.9,
+       "high": 5.5,
+       "critical_low": 2.5,
+       "critical_high": 25.0,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. Fasting 8 hours (ADA: 5.6-6.9 impaired fasting glucose). Critical limits: Seed default, requires lab validation. Commonly cited critical limit; set according to local critical-value policy."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Glucose^post CFst",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "SCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0.5,
+     "plausibility_high": 60
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "hba1c",
+   "code": "HBA1C",
+   "name": "HbA1c",
+   "department": "BIOCHEM",
+   "specimen": "EDTA_WB",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 240,
+   "tat_stat_minutes": 120,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "hba1c_pct",
+     "name": "HbA1c (NGSP)",
+     "unit": "%",
+     "ucum": "%",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 4.0,
+       "high": 5.6,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. ADA: 5.7-6.4% prediabetes, 6.5% or above diabetes."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Hemoglobin A1c/Hemoglobin.total",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "MFr"
+     },
+     "visibility": "printed"
+    },
+    {
+     "code": "hba1c_ifcc",
+     "name": "HbA1c (IFCC)",
+     "unit": "mmol/mol",
+     "ucum": "mmol/mol",
+     "decimals": 0,
+     "result_type": "calculated",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 20,
+       "high": 38,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "formula": {
+      "method": null,
+      "expression": "(hba1c_pct - 2.15) * 10.929",
+      "applicability": null,
+      "applicability_message": null,
+      "output_unit": "mmol/mol",
+      "output_decimals": 0,
+      "required_settings": [],
+      "test_cases": [
+       {
+        "description": "6.5% = 48 mmol/mol",
+        "inputs": {
+         "hba1c_pct": 6.5
+        },
+        "expected": 48,
+        "tolerance": 0.5
+       }
+      ]
+     },
+     "loinc_hint": {
+      "component": "Hemoglobin A1c/Hemoglobin.total",
+      "system": "Bld",
+      "scale": "Qn",
+      "property": "SFr"
+     }
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "uec",
+   "code": "UEC",
+   "name": "Renal panel (urea, electrolytes, creatinine, eGFR)",
+   "department": "BIOCHEM",
+   "specimen": "SERUM",
+   "alternate_specimens": [
+    "PLASMA_HEP"
+   ],
+   "tat_routine_minutes": 120,
+   "tat_stat_minutes": 60,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "urea",
+     "name": "Urea",
+     "unit": "mmol/L",
+     "ucum": "mmol/L",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 2.5,
+       "high": 7.8,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Urea",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "SCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0.5,
+     "plausibility_high": 100,
+     "delta_mode": "percent",
+     "delta_value": 50,
+     "delta_window_hours": 72
+    },
+    {
+     "code": "creat",
+     "name": "Creatinine",
+     "unit": "umol/L",
+     "ucum": "umol/L",
+     "decimals": 0,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "male",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 62,
+       "high": 106,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. Strongly method dependent (Jaffe vs enzymatic)."
+      },
+      {
+       "sex": "female",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 44,
+       "high": 80,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. Strongly method dependent (Jaffe vs enzymatic)."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Creatinine",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "SCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 10,
+     "plausibility_high": 3000,
+     "delta_mode": "percent",
+     "delta_value": 50,
+     "delta_window_hours": 72
+    },
+    {
+     "code": "na",
+     "name": "Sodium",
+     "unit": "mmol/L",
+     "ucum": "mmol/L",
+     "decimals": 0,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 135,
+       "high": 145,
+       "critical_low": 120,
+       "critical_high": 160,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. Critical limits: Seed default, requires lab validation. Commonly cited critical limit; set according to local critical-value policy."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Sodium",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "SCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 90,
+     "plausibility_high": 200,
+     "delta_mode": "absolute",
+     "delta_value": 10,
+     "delta_window_hours": 24
+    },
+    {
+     "code": "k",
+     "name": "Potassium",
+     "unit": "mmol/L",
+     "ucum": "mmol/L",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 3.5,
+       "high": 5.1,
+       "critical_low": 2.5,
+       "critical_high": 6.5,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. Critical limits: Seed default, requires lab validation. Commonly cited critical limit; set according to local critical-value policy."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Potassium",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "SCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 1,
+     "plausibility_high": 12,
+     "delta_mode": "absolute",
+     "delta_value": 1,
+     "delta_window_hours": 24
+    },
+    {
+     "code": "cl",
+     "name": "Chloride",
+     "unit": "mmol/L",
+     "ucum": "mmol/L",
+     "decimals": 0,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 98,
+       "high": 107,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Chloride",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "SCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 60,
+     "plausibility_high": 150
+    },
+    {
+     "code": "egfr",
+     "name": "eGFR (CKD-EPI 2021)",
+     "unit": "mL/min/1.73m2",
+     "ucum": "mL/min/{1.73_m2}",
+     "decimals": 0,
+     "result_type": "calculated",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 90,
+       "high": null,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. KDIGO G1 is 90 or above; categories G2-G5 below."
+      }
+     ],
+     "formula": {
+      "method": "CKD-EPI 2021 creatinine (race-free)",
+      "expression": "142 * pow(min((creat / 88.4) / (0.7 if female else 0.9), 1), (-0.241 if female else -0.302)) * pow(max((creat / 88.4) / (0.7 if female else 0.9), 1), -1.2) * pow(0.9938, age) * (1.012 if female else 1)",
+      "applicability": "age >= 18",
+      "applicability_message": "eGFR (CKD-EPI 2021) is not reported under 18 years",
+      "output_unit": "mL/min/1.73m2",
+      "output_decimals": 0,
+      "required_settings": [],
+      "test_cases": [
+       {
+        "description": "Male 50 y, creatinine 88.4 umol/L (1.0 mg/dL): 91.7",
+        "inputs": {
+         "creat": 88.4,
+         "age": 50,
+         "sex": "male"
+        },
+        "expected": 92,
+        "tolerance": 0.5
+       },
+       {
+        "description": "Female 60 y, creatinine 61.88 umol/L (0.7 mg/dL): 98.95",
+        "inputs": {
+         "creat": 61.88,
+         "age": 60,
+         "sex": "female"
+        },
+        "expected": 99,
+        "tolerance": 0.5
+       },
+       {
+        "description": "Male 70 y, creatinine 176.8 umol/L (2.0 mg/dL): 35.24",
+        "inputs": {
+         "creat": 176.8,
+         "age": 70,
+         "sex": "male"
+        },
+        "expected": 35,
+        "tolerance": 0.5
+       },
+       {
+        "description": "Under 18: not reported",
+        "inputs": {
+         "creat": 60,
+         "age": 16,
+         "sex": "female"
+        },
+        "expected": null
+       }
+      ]
+     },
+     "loinc_hint": {
+      "component": "Glomerular filtration rate/1.73 sq M.predicted",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "ArVRat",
+      "method": "Creatinine-based formula (CKD-EPI 2021)"
+     }
+    }
+   ],
+   "rules": [
+    {
+     "condition": "egfr < 60",
+     "text": "eGFR below 60 mL/min/1.73m2. Interpret with clinical context; chronic kidney disease requires persistence for more than 3 months (KDIGO).",
+     "severity": "abnormal"
+    },
+    {
+     "condition": "flag_k == 'critical_low' or flag_k == 'critical_high'",
+     "text": "Potassium at a critical limit. Exclude haemolysis and communicate to the clinician.",
+     "severity": "critical"
+    }
+   ]
+  },
+  {
+   "key": "lft",
+   "code": "LFT",
+   "name": "Liver panel",
+   "department": "BIOCHEM",
+   "specimen": "SERUM",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 180,
+   "tat_stat_minutes": 90,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "alt",
+     "name": "ALT",
+     "unit": "U/L",
+     "ucum": "U/L",
+     "decimals": 0,
+     "result_type": "numeric",
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Alanine aminotransferase",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "CCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 1,
+     "plausibility_high": 10000
+    },
+    {
+     "code": "ast",
+     "name": "AST",
+     "unit": "U/L",
+     "ucum": "U/L",
+     "decimals": 0,
+     "result_type": "numeric",
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Aspartate aminotransferase",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "CCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 1,
+     "plausibility_high": 10000
+    },
+    {
+     "code": "alp",
+     "name": "ALP",
+     "unit": "U/L",
+     "ucum": "U/L",
+     "decimals": 0,
+     "result_type": "numeric",
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Alkaline phosphatase",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "CCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 5,
+     "plausibility_high": 5000
+    },
+    {
+     "code": "tbil",
+     "name": "Total bilirubin",
+     "unit": "umol/L",
+     "ucum": "umol/L",
+     "decimals": 0,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 3,
+       "high": 21,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Bilirubin.total",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "SCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0,
+     "plausibility_high": 1000
+    },
+    {
+     "code": "dbil",
+     "name": "Direct bilirubin",
+     "unit": "umol/L",
+     "ucum": "umol/L",
+     "decimals": 0,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 0,
+       "high": 5,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Bilirubin.direct",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "SCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0,
+     "plausibility_high": 800
+    },
+    {
+     "code": "ibil",
+     "name": "Indirect bilirubin",
+     "unit": "umol/L",
+     "ucum": "umol/L",
+     "decimals": 0,
+     "result_type": "calculated",
+     "ranges": [],
+     "formula": {
+      "method": null,
+      "expression": "tbil - dbil",
+      "applicability": null,
+      "applicability_message": null,
+      "output_unit": "umol/L",
+      "output_decimals": 0,
+      "required_settings": [],
+      "test_cases": [
+       {
+        "description": "20 - 5 = 15",
+        "inputs": {
+         "tbil": 20,
+         "dbil": 5
+        },
+        "expected": 15,
+        "tolerance": 0.5
+       }
+      ]
+     },
+     "loinc_hint": {
+      "component": "Bilirubin.indirect",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "SCnc"
+     }
+    },
+    {
+     "code": "alb",
+     "name": "Albumin",
+     "unit": "g/L",
+     "ucum": "g/L",
+     "decimals": 0,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 35,
+       "high": 50,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Albumin",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "MCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 5,
+     "plausibility_high": 70
+    },
+    {
+     "code": "tp",
+     "name": "Total protein",
+     "unit": "g/L",
+     "ucum": "g/L",
+     "decimals": 0,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 60,
+       "high": 80,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Protein",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "MCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 20,
+     "plausibility_high": 150
+    },
+    {
+     "code": "glob",
+     "name": "Globulin",
+     "unit": "g/L",
+     "ucum": "g/L",
+     "decimals": 0,
+     "result_type": "calculated",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 20,
+       "high": 35,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "formula": {
+      "method": null,
+      "expression": "tp - alb",
+      "applicability": null,
+      "applicability_message": null,
+      "output_unit": "g/L",
+      "output_decimals": 0,
+      "required_settings": [],
+      "test_cases": [
+       {
+        "description": "72 - 42 = 30",
+        "inputs": {
+         "tp": 72,
+         "alb": 42
+        },
+        "expected": 30,
+        "tolerance": 0.5
+       }
+      ]
+     },
+     "loinc_hint": {
+      "component": "Globulin",
+      "system": "Ser",
+      "scale": "Qn",
+      "property": "MCnc"
+     }
+    },
+    {
+     "code": "ag_ratio",
+     "name": "Albumin/globulin ratio",
+     "unit": null,
+     "ucum": "{ratio}",
+     "decimals": 1,
+     "result_type": "calculated",
+     "ranges": [],
+     "formula": {
+      "method": null,
+      "expression": "alb / (tp - alb)",
+      "applicability": null,
+      "applicability_message": null,
+      "output_unit": null,
+      "output_decimals": 1,
+      "required_settings": [],
+      "test_cases": [
+       {
+        "description": "42 / 30 = 1.4",
+        "inputs": {
+         "tp": 72,
+         "alb": 42
+        },
+        "expected": 1.4,
+        "tolerance": 0.05
+       }
+      ]
+     },
+     "loinc_hint": {
+      "component": "Albumin/Globulin",
+      "system": "Ser",
+      "scale": "Qn",
+      "property": "MRto"
+     }
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "lipid",
+   "code": "LIPID",
+   "name": "Lipid profile",
+   "department": "BIOCHEM",
+   "specimen": "SERUM",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 180,
+   "tat_stat_minutes": 120,
+   "is_sensitive": false,
+   "patient_preparation": "Fast 9-12 hours for triglycerides and calculated LDL.",
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "tc",
+     "name": "Total cholesterol",
+     "unit": "mmol/L",
+     "ucum": "mmol/L",
+     "decimals": 2,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": null,
+       "high": 5.2,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. Desirable below 5.2 mmol/L (NCEP ATP III); targets depend on risk."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Cholesterol",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "SCnc"
+     },
+     "visibility": "printed"
+    },
+    {
+     "code": "hdl",
+     "name": "HDL cholesterol",
+     "unit": "mmol/L",
+     "ucum": "mmol/L",
+     "decimals": 2,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "male",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 1.0,
+       "high": null,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. Low HDL below 1.0 (men) / 1.2 (women)."
+      },
+      {
+       "sex": "female",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 1.2,
+       "high": null,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. Low HDL below 1.0 (men) / 1.2 (women)."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Cholesterol.in HDL",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "SCnc"
+     },
+     "visibility": "printed"
+    },
+    {
+     "code": "tg",
+     "name": "Triglycerides",
+     "unit": "mmol/L",
+     "ucum": "mmol/L",
+     "decimals": 2,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": null,
+       "high": 1.7,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. Normal below 1.7 mmol/L (NCEP ATP III), fasting."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Triglyceride",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "SCnc"
+     },
+     "visibility": "printed"
+    },
+    {
+     "code": "ldl",
+     "name": "LDL cholesterol (calculated)",
+     "unit": "mmol/L",
+     "ucum": "mmol/L",
+     "decimals": 2,
+     "result_type": "calculated",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": null,
+       "high": 3.4,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. Near optimal below 3.4 mmol/L (NCEP ATP III); targets depend on risk."
+      }
+     ],
+     "formula": {
+      "method": "friedewald",
+      "expression": "tc - hdl - tg / 2.2",
+      "applicability": "tg < 4.5",
+      "applicability_message": "Not calculable: triglycerides 4.5 mmol/L (400 mg/dL) or above",
+      "output_unit": "mmol/L",
+      "output_decimals": 2,
+      "required_settings": [],
+      "test_cases": [
+       {
+        "description": "TC 5.2, HDL 1.3, TG 1.5: 3.22",
+        "inputs": {
+         "tc": 5.2,
+         "hdl": 1.3,
+         "tg": 1.5
+        },
+        "expected": 3.22,
+        "tolerance": 0.01
+       },
+       {
+        "description": "TG 4.5: not calculable",
+        "inputs": {
+         "tc": 6.0,
+         "hdl": 1.0,
+         "tg": 4.5
+        },
+        "expected": null
+       }
+      ]
+     },
+     "loinc_hint": {
+      "component": "Cholesterol.in LDL",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "SCnc",
+      "method": "Calculated"
+     }
+    },
+    {
+     "code": "non_hdl",
+     "name": "Non-HDL cholesterol",
+     "unit": "mmol/L",
+     "ucum": "mmol/L",
+     "decimals": 2,
+     "result_type": "calculated",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": null,
+       "high": 4.1,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. NCEP: LDL goal + 0.8 mmol/L."
+      }
+     ],
+     "formula": {
+      "method": null,
+      "expression": "tc - hdl",
+      "applicability": null,
+      "applicability_message": null,
+      "output_unit": "mmol/L",
+      "output_decimals": 2,
+      "required_settings": [],
+      "test_cases": [
+       {
+        "description": "5.2 - 1.3 = 3.9",
+        "inputs": {
+         "tc": 5.2,
+         "hdl": 1.3
+        },
+        "expected": 3.9,
+        "tolerance": 0.01
+       }
+      ]
+     },
+     "loinc_hint": {
+      "component": "Cholesterol.non HDL",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "SCnc"
+     }
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "uric_acid",
+   "code": "URIC",
+   "name": "Uric acid",
+   "department": "BIOCHEM",
+   "specimen": "SERUM",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 120,
+   "tat_stat_minutes": 60,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "urate",
+     "name": "Uric acid",
+     "unit": "umol/L",
+     "ucum": "umol/L",
+     "decimals": 0,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "male",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 200,
+       "high": 430,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      },
+      {
+       "sex": "female",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 140,
+       "high": 360,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Urate",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "SCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 10,
+     "plausibility_high": 2000
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "crp",
+   "code": "CRP",
+   "name": "C-reactive protein",
+   "department": "BIOCHEM",
+   "specimen": "SERUM",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 120,
+   "tat_stat_minutes": 60,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "crp",
+     "name": "CRP",
+     "unit": "mg/L",
+     "ucum": "mg/L",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": null,
+       "high": 5.0,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "C reactive protein",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "MCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 0,
+     "plausibility_high": 1000
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "urinalysis",
+   "code": "UA",
+   "name": "Urinalysis (dipstick and microscopy)",
+   "department": "URINE",
+   "specimen": "URINE",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 60,
+   "tat_stat_minutes": 30,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "colour",
+     "name": "Colour",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "text",
+     "ranges": [],
+     "loinc_hint": null
+    },
+    {
+     "code": "appearance",
+     "name": "Appearance",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "text",
+     "ranges": [],
+     "loinc_hint": null
+    },
+    {
+     "code": "ph",
+     "name": "pH",
+     "unit": null,
+     "ucum": "[pH]",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 0,
+       "age_high_value": null,
+       "low": 4.5,
+       "high": 8.0,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "pH",
+      "system": "Urine",
+      "scale": "Qn",
+      "property": "LsCnc"
+     },
+     "visibility": "printed",
+     "plausibility_low": 4,
+     "plausibility_high": 10
+    },
+    {
+     "code": "sg",
+     "name": "Specific gravity",
+     "unit": null,
+     "ucum": "1",
+     "decimals": 3,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 0,
+       "age_high_value": null,
+       "low": 1.005,
+       "high": 1.03,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Specific gravity",
+      "system": "Urine",
+      "scale": "Qn",
+      "property": "Rden"
+     },
+     "visibility": "printed",
+     "plausibility_low": 1.0,
+     "plausibility_high": 1.06
+    },
+    {
+     "code": "protein",
+     "name": "Protein",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "semi_quantitative",
+     "value_set": [
+      {
+       "value": "Negative",
+       "normal": true
+      },
+      {
+       "value": "Trace",
+       "normal": false
+      },
+      {
+       "value": "+",
+       "normal": false
+      },
+      {
+       "value": "++",
+       "normal": false
+      },
+      {
+       "value": "+++",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Protein",
+      "system": "Urine",
+      "scale": "Ord"
+     }
+    },
+    {
+     "code": "glucose",
+     "name": "Glucose",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "semi_quantitative",
+     "value_set": [
+      {
+       "value": "Negative",
+       "normal": true
+      },
+      {
+       "value": "Trace",
+       "normal": false
+      },
+      {
+       "value": "+",
+       "normal": false
+      },
+      {
+       "value": "++",
+       "normal": false
+      },
+      {
+       "value": "+++",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Glucose",
+      "system": "Urine",
+      "scale": "Ord"
+     }
+    },
+    {
+     "code": "ketones",
+     "name": "Ketones",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "semi_quantitative",
+     "value_set": [
+      {
+       "value": "Negative",
+       "normal": true
+      },
+      {
+       "value": "Trace",
+       "normal": false
+      },
+      {
+       "value": "+",
+       "normal": false
+      },
+      {
+       "value": "++",
+       "normal": false
+      },
+      {
+       "value": "+++",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Ketones",
+      "system": "Urine",
+      "scale": "Ord"
+     }
+    },
+    {
+     "code": "blood",
+     "name": "Blood",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "semi_quantitative",
+     "value_set": [
+      {
+       "value": "Negative",
+       "normal": true
+      },
+      {
+       "value": "Trace",
+       "normal": false
+      },
+      {
+       "value": "+",
+       "normal": false
+      },
+      {
+       "value": "++",
+       "normal": false
+      },
+      {
+       "value": "+++",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Hemoglobin",
+      "system": "Urine",
+      "scale": "Ord"
+     }
+    },
+    {
+     "code": "bilirubin",
+     "name": "Bilirubin",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "semi_quantitative",
+     "value_set": [
+      {
+       "value": "Negative",
+       "normal": true
+      },
+      {
+       "value": "Trace",
+       "normal": false
+      },
+      {
+       "value": "+",
+       "normal": false
+      },
+      {
+       "value": "++",
+       "normal": false
+      },
+      {
+       "value": "+++",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Bilirubin",
+      "system": "Urine",
+      "scale": "Ord"
+     }
+    },
+    {
+     "code": "urobilinogen",
+     "name": "Urobilinogen",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "semi_quantitative",
+     "value_set": [
+      {
+       "value": "Normal",
+       "normal": true
+      },
+      {
+       "value": "+",
+       "normal": false
+      },
+      {
+       "value": "++",
+       "normal": false
+      },
+      {
+       "value": "+++",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Urobilinogen",
+      "system": "Urine",
+      "scale": "Ord"
+     }
+    },
+    {
+     "code": "nitrite",
+     "name": "Nitrite",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "coded",
+     "value_set": [
+      {
+       "value": "Negative",
+       "normal": true
+      },
+      {
+       "value": "Positive",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Nitrite",
+      "system": "Urine",
+      "scale": "Ord"
+     }
+    },
+    {
+     "code": "leukocytes",
+     "name": "Leukocyte esterase",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "semi_quantitative",
+     "value_set": [
+      {
+       "value": "Negative",
+       "normal": true
+      },
+      {
+       "value": "Trace",
+       "normal": false
+      },
+      {
+       "value": "+",
+       "normal": false
+      },
+      {
+       "value": "++",
+       "normal": false
+      },
+      {
+       "value": "+++",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Leukocyte esterase",
+      "system": "Urine",
+      "scale": "Ord"
+     }
+    },
+    {
+     "code": "micro_wbc",
+     "name": "Pus cells (WBC)",
+     "unit": "/hpf",
+     "ucum": "/[HPF]",
+     "decimals": 0,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 0,
+       "age_high_value": null,
+       "low": 0,
+       "high": 5,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Leukocytes",
+      "system": "Urine sed",
+      "scale": "Qn",
+      "property": "Naric"
+     },
+     "visibility": "printed"
+    },
+    {
+     "code": "micro_rbc",
+     "name": "Red cells (RBC)",
+     "unit": "/hpf",
+     "ucum": "/[HPF]",
+     "decimals": 0,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 0,
+       "age_high_value": null,
+       "low": 0,
+       "high": 2,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Erythrocytes",
+      "system": "Urine sed",
+      "scale": "Qn",
+      "property": "Naric"
+     },
+     "visibility": "printed"
+    },
+    {
+     "code": "epithelial",
+     "name": "Epithelial cells",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "text",
+     "ranges": [],
+     "loinc_hint": null
+    },
+    {
+     "code": "casts",
+     "name": "Casts",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "text",
+     "ranges": [],
+     "loinc_hint": null
+    },
+    {
+     "code": "crystals",
+     "name": "Crystals",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "text",
+     "ranges": [],
+     "loinc_hint": null
+    },
+    {
+     "code": "organisms",
+     "name": "Organisms / yeast / T. vaginalis",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "text",
+     "ranges": [],
+     "loinc_hint": null
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "hiv",
+   "code": "HIV",
+   "name": "HIV 1/2 antibody",
+   "department": "SERO",
+   "specimen": "SERUM",
+   "alternate_specimens": [
+    "CAP_BLOOD",
+    "EDTA_WB"
+   ],
+   "tat_routine_minutes": 30,
+   "tat_stat_minutes": 15,
+   "is_sensitive": true,
+   "patient_preparation": null,
+   "description": "Follow the national testing algorithm; a single reactive rapid test is not a diagnosis.",
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "result",
+     "name": "HIV 1/2",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "coded",
+     "value_set": [
+      {
+       "value": "Non-reactive",
+       "normal": true
+      },
+      {
+       "value": "Reactive",
+       "normal": false
+      },
+      {
+       "value": "Indeterminate",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "HIV 1+2 Ab",
+      "system": "Ser/Plas",
+      "scale": "Ord"
+     }
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "hbsag",
+   "code": "HBSAG",
+   "name": "Hepatitis B surface antigen",
+   "department": "SERO",
+   "specimen": "SERUM",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 30,
+   "tat_stat_minutes": 15,
+   "is_sensitive": true,
+   "patient_preparation": null,
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "result",
+     "name": "HBsAg",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "coded",
+     "value_set": [
+      {
+       "value": "Non-reactive",
+       "normal": true
+      },
+      {
+       "value": "Reactive",
+       "normal": false
+      },
+      {
+       "value": "Indeterminate",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Hepatitis B virus surface Ag",
+      "system": "Ser/Plas",
+      "scale": "Ord"
+     }
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "anti_hcv",
+   "code": "HCV",
+   "name": "Hepatitis C antibody",
+   "department": "SERO",
+   "specimen": "SERUM",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 30,
+   "tat_stat_minutes": 15,
+   "is_sensitive": true,
+   "patient_preparation": null,
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "result",
+     "name": "Anti-HCV",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "coded",
+     "value_set": [
+      {
+       "value": "Non-reactive",
+       "normal": true
+      },
+      {
+       "value": "Reactive",
+       "normal": false
+      },
+      {
+       "value": "Indeterminate",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Hepatitis C virus Ab",
+      "system": "Ser/Plas",
+      "scale": "Ord"
+     }
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "vdrl",
+   "code": "VDRL",
+   "name": "VDRL (syphilis screen)",
+   "department": "SERO",
+   "specimen": "SERUM",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 60,
+   "tat_stat_minutes": 30,
+   "is_sensitive": true,
+   "patient_preparation": null,
+   "description": "A reactive non-treponemal test needs treponemal confirmation.",
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "result",
+     "name": "VDRL",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "coded",
+     "value_set": [
+      {
+       "value": "Non-reactive",
+       "normal": true
+      },
+      {
+       "value": "Reactive",
+       "normal": false
+      },
+      {
+       "value": "Indeterminate",
+       "normal": false
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Reagin Ab",
+      "system": "Ser",
+      "scale": "Ord",
+      "method": "VDRL"
+     }
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "hcg",
+   "code": "HCG",
+   "name": "Pregnancy test (urine hCG)",
+   "department": "SERO",
+   "specimen": "URINE",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 30,
+   "tat_stat_minutes": 15,
+   "is_sensitive": true,
+   "patient_preparation": null,
+   "description": "Both outcomes are marked normal: a positive result is not abnormal by itself; the lab manager decides.",
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "result",
+     "name": "hCG",
+     "unit": null,
+     "ucum": null,
+     "decimals": 0,
+     "result_type": "coded",
+     "value_set": [
+      {
+       "value": "Negative",
+       "normal": true
+      },
+      {
+       "value": "Positive",
+       "normal": true
+      }
+     ],
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Choriogonadotropin",
+      "system": "Urine",
+      "scale": "Ord"
+     }
+    }
+   ],
+   "rules": []
+  },
+  {
+   "key": "thyroid",
+   "code": "TFT",
+   "name": "Thyroid panel (TSH, fT3, fT4)",
+   "department": "IMMUNO",
+   "specimen": "SERUM",
+   "alternate_specimens": [],
+   "tat_routine_minutes": 1440,
+   "tat_stat_minutes": 240,
+   "is_sensitive": false,
+   "patient_preparation": null,
+   "description": null,
+   "loinc_hint": null,
+   "parameters": [
+    {
+     "code": "tsh",
+     "name": "TSH",
+     "unit": "mIU/L",
+     "ucum": "m[IU]/L",
+     "decimals": 2,
+     "result_type": "numeric",
+     "ranges": [
+      {
+       "sex": "any",
+       "age_unit": "years",
+       "age_low_value": 18,
+       "age_high_value": null,
+       "low": 0.4,
+       "high": 4.0,
+       "critical_low": null,
+       "critical_high": null,
+       "normal_text": null,
+       "condition": null,
+       "source_note": "Seed default, requires lab validation. Commonly published adult reference interval (SI); confirm against your analyzer, method and population. Assay dependent; not for pregnancy."
+      }
+     ],
+     "loinc_hint": {
+      "component": "Thyrotropin",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "ACnc"
+     },
+     "visibility": "printed"
+    },
+    {
+     "code": "ft4",
+     "name": "Free T4",
+     "unit": "pmol/L",
+     "ucum": "pmol/L",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Thyroxine.free",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "SCnc"
+     },
+     "visibility": "printed"
+    },
+    {
+     "code": "ft3",
+     "name": "Free T3",
+     "unit": "pmol/L",
+     "ucum": "pmol/L",
+     "decimals": 1,
+     "result_type": "numeric",
+     "ranges": [],
+     "loinc_hint": {
+      "component": "Triiodothyronine.free",
+      "system": "Ser/Plas",
+      "scale": "Qn",
+      "property": "SCnc"
+     },
+     "visibility": "printed"
+    }
+   ],
+   "rules": []
+  }
+ ],
+ "panels": [
+  {
+   "key": "antenatal_profile",
+   "code": "ANC-PROF",
+   "name": "Antenatal profile",
+   "department": "SERO",
+   "tests": [
+    "FHG",
+    "BG-RH",
+    "HIV",
+    "HBSAG",
+    "VDRL",
+    "UA"
+   ],
+   "sensitive": true
+  },
+  {
+   "key": "fever_workup",
+   "code": "FEVER",
+   "name": "Fever workup",
+   "department": "PARA",
+   "tests": [
+    "MAL-RDT",
+    "MAL-BS",
+    "FHG",
+    "TYPH",
+    "UA"
+   ]
+  },
+  {
+   "key": "diabetes_review",
+   "code": "DM-REVIEW",
+   "name": "Diabetes review",
+   "department": "BIOCHEM",
+   "tests": [
+    "FBS",
+    "HBA1C",
+    "UEC",
+    "LIPID",
+    "UA"
+   ]
+  },
+  {
+   "key": "liver_renal",
+   "code": "LFT-UEC",
+   "name": "Liver and renal panel",
+   "department": "BIOCHEM",
+   "tests": [
+    "LFT",
+    "UEC"
+   ]
+  },
+  {
+   "key": "coagulation_screen",
+   "code": "COAG-SCR",
+   "name": "Coagulation screen",
+   "department": "COAG",
+   "tests": [
+    "PT-INR",
+    "APTT"
+   ]
+  }
+ ]
+}

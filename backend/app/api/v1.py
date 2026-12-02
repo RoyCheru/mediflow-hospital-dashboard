@@ -10,6 +10,7 @@ from app.billing.routes import bp as billing_bp
 from app.claims.routes import bp as claims_bp
 from app.clinical_records.routes import bp as clinical_bp
 from app.integrations.routes import bp as integrations_bp
+from app.lab.routes import bp as lab_bp
 from app.notifications.routes import bp as notifications_bp
 from app.patients.routes import bp as patients_bp
 from app.pharmacy.routes import bp as pharmacy_bp
@@ -38,5 +39,6 @@ for blueprint in (
     ai_bp,
     pharmacy_bp,
     integrations_bp,
+    lab_bp,
 ):
     api_v1.register_blueprint(blueprint)
