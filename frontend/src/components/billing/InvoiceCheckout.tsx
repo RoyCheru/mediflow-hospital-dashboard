@@ -268,6 +268,7 @@ export function InvoiceCheckout({
       subtitle={
         invoice
           ? [
+              invoice.lab_order_id ? "Lab order" : null,
               invoice.patient_name ?? "Patient",
               invoice.patient_number,
               invoice.department_name,

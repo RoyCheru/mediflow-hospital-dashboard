@@ -13,3 +13,17 @@ export const canViewLabSettings = (role: Role | undefined) =>
   role === "LAB_MANAGER" || role === "ADMIN";
 export const canEditLabSettings = (role: Role | undefined) => role === "LAB_MANAGER";
 export const isLabRole = (role: Role | undefined) => !!role && LAB_ROLES.includes(role);
+
+// Phase 2 (mirrors the order and specimen sets in permissions.py).
+export const canHandleSpecimens = (role: Role | undefined) =>
+  role === "LAB_TECHNICIAN" || role === "SENIOR_LAB_TECHNOLOGIST";
+export const canOverrideClearance = (role: Role | undefined) =>
+  role === "DOCTOR" ||
+  role === "LAB_TECHNICIAN" ||
+  role === "SENIOR_LAB_TECHNOLOGIST" ||
+  role === "ADMIN";
+export const canCancelLabOrder = (role: Role | undefined) =>
+  role === "DOCTOR" ||
+  role === "SENIOR_LAB_TECHNOLOGIST" ||
+  role === "LAB_MANAGER" ||
+  role === "ADMIN";

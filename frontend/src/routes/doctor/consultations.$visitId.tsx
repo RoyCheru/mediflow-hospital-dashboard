@@ -18,6 +18,7 @@ import { PayerBadge } from "@/components/PayerBadge";
 import { copayLabel } from "@/lib/payer";
 import { Button } from "@/components/ui/button";
 import { EncounterBillPanel } from "@/components/doctor/EncounterBillPanel";
+import { LabOrdersPanel } from "@/components/lab/LabOrdersPanel";
 import {
   clinicalKeys,
   completeVisit,
@@ -322,6 +323,10 @@ function ConsultationPage() {
         </form>
 
         <PrescriptionsPanel visitId={visitId} />
+      </div>
+
+      <div className="mt-6">
+        <LabOrdersPanel visitId={visitId} />
       </div>
 
       <div className="mt-6">

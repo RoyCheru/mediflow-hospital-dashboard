@@ -144,6 +144,9 @@ export type Invoice = {
   patient_number: string | null;
   appointment_id: string | null;
   visit_id: string | null;
+  /** LAB-6: set on a lab order's own invoice. */
+  lab_order_id?: string | null;
+  invoice_kind?: "encounter" | "lab_order";
   doctor_name: string | null;
   department_id: string | null;
   department_name: string | null;
@@ -400,6 +403,8 @@ export type PatientBrief = {
 };
 
 export type Patient = PatientBrief & {
+  /** LAB-7: credit (account) patient, exempt from paying before lab collection. */
+  is_credit_patient?: boolean;
   consents?: { channel: "WHATSAPP" | "EMAIL" | "SMS"; granted: boolean; created_at: string }[];
   user_id: string | null;
   middle_name: string | null;

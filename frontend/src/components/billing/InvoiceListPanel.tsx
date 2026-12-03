@@ -130,6 +130,11 @@ export function InvoiceListPanel({
                   <tr key={invoice.id} className={tbodyRow}>
                     <td className={cn(td, "font-medium")}>
                       {invoice.invoice_number ?? "Draft"}
+                      {invoice.lab_order_id && (
+                        <span className="ml-2 rounded-full bg-info/15 px-2 py-0.5 text-[10px] font-semibold text-info">
+                          Lab order
+                        </span>
+                      )}
                       <p className="text-xs text-muted-foreground">
                         {formatDate(invoice.issued_at ?? invoice.created_at)}
                       </p>

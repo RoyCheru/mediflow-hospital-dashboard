@@ -29,6 +29,7 @@ import {
   submitItem,
 } from "@/lib/api/lab";
 import { useAuth } from "@/lib/auth";
+import { BillingLinkCard } from "@/components/lab/BillingLinkCard";
 import { canApproveCatalog, canEditCatalog } from "@/lib/labAccess";
 import { cn } from "@/lib/utils";
 
@@ -177,7 +178,15 @@ function TestPage() {
             {tab === "versions" && <VersionsView kind="test" id={data.id} />}
           </Panel>
         </div>
-        <PreviewPanel test={data} />
+        <div className="space-y-6">
+          <PreviewPanel test={data} />
+          <BillingLinkCard
+            key={data.billing_service?.id ?? "none"}
+            testId={data.id}
+            current={data.billing_service}
+            canEdit={user?.role === "ADMIN"}
+          />
+        </div>
       </div>
       {duplicating && <DuplicateDialog testId={data.id} onClose={() => setDuplicating(false)} />}
     </div>

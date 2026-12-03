@@ -260,6 +260,7 @@ const labNavigation: RoleNavigation = {
       label: "Laboratory",
       items: [
         { to: "/lab", label: "Overview", icon: LayoutGrid },
+        { to: "/lab/worklist", label: "Worklist", icon: ClipboardList },
         { to: "/lab/catalog", label: "Test catalog", icon: FlaskConical },
         { to: "/lab/approvals", label: "Approvals", icon: ClipboardCheck },
         { to: "/lab/settings", label: "Lab settings", icon: Settings },

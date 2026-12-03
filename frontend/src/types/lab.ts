@@ -137,6 +137,8 @@ export type LabPanelSummary = CatalogBase & {
 export type CatalogItem = LabTestSummary | LabPanelSummary;
 
 export type LabTestDetail = LabTestSummary & {
+  /** LAB-6: the priced service that bills this test (admin sets it). */
+  billing_service?: import("@/types/api").Service | null;
   parameters: LabParameter[];
   rules: LabRule[];
   validation: Validation;
@@ -245,4 +247,141 @@ export type DoctorLabItem = {
   tat_stat_minutes: number | null;
   is_sensitive: boolean;
   version_number: number | null;
+};
+
+// --- Phase 2: orders, specimens, worklist (LAB-6..9, LAB-18) --------------------------
+
+export type LabItemStatus =
+  | "ordered"
+  | "cleared_for_lab"
+  | "sample_collected"
+  | "sample_received"
+  | "in_processing"
+  | "results_entered"
+  | "verified"
+  | "amended"
+  | "cancelled";
+export type LabOrderStatus = "draft" | LabItemStatus;
+export type LabClearance = "not_cleared" | "cleared" | "exempt" | "override";
+export type SpecimenStatus =
+  "awaiting_collection" | "collected" | "received" | "in_processing" | "rejected" | "cancelled";
+
+export type LabOrderItem = {
+  id: string;
+  test_id: string | null;
+  code: string | null;
+  name: string;
+  is_sensitive: boolean;
+  version_number: number;
+  panel_id: string | null;
+  specimen_type: string;
+  specimen_id: string | null;
+  status: LabItemStatus;
+  status_changed_at: string | null;
+  cleared_at: string | null;
+  collected_at: string | null;
+  received_at: string | null;
+  processing_at: string | null;
+  cancel_reason: string | null;
+  cancelled_at: string | null;
+};
+
+export type LabSpecimen = {
+  id: string;
+  order_id: string;
+  accession_id: string | null;
+  specimen_type: string;
+  specimen_type_code: string;
+  container: string | null;
+  status: SpecimenStatus;
+  collected_by: string | null;
+  collected_at: string | null;
+  received_by: string | null;
+  received_at: string | null;
+  processing_at: string | null;
+  rejection_code: string | null;
+  rejection_reason: string | null;
+  rejected_at: string | null;
+  recollection_of: string | null;
+  created_at: string | null;
+  tests: string[];
+};
+
+export type LabOrder = {
+  id: string;
+  reference: string;
+  visit_id: string;
+  patient_id: string;
+  patient_name: string | null;
+  patient_number: string | null;
+  ordering_doctor_id: string;
+  ordering_doctor: string | null;
+  priority: "routine" | "stat";
+  status: LabOrderStatus;
+  clinical_notes: string | null;
+  signed_at: string | null;
+  created_at: string | null;
+  clearance: LabClearance;
+  clearance_reason: string | null;
+  cleared_at: string | null;
+  locked: boolean;
+  lock_reason: string | null;
+  override_by: string | null;
+  override_justification: string | null;
+  cancel_reason: string | null;
+  cancelled_at: string | null;
+  invoice: {
+    id: string;
+    invoice_number: string | null;
+    status: string;
+    total_minor: number;
+    balance_minor: number;
+    currency: string;
+  } | null;
+  items: LabOrderItem[];
+  specimens: LabSpecimen[];
+};
+
+export type ProcessingRow = LabSpecimen & {
+  priority: "routine" | "stat";
+  order_reference: string;
+  patient_name: string;
+  patient_number: string | null;
+  signed_at: string | null;
+};
+
+export type WorklistSummary = {
+  stat: number;
+  awaiting_collection: number;
+  in_processing: number;
+  pending_verification: number;
+  critical_alerts: number;
+};
+
+export type SpecimenLabel = {
+  accession_id: string;
+  barcode: string;
+  patient_name: string;
+  patient_number: string | null;
+  date_of_birth: string | null;
+  sex: string | null;
+  specimen_type: string;
+  container: string | null;
+  collected_at: string | null;
+  collected_at_local: string | null;
+};
+
+export type OrderableItem = {
+  id: string;
+  kind: "test" | "panel";
+  code: string;
+  name: string;
+  department: string | null;
+  specimen_type: string | null;
+  tat_routine_minutes: number | null;
+  tat_stat_minutes: number | null;
+  is_sensitive: boolean;
+  patient_preparation: string | null;
+  version_number: number | null;
+  loinc_code?: string | null;
 };

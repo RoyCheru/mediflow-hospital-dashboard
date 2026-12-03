@@ -1,5 +1,5 @@
 import { api } from "@/lib/api/client";
-import type { ListParams } from "@/types/api";
+import type { ListParams, Service } from "@/types/api";
 import type {
   ApprovalItem,
   CatalogItem,
@@ -19,6 +19,12 @@ import type {
   VersionHistory,
   Change,
   FormulaTestCase,
+  LabOrder,
+  LabSpecimen,
+  OrderableItem,
+  ProcessingRow,
+  SpecimenLabel,
+  WorklistSummary,
 } from "@/types/lab";
 
 type Kind = "test" | "panel";
@@ -35,6 +41,14 @@ export const labKeys = {
   calibrations: ["lab", "calibrations"] as const,
   loincStatus: ["lab", "loinc-status"] as const,
   loincSearch: (q: string) => ["lab", "loinc", q] as const,
+  orders: (params?: ListParams) => ["lab", "orders", params] as const,
+  order: (id: string) => ["lab", "order", id] as const,
+  orderable: (q: string) => ["lab", "orderable", q] as const,
+  worklist: ["lab", "worklist"] as const,
+  summary: ["lab", "worklist", "summary"] as const,
+  incoming: (filter?: string) => ["lab", "worklist", "incoming", filter ?? ""] as const,
+  processing: (filter?: string) => ["lab", "worklist", "processing", filter ?? ""] as const,
+  label: (id: string) => ["lab", "label", id] as const,
 };
 
 type Page<T> = {
@@ -121,3 +135,53 @@ export type FormulaRun = {
     passed: boolean;
   }[];
 };
+
+// --- Phase 2: orders, specimens, worklist ------------------------------------------------
+
+export type LabItemRef = { kind: "test" | "panel"; id: string };
+
+export const searchOrderable = (q: string) =>
+  api.get<{ items: OrderableItem[] }>("/lab/search", { q });
+export const listLabOrders = (params: { visit_id?: string; patient_id?: string }) =>
+  api.get<{ items: LabOrder[] }>("/lab/orders", params);
+export const getLabOrder = (id: string) => api.get<LabOrder>(`/lab/orders/${id}`);
+export const createLabOrder = (body: {
+  visit_id: string;
+  priority: "routine" | "stat";
+  clinical_notes?: string | null;
+  items: LabItemRef[];
+}) => api.post<LabOrder>("/lab/orders", body);
+export const signLabOrder = (id: string) => api.post<LabOrder>(`/lab/orders/${id}/sign`);
+export const cancelLabOrder = (id: string, reason: string) =>
+  api.post<LabOrder>(`/lab/orders/${id}/cancel`, { reason });
+export const cancelLabOrderItem = (id: string, itemId: string, reason: string) =>
+  api.post<LabOrder>(`/lab/orders/${id}/items/${itemId}/cancel`, { reason });
+export const overrideLabOrder = (id: string, justification: string) =>
+  api.post<LabOrder>(`/lab/orders/${id}/override`, { justification });
+
+export const collectSpecimen = (id: string) =>
+  api.post<LabSpecimen>(`/lab/specimens/${id}/collect`);
+export const receiveSpecimen = (id: string) =>
+  api.post<LabSpecimen>(`/lab/specimens/${id}/receive`);
+export const processSpecimen = (id: string) =>
+  api.post<LabSpecimen>(`/lab/specimens/${id}/process`);
+export const rejectSpecimen = (id: string, code: string, reason?: string) =>
+  api.post<{ rejected: LabSpecimen; recollection: LabSpecimen }>(`/lab/specimens/${id}/reject`, {
+    code,
+    reason,
+  });
+export const getSpecimenLabel = (id: string) =>
+  api.get<SpecimenLabel>(`/lab/specimens/${id}/label`);
+export const listRejectionReasons = () =>
+  api.get<{ items: { code: string; label: string }[] }>("/lab/rejection-reasons");
+
+export const getWorklistSummary = () => api.get<WorklistSummary>("/lab/worklist/summary");
+export const listIncoming = (filter?: string) =>
+  api.get<{ items: LabOrder[] }>("/lab/worklist/incoming", filter ? { filter } : undefined);
+export const listProcessing = (filter?: string) =>
+  api.get<{ items: ProcessingRow[] }>("/lab/worklist/processing", filter ? { filter } : undefined);
+
+export const linkTestBilling = (testId: string, serviceId: string | null) =>
+  api.put<{ id: string; billing_service: Service | null }>(`/lab/tests/${testId}/billing`, {
+    service_id: serviceId,
+  });

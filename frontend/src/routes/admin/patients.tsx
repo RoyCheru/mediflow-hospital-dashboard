@@ -71,8 +71,13 @@ function Page() {
   });
 
   const activeMutation = useMutation({
-    mutationFn: (payload: { id: string; is_active: boolean }) =>
-      updatePatient(payload.id, { is_active: payload.is_active }),
+    mutationFn: (payload: { id: string; is_active?: boolean; is_credit_patient?: boolean }) =>
+      updatePatient(payload.id, {
+        ...(payload.is_active === undefined ? {} : { is_active: payload.is_active }),
+        ...(payload.is_credit_patient === undefined
+          ? {}
+          : { is_credit_patient: payload.is_credit_patient }),
+      }),
     onSuccess: () => {
       toast.success("Patient record updated");
       void queryClient.invalidateQueries({ queryKey: ["admin", "patient"] });
@@ -267,6 +272,28 @@ function Page() {
                 </p>
               </div>
             )}
+            <label className="flex items-start gap-2 rounded-xl bg-secondary p-3 text-sm">
+              <input
+                type="checkbox"
+                className="mt-1"
+                checked={Boolean(detailQuery.data.is_credit_patient)}
+                disabled={activeMutation.isPending}
+                onChange={(event) =>
+                  activeMutation.mutate({
+                    id: detailQuery.data.id,
+                    is_credit_patient: event.target.checked,
+                  })
+                }
+                aria-label="Credit patient"
+              />
+              <span>
+                <span className="font-semibold">Credit patient</span>
+                <span className="block text-xs text-muted-foreground">
+                  Lab orders are exempt from payment before sample collection; their invoices stay
+                  open for billing. Audit-logged.
+                </span>
+              </span>
+            </label>
             <div className="grid gap-3 sm:grid-cols-2">
               <DetailRow label="Phone" value={detailQuery.data.phone} />
               <DetailRow label="Email" value={detailQuery.data.email ?? "—"} />
@@ -292,6 +319,7 @@ function Page() {
               <Badge tone={detailQuery.data.is_active ? "success" : "muted"}>
                 {detailQuery.data.is_active ? "Active" : "Inactive"}
               </Badge>
+              {detailQuery.data.is_credit_patient && <Badge tone="info">Credit patient</Badge>}
               <span className="text-xs text-muted-foreground">
                 Registered {formatDate(detailQuery.data.created_at)}
               </span>

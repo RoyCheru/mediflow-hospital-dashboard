@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ClipboardCheck, FlaskConical, Settings } from "lucide-react";
+import { ClipboardCheck, ClipboardList, FlaskConical, Settings } from "lucide-react";
 import { PageHeader, Panel } from "@/components/kit";
 import { useAuth } from "@/lib/auth";
 import { canApproveCatalog, canViewLabSettings } from "@/lib/labAccess";
@@ -11,12 +11,19 @@ export const Route = createFileRoute("/lab/")({
   component: LabHome,
 });
 
-/** Only what exists in this phase: the catalog, approvals and settings. */
+/** The worklist (phase 2), the catalog, approvals and settings. */
 function LabHome() {
   const { user } = useAuth();
   const approvals = useQuery({ queryKey: labKeys.approvals, queryFn: listApprovals });
   const loinc = useQuery({ queryKey: labKeys.loincStatus, queryFn: getLoincStatus });
   const cards = [
+    {
+      to: "/lab/worklist" as const,
+      icon: ClipboardList,
+      title: "Worklist",
+      text: "Incoming orders, sample collection and processing.",
+      show: true,
+    },
     {
       to: "/lab/catalog" as const,
       icon: FlaskConical,
