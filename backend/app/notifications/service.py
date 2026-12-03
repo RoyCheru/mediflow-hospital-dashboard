@@ -428,8 +428,11 @@ def notify(event_type, entity=None, context=None):
         fallback = DEFAULT_RULES_BY_EVENT.get(event_type)
         if fallback is None:
             return []
+        # Unsaved, so column defaults do not apply: a default rule is enabled
+        # unless it says otherwise (rules added after the defaults were seeded).
         rule = NotificationRule(
-            event_type=event_type, **{k: v for k, v in fallback.items() if k != "event_type"}
+            event_type=event_type,
+            **{"enabled": True, **{k: v for k, v in fallback.items() if k != "event_type"}},
         )
     if not rule.enabled:
         return []
@@ -446,8 +449,14 @@ def notify(event_type, entity=None, context=None):
     template = NotificationTemplate.query.filter_by(
         key=rule.template_key, channel=NotificationChannel.IN_APP, is_active=True
     ).first()
-    title = render_text(template.subject or template.name if template else rule.name, context)
-    body = render_text(template.body if template else rule.name, context)
+    if template is not None:
+        title_text, body_text = template.subject or template.name, template.body
+    else:
+        # A template added after the defaults were seeded: use its default text.
+        default = next((t for t in DEFAULT_TEMPLATES if t[0] == rule.template_key), None)
+        title_text, body_text = (default[1], default[2]) if default else (rule.name, rule.name)
+    title = render_text(title_text, context)
+    body = render_text(body_text, context)
     users = _recipient_users(rule, context)
     if patient is not None and (
         Role.PATIENT.value in (rule.recipient_roles or []) or context.get("patient_notify")

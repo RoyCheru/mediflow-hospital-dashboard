@@ -636,3 +636,20 @@ def test_worklist_orders_stat_first_and_shows_locks(client, lab):
     processing = _call(client, tech, "get", "/lab/worklist/processing")[1]["items"]
     assert [row["id"] for row in processing] == [specimen["id"]]
     assert processing[0]["priority"] == "stat" and processing[0]["collected_at"]
+
+
+def test_lab_notifications_work_without_a_seeded_rule(client, lab, ids):
+    """Databases seeded before phase 2 have no lab rule rows: the default applies."""
+    from app.notifications.models import NotificationRule, NotificationTemplate
+
+    NotificationRule.query.filter(NotificationRule.event_type.like("lab.%")).delete(
+        synchronize_session=False
+    )
+    NotificationTemplate.query.filter(NotificationTemplate.key.like("lab_%")).delete(
+        synchronize_session=False
+    )
+    db.session.commit()
+    _order(client, lab, [_t(lab, "k")], priority="stat")
+    note = Notification.query.filter_by(event_type="lab.stat_order").first()
+    assert note is not None and note.title == "STAT lab order"
+    assert "STAT lab order" in note.body and "for Pam Patient" in note.body
