@@ -187,6 +187,18 @@ All are in-app only, with templates and rules in
 `app/notifications/catalog.py`. A cleared-by-payment alert is sent from the
 `payment_received` emitter, after the payment commits.
 
+## Fix found along the way: unseeded notification rules were dropped
+
+`notify()` falls back to the built-in rule when an event has no rule row
+(any database seeded before the rule was added, which is every existing
+install for the new lab events). The unsaved fallback rule had
+`enabled = None`, because column defaults do not apply before saving, so every such
+notification was silently dropped. With no template row, the body was just
+the rule name. Both now fall back to the defaults in `catalog.py`. A
+regression test deletes the lab rules and templates and checks a STAT alert
+still arrives with its full text. The E2E found this; the unit tests had not,
+because their database seeds every rule.
+
 ## Tests
 
 - `backend/tests/test_lab_orders.py` (19 tests, also run on PostgreSQL):
@@ -202,6 +214,10 @@ All are in-app only, with templates and rules in
   - the full authorization matrix;
   - worklist ordering and filters.
 - `backend/tests/test_lab_orders_migration.py`: 0012 round trip.
+- `backend/tests/test_appointment_no_show_migration.py`,
+  `test_pharmacy_migration.py`: their "run it again" step upgraded a minimal
+  hand-made database to head, which later migrations cannot alter (the 0009
+  test already failed on the base branch). Pinned to the revision under test.
 - `frontend/e2e/lab-orders.spec.ts`:
   - the doctor orders STAT in the UI;
   - the order is locked in the worklist and unlocked by payment;
