@@ -1727,7 +1727,13 @@ def catalog_query(filters):
         items += [serialize_panel(panel) for panel in LabPanel.query.all()]
     q = (filters.get("q") or "").strip().lower()
     if q:
-        items = [i for i in items if q in i["name"].lower() or q in i["code"].lower()]
+        items = [
+            i
+            for i in items
+            if q in i["name"].lower()
+            or q in i["code"].lower()
+            or q in (i.get("loinc_code") or "").lower()
+        ]
     if filters.get("department_id"):
         items = [
             i
@@ -1773,6 +1779,7 @@ def doctor_search(q=None, department_id=None, specimen_type_id=None):
                 "is_sensitive": item["is_sensitive"],
                 "patient_preparation": item.get("patient_preparation"),
                 "version_number": item["current_version_number"],
+                "loinc_code": item.get("loinc_code"),
             }
         )
     return results

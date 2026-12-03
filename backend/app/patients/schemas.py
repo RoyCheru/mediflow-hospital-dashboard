@@ -86,6 +86,8 @@ class PatientUpdateSchema(Schema):
     current_medications = fields.String(required=False, allow_none=True)
     blood_group = fields.String(required=False, allow_none=True)
     is_active = fields.Boolean(required=False)
+    # LAB-7: admin only (checked in the route).
+    is_credit_patient = fields.Boolean(required=False)
 
 
 class ConsentSchema(Schema):

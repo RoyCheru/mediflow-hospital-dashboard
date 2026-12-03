@@ -26,3 +26,29 @@ SETTINGS_VIEW = (Role.LAB_MANAGER, Role.ADMIN)
 LOINC_VIEW = CATALOG_VIEW
 # Read-only catalog search for ordering: no ranges, formulas or rules.
 DOCTOR_SEARCH = (Role.DOCTOR, *CATALOG_VIEW)
+
+# --- Phase 2: orders and specimens (LAB-6 to LAB-9, LAB-18) ------------------------
+# Create, edit and sign orders: doctors, for their own visits only (checked in the
+# service).
+ORDER_CREATE = (Role.DOCTOR,)
+# Cancel an order or item before collection. Doctors: own orders only.
+ORDER_CANCEL = (Role.DOCTOR, Role.SENIOR_LAB_TECHNOLOGIST, Role.LAB_MANAGER, Role.ADMIN)
+# View orders. Doctors: own orders only. Cashier and reception see lab order
+# invoices through billing, not these endpoints.
+ORDER_VIEW = (Role.DOCTOR, *CATALOG_VIEW)
+# STAT or emergency override of clearance (justification required). Doctors:
+# own orders only.
+ORDER_OVERRIDE = (
+    Role.DOCTOR,
+    Role.LAB_TECHNICIAN,
+    Role.SENIOR_LAB_TECHNOLOGIST,
+    Role.ADMIN,
+)
+# Collect, receive, process and reject specimens.
+SPECIMEN_HANDLE = (Role.LAB_TECHNICIAN, Role.SENIOR_LAB_TECHNOLOGIST)
+# The laboratory portal worklist.
+WORKLIST_VIEW = CATALOG_VIEW
+# Who sees the names of sensitive tests: lab roles (and the ordering doctor).
+SENSITIVE_VIEW = (Role.LAB_TECHNICIAN, Role.SENIOR_LAB_TECHNOLOGIST, Role.LAB_MANAGER)
+# Link a lab test to a priced service (billing metadata, not catalog content).
+BILLING_LINK = (Role.ADMIN,)

@@ -145,6 +145,7 @@ def update_my_profile():
         raise not_found("Patient profile not found")
     data = PatientUpdateSchema().load(request.get_json(silent=True) or {})
     data.pop("is_active", None)
+    data.pop("is_credit_patient", None)  # admin only (LAB-7)
     profile = service.update_patient(profile, data, current_user())
     return ok(service.serialize_patient(profile))
 
@@ -229,6 +230,9 @@ def get_patient(patient_id):
 def update_patient(patient_id):
     profile = service.get_patient_or_404(patient_id)
     data = PatientUpdateSchema().load(request.get_json(silent=True) or {})
+    if "is_credit_patient" in data and current_user().role != Role.ADMIN:
+        # Credit status exempts lab orders from pre-payment: an admin decision.
+        raise forbidden("Only an administrator can change credit status")
     profile = service.update_patient(profile, data, current_user())
     return ok(service.serialize_patient(profile))
 

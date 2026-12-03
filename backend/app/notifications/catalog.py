@@ -169,6 +169,29 @@ DEFAULT_TEMPLATES = [
         "Stock mismatch",
         "{drug_name} batch {batch_number}: cached stock differs from the ledger by {difference}.",
     ),
+    # Lab (LAB-7..9): bodies never name tests (sensitive tests must not leak).
+    (
+        "lab_stat_order",
+        "STAT lab order",
+        "STAT lab order {order_reference} for {patient_name}: {test_count} test(s).",
+    ),
+    (
+        "lab_order_cleared",
+        "Lab order ready for collection",
+        "{priority} lab order {order_reference} for {patient_name} is cleared for collection.",
+    ),
+    (
+        "lab_stat_override",
+        "Lab clearance overridden",
+        "{actor_name} used a STAT override on lab order {order_reference} for {patient_name}; "
+        "the invoice stays open for payment.",
+    ),
+    (
+        "lab_sample_rejected",
+        "Lab sample rejected",
+        "The {specimen_type} sample {accession_id} for {patient_name} was rejected "
+        "({rejection_reason}). A recollection has been requested.",
+    ),
     (
         "attachment_uploaded",
         "New lab result or scan",
@@ -347,6 +370,50 @@ DEFAULT_RULES = [
         "channels": [IN_APP],
         "template_key": "pharmacy_reconciliation",
         "severity": "CRITICAL",
+        "quiet_hours_exempt": True,
+    },
+    {
+        "event_type": "lab.stat_order",
+        "name": "New STAT lab order",
+        "recipient_roles": [
+            Role.LAB_TECHNICIAN.value,
+            Role.SENIOR_LAB_TECHNOLOGIST.value,
+            Role.LAB_MANAGER.value,
+        ],
+        "channels": [IN_APP],
+        "template_key": "lab_stat_order",
+        "severity": "WARNING",
+        "quiet_hours_exempt": True,
+    },
+    {
+        "event_type": "lab.order_cleared",
+        "name": "Lab order cleared for collection",
+        "recipient_roles": [
+            Role.LAB_TECHNICIAN.value,
+            Role.SENIOR_LAB_TECHNOLOGIST.value,
+            Role.LAB_MANAGER.value,
+        ],
+        "channels": [IN_APP],
+        "template_key": "lab_order_cleared",
+        "severity": "INFO",
+        "quiet_hours_exempt": True,
+    },
+    {
+        "event_type": "lab.stat_override",
+        "name": "Lab STAT override used",
+        "recipient_roles": [Role.ADMIN.value, Role.CASHIER.value],
+        "channels": [IN_APP],
+        "template_key": "lab_stat_override",
+        "severity": "WARNING",
+        "quiet_hours_exempt": True,
+    },
+    {
+        "event_type": "lab.sample_rejected",
+        "name": "Lab sample rejected",
+        "recipient_roles": [Role.DOCTOR.value],
+        "channels": [IN_APP],
+        "template_key": "lab_sample_rejected",
+        "severity": "WARNING",
         "quiet_hours_exempt": True,
     },
     {

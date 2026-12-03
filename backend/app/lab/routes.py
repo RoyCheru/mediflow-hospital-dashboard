@@ -59,7 +59,18 @@ def get_test(test_id):
     test = service._item("test", test_id)
     data = service.serialize_test(test, full=True)
     data["validation"] = service.validation_report(test)
+    # LAB-6 billing link (outside the versioned snapshot: price is not catalog content).
+    data["billing_service"] = _billing_service(test)
     return ok(data)
+
+
+def _billing_service(test):
+    from app.extensions import db
+    from app.scheduling.models import Service
+    from app.scheduling.service import serialize_service
+
+    linked = db.session.get(Service, test.service_id) if test.service_id else None
+    return serialize_service(linked) if linked else None
 
 
 @bp.get("/lab/panels/<uuid:panel_id>")
@@ -326,3 +337,6 @@ def add_calibration():
 def calibration_active(calibration_id, action):
     item = service.set_calibration_active(calibration_id, action == "activate", current_user())
     return ok(service.serialize_calibration(item))
+
+
+from app.lab import order_routes  # noqa: E402,F401  (registers phase 2 routes on bp)
