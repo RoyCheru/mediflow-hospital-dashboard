@@ -430,6 +430,18 @@ def _validate_claim_amount(invoice, amount):
         )
 
 
+def _refresh_lab_clearance(claim, actor):
+    """LAB-7: a lab order covered by a verified SHA claim is exempt."""
+    from app.billing.models import Invoice
+    from app.lab.orders import notify_cleared_for_invoice, refresh_clearance_for_invoice
+
+    invoice = getattr(claim, "invoice", None) or Invoice.query.get(claim.invoice_id)
+    if invoice is None or invoice.lab_order_id is None:
+        return lambda: None
+    refresh_clearance_for_invoice(invoice, actor=actor)
+    return lambda: notify_cleared_for_invoice(invoice)
+
+
 def create_claim(invoice, data, actor):
     ensure_payable(invoice, "sha_claim")
 
@@ -552,7 +564,9 @@ def create_claim(invoice, data, actor):
         actor=actor,
         after={"amount_minor": amount, "status": claim.status.value},
     )
+    after_commit = _refresh_lab_clearance(claim, actor)
     db.session.commit()
+    after_commit()
     return claim
 
 
@@ -684,7 +698,9 @@ def transition_claim(claim, data, actor):
         before={"status": previous.value},
         after={"status": new_status.value},
     )
+    after_commit = _refresh_lab_clearance(claim, actor)
     db.session.commit()
+    after_commit()
     from app.notifications.emitters import claim_status_changed
 
     claim_status_changed(claim)

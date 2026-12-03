@@ -89,7 +89,7 @@ def payment_received(invoice, transaction, actor=None):
             ],
         },
     )
-    return notify(
+    receipt = notify(
         "payment.receipt",
         invoice,
         {
@@ -98,6 +98,12 @@ def payment_received(invoice, transaction, actor=None):
             "dedupe_key": f"payment.receipt:{transaction.id}",
         },
     )
+    if getattr(invoice, "lab_order_id", None) is not None:
+        # LAB-7: tell the lab the order is now cleared (in-app, no test names).
+        from app.lab.orders import notify_cleared_for_invoice
+
+        notify_cleared_for_invoice(invoice)
+    return receipt
 
 
 def mpesa_attention(intent, status, reason=None):

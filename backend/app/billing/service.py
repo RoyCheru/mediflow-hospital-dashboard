@@ -81,6 +81,9 @@ def serialize_invoice(invoice):
         "patient_number": getattr(patient, "patient_number", None),
         "appointment_id": str(invoice.appointment_id) if invoice.appointment_id else None,
         "visit_id": str(invoice.visit_id) if invoice.visit_id else None,
+        # LAB-6: a lab order's own invoice (labelled "Lab order" in billing views).
+        "lab_order_id": str(invoice.lab_order_id) if invoice.lab_order_id else None,
+        "invoice_kind": "lab_order" if invoice.lab_order_id else "encounter",
         "doctor_name": _person_name(doctor_user),
         "department_id": str(invoice.department_id) if invoice.department_id else None,
         "department_name": getattr(department, "name", None),
@@ -1270,6 +1273,11 @@ def recompute_invoice(invoice):
     else:
         target = InvoiceStatus.PARTIALLY_PAID
     set_invoice_status(invoice, target)
+    if invoice.lab_order_id is not None:
+        # LAB-7: a lab order clears in the same transaction as the payment.
+        from app.lab.orders import refresh_clearance_for_invoice
+
+        refresh_clearance_for_invoice(invoice)
     return invoice
 
 
