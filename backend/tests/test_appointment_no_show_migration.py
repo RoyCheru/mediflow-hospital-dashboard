@@ -83,8 +83,9 @@ def test_0009_round_trip(tmp_path):
     assert refused and "append-only" in refused
     assert _execute(path, f"INSERT INTO audit_logs VALUES ('{'2' * 32}', 'x')") is None
 
-    # Running it again is harmless.
-    again = runner.invoke(args=["db", "upgrade"])
+    # Running it again is harmless. Pinned to 0009: this minimal 0008 database
+    # lacks tables that later migrations (0010 onward) alter.
+    again = runner.invoke(args=["db", "upgrade", "0009_appointment_no_show"])
     assert again.exit_code == 0, again.output
 
     downgrade = runner.invoke(args=["db", "downgrade", "0008_notification_center"])

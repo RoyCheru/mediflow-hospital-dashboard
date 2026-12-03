@@ -82,7 +82,8 @@ def test_0010_round_trip(tmp_path):
     connection.close()
     assert refused
 
-    again = runner.invoke(args=["db", "upgrade"])
+    # Pinned to 0010: this minimal database lacks tables later migrations alter.
+    again = runner.invoke(args=["db", "upgrade", "0010_pharmacy"])
     assert again.exit_code == 0, again.output
 
     downgrade = runner.invoke(args=["db", "downgrade", "0009_appointment_no_show"])
