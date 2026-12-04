@@ -5,7 +5,13 @@ import { toast } from "sonner";
 import { Badge, Field, Modal, Panel, inputCls, textareaCls } from "@/components/kit";
 import { EmptyBlock, ErrorBlock, LoadingRows } from "@/components/DataState";
 import { Button } from "@/components/ui/button";
-import { ClearanceBadge, LabStatusBadge, PriorityBadge } from "@/components/lab/orderUi";
+import {
+  ClearanceBadge,
+  LabStatusBadge,
+  PriorityBadge,
+  ResultStateBadge,
+} from "@/components/lab/orderUi";
+import { ReleasedResults } from "@/components/lab/ReleasedResults";
 import { elapsedSince } from "@/lib/elapsed";
 import { errorMessage } from "@/lib/api/client";
 import {
@@ -25,8 +31,9 @@ import type { LabOrder, OrderableItem } from "@/types/lab";
 const BEFORE_COLLECTION = ["ordered", "cleared_for_lab"];
 
 /**
- * LAB-6: the visit's lab orders with live status per item (no results yet), and
- * the "Order lab tests" flow. The server enforces ownership and every rule.
+ * LAB-6, LAB-12: the visit's lab orders with live status per item, released
+ * results (from their release snapshots; nothing before release), and the
+ * "Order lab tests" flow. The server enforces ownership and every rule.
  */
 export function LabOrdersPanel({ visitId }: { visitId: string }) {
   const queryClient = useQueryClient();
@@ -99,7 +106,8 @@ export function LabOrdersPanel({ visitId }: { visitId: string }) {
                         · {item.specimen_type} · v{item.version_number}
                       </span>
                     </span>
-                    <LabStatusBadge status={item.status} />
+                    <ResultStateBadge state={item.result_state} />
+                    {item.result_state !== "released" && <LabStatusBadge status={item.status} />}
                     {BEFORE_COLLECTION.includes(item.status) && order.status !== "draft" && (
                       <Button
                         size="sm"
@@ -110,6 +118,9 @@ export function LabOrdersPanel({ visitId }: { visitId: string }) {
                       >
                         Cancel
                       </Button>
+                    )}
+                    {item.results.length > 0 && (
+                      <ReleasedResults item={item} onAcknowledged={refresh} />
                     )}
                   </li>
                 ))}
