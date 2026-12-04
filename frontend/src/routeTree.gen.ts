@@ -88,6 +88,7 @@ import { Route as ReceptionistSettingsRouteImport } from './routes/receptionist/
 import { Route as DoctorConsultationsIndexRouteImport } from './routes/doctor/consultations.index'
 import { Route as DoctorConsultationsVisitIdRouteImport } from './routes/doctor/consultations.$visitId'
 import { Route as LabPanelsPanelIdRouteImport } from './routes/lab/panels.$panelId'
+import { Route as LabResultsItemIdRouteImport } from './routes/lab/results.$itemId'
 import { Route as LabTestsTestIdRouteImport } from './routes/lab/tests.$testId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -489,6 +490,11 @@ const LabPanelsPanelIdRoute = LabPanelsPanelIdRouteImport.update({
   path: '/panels/$panelId',
   getParentRoute: () => LabRouteRoute,
 } as any)
+const LabResultsItemIdRoute = LabResultsItemIdRouteImport.update({
+  id: '/results/$itemId',
+  path: '/results/$itemId',
+  getParentRoute: () => LabRouteRoute,
+} as any)
 const LabTestsTestIdRoute = LabTestsTestIdRouteImport.update({
   id: '/tests/$testId',
   path: '/tests/$testId',
@@ -574,6 +580,7 @@ export interface FileRoutesByFullPath {
   '/receptionist/': typeof ReceptionistIndexRoute
   '/doctor/consultations/$visitId': typeof DoctorConsultationsVisitIdRoute
   '/lab/panels/$panelId': typeof LabPanelsPanelIdRoute
+  '/lab/results/$itemId': typeof LabResultsItemIdRoute
   '/lab/tests/$testId': typeof LabTestsTestIdRoute
   '/doctor/consultations/': typeof DoctorConsultationsIndexRoute
 }
@@ -648,6 +655,7 @@ export interface FileRoutesByTo {
   '/receptionist': typeof ReceptionistIndexRoute
   '/doctor/consultations/$visitId': typeof DoctorConsultationsVisitIdRoute
   '/lab/panels/$panelId': typeof LabPanelsPanelIdRoute
+  '/lab/results/$itemId': typeof LabResultsItemIdRoute
   '/lab/tests/$testId': typeof LabTestsTestIdRoute
   '/doctor/consultations': typeof DoctorConsultationsIndexRoute
 }
@@ -731,6 +739,7 @@ export interface FileRoutesById {
   '/receptionist/': typeof ReceptionistIndexRoute
   '/doctor/consultations/$visitId': typeof DoctorConsultationsVisitIdRoute
   '/lab/panels/$panelId': typeof LabPanelsPanelIdRoute
+  '/lab/results/$itemId': typeof LabResultsItemIdRoute
   '/lab/tests/$testId': typeof LabTestsTestIdRoute
   '/doctor/consultations/': typeof DoctorConsultationsIndexRoute
 }
@@ -815,6 +824,7 @@ export interface FileRouteTypes {
     | '/receptionist/'
     | '/doctor/consultations/$visitId'
     | '/lab/panels/$panelId'
+    | '/lab/results/$itemId'
     | '/lab/tests/$testId'
     | '/doctor/consultations/'
   fileRoutesByTo: FileRoutesByTo
@@ -889,6 +899,7 @@ export interface FileRouteTypes {
     | '/receptionist'
     | '/doctor/consultations/$visitId'
     | '/lab/panels/$panelId'
+    | '/lab/results/$itemId'
     | '/lab/tests/$testId'
     | '/doctor/consultations'
   id:
@@ -971,6 +982,7 @@ export interface FileRouteTypes {
     | '/receptionist/'
     | '/doctor/consultations/$visitId'
     | '/lab/panels/$panelId'
+    | '/lab/results/$itemId'
     | '/lab/tests/$testId'
     | '/doctor/consultations/'
   fileRoutesById: FileRoutesById
@@ -1544,6 +1556,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LabPanelsPanelIdRouteImport
       parentRoute: typeof LabRouteRoute
     }
+    '/lab/results/$itemId': {
+      id: '/lab/results/$itemId'
+      path: '/results/$itemId'
+      fullPath: '/lab/results/$itemId'
+      preLoaderRoute: typeof LabResultsItemIdRouteImport
+      parentRoute: typeof LabRouteRoute
+    }
     '/lab/tests/$testId': {
       id: '/lab/tests/$testId'
       path: '/tests/$testId'
@@ -1678,6 +1697,7 @@ interface LabRouteRouteChildren {
   LabWorklistRoute: typeof LabWorklistRoute
   LabIndexRoute: typeof LabIndexRoute
   LabPanelsPanelIdRoute: typeof LabPanelsPanelIdRoute
+  LabResultsItemIdRoute: typeof LabResultsItemIdRoute
   LabTestsTestIdRoute: typeof LabTestsTestIdRoute
 }
 
@@ -1689,6 +1709,7 @@ const LabRouteRouteChildren: LabRouteRouteChildren = {
   LabWorklistRoute: LabWorklistRoute,
   LabIndexRoute: LabIndexRoute,
   LabPanelsPanelIdRoute: LabPanelsPanelIdRoute,
+  LabResultsItemIdRoute: LabResultsItemIdRoute,
   LabTestsTestIdRoute: LabTestsTestIdRoute,
 }
 

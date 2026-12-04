@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -14,6 +14,7 @@ import {
 import { EmptyBlock, ErrorBlock, LoadingRows } from "@/components/DataState";
 import { Button } from "@/components/ui/button";
 import { ReasonDialog } from "@/components/lab/LabOrdersPanel";
+import { CompletedTab, CriticalAlertsView, VerificationTab } from "@/components/lab/ResultQueues";
 import {
   ClearanceBadge,
   LabStatusBadge,
@@ -42,20 +43,20 @@ import { formatDateTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { LabOrder, LabSpecimen, ProcessingRow } from "@/types/lab";
 
-/** LAB-18: the Laboratory Portal (tabs 1 and 2 in this phase). */
+/** LAB-18: the Laboratory Portal: alert bar and the four worklist tabs. */
 export const Route = createFileRoute("/lab/worklist")({
   head: () => ({ meta: [{ title: "Lab worklist — MediFlow" }] }),
   component: WorklistPage,
 });
 
-type Tab = "incoming" | "processing" | "verification" | "completed";
-type Filter = "" | "stat" | "awaiting" | "in_processing";
+type Tab = "incoming" | "processing" | "verification" | "completed" | "critical";
+type Filter = "" | "stat" | "awaiting" | "in_processing" | "verification" | "critical";
 
-const TABS: { id: Tab; label: string; enabled: boolean }[] = [
-  { id: "incoming", label: "Incoming Orders", enabled: true },
-  { id: "processing", label: "Sample Processing", enabled: true },
-  { id: "verification", label: "Verification Queue", enabled: false },
-  { id: "completed", label: "Completed and Reports", enabled: false },
+const TABS: { id: Tab; label: string }[] = [
+  { id: "incoming", label: "Incoming Orders" },
+  { id: "processing", label: "Sample Processing" },
+  { id: "verification", label: "Verification Queue" },
+  { id: "completed", label: "Completed and Reports" },
 ];
 
 function WorklistPage() {
@@ -67,7 +68,7 @@ function WorklistPage() {
     refetchInterval: 30_000,
   });
   const kpis: {
-    id: Filter | "verification" | "critical";
+    id: Filter;
     label: string;
     value: number | undefined;
     tab?: Tab;
@@ -89,33 +90,40 @@ function WorklistPage() {
       id: "verification",
       label: "Pending verification",
       value: summary.data?.pending_verification,
+      tab: "verification",
     },
-    { id: "critical", label: "Critical alerts", value: summary.data?.critical_alerts },
+    {
+      id: "critical",
+      label: "Critical alerts",
+      value: summary.data?.critical_alerts,
+      tab: "critical",
+    },
   ];
   return (
     <div>
-      <PageHeader title="Lab worklist" subtitle="Incoming orders and sample processing." />
+      <PageHeader
+        title="Lab worklist"
+        subtitle="Incoming orders, sample processing, verification and released results."
+      />
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-5" aria-label="Lab alerts">
         {kpis.map((kpi) => {
-          const live = kpi.id !== "verification" && kpi.id !== "critical";
-          const active = live && filter === kpi.id;
+          const active = filter === kpi.id;
           return (
             <button
               key={kpi.id}
               type="button"
-              disabled={!live}
               aria-pressed={active}
-              title={live ? "Filter the worklist" : "Available in the next phase"}
+              title="Filter the worklist"
               onClick={() => {
-                if (!live) return;
-                setFilter(active ? "" : (kpi.id as Filter));
-                if (kpi.tab) setTab(kpi.tab);
+                setFilter(active ? "" : kpi.id);
+                if (kpi.tab) setTab(active && kpi.tab === "critical" ? "incoming" : kpi.tab);
               }}
               className={cn(
-                "rounded-2xl bg-card p-4 text-left shadow-card transition-colors",
+                "rounded-2xl bg-card p-4 text-left shadow-card transition-colors hover:bg-accent/40",
                 active && "ring-2 ring-primary",
-                live ? "hover:bg-accent/40" : "cursor-not-allowed opacity-60",
-                kpi.id === "stat" && (kpi.value ?? 0) > 0 && "text-destructive",
+                (kpi.id === "stat" || kpi.id === "critical") &&
+                  (kpi.value ?? 0) > 0 &&
+                  "text-destructive",
               )}
             >
               <p className="text-xs font-semibold text-muted-foreground">{kpi.label}</p>
@@ -130,18 +138,15 @@ function WorklistPage() {
             key={item.id}
             role="tab"
             aria-selected={tab === item.id}
-            disabled={!item.enabled}
             onClick={() => setTab(item.id)}
             className={cn(
               "rounded-xl px-3 py-1.5 text-sm font-semibold transition-colors",
               tab === item.id
                 ? "bg-primary text-primary-foreground shadow-glow"
                 : "bg-secondary text-muted-foreground hover:text-foreground",
-              !item.enabled && "cursor-not-allowed opacity-60",
             )}
           >
             {item.label}
-            {!item.enabled && <span className="ml-1 text-[10px] font-normal">(next phase)</span>}
           </button>
         ))}
       </div>
@@ -153,14 +158,11 @@ function WorklistPage() {
           }
         />
       )}
-      {(tab === "verification" || tab === "completed") && (
-        <Panel>
-          <EmptyBlock
-            title="Coming in the next phase"
-            message="Result entry and verification arrive in phase 3."
-          />
-        </Panel>
+      {tab === "verification" && (
+        <VerificationTab filter={filter === "stat" ? "stat" : undefined} />
       )}
+      {tab === "completed" && <CompletedTab />}
+      {tab === "critical" && <CriticalAlertsView />}
     </div>
   );
 }
@@ -392,7 +394,29 @@ function ProcessingTab({ filter }: { filter?: string | undefined }) {
                   </td>
                   <td className="p-2">
                     {row.specimen_type}
-                    <div className="text-xs text-muted-foreground">{row.tests.join(", ")}</div>
+                    <ul className="text-xs text-muted-foreground">
+                      {row.items.map((item) => (
+                        <li key={item.id}>
+                          {item.name}
+                          {item.status === "results_entered" && " · submitted"}
+                          {item.return_reason && (
+                            <span className="block text-warning">
+                              Returned: {item.return_reason}
+                            </span>
+                          )}
+                          {row.status === "in_processing" && item.status === "in_processing" && (
+                            <Link
+                              to="/lab/results/$itemId"
+                              params={{ itemId: item.id }}
+                              className="ml-2 font-semibold text-primary underline"
+                              aria-label={`Enter results for ${item.name}`}
+                            >
+                              {handler ? "Enter results" : "View"}
+                            </Link>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
                   </td>
                   <td className="p-2">
                     <SpecimenBadge status={row.status} />
