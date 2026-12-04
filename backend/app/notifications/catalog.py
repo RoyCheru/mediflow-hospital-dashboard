@@ -192,6 +192,31 @@ DEFAULT_TEMPLATES = [
         "The {specimen_type} sample {accession_id} for {patient_name} was rejected "
         "({rejection_reason}). A recollection has been requested.",
     ),
+    # Lab phase 3 (LAB-12, LAB-13, LAB-17): never values and never test names;
+    # these may go out by WhatsApp, SMS or email to the doctor.
+    (
+        "lab_results_released",
+        "Lab report ready",
+        "A lab report is ready for {patient_name} (order {order_reference}).",
+    ),
+    (
+        "lab_critical_result",
+        "Critical lab result",
+        "Critical lab result awaiting your acknowledgment for {patient_name} "
+        "(order {order_reference}).",
+    ),
+    (
+        "lab_critical_escalated",
+        "Critical lab result not acknowledged",
+        "A critical lab result for {patient_name} (order {order_reference}) has not been "
+        "acknowledged by {doctor_name} after {minutes} minutes.",
+    ),
+    (
+        "lab_results_returned",
+        "Lab results returned",
+        "{actor_name} returned results for order {order_reference} ({accession_id}) for "
+        "correction: {reason}",
+    ),
     (
         "attachment_uploaded",
         "New lab result or scan",
@@ -413,6 +438,42 @@ DEFAULT_RULES = [
         "recipient_roles": [Role.DOCTOR.value],
         "channels": [IN_APP],
         "template_key": "lab_sample_rejected",
+        "severity": "WARNING",
+        "quiet_hours_exempt": True,
+    },
+    {
+        "event_type": "lab.results_released",
+        "name": "Lab results released",
+        "recipient_roles": [Role.DOCTOR.value],
+        "channels": [IN_APP, WHATSAPP, EMAIL],
+        "template_key": "lab_results_released",
+        "severity": "INFO",
+        "quiet_hours_exempt": False,
+    },
+    {
+        "event_type": "lab.critical_result",
+        "name": "Critical lab result released",
+        "recipient_roles": [Role.DOCTOR.value],
+        "channels": [IN_APP, WHATSAPP, SMS],
+        "template_key": "lab_critical_result",
+        "severity": "CRITICAL",
+        "quiet_hours_exempt": True,
+    },
+    {
+        "event_type": "lab.critical_escalated",
+        "name": "Critical lab result escalated",
+        "recipient_roles": [Role.ADMIN.value],
+        "channels": [IN_APP],
+        "template_key": "lab_critical_escalated",
+        "severity": "CRITICAL",
+        "quiet_hours_exempt": True,
+    },
+    {
+        "event_type": "lab.results_returned",
+        "name": "Lab results returned to technician",
+        "recipient_roles": [Role.LAB_TECHNICIAN.value, Role.SENIOR_LAB_TECHNOLOGIST.value],
+        "channels": [IN_APP],
+        "template_key": "lab_results_returned",
         "severity": "WARNING",
         "quiet_hours_exempt": True,
     },

@@ -21,6 +21,9 @@ CATALOG_VIEW = (
 )
 # Lab settings: the lab manager edits, the admin views.
 SETTINGS_EDIT = (Role.LAB_MANAGER,)
+# PATCH /lab/settings: the lab manager, and the admin for the self-verification
+# setting only (LAB-1; the service refuses any other key from an admin).
+SETTINGS_PATCH = (Role.LAB_MANAGER, Role.ADMIN)
 SETTINGS_VIEW = (Role.LAB_MANAGER, Role.ADMIN)
 # Import the LOINC table (CLI) and view its status.
 LOINC_VIEW = CATALOG_VIEW
@@ -52,3 +55,23 @@ WORKLIST_VIEW = CATALOG_VIEW
 SENSITIVE_VIEW = (Role.LAB_TECHNICIAN, Role.SENIOR_LAB_TECHNOLOGIST, Role.LAB_MANAGER)
 # Link a lab test to a priced service (billing metadata, not catalog content).
 BILLING_LINK = (Role.ADMIN,)
+
+# --- Phase 3: results, verification, release (LAB-10 to LAB-14) ---------------------
+# Enter or edit draft results, attachments, submit for verification.
+RESULT_ENTER = (Role.LAB_TECHNICIAN, Role.SENIOR_LAB_TECHNOLOGIST)
+# Verify and release, return to the technician.
+RESULT_VERIFY = (Role.SENIOR_LAB_TECHNOLOGIST,)
+# Record who was told about a critical result.
+CRITICAL_COMMUNICATE = (Role.LAB_TECHNICIAN, Role.SENIOR_LAB_TECHNOLOGIST)
+# Read unreleased values. The admin's reads are an audit view: each one is logged.
+RESULT_VIEW_UNRELEASED = (
+    Role.LAB_TECHNICIAN,
+    Role.SENIOR_LAB_TECHNOLOGIST,
+    Role.LAB_MANAGER,
+    Role.ADMIN,
+)
+# Read released results. Doctors: their own orders only (checked in the service).
+RESULT_VIEW = (Role.DOCTOR, *RESULT_VIEW_UNRELEASED)
+# Acknowledge a critical result: the ordering doctor, or the admin on their
+# behalf (logged as such).
+CRITICAL_ACK = (Role.DOCTOR, Role.ADMIN)

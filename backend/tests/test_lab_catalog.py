@@ -143,7 +143,8 @@ def test_authorization_matrix(client, ltokens, seeded):
         ("post", f"/api/v1/lab/tests/{t}/approve", ["lab_manager"]),
         ("post", f"/api/v1/lab/tests/{t}/discard", ["lab_manager"]),
         ("post", "/api/v1/lab/approvals/bulk", ["lab_manager"]),
-        ("patch", "/api/v1/lab/settings", ["lab_manager"]),
+        # Phase 3: the admin may change the self-verify setting only (other keys 403).
+        ("patch", "/api/v1/lab/settings", ["lab_manager", "admin"]),
         ("post", "/api/v1/lab/coag-calibrations", ["lab_manager"]),
     ]
     roles = [
@@ -364,8 +365,18 @@ def test_every_change_is_audited_with_before_and_after(client, ltokens):
 def test_settings_validation(client, ltokens):
     token = ltokens["lab_manager"]
     _, current = _call(client, token, "get", "/api/v1/lab/settings")
-    assert current == {"require_separate_verifier": True, "ldl_method": "friedewald"}
-    for bad in ({"require_separate_verifier": "no"}, {"ldl_method": "martin"}, {"x": 1}):
+    assert current == {
+        "require_separate_verifier": True,
+        "ldl_method": "friedewald",
+        "critical_escalation_minutes": 30,
+    }
+    for bad in (
+        {"require_separate_verifier": "no"},
+        {"ldl_method": "martin"},
+        {"x": 1},
+        {"critical_escalation_minutes": 0},
+        {"critical_escalation_minutes": 1441},
+    ):
         assert _call(client, token, "patch", "/api/v1/lab/settings", bad)[0].status_code == 422
 
 

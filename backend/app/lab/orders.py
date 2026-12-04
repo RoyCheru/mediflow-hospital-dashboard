@@ -41,14 +41,18 @@ MIN_JUSTIFICATION = 10
 MIN_REASON = 5
 RESTRICTED_NAME = "Restricted test"
 
-# Item transitions (server-enforced). Results statuses are reserved, not reachable.
+# Item transitions (server-enforced). Phase 3 adds results entered (submitted for
+# verification), the return to the technician, and verified (verified and
+# released). Amended stays reserved for phase 4.
 ITEM_TRANSITIONS = {
     ItemStatus.ORDERED: {ItemStatus.CLEARED_FOR_LAB, ItemStatus.CANCELLED},
     ItemStatus.CLEARED_FOR_LAB: {ItemStatus.SAMPLE_COLLECTED, ItemStatus.CANCELLED},
     # A rejected specimen sends its items back to awaiting (re)collection.
     ItemStatus.SAMPLE_COLLECTED: {ItemStatus.SAMPLE_RECEIVED, ItemStatus.CLEARED_FOR_LAB},
     ItemStatus.SAMPLE_RECEIVED: {ItemStatus.IN_PROCESSING, ItemStatus.CLEARED_FOR_LAB},
-    ItemStatus.IN_PROCESSING: {ItemStatus.CLEARED_FOR_LAB},
+    ItemStatus.IN_PROCESSING: {ItemStatus.CLEARED_FOR_LAB, ItemStatus.RESULTS_ENTERED},
+    ItemStatus.RESULTS_ENTERED: {ItemStatus.IN_PROCESSING, ItemStatus.VERIFIED},
+    ItemStatus.VERIFIED: set(),
     ItemStatus.CANCELLED: set(),
 }
 SPECIMEN_TRANSITIONS = {
@@ -64,6 +68,8 @@ _ITEM_TIMESTAMP = {
     ItemStatus.SAMPLE_COLLECTED: "collected_at",
     ItemStatus.SAMPLE_RECEIVED: "received_at",
     ItemStatus.IN_PROCESSING: "processing_at",
+    ItemStatus.RESULTS_ENTERED: "results_entered_at",
+    ItemStatus.VERIFIED: "verified_at",
     ItemStatus.CANCELLED: "cancelled_at",
 }
 BEFORE_COLLECTION = (ItemStatus.ORDERED, ItemStatus.CLEARED_FOR_LAB)
@@ -140,7 +146,9 @@ def _lock_order(order):
     return order
 
 
-def _set_item_status(item, new_status, actor=None, when=None):
+def _set_item_status(item, new_status, actor=None, when=None, stamp=True):
+    """``stamp=False`` keeps the step's first timestamp (a return to the
+    technician must not rewrite when processing started)."""
     allowed = ITEM_TRANSITIONS.get(item.status, set())
     if new_status not in allowed:
         raise conflict(
@@ -152,7 +160,7 @@ def _set_item_status(item, new_status, actor=None, when=None):
     item.status = new_status
     item.status_changed_at = when
     column = _ITEM_TIMESTAMP.get(new_status)
-    if column:
+    if column and stamp:
         setattr(item, column, when)
     record_audit(
         "lab.item_status",
@@ -847,6 +855,13 @@ def reject_specimen(specimen, data, actor):
     )
     db.session.add(recollection)
     db.session.flush()
+    from app.lab.results import discard_drafts_for_rejection
+
+    # Submitted or released results block the rejection (the transition refuses);
+    # unsubmitted drafts are void with the sample.
+    discard_drafts_for_rejection(
+        [i for i in _specimen_items(specimen) if i.status == ItemStatus.IN_PROCESSING], actor
+    )
     for item in _specimen_items(specimen):
         _set_item_status(item, ItemStatus.CLEARED_FOR_LAB, actor=actor, when=now)
         item.specimen_id = recollection.id
@@ -909,8 +924,12 @@ def _user_name(user_id):
 
 
 def serialize_item(item, show_sensitive):
+    from app.lab.results import clinician_view
+
     hidden = item.is_sensitive and not show_sensitive
     return {
+        # Phase 3: result state, and released results only (from their snapshots).
+        **clinician_view(item, show_sensitive),
         "id": str(item.id),
         "test_id": None if hidden else str(item.test_id),
         "code": None if hidden else item.code,
@@ -928,6 +947,7 @@ def serialize_item(item, show_sensitive):
         "processing_at": _iso(item.processing_at),
         "cancel_reason": item.cancel_reason,
         "cancelled_at": _iso(item.cancelled_at),
+        "results_entered_at": _iso(item.results_entered_at),
     }
 
 
@@ -1048,22 +1068,32 @@ def worklist_summary():
         )
         .count()
     )
-    processing = Specimen.query.filter(Specimen.status == SpecimenStatus.IN_PROCESSING).count()
+    # Samples with a test still being worked on (phase 3: submitted ones are done).
+    processing = Specimen.query.filter(
+        Specimen.status == SpecimenStatus.IN_PROCESSING,
+        Specimen.id.in_(
+            db.session.query(LabOrderItem.specimen_id).filter(
+                LabOrderItem.status == ItemStatus.IN_PROCESSING
+            )
+        ),
+    ).count()
     stat = (
         _active_signed()
         .filter(
             LabOrder.priority == "stat",
-            LabOrder.status.in_(ItemStatus.PROGRESS),
+            # Still in the lab: a released (verified) order no longer counts.
+            LabOrder.status.in_([s for s in ItemStatus.PROGRESS if s != ItemStatus.VERIFIED]),
         )
         .count()
     )
+    from app.lab.results import open_alert_count, pending_verification_count
+
     return {
         "stat": stat,
         "awaiting_collection": awaiting,
         "in_processing": processing,
-        # Wired up in phase 3 (verification) and with critical-value handling.
-        "pending_verification": 0,
-        "critical_alerts": 0,
+        "pending_verification": pending_verification_count(),
+        "critical_alerts": open_alert_count(),
     }
 
 
@@ -1095,12 +1125,29 @@ def processing_specimens(user, filter_=None):
     if filter_ == "stat":
         specimens = [item for item in specimens if item.order.priority == "stat"]
     rows = []
+    done = (ItemStatus.RESULTS_ENTERED, ItemStatus.VERIFIED)
     for specimen in specimens:
         order = specimen.order
         patient = order.patient
+        show = can_see_sensitive(order, user)
+        items = _specimen_items(specimen)
+        # Phase 3: a sample leaves this tab once every test is submitted.
+        if items and all(item.status in done for item in items):
+            continue
         rows.append(
             {
-                **serialize_specimen(specimen, can_see_sensitive(order, user)),
+                **serialize_specimen(specimen, show),
+                "items": [
+                    {
+                        "id": str(item.id),
+                        "name": RESTRICTED_NAME if item.is_sensitive and not show else item.name,
+                        "status": item.status,
+                        "return_reason": item.return_reason
+                        if item.status == ItemStatus.IN_PROCESSING
+                        else None,
+                    }
+                    for item in items
+                ],
                 "priority": order.priority,
                 "order_reference": str(order.id)[:8].upper(),
                 "patient_name": f"{patient.first_name} {patient.last_name}".strip(),

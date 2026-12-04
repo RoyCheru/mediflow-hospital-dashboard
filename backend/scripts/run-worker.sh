@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Run the Celery worker with the beat scheduler, so scheduled jobs run on their
-# own: the automatic no-show job (every minute), queue-wait alerts, reminders,
-# notification dispatch, outbox processing and claim aging.
+# own: the automatic no-show job (every minute), lab critical-result escalation,
+# queue-wait alerts, reminders, notification dispatch, outbox processing and
+# claim aging.
 #
 #   backend/scripts/run-worker.sh            # worker + beat in one process (dev, single host)
 #   backend/scripts/run-worker.sh worker     # worker only   (production: one or more)

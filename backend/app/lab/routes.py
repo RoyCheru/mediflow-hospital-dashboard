@@ -321,7 +321,7 @@ def bulk_approve():
 
 
 @bp.patch("/lab/settings")
-@auth_required(*P.SETTINGS_EDIT)
+@auth_required(*P.SETTINGS_PATCH)
 def update_settings():
     return ok(service.update_settings(request.get_json(silent=True), current_user()))
 
@@ -339,4 +339,5 @@ def calibration_active(calibration_id, action):
     return ok(service.serialize_calibration(item))
 
 
-from app.lab import order_routes  # noqa: E402,F401  (registers phase 2 routes on bp)
+# Register the phase 2 and phase 3 routes on bp.
+from app.lab import order_routes, result_routes  # noqa: E402,F401

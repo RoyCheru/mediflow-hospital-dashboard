@@ -16,6 +16,7 @@ celery = Celery(
         "app.tasks.documents",
         "app.tasks.appointments",
         "app.tasks.pharmacy",
+        "app.tasks.lab",
     ],
 )
 celery.conf.update(
@@ -46,6 +47,11 @@ celery.conf.update(
         "pharmacy-reconciliation": {
             "task": "app.tasks.pharmacy.reconcile",
             "schedule": 86400.0,
+        },
+        # Escalation timing is a lab setting (default 30 minutes); checked each minute.
+        "lab-critical-escalation": {
+            "task": "app.tasks.lab.critical_escalation",
+            "schedule": 60.0,
         },
         "appointment-no-show": {
             "task": "app.tasks.appointments.mark_no_shows",
