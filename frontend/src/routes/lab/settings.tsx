@@ -17,7 +17,8 @@ import {
   updateLabSettings,
 } from "@/lib/api/lab";
 import { useAuth } from "@/lib/auth";
-import { canEditLabSettings } from "@/lib/labAccess";
+import type { LabSettings } from "@/types/lab";
+import { canEditLabSettings, canEditSelfVerifySetting } from "@/lib/labAccess";
 import { formatDateTime } from "@/lib/format";
 import { requireRole } from "@/lib/roleGuard";
 
@@ -44,10 +45,14 @@ function SettingsContent() {
     <div>
       <PageHeader
         title="Lab settings"
-        subtitle={editable ? "Lab policy and calibrations." : "Read-only for admins."}
+        subtitle={
+          editable
+            ? "Lab policy and calibrations."
+            : "Admins may change the verification policy only; the rest is read-only."
+        }
       />
       <div className="grid gap-6 xl:grid-cols-2">
-        <PolicyCard editable={editable} />
+        <PolicyCard editable={canEditSelfVerifySetting(user?.role)} escalationEditable={editable} />
         <LoincCard />
         <CalibrationsCard editable={editable} />
       </div>
@@ -55,11 +60,18 @@ function SettingsContent() {
   );
 }
 
-function PolicyCard({ editable }: { editable: boolean }) {
+function PolicyCard({
+  editable,
+  escalationEditable,
+}: {
+  editable: boolean;
+  escalationEditable: boolean;
+}) {
   const queryClient = useQueryClient();
   const settings = useQuery({ queryKey: labKeys.settings, queryFn: getLabSettings });
+  const [minutes, setMinutes] = useState<string | null>(null);
   const save = useMutation({
-    mutationFn: (value: boolean) => updateLabSettings({ require_separate_verifier: value }),
+    mutationFn: (value: Partial<LabSettings>) => updateLabSettings(value),
     onSuccess: (data) => {
       queryClient.setQueryData(labKeys.settings, data);
       toast.success("Lab settings saved");
@@ -79,7 +91,7 @@ function PolicyCard({ editable }: { editable: boolean }) {
             className="mt-1"
             disabled={!editable || save.isPending}
             checked={settings.data?.require_separate_verifier ?? true}
-            onChange={(event) => save.mutate(event.target.checked)}
+            onChange={(event) => save.mutate({ require_separate_verifier: event.target.checked })}
             aria-label="Require a separate verifier"
           />
           <span>
@@ -87,11 +99,39 @@ function PolicyCard({ editable }: { editable: boolean }) {
             <span className="mt-1 block text-xs text-muted-foreground">
               On (recommended): a result must be verified by a different user from the one who
               performed it. Turn off only in single-technician labs; then one technician may perform
-              and verify, and every such case will be audit-logged (LAB-1). Takes effect when result
-              verification arrives in a later phase. LDL method: {settings.data?.ldl_method}.
+              and verify, every such result is marked “self-verified” and each case is audit-logged
+              (LAB-1). The lab manager or the admin may change this. LDL method:{" "}
+              {settings.data?.ldl_method}.
             </span>
           </span>
         </label>
+      )}
+      {settings.data && (
+        <form
+          className="mt-4 flex items-end gap-2"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (minutes !== null) save.mutate({ critical_escalation_minutes: Number(minutes) });
+          }}
+        >
+          <Field label="Escalate unacknowledged critical results after (minutes)">
+            <input
+              className={inputCls}
+              type="number"
+              min={1}
+              max={1440}
+              disabled={!escalationEditable}
+              aria-label="Critical escalation minutes"
+              value={minutes ?? String(settings.data.critical_escalation_minutes)}
+              onChange={(event) => setMinutes(event.target.value)}
+            />
+          </Field>
+          {escalationEditable && (
+            <Button type="submit" disabled={minutes === null || save.isPending}>
+              Save
+            </Button>
+          )}
+        </form>
       )}
     </Panel>
   );

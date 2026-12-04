@@ -87,6 +87,7 @@ export function BasicsTab({ test, editable }: { test: LabTestDetail; editable: b
         is_sensitive: form.is_sensitive,
         description: form.description || null,
         patient_preparation: form.patient_preparation || null,
+        differential: differentialBody(form),
       }),
     "Saved as draft",
     test.id,
@@ -178,6 +179,33 @@ export function BasicsTab({ test, editable }: { test: LabTestDetail; editable: b
           onChange={(e) => setForm({ ...form, patient_preparation: e.target.value })}
         />
       </Field>
+      <Field label="Differential: parameter codes that must add up (comma-separated)">
+        <input
+          className={inputCls}
+          disabled={!editable}
+          placeholder="neut_pct, lymph_pct, mono_pct, eos_pct, baso_pct"
+          value={form.diff_codes}
+          onChange={(e) => setForm({ ...form, diff_codes: e.target.value })}
+        />
+      </Field>
+      <div className="grid grid-cols-2 gap-2">
+        <Field label="Differential total">
+          <input
+            className={inputCls}
+            disabled={!editable}
+            value={form.diff_total}
+            onChange={(e) => setForm({ ...form, diff_total: e.target.value })}
+          />
+        </Field>
+        <Field label="Tolerance (±)">
+          <input
+            className={inputCls}
+            disabled={!editable}
+            value={form.diff_tolerance}
+            onChange={(e) => setForm({ ...form, diff_tolerance: e.target.value })}
+          />
+        </Field>
+      </div>
       <label className="flex items-start gap-2 text-sm sm:col-span-2">
         <input
           type="checkbox"
@@ -217,7 +245,32 @@ function toForm(test: LabTestDetail) {
     is_sensitive: test.is_sensitive,
     description: test.description ?? "",
     patient_preparation: test.patient_preparation ?? "",
+    diff_codes: test.differential?.codes.join(", ") ?? "",
+    diff_total: show(test.differential?.total ?? 100),
+    diff_tolerance: show(test.differential?.tolerance ?? 2),
   };
+}
+
+/** LAB-11: the differential check (versioned with the test). Empty codes: none. */
+function differentialBody(form: ReturnType<typeof toForm>) {
+  const codes = form.diff_codes
+    .split(",")
+    .map((code) => code.trim())
+    .filter(Boolean);
+  if (codes.length === 0) return null;
+  return { codes, total: num(form.diff_total) ?? 100, tolerance: num(form.diff_tolerance) ?? 2 };
+}
+
+/** "mg/dL 88.4" or "mg/dL 88.4 0" per line: value in the parameter unit = typed x factor + offset. */
+function parseAlternateUnits(text: string) {
+  return text
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const [unit = "", factor = "", offset = "0"] = line.split(/\s+/);
+      return { unit, factor: Number(factor), offset: Number(offset) };
+    });
 }
 
 // --- Parameters -----------------------------------------------------------------------------
@@ -357,6 +410,9 @@ function ParameterDialog({
     delta_value: show(parameter?.delta_value),
     delta_window_hours: show(parameter?.delta_window_hours),
     visibility: parameter?.visibility ?? "printed",
+    alternate_units: (parameter?.alternate_units ?? [])
+      .map((item) => `${item.unit} ${item.factor}${item.offset ? ` ${item.offset}` : ""}`)
+      .join("\n"),
   });
   const coded =
     form.result_type === "coded" ||
@@ -381,6 +437,9 @@ function ParameterDialog({
     delta_value: num(form.delta_value),
     delta_window_hours: num(form.delta_window_hours),
     visibility: form.visibility,
+    ...(form.result_type === "numeric"
+      ? { alternate_units: parseAlternateUnits(form.alternate_units) }
+      : {}),
   });
   const save = useSave(
     () =>
@@ -535,6 +594,17 @@ function ParameterDialog({
             onChange={(e) => set("delta_window_hours")(e.target.value)}
           />
         </Field>
+        {form.result_type === "numeric" && (
+          <Field label="Alternative units: one per line, “unit factor [offset]”">
+            <textarea
+              className={textareaCls}
+              rows={2}
+              placeholder="mg/dL 88.4"
+              value={form.alternate_units}
+              onChange={(e) => set("alternate_units")(e.target.value)}
+            />
+          </Field>
+        )}
       </form>
       <ErrorLine error={save.error ?? deactivate.error} />
     </Modal>
