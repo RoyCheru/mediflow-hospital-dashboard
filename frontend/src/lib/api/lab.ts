@@ -1,4 +1,4 @@
-import { api } from "@/lib/api/client";
+import { api, apiBlob } from "@/lib/api/client";
 import type { ListParams, Service } from "@/types/api";
 import type {
   ApprovalItem,
@@ -25,6 +25,13 @@ import type {
   ProcessingRow,
   SpecimenLabel,
   WorklistSummary,
+  CompletedRow,
+  CriticalAlert,
+  CriticalCommunication,
+  ResultAttachment,
+  ResultEntry,
+  VerificationRow,
+  Worksheet,
 } from "@/types/lab";
 
 type Kind = "test" | "panel";
@@ -49,6 +56,10 @@ export const labKeys = {
   incoming: (filter?: string) => ["lab", "worklist", "incoming", filter ?? ""] as const,
   processing: (filter?: string) => ["lab", "worklist", "processing", filter ?? ""] as const,
   label: (id: string) => ["lab", "label", id] as const,
+  worksheet: (itemId: string) => ["lab", "worksheet", itemId] as const,
+  verification: (filter?: string) => ["lab", "worklist", "verification", filter ?? ""] as const,
+  completed: ["lab", "worklist", "completed"] as const,
+  criticalAlerts: ["lab", "critical-alerts"] as const,
 };
 
 type Page<T> = {
@@ -185,3 +196,50 @@ export const linkTestBilling = (testId: string, serviceId: string | null) =>
   api.put<{ id: string; billing_service: Service | null }>(`/lab/tests/${testId}/billing`, {
     service_id: serviceId,
   });
+
+// --- Phase 3: results, verification, release, critical values ---------------------------
+
+export const getWorksheet = (itemId: string) =>
+  api.get<Worksheet>(`/lab/items/${itemId}/worksheet`);
+export const saveResults = (
+  itemId: string,
+  body: {
+    results?: ResultEntry[];
+    technician_comment?: string | null;
+    interpretation_text?: string | null;
+  },
+) => api.put<Worksheet>(`/lab/items/${itemId}/results`, body);
+export const submitResults = (itemId: string) => api.post<Worksheet>(`/lab/items/${itemId}/submit`);
+export const verifyItem = (itemId: string) => api.post<Worksheet>(`/lab/items/${itemId}/verify`);
+export const verifyOrder = (orderId: string) => api.post<LabOrder>(`/lab/orders/${orderId}/verify`);
+export const bulkVerify = (itemIds: string[]) =>
+  api.post<{ verified: string[] }>("/lab/results/bulk-verify", { item_ids: itemIds });
+export const returnToTechnician = (itemId: string, reason: string) =>
+  api.post<Worksheet>(`/lab/items/${itemId}/return`, { reason });
+export const recordCommunication = (
+  itemId: string,
+  body: {
+    notified_name: string;
+    notified_role: string;
+    method: CriticalCommunication["method"];
+    read_back_confirmed: boolean;
+    notified_at?: string;
+    note?: string;
+  },
+) => api.post<CriticalCommunication>(`/lab/items/${itemId}/communications`, body);
+export const uploadResultAttachment = (itemId: string, file: File, resultCode?: string) => {
+  const form = new FormData();
+  form.append("file", file);
+  if (resultCode) form.append("result_code", resultCode);
+  return api.post<ResultAttachment>(`/lab/items/${itemId}/attachments`, form);
+};
+export const downloadResultAttachment = (id: string) => apiBlob(`/lab/attachments/${id}`);
+export const listVerification = (filter?: string) =>
+  api.get<{ items: VerificationRow[] }>(
+    "/lab/worklist/verification",
+    filter ? { filter } : undefined,
+  );
+export const listCompleted = () => api.get<{ items: CompletedRow[] }>("/lab/worklist/completed");
+export const listCriticalAlerts = () => api.get<{ items: CriticalAlert[] }>("/lab/critical-alerts");
+export const acknowledgeCritical = (id: string, note?: string) =>
+  api.post<CriticalAlert>(`/lab/critical-alerts/${id}/acknowledge`, note ? { note } : {});

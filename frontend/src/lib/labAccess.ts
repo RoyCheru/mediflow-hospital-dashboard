@@ -12,6 +12,9 @@ export const canApproveCatalog = (role: Role | undefined) => role === "LAB_MANAG
 export const canViewLabSettings = (role: Role | undefined) =>
   role === "LAB_MANAGER" || role === "ADMIN";
 export const canEditLabSettings = (role: Role | undefined) => role === "LAB_MANAGER";
+/** LAB-1: the admin may change only the self-verification setting. */
+export const canEditSelfVerifySetting = (role: Role | undefined) =>
+  role === "LAB_MANAGER" || role === "ADMIN";
 export const isLabRole = (role: Role | undefined) => !!role && LAB_ROLES.includes(role);
 
 // Phase 2 (mirrors the order and specimen sets in permissions.py).
@@ -27,3 +30,11 @@ export const canCancelLabOrder = (role: Role | undefined) =>
   role === "SENIOR_LAB_TECHNOLOGIST" ||
   role === "LAB_MANAGER" ||
   role === "ADMIN";
+
+// Phase 3 (mirrors the result sets in permissions.py).
+export const canEnterResults = (role: Role | undefined) =>
+  role === "LAB_TECHNICIAN" || role === "SENIOR_LAB_TECHNOLOGIST";
+export const canVerifyResults = (role: Role | undefined) => role === "SENIOR_LAB_TECHNOLOGIST";
+export const canRecordCommunication = canEnterResults;
+export const canAcknowledgeCritical = (role: Role | undefined) =>
+  role === "DOCTOR" || role === "ADMIN";
