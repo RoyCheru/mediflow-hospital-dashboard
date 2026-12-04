@@ -415,6 +415,50 @@ def _queue_patient_deliveries(event_type, rule, patient, context, notification):
     return [delivery]
 
 
+def _staff_address(user, channel):
+    if channel in {NotificationChannel.WHATSAPP, NotificationChannel.SMS}:
+        return user.phone
+    return user.email
+
+
+def _queue_staff_deliveries(event_type, rule, users, context):
+    """WhatsApp, SMS or email to staff recipients (opted in by the event's
+    ``staff_external`` context and the rule's channels, which the admin sets).
+    The payload is the event context: callers keep clinical detail out of it."""
+    channels = _external_channels(rule)
+    if not channels:
+        return []
+    created = []
+    scheduled_at = _scheduled_for_quiet_hours(rule)
+    base = context.get("dedupe_key") or (
+        f"{event_type}:{context.get('entity_type')}:{context.get('entity_id')}"
+    )
+    for user in users:
+        if user.role == Role.PATIENT:
+            continue
+        available = [(c, _staff_address(user, c)) for c in channels if _staff_address(user, c)]
+        if not available:
+            continue
+        primary, address = available[0]
+        key = f"{base}:{user.id}:staff:{primary.value}"
+        if NotificationDelivery.query.filter_by(dedupe_key=key).first() is not None:
+            continue
+        delivery = NotificationDelivery(
+            patient_id=None,
+            channel=primary,
+            template_key=rule.template_key or event_type,
+            recipient_address=address,
+            payload={**context, "staff_user_id": str(user.id)},
+            status=NotificationStatus.QUEUED,
+            scheduled_at=scheduled_at,
+            dedupe_key=key,
+            fallback_channels=[channel.value for channel, _ in available[1:]],
+        )
+        db.session.add(delivery)
+        created.append(delivery)
+    return created
+
+
 def notify(event_type, entity=None, context=None):
     """Create in-app notifications and queue external deliveries for an event.
 
@@ -458,9 +502,12 @@ def notify(event_type, entity=None, context=None):
     title = render_text(title_text, context)
     body = render_text(body_text, context)
     users = _recipient_users(rule, context)
-    if patient is not None and (
-        Role.PATIENT.value in (rule.recipient_roles or []) or context.get("patient_notify")
-    ):
+    # The patient is a recipient only when the rule or the event says so; a
+    # staff event about a patient (for example a lab result) never messages them.
+    patient_is_recipient = patient is not None and (
+        Role.PATIENT.value in (rule.recipient_roles or []) or bool(context.get("patient_notify"))
+    )
+    if patient_is_recipient:
         if patient.user_id is not None:
             users.append(patient.user_id)
     from app.auth.models import User
@@ -501,10 +548,12 @@ def notify(event_type, entity=None, context=None):
         created.append(item)
         if patient is not None and user.id == patient.user_id:
             patient_notification = item
-    if patient is not None:
+    if patient_is_recipient:
         created.extend(
             _queue_patient_deliveries(event_type, rule, patient, context, patient_notification)
         )
+    if context.get("staff_external"):
+        created.extend(_queue_staff_deliveries(event_type, rule, recipient_users, context))
     if created:
         db.session.commit()
     return created
@@ -599,9 +648,19 @@ def dispatch_delivery(delivery_id):
     template = NotificationTemplate.query.filter_by(
         key=delivery.template_key, channel=delivery.channel, is_active=True
     ).first()
-    if template is None:
+    default = next((t for t in DEFAULT_TEMPLATES if t[0] == delivery.template_key), None)
+    if template is None and default is None:
         _complete_delivery_failure(delivery, config, "No active template")
         return delivery
+    if template is None:
+        # A template added after the defaults were seeded: use its default text.
+        template = NotificationTemplate(
+            key=default[0],
+            channel=delivery.channel,
+            name=default[1],
+            subject=default[1],
+            body=default[2],
+        )
     body = render_text(template.body, delivery.payload)
     subject = render_text(template.subject or template.name, delivery.payload)
     delivery.attempts = (delivery.attempts or 0) + 1
@@ -652,6 +711,11 @@ def _queue_fallback_delivery(delivery):
         if config is None or not config.enabled:
             continue
         address = _address_for(patient, channel) if patient is not None else None
+        if patient is None and (delivery.payload or {}).get("staff_user_id"):
+            from app.auth.models import User
+
+            staff = db.session.get(User, _uuid(delivery.payload["staff_user_id"]))
+            address = _staff_address(staff, channel) if staff is not None else None
         if not address:
             continue
         if patient is not None and not _consent_for(patient.id, channel):
