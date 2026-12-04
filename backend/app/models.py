@@ -42,6 +42,12 @@ from app.lab.models import (
     LoincTerm,
 )
 from app.lab.order_models import LabOrder, LabOrderItem, Specimen
+from app.lab.result_models import (
+    LabCriticalAlert,
+    LabCriticalCommunication,
+    LabResult,
+    LabResultAttachment,
+)
 from app.notifications.models import (
     ChannelConfig,
     Notification,
@@ -139,4 +145,8 @@ __all__ = [
     "LabOrder",
     "LabOrderItem",
     "Specimen",
+    "LabResult",
+    "LabResultAttachment",
+    "LabCriticalCommunication",
+    "LabCriticalAlert",
 ]

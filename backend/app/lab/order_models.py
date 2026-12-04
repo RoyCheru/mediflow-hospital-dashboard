@@ -1,7 +1,7 @@
 """Lab orders, items and specimens (LAB-6 to LAB-9). Phase 2: order to specimen.
 
-Statuses for results entered, verified and amended are reserved for Phases 3
-to 5: they are part of the allowed values now but nothing sets them yet.
+Phase 3 fills in ``results_entered`` (submitted for verification) and
+``verified`` (verified and released). ``amended`` stays reserved for phase 4.
 """
 
 from uuid import uuid4
@@ -18,9 +18,10 @@ class ItemStatus:
     SAMPLE_COLLECTED = "sample_collected"
     SAMPLE_RECEIVED = "sample_received"
     IN_PROCESSING = "in_processing"
-    # Reserved for later phases (not implemented):
+    # Phase 3: submitted for verification, then verified and released.
     RESULTS_ENTERED = "results_entered"
     VERIFIED = "verified"
+    # Reserved for phase 4 (amendments; not implemented):
     AMENDED = "amended"
     CANCELLED = "cancelled"
     ALL = (
@@ -35,7 +36,15 @@ class ItemStatus:
         CANCELLED,
     )
     # Progress order used for the order's aggregate status.
-    PROGRESS = (ORDERED, CLEARED_FOR_LAB, SAMPLE_COLLECTED, SAMPLE_RECEIVED, IN_PROCESSING)
+    PROGRESS = (
+        ORDERED,
+        CLEARED_FOR_LAB,
+        SAMPLE_COLLECTED,
+        SAMPLE_RECEIVED,
+        IN_PROCESSING,
+        RESULTS_ENTERED,
+        VERIFIED,
+    )
 
 
 class OrderStatus:
@@ -190,6 +199,26 @@ class LabOrderItem(BaseModel, TimestampMixin):
     received_at = db.Column(db.DateTime(timezone=True), nullable=True)
     processing_at = db.Column(db.DateTime(timezone=True), nullable=True)
     status_changed_at = db.Column(db.DateTime(timezone=True), nullable=True)
+    # Phase 3: entry, submission, return, verification and release (LAB-10..14).
+    technician_comment = db.Column(db.Text, nullable=True)
+    interpretation_system = db.Column(db.Text, nullable=True)
+    interpretation_text = db.Column(db.Text, nullable=True)
+    results_entered_at = db.Column(db.DateTime(timezone=True), nullable=True)
+    submitted_by_id = db.Column(
+        db.Uuid(as_uuid=True), db.ForeignKey("users.id", **RESTRICT), nullable=True
+    )
+    return_count = db.Column(db.Integer, nullable=False, default=0)
+    return_reason = db.Column(db.Text, nullable=True)
+    returned_at = db.Column(db.DateTime(timezone=True), nullable=True)
+    returned_by_id = db.Column(
+        db.Uuid(as_uuid=True), db.ForeignKey("users.id", **RESTRICT), nullable=True
+    )
+    verified_at = db.Column(db.DateTime(timezone=True), nullable=True)
+    verified_by_id = db.Column(
+        db.Uuid(as_uuid=True), db.ForeignKey("users.id", **RESTRICT), nullable=True
+    )
+    self_verified = db.Column(db.Boolean, nullable=False, default=False)
+    released_at = db.Column(db.DateTime(timezone=True), nullable=True)
 
     order = db.relationship("LabOrder", back_populates="items")
 

@@ -157,6 +157,9 @@ class LabTest(_Catalogued, BaseModel, TimestampMixin):
     tat_routine_minutes = db.Column(db.Integer, nullable=True)
     tat_stat_minutes = db.Column(db.Integer, nullable=True)
     patient_preparation = db.Column(db.Text, nullable=True)
+    # LAB-11: parameters whose percentages must add up to a total, for example
+    # {"codes": ["neut_pct", ...], "total": 100, "tolerance": 2}. Versioned.
+    differential = db.Column(db.JSON, nullable=True)
     # Price placeholder: the lab billing phase links a price-list service here.
     service_id = db.Column(
         db.Uuid(as_uuid=True), db.ForeignKey("services.id", **RESTRICT), nullable=True
@@ -252,6 +255,10 @@ class LabParameter(BaseModel, TimestampMixin):
     delta_value = db.Column(db.Float, nullable=True)
     delta_window_hours = db.Column(db.Integer, nullable=True)
     visibility = db.Column(db.String(10), nullable=False, default="printed")
+    # LAB-11: other units a value may be typed in, each with an explicit factor
+    # into ``unit``: [{"unit": "mg/dL", "factor": 88.4, "offset": 0}]. Versioned,
+    # so only lab-manager-approved conversions are ever applied.
+    alternate_units = db.Column(db.JSON, nullable=False, default=list)
     is_active = db.Column(db.Boolean, nullable=False, default=True)
 
     test = db.relationship("LabTest", back_populates="parameters")
