@@ -783,7 +783,14 @@
      "plausibility_high": 250,
      "delta_mode": "absolute",
      "delta_value": 20,
-     "delta_window_hours": 72
+     "delta_window_hours": 72,
+     "alternate_units": [
+      {
+       "unit": "g/dL",
+       "factor": 10,
+       "offset": 0
+      }
+     ]
     },
     {
      "code": "hct",
@@ -1275,7 +1282,18 @@
      "text": "Platelet count at a critical limit. Communicate to the clinician.",
      "severity": "critical"
     }
-   ]
+   ],
+   "differential": {
+    "codes": [
+     "neut_pct",
+     "lymph_pct",
+     "mono_pct",
+     "eos_pct",
+     "baso_pct"
+    ],
+    "total": 100,
+    "tolerance": 2
+   }
   },
   {
    "key": "esr",
@@ -1638,7 +1656,14 @@
      "plausibility_high": 60,
      "delta_mode": "absolute",
      "delta_value": 5,
-     "delta_window_hours": 24
+     "delta_window_hours": 24,
+     "alternate_units": [
+      {
+       "unit": "mg/dL",
+       "factor": 0.055506,
+       "offset": 0
+      }
+     ]
     }
    ],
    "rules": []
@@ -1690,7 +1715,14 @@
      },
      "visibility": "printed",
      "plausibility_low": 0.5,
-     "plausibility_high": 60
+     "plausibility_high": 60,
+     "alternate_units": [
+      {
+       "unit": "mg/dL",
+       "factor": 0.055506,
+       "offset": 0
+      }
+     ]
     }
    ],
    "rules": []
@@ -1887,7 +1919,14 @@
      "plausibility_high": 3000,
      "delta_mode": "percent",
      "delta_value": 50,
-     "delta_window_hours": 72
+     "delta_window_hours": 72,
+     "alternate_units": [
+      {
+       "unit": "mg/dL",
+       "factor": 88.4,
+       "offset": 0
+      }
+     ]
     },
     {
      "code": "na",

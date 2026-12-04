@@ -38,7 +38,11 @@ from app.lab.models import (
 SETTINGS_DEFAULTS = {
     "require_separate_verifier": True,
     "ldl_method": "friedewald",
+    # LAB-13: minutes an unacknowledged critical result waits before escalation.
+    "critical_escalation_minutes": 30,
 }
+# LAB-1: the admin may change only the self-verification setting.
+ADMIN_SETTINGS = ("require_separate_verifier",)
 LDL_METHODS = ("friedewald",)
 CONTEXT_NAMES = {"age", "female", "male", "pregnant"}
 INR_SETTINGS = ("mean_normal_pt", "isi")
@@ -193,6 +197,7 @@ def serialize_parameter(parameter):
         "delta_value": parameter.delta_value,
         "delta_window_hours": parameter.delta_window_hours,
         "visibility": parameter.visibility,
+        "alternate_units": parameter.alternate_units or [],
         "is_active": parameter.is_active,
         "ranges": [serialize_range(item) for item in parameter.ranges if item.is_active],
         "formula": serialize_formula(parameter.formula),
@@ -281,6 +286,7 @@ def serialize_test(test, full=False):
         "tat_routine_minutes": test.tat_routine_minutes,
         "tat_stat_minutes": test.tat_stat_minutes,
         "patient_preparation": test.patient_preparation,
+        "differential": test.differential,
         "parameter_count": len(_active_parameters(test)),
         **badges(test),
     }
@@ -501,6 +507,11 @@ def validation_report(item):
                         f"{parameter.code}: formula inputs not in this test: "
                         + ", ".join(sorted(missing))
                     )
+        if item.differential:
+            numeric = {p.code for p in parameters if p.result_type == ResultType.NUMERIC}
+            missing = [code for code in item.differential.get("codes", []) if code not in numeric]
+            if missing:
+                errors.append("Differential: not active numeric parameters: " + ", ".join(missing))
     else:
         members = [member for member in item.members if member.is_active]
         if not members:
@@ -633,6 +644,7 @@ _TEST_FIELDS = (
     "tat_routine_minutes",
     "tat_stat_minutes",
     "patient_preparation",
+    "differential",
 )
 _PARAM_FIELDS = (
     "name",
@@ -650,6 +662,7 @@ _PARAM_FIELDS = (
     "delta_value",
     "delta_window_hours",
     "visibility",
+    "alternate_units",
 )
 _RANGE_FIELDS = (
     "sex",
@@ -696,7 +709,9 @@ def _restore(item, snapshot):
         if not saved:
             continue
         for field in _PARAM_FIELDS:
-            setattr(parameter, field, saved.get(field))
+            # Versions approved before phase 3 have no alternate_units key.
+            default = [] if field == "alternate_units" else None
+            setattr(parameter, field, saved.get(field, default))
         saved_ranges = {r["id"]: r for r in saved.get("ranges", [])}
         for range_ in parameter.ranges:
             kept = saved_ranges.get(str(range_.id))
@@ -797,6 +812,81 @@ def _apply_test_fields(test, data):
             setattr(test, field, _int(data, field, 1, 60 * 24 * 60))
     if "is_sensitive" in data:
         test.is_sensitive = _bool(data, "is_sensitive")
+    if "differential" in data:
+        test.differential = _differential(test, data["differential"])
+
+
+def _differential(test, value):
+    """LAB-11: percentage parameters that must add up to ``total`` +/- ``tolerance``."""
+    if value in (None, {}):
+        return None
+    message = 'Use {"codes": [parameter codes], "total": 100, "tolerance": 2}'
+    if not isinstance(value, dict):
+        raise unprocessable("Invalid differential", {"differential": [message]})
+    codes = value.get("codes")
+    total = value.get("total", 100)
+    tolerance = value.get("tolerance", 2)
+    numbers = (total, tolerance)
+    if (
+        not isinstance(codes, list)
+        or len(codes) < 2
+        or len(set(codes)) != len(codes)
+        or not all(isinstance(code, str) for code in codes)
+        or any(isinstance(n, bool) or not isinstance(n, (int, float)) for n in numbers)
+        or total <= 0
+        or tolerance < 0
+    ):
+        raise unprocessable("Invalid differential", {"differential": [message]})
+    known = {
+        parameter.code
+        for parameter in _active_parameters(test)
+        if parameter.result_type == ResultType.NUMERIC
+    }
+    unknown = [code for code in codes if code not in known]
+    if unknown:
+        raise unprocessable(
+            "Invalid differential",
+            {"differential": [f"Not numeric parameters of this test: {', '.join(unknown)}"]},
+        )
+    return {"codes": codes, "total": float(total), "tolerance": float(tolerance)}
+
+
+def _alternate_units(parameter, value):
+    """LAB-11: approved alternative units, each with an explicit factor."""
+    if not value:
+        return []
+    message = 'Use [{"unit": "mg/dL", "factor": 88.4, "offset": 0}]'
+    if not isinstance(value, list):
+        raise unprocessable("Invalid alternative units", {"alternate_units": [message]})
+    if parameter.result_type != ResultType.NUMERIC:
+        raise unprocessable(
+            "Invalid alternative units",
+            {"alternate_units": ["Only numeric parameters take alternative units"]},
+        )
+    if not parameter.unit:
+        raise unprocessable(
+            "Invalid alternative units", {"alternate_units": ["Set the parameter's unit first"]}
+        )
+    clean, seen = [], {parameter.unit}
+    for entry in value:
+        unit = entry.get("unit") if isinstance(entry, dict) else None
+        factor = entry.get("factor") if isinstance(entry, dict) else None
+        offset = entry.get("offset", 0) if isinstance(entry, dict) else None
+        valid = (
+            isinstance(unit, str)
+            and 0 < len(unit.strip()) <= 40
+            and unit.strip() not in seen
+            and not isinstance(factor, bool)
+            and isinstance(factor, (int, float))
+            and factor > 0
+            and not isinstance(offset, bool)
+            and isinstance(offset, (int, float))
+        )
+        if not valid:
+            raise unprocessable("Invalid alternative units", {"alternate_units": [message]})
+        seen.add(unit.strip())
+        clean.append({"unit": unit.strip(), "factor": float(factor), "offset": float(offset)})
+    return clean
 
 
 def create_test(data, actor):
@@ -1052,6 +1142,8 @@ def _apply_parameter_fields(parameter, data):
         if data["visibility"] not in ("printed", "hidden"):
             raise unprocessable("Invalid visibility", {"visibility": ["printed or hidden"]})
         parameter.visibility = data["visibility"]
+    if "alternate_units" in data:
+        parameter.alternate_units = _alternate_units(parameter, data["alternate_units"])
 
 
 def add_parameter(test, data, actor):
@@ -1506,10 +1598,13 @@ def get_settings():
 
 
 def update_settings(values, actor):
+    from app.common.enums import Role
     from app.notifications.models import SystemSetting
 
     if not isinstance(values, dict) or not values:
         raise unprocessable("Send at least one setting")
+    if actor.role == Role.ADMIN and set(values) - set(ADMIN_SETTINGS):
+        raise _error(403, "FORBIDDEN", "Admins may change only the self-verification setting")
     errors = {key: ["Unknown setting"] for key in set(values) - set(SETTINGS_DEFAULTS)}
     if "require_separate_verifier" in values and not isinstance(
         values["require_separate_verifier"], bool
@@ -1517,6 +1612,10 @@ def update_settings(values, actor):
         errors["require_separate_verifier"] = ["Use true or false"]
     if "ldl_method" in values and values["ldl_method"] not in LDL_METHODS:
         errors["ldl_method"] = [f"Use one of: {', '.join(LDL_METHODS)}"]
+    if "critical_escalation_minutes" in values:
+        minutes = values["critical_escalation_minutes"]
+        if isinstance(minutes, bool) or not isinstance(minutes, int) or not 1 <= minutes <= 1440:
+            errors["critical_escalation_minutes"] = ["Whole minutes from 1 to 1440"]
     if errors:
         raise unprocessable("Invalid lab settings", errors)
     current = get_settings()

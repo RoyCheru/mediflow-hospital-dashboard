@@ -101,6 +101,7 @@ def _apply_test(test, spec_test, departments, specimens):
     test.tat_stat_minutes = spec_test.get("tat_stat_minutes")
     test.is_sensitive = spec_test.get("is_sensitive", False)
     test.patient_preparation = spec_test.get("patient_preparation")
+    test.differential = spec_test.get("differential")
     test.description = spec_test.get("description")
     test.loinc_hint = spec_test.get("loinc_hint")
     test.source_note = BANNER
@@ -128,6 +129,7 @@ def _apply_test(test, spec_test, departments, specimens):
         parameter.delta_value = spec_param.get("delta_value")
         parameter.delta_window_hours = spec_param.get("delta_window_hours")
         parameter.visibility = spec_param.get("visibility", "printed")
+        parameter.alternate_units = spec_param.get("alternate_units", [])
         parameter.is_active = True
         db.session.flush()
         for range_ in parameter.ranges:
