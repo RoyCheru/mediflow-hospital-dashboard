@@ -3,6 +3,7 @@ import {
   canApproveCatalog,
   canEditCatalog,
   canEditLabSettings,
+  canManageUnits,
   canViewLabSettings,
 } from "./labAccess";
 
@@ -21,5 +22,20 @@ describe("lab access mirrors the server", () => {
     expect(canEditLabSettings("ADMIN")).toBe(false);
     expect(canViewLabSettings("LAB_TECHNICIAN")).toBe(false);
     expect(canEditLabSettings("LAB_MANAGER")).toBe(true);
+  });
+});
+
+describe("canManageUnits", () => {
+  it("lets the lab manager and the admin add units, nobody else", () => {
+    expect(canManageUnits("LAB_MANAGER")).toBe(true);
+    expect(canManageUnits("ADMIN")).toBe(true);
+    for (const role of [
+      "SENIOR_LAB_TECHNOLOGIST",
+      "LAB_TECHNICIAN",
+      "DOCTOR",
+      "CASHIER",
+    ] as const) {
+      expect(canManageUnits(role)).toBe(false);
+    }
   });
 });

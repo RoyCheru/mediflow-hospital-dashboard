@@ -68,6 +68,12 @@ type Page<T> = {
 };
 
 export const getReferenceData = () => api.get<LabReferenceData>("/lab/reference-data");
+/** UAT SETUP-1.3: add a unit to the managed list (lab manager or admin). */
+export const createLabUnit = (body: {
+  code: string;
+  ucum?: string | null;
+  description?: string | null;
+}) => api.post<LabReferenceData["units"][number]>("/lab/units", body);
 export const listCatalog = (params?: ListParams) =>
   api.get<Page<CatalogItem>>("/lab/catalog", params);
 export const getLabTest = (id: string) => api.get<LabTestDetail>(`/lab/tests/${id}`);

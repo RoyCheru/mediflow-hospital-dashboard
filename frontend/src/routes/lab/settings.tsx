@@ -9,7 +9,9 @@ import { Button } from "@/components/ui/button";
 import { errorMessage } from "@/lib/api/client";
 import {
   addCalibration,
+  createLabUnit,
   getLabSettings,
+  getReferenceData,
   getLoincStatus,
   labKeys,
   listCalibrations,
@@ -18,7 +20,7 @@ import {
 } from "@/lib/api/lab";
 import { useAuth } from "@/lib/auth";
 import type { LabSettings } from "@/types/lab";
-import { canEditLabSettings, canEditSelfVerifySetting } from "@/lib/labAccess";
+import { canEditLabSettings, canEditSelfVerifySetting, canManageUnits } from "@/lib/labAccess";
 import { formatDateTime } from "@/lib/format";
 import { requireRole } from "@/lib/roleGuard";
 
@@ -55,6 +57,7 @@ function SettingsContent() {
         <PolicyCard editable={canEditSelfVerifySetting(user?.role)} escalationEditable={editable} />
         <LoincCard />
         <CalibrationsCard editable={editable} />
+        <UnitsCard editable={canManageUnits(user?.role)} />
       </div>
     </div>
   );
@@ -296,6 +299,72 @@ function CalibrationsCard({ editable }: { editable: boolean }) {
         </form>
       )}
       {error && <p className="mt-2 text-sm text-destructive">{error}</p>}
+    </Panel>
+  );
+}
+
+/** UAT SETUP-1.3: parameter units come from this list; new ones are checked for look-alikes. */
+function UnitsCard({ editable }: { editable: boolean }) {
+  const queryClient = useQueryClient();
+  const reference = useQuery({ queryKey: labKeys.reference, queryFn: getReferenceData });
+  const [form, setForm] = useState({ code: "", ucum: "" });
+  const [error, setError] = useState<string | null>(null);
+  const add = useMutation({
+    mutationFn: () => createLabUnit({ code: form.code.trim(), ucum: form.ucum.trim() || null }),
+    onSuccess: (unit) => {
+      toast.success(`Unit ${unit.code} added`);
+      setForm({ code: "", ucum: "" });
+      setError(null);
+      void queryClient.invalidateQueries({ queryKey: labKeys.reference });
+    },
+    onError: (failure: unknown) => setError(errorMessage(failure)),
+  });
+  const units = reference.data?.units ?? [];
+  return (
+    <Panel title="Units">
+      <p className="mb-2 text-xs text-muted-foreground">
+        Parameters use only these units. A new unit is refused when it uses look-alike characters
+        (the digit 1 for l, zero for O) or matches an existing unit.
+      </p>
+      {reference.isLoading ? (
+        <LoadingRows rows={2} />
+      ) : (
+        <ul className="flex flex-wrap gap-1" aria-label="Managed units">
+          {units.map((unit) => (
+            <li key={unit.code}>
+              <Badge tone="muted">{unit.code}</Badge>
+            </li>
+          ))}
+        </ul>
+      )}
+      {editable && (
+        <form
+          className="mt-3 grid gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end"
+          onSubmit={(event) => {
+            event.preventDefault();
+            add.mutate();
+          }}
+        >
+          <Field label="Unit">
+            <input
+              className={inputCls}
+              value={form.code}
+              onChange={(e) => setForm({ ...form, code: e.target.value })}
+            />
+          </Field>
+          <Field label="UCUM code (optional)">
+            <input
+              className={inputCls}
+              value={form.ucum}
+              onChange={(e) => setForm({ ...form, ucum: e.target.value })}
+            />
+          </Field>
+          <Button type="submit" disabled={!form.code.trim() || add.isPending}>
+            Add unit
+          </Button>
+          {error && <p className="text-xs text-destructive sm:col-span-3">{error}</p>}
+        </form>
+      )}
     </Panel>
   );
 }

@@ -457,6 +457,11 @@ function ParameterDialog({
     onClose,
   );
   const set = (key: keyof typeof form) => (value: string) => setForm({ ...form, [key]: value });
+  // UAT SETUP-1.3: units are chosen from the managed list, never typed.
+  const reference = useQuery({ queryKey: labKeys.reference, queryFn: getReferenceData });
+  const units = reference.data?.units ?? [];
+  const unmanaged =
+    Boolean(reference.data) && form.unit !== "" && !units.some((item) => item.code === form.unit);
   return (
     <Modal
       open
@@ -513,11 +518,33 @@ function ParameterDialog({
           </select>
         </Field>
         <Field label="Unit">
-          <input
+          <select
             className={inputCls}
             value={form.unit}
-            onChange={(e) => set("unit")(e.target.value)}
-          />
+            onChange={(e) => {
+              const unit = units.find((item) => item.code === e.target.value);
+              setForm({
+                ...form,
+                unit: e.target.value,
+                ucum: form.ucum || unit?.ucum || "",
+              });
+            }}
+          >
+            <option value="">No unit</option>
+            {unmanaged && (
+              <option value={form.unit}>
+                {form.unit} (not in the managed list: choose another)
+              </option>
+            )}
+            {units.map((item) => (
+              <option key={item.code} value={item.code}>
+                {item.code}
+              </option>
+            ))}
+          </select>
+          <span className="mt-1 block text-[11px] text-muted-foreground">
+            Units come from the managed list. A missing unit is added in Lab settings.
+          </span>
         </Field>
         <Field label="UCUM code">
           <input
@@ -580,14 +607,16 @@ function ParameterDialog({
             <option value="absolute">Absolute change</option>
           </select>
         </Field>
-        <Field label="Delta limit">
+        <Field label={form.delta_mode ? "Delta limit (required, above 0)" : "Delta limit"}>
           <input
             className={inputCls}
             value={form.delta_value}
             onChange={(e) => set("delta_value")(e.target.value)}
           />
         </Field>
-        <Field label="Delta window (hours)">
+        <Field
+          label={form.delta_mode ? "Delta window in hours (required)" : "Delta window (hours)"}
+        >
           <input
             className={inputCls}
             value={form.delta_window_hours}

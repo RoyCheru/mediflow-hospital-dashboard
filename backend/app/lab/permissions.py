@@ -25,6 +25,8 @@ SETTINGS_EDIT = (Role.LAB_MANAGER,)
 # setting only (LAB-1; the service refuses any other key from an admin).
 SETTINGS_PATCH = (Role.LAB_MANAGER, Role.ADMIN)
 SETTINGS_VIEW = (Role.LAB_MANAGER, Role.ADMIN)
+# Add a unit to the managed unit list (reference data, not catalog content).
+UNIT_MANAGE = (Role.LAB_MANAGER, Role.ADMIN)
 # Import the LOINC table (CLI) and view its status.
 LOINC_VIEW = CATALOG_VIEW
 # Read-only catalog search for ordering: no ranges, formulas or rules.

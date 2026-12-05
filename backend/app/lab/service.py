@@ -6,6 +6,7 @@ the item as a draft. Approval turns the working copy into an immutable
 what later phases read, so past orders and results keep their definitions.
 """
 
+import re
 from datetime import date
 
 from sqlalchemy import or_
@@ -48,6 +49,15 @@ CONTEXT_NAMES = {"age", "female", "male", "pregnant"}
 INR_SETTINGS = ("mean_normal_pt", "isi")
 SEX = ("any", "male", "female")
 AGE_UNITS = ("days", "months", "years")
+DELTA_MODES = ("percent", "absolute")
+# Characters a unit may use: Latin letters, digits, the micro sign, the
+# multiplication sign, superscript digits and the usual symbols.
+_UNIT_ALLOWED = re.compile(r"^[A-Za-z0-9µ×⁰¹²³⁴⁵⁶⁷⁸⁹/%^.*\-\[\]{}() ]+$")
+# A digit 0 or 1 straight after a letter and not part of a number (mmo1/L), or a
+# letter O next to a digit (1O^9/L): look-alikes for l and 0.
+_UNIT_LOOKALIKE = re.compile(r"[A-Za-z][01](?![0-9.^⁰¹²³⁴⁵⁶⁷⁸⁹])|[0-9][Oo]|[Oo][0-9]")
+# Look-alike folding used to catch near-duplicates of an existing unit.
+_UNIT_FOLD = str.maketrans({"1": "l", "0": "o", "I": "l", "μ": "u", "µ": "u", "×": "x"})
 
 
 def _error(status, code, message, details=None):
@@ -430,16 +440,23 @@ def _overlaps(a, b):
     return a.age_low_days < b_high and b.age_low_days < a_high
 
 
+def _same_population(first, second):
+    """Ranges compete when the sexes meet ("any" covers male and female) and
+    the condition is the same."""
+    sexes_meet = first.sex == second.sex or "any" in (first.sex, second.sex)
+    return sexes_meet and (first.condition or "") == (second.condition or "")
+
+
 def range_issues(parameter):
     """Overlaps (block approval) and gaps (warnings) for a parameter's ranges."""
     active = [item for item in parameter.ranges if item.is_active]
     overlaps, gaps = [], []
     for index, first in enumerate(active):
         for second in active[index + 1 :]:
-            same = first.sex == second.sex and (first.condition or "") == (second.condition or "")
-            if same and _overlaps(first, second):
+            if _same_population(first, second) and _overlaps(first, second):
+                sexes = first.sex if first.sex == second.sex else f"{first.sex} and {second.sex}"
                 overlaps.append(
-                    f"{parameter.code}: overlapping {first.sex} ranges "
+                    f"{parameter.code}: overlapping {sexes} ranges "
                     f"({first.age_low_value}-{first.age_high_value or '∞'} {first.age_unit} and "
                     f"{second.age_low_value}-{second.age_high_value or '∞'} {second.age_unit})"
                 )
@@ -473,10 +490,17 @@ def validation_report(item):
         if not parameters:
             errors.append("Add at least one parameter")
         codes = {parameter.code for parameter in parameters}
+        managed = _active_units()
         for parameter in parameters:
             overlaps, gaps = range_issues(parameter)
             errors += overlaps
             warnings += gaps
+            if parameter.unit and parameter.unit not in managed:
+                errors.append(
+                    f"{parameter.code}: unit '{parameter.unit}' is not in the managed unit list"
+                )
+            for field, problem in _delta_problems(parameter).items():
+                errors.append(f"{parameter.code}: {problem[0].lower()} ({field})")
             if (
                 parameter.result_type in (ResultType.NUMERIC, ResultType.CALCULATED)
                 and parameter.visibility == "printed"
@@ -868,6 +892,7 @@ def _alternate_units(parameter, value):
             "Invalid alternative units", {"alternate_units": ["Set the parameter's unit first"]}
         )
     clean, seen = [], {parameter.unit}
+    managed = _active_units()
     for entry in value:
         unit = entry.get("unit") if isinstance(entry, dict) else None
         factor = entry.get("factor") if isinstance(entry, dict) else None
@@ -884,6 +909,11 @@ def _alternate_units(parameter, value):
         )
         if not valid:
             raise unprocessable("Invalid alternative units", {"alternate_units": [message]})
+        if unit.strip() not in managed:
+            raise unprocessable(
+                "Choose a unit from the managed list",
+                {"alternate_units": [f"'{unit.strip()}' is not a managed unit"]},
+            )
         seen.add(unit.strip())
         clean.append({"unit": unit.strip(), "factor": float(factor), "offset": float(offset)})
     return clean
@@ -1103,6 +1133,37 @@ def _validate_value_set(result_type, value_set):
     return None
 
 
+def _delta_problems(parameter):
+    """UAT SETUP-1.2: a delta mode needs a positive value and a window."""
+    if parameter.delta_mode not in DELTA_MODES:
+        return {}
+    problems = {}
+    if parameter.delta_value is None or parameter.delta_value <= 0:
+        problems["delta_value"] = ["A delta check needs a value above 0"]
+    if not parameter.delta_window_hours or parameter.delta_window_hours <= 0:
+        problems["delta_window_hours"] = ["A delta check needs a window in hours"]
+    return problems
+
+
+def _active_units():
+    from app.lab.models import LabUnit
+
+    return {unit.code for unit in LabUnit.query.filter_by(is_active=True)}
+
+
+def _managed_unit(data, field, required=False):
+    """UAT SETUP-1.3: a unit must come from the managed list (exact match)."""
+    value = _text(data, field, required=required, max_length=40)
+    if value is None:
+        return None
+    if value not in _active_units():
+        raise unprocessable(
+            "Choose a unit from the managed list",
+            {field: [f"'{value}' is not a managed unit; add it in Lab settings first"]},
+        )
+    return value
+
+
 def _apply_parameter_fields(parameter, data):
     if "name" in data:
         parameter.name = _text(data, "name", required=True, max_length=160)
@@ -1114,9 +1175,10 @@ def _apply_parameter_fields(parameter, data):
         parameter.value_set = _validate_value_set(
             parameter.result_type, data.get("value_set", parameter.value_set)
         )
-    for field, length in (("unit", 40), ("ucum", 60)):
-        if field in data:
-            setattr(parameter, field, _text(data, field, max_length=length))
+    if "unit" in data:
+        parameter.unit = _managed_unit(data, "unit")
+    if "ucum" in data:
+        parameter.ucum = _text(data, "ucum", max_length=60)
     if "decimals" in data:
         parameter.decimals = _int(data, "decimals", 0, 6)
     if "display_order" in data:
@@ -1133,11 +1195,15 @@ def _apply_parameter_fields(parameter, data):
             "Invalid limits", {"plausibility_low": ["Must be below the high limit"]}
         )
     if "delta_mode" in data:
-        if data["delta_mode"] not in (None, "percent", "absolute"):
-            raise unprocessable("Invalid delta mode", {"delta_mode": ["percent or absolute"]})
-        parameter.delta_mode = data["delta_mode"]
+        mode = None if data["delta_mode"] in (None, "", "none") else data["delta_mode"]
+        if mode is not None and mode not in DELTA_MODES:
+            raise unprocessable("Invalid delta mode", {"delta_mode": ["none, percent or absolute"]})
+        parameter.delta_mode = mode
     if "delta_window_hours" in data:
         parameter.delta_window_hours = _int(data, "delta_window_hours", 1, 24 * 365)
+    problems = _delta_problems(parameter)
+    if problems:
+        raise unprocessable("Incomplete delta check", problems)
     if "visibility" in data:
         if data["visibility"] not in ("printed", "hidden"):
             raise unprocessable("Invalid visibility", {"visibility": ["printed or hidden"]})
@@ -1281,12 +1347,12 @@ def _check_overlap(parameter, range_):
     for other in parameter.ranges:
         if other is range_ or not other.is_active or other.id == range_.id:
             continue
-        same = other.sex == range_.sex and (other.condition or "") == (range_.condition or "")
-        if same and _overlaps(other, range_):
+        if _same_population(other, range_) and _overlaps(other, range_):
             raise _error(
                 409,
                 "RANGE_OVERLAP",
-                "This range overlaps another range for the same sex, age and condition",
+                "This range overlaps another range for the same sex, age and condition "
+                '("any" covers male and female)',
                 {"overlaps": str(other.id)},
             )
 
@@ -1450,7 +1516,7 @@ def save_formula(parameter_id, data, actor):
     formula.inputs = used
     formula.required_settings = required
     formula.method = _text(data, "method", max_length=60)
-    formula.output_unit = _text(data, "output_unit", max_length=40) or parameter.unit
+    formula.output_unit = _managed_unit(data, "output_unit") or parameter.unit
     formula.output_decimals = _int(data, "output_decimals", 0, 6) or parameter.decimals
     formula.status = "draft"
     _touch(parameter.test, actor)
@@ -1882,6 +1948,56 @@ def doctor_search(q=None, department_id=None, specimen_type_id=None):
             }
         )
     return results
+
+
+def _fold_unit(value):
+    return value.translate(_UNIT_FOLD).lower().replace(" ", "")
+
+
+def create_unit(data, actor):
+    """UAT SETUP-1.3: add a unit to the managed list (lab manager or admin).
+
+    Refuses look-alike characters (the digit 1 for l, zero for O) and near
+    duplicates of an existing unit, so a typo cannot become a "valid" unit.
+    """
+    from app.lab.models import LabUnit
+
+    code = _text(data, "code", required=True, max_length=40)
+    if not _UNIT_ALLOWED.match(code):
+        raise unprocessable(
+            "Invalid unit",
+            {"code": ["Use Latin letters, digits, µ, ×, superscripts and / % ^ . * - ( )"]},
+        )
+    if _UNIT_LOOKALIKE.search(code):
+        raise unprocessable(
+            "Invalid unit",
+            {"code": ["Looks like a typo: a digit 1 or 0 where a letter l or O belongs"]},
+        )
+    if LabUnit.query.filter_by(code=code).first() is not None:
+        raise conflict("This unit is already in the list")
+    folded = _fold_unit(code)
+    for existing in LabUnit.query.all():
+        if _fold_unit(existing.code) == folded:
+            raise conflict(
+                f"This looks like the existing unit '{existing.code}'",
+                {"code": "LAB_UNIT_LOOKALIKE", "existing": existing.code},
+            )
+    unit = LabUnit(
+        code=code,
+        ucum=_text(data, "ucum", max_length=60),
+        description=_text(data, "description", max_length=160),
+    )
+    db.session.add(unit)
+    db.session.flush()
+    _audit(
+        "lab.unit.create",
+        "lab_unit",
+        unit.id,
+        actor,
+        after={"code": unit.code, "ucum": unit.ucum, "description": unit.description},
+    )
+    db.session.commit()
+    return {"code": unit.code, "ucum": unit.ucum, "description": unit.description}
 
 
 def reference_data():

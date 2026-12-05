@@ -271,6 +271,195 @@ def test_ranges_overlap_is_blocked_gaps_are_warned(client, ltokens):
     assert detail["validation"]["errors"] == []
 
 
+def test_any_sex_range_overlaps_male_and_female(client, ltokens):
+    """UAT SETUP-1.4: "any" covers male and female, so it overlaps both."""
+    token = ltokens["lab_manager"]
+    _, param = _potassium(client, token)  # any, 18 years and over
+    url = f"/api/v1/lab/parameters/{param['id']}/ranges"
+    for sex in ("male", "female"):
+        response, _ = _call(
+            client, token, "post", url, {"sex": sex, "low": 3.5, "high": 5.1, "age_low_value": 18}
+        )
+        assert response.status_code == 409, sex
+        assert response.get_json()["error"]["code"] == "RANGE_OVERLAP"
+    # A different age span or a different condition does not overlap.
+    response, child = _call(
+        client,
+        token,
+        "post",
+        url,
+        {"sex": "male", "low": 3.4, "high": 4.7, "age_low_value": 1, "age_high_value": 18},
+    )
+    assert response.status_code == 201
+    # Widening it into the adult span through an edit is refused too.
+    response, _ = _call(
+        client, token, "patch", f"/api/v1/lab/ranges/{child['id']}", {"age_high_value": 40}
+    )
+    assert response.status_code == 409
+
+
+def test_overlapping_any_and_sex_ranges_already_stored_block_approval(client, ltokens):
+    from app.lab.models import LabParameter, LabReferenceRange
+
+    token = ltokens["lab_manager"]
+    test, param = _potassium(client, token)
+    parameter = db.session.get(LabParameter, __import__("uuid").UUID(param["id"]))
+    db.session.add(
+        LabReferenceRange(
+            parameter_id=parameter.id,
+            status="draft",
+            sex="male",
+            age_unit="years",
+            age_low_value=18,
+            age_low_days=6574,
+            low=3.5,
+            high=5.1,
+        )
+    )
+    db.session.commit()
+    _, detail = _call(client, token, "get", f"/api/v1/lab/tests/{test['id']}")
+    assert any(
+        "overlapping any and male" in error or "overlapping male and any" in error
+        for error in detail["validation"]["errors"]
+    )
+    response, _ = _call(client, token, "post", f"/api/v1/lab/tests/{test['id']}/submit")
+    assert response.status_code == 409
+
+
+def test_delta_mode_needs_a_value_and_a_window(client, ltokens):
+    """UAT SETUP-1.2: a delta check with no value would never fire."""
+    token = ltokens["lab_manager"]
+    test = _make_test(client, token)
+    url = f"/api/v1/lab/tests/{test['id']}/parameters"
+    base = {"code": "k", "name": "Potassium", "unit": "mmol/L"}
+    for extra, field in (
+        ({"delta_mode": "absolute", "delta_window_hours": 168}, "delta_value"),
+        ({"delta_mode": "absolute", "delta_value": 0, "delta_window_hours": 168}, "delta_value"),
+        ({"delta_mode": "percent", "delta_value": 50}, "delta_window_hours"),
+    ):
+        response, _ = _call(client, token, "post", url, {**base, **extra})
+        assert response.status_code == 422, extra
+        assert field in response.get_json()["error"]["details"]
+    param = _add_param(
+        client,
+        token,
+        test["id"],
+        **base,
+        delta_mode="absolute",
+        delta_value=1.0,
+        delta_window_hours=168,
+    )
+    assert param["delta_value"] == 1.0
+    # Clearing the value later is refused; turning the check off is allowed.
+    response, _ = _call(
+        client, token, "patch", f"/api/v1/lab/parameters/{param['id']}", {"delta_value": None}
+    )
+    assert response.status_code == 422
+    response, data = _call(
+        client, token, "patch", f"/api/v1/lab/parameters/{param['id']}", {"delta_mode": "none"}
+    )
+    assert response.status_code == 200 and data["delta_mode"] is None
+
+
+def test_stored_incomplete_delta_blocks_submission(client, ltokens):
+    from app.lab.models import LabParameter
+
+    token = ltokens["lab_manager"]
+    test, param = _potassium(client, token)
+    parameter = db.session.get(LabParameter, __import__("uuid").UUID(param["id"]))
+    parameter.delta_mode, parameter.delta_value, parameter.delta_window_hours = (
+        "absolute",
+        None,
+        168,
+    )
+    db.session.commit()
+    _, detail = _call(client, token, "get", f"/api/v1/lab/tests/{test['id']}")
+    assert any("delta_value" in error for error in detail["validation"]["errors"])
+    response, _ = _call(client, token, "post", f"/api/v1/lab/tests/{test['id']}/submit")
+    assert response.status_code == 409
+
+
+def test_units_come_from_the_managed_list(client, ltokens):
+    """UAT SETUP-1.3: no free-text units, so mmo1/L cannot be saved."""
+    from app.lab.models import LabParameter
+
+    token = ltokens["lab_manager"]
+    test = _make_test(client, token)
+    url = f"/api/v1/lab/tests/{test['id']}/parameters"
+    response, _ = _call(client, token, "post", url, {"code": "k", "name": "K", "unit": "mmo1/L"})
+    assert response.status_code == 422
+    assert "unit" in response.get_json()["error"]["details"]
+    param = _add_param(client, token, test["id"], code="k", name="K", unit="mmol/L")
+    response, _ = _call(
+        client, token, "patch", f"/api/v1/lab/parameters/{param['id']}", {"unit": "mmo1/L"}
+    )
+    assert response.status_code == 422
+    # The SI spellings are in the list.
+    for unit in ("µmol/L", "×10⁹/L", "mL/min/1.73m²", "U/L", "%", "g/dL"):
+        response, _ = _call(
+            client, token, "patch", f"/api/v1/lab/parameters/{param['id']}", {"unit": unit}
+        )
+        assert response.status_code == 200, unit
+    # Alternative units must be managed too.
+    response, _ = _call(
+        client,
+        token,
+        "patch",
+        f"/api/v1/lab/parameters/{param['id']}",
+        {"unit": "mmol/L", "alternate_units": [{"unit": "mEq/1", "factor": 1}]},
+    )
+    assert response.status_code == 422
+    # A unit stored before this rule is reported and blocks submission.
+    parameter = db.session.get(LabParameter, __import__("uuid").UUID(param["id"]))
+    parameter.unit = "mmo1/L"
+    db.session.commit()
+    _, detail = _call(client, token, "get", f"/api/v1/lab/tests/{test['id']}")
+    assert any("mmo1/L" in error for error in detail["validation"]["errors"])
+    response, _ = _call(client, token, "post", f"/api/v1/lab/tests/{test['id']}/submit")
+    assert response.status_code == 409
+
+
+@pytest.mark.parametrize(
+    ("code", "status"),
+    [
+        ("mmo1/L", 422),  # digit 1 for the letter l
+        ("1O^9/L", 422),  # letter O for zero
+        ("mmoI/L", 409),  # capital I for l: looks like mmol/L
+        ("MMOL/L", 409),  # same unit, different case
+        ("ммоль/L", 422),  # Cyrillic letters
+        ("mmol/L", 409),  # already present
+        ("mg/24h", 201),
+        ("×10⁶/L", 201),
+    ],
+)
+def test_adding_a_unit_refuses_look_alikes(client, ltokens, code, status):
+    from app.audit.models import AuditLog
+
+    response, data = _call(
+        client, ltokens["lab_manager"], "post", "/api/v1/lab/units", {"code": code}
+    )
+    assert response.status_code == status, response.get_json()
+    if status == 201:
+        assert data["code"] == code
+        assert code in [u["code"] for u in _ref(client, ltokens["lab_manager"])["units"]]
+        assert AuditLog.query.filter_by(action="lab.unit.create").count() == 1
+
+
+def test_who_may_add_a_unit(client, ltokens):
+    for role, status in (
+        ("lab_manager", 201),
+        ("admin", 201),
+        ("senior", 403),
+        ("technician", 403),
+        ("doctor", 403),
+    ):
+        response, _ = _call(
+            client, ltokens[role], "post", "/api/v1/lab/units", {"code": f"mg/{role[:3]}"}
+        )
+        assert response.status_code == status, role
+    assert client.post("/api/v1/lab/units", json={"code": "mg/x"}).status_code == 401
+
+
 def test_formulas_need_passing_test_cases_and_safe_expressions(client, ltokens):
     token = ltokens["lab_manager"]
     test = _make_test(client, token, "BIL")

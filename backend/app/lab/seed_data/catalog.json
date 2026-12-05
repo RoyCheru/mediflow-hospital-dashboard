@@ -164,6 +164,54 @@
   {
    "code": "/hpf",
    "ucum": "/[HPF]"
+  },
+  {
+   "code": "µmol/L",
+   "ucum": "umol/L"
+  },
+  {
+   "code": "×10⁹/L",
+   "ucum": "10*9/L"
+  },
+  {
+   "code": "×10¹²/L",
+   "ucum": "10*12/L"
+  },
+  {
+   "code": "mL/min/1.73m²",
+   "ucum": "mL/min/{1.73_m2}"
+  },
+  {
+   "code": "mL/min",
+   "ucum": "mL/min"
+  },
+  {
+   "code": "IU/L",
+   "ucum": "[IU]/L"
+  },
+  {
+   "code": "ng/mL",
+   "ucum": "ng/mL"
+  },
+  {
+   "code": "ng/L",
+   "ucum": "ng/L"
+  },
+  {
+   "code": "µg/L",
+   "ucum": "ug/L"
+  },
+  {
+   "code": "nmol/L",
+   "ucum": "nmol/L"
+  },
+  {
+   "code": "mEq/L",
+   "ucum": "meq/L"
+  },
+  {
+   "code": "mOsm/kg",
+   "ucum": "mosm/kg"
   }
  ],
  "conversions": [

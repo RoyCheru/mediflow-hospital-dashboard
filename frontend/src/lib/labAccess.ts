@@ -15,6 +15,9 @@ export const canEditLabSettings = (role: Role | undefined) => role === "LAB_MANA
 /** LAB-1: the admin may change only the self-verification setting. */
 export const canEditSelfVerifySetting = (role: Role | undefined) =>
   role === "LAB_MANAGER" || role === "ADMIN";
+/** Add units to the managed unit list (reference data). */
+export const canManageUnits = (role: Role | undefined) =>
+  role === "LAB_MANAGER" || role === "ADMIN";
 export const isLabRole = (role: Role | undefined) => !!role && LAB_ROLES.includes(role);
 
 // Phase 2 (mirrors the order and specimen sets in permissions.py).

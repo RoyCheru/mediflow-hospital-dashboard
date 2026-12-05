@@ -43,6 +43,12 @@ def reference_data():
     return ok(service.reference_data())
 
 
+@bp.post("/lab/units")
+@auth_required(*P.UNIT_MANAGE)
+def create_unit():
+    return created(service.create_unit(_body(), current_user()))
+
+
 @bp.get("/lab/catalog")
 @auth_required(*P.CATALOG_VIEW)
 def catalog():
