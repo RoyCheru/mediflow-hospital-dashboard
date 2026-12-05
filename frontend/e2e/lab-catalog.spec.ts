@@ -91,7 +91,7 @@ test("lab manager builds, previews, approves and revises a test; others are read
     await form.getByLabel("Code (formula variable)").fill(pcode);
     await form.getByLabel("Name").fill(name);
     await form.getByLabel("Result type").selectOption(type);
-    await form.getByLabel("Unit", { exact: true }).fill("mmol/L");
+    await form.getByRole("combobox", { name: /^Unit\b/ }).selectOption("mmol/L");
     await page.getByRole("button", { name: "Save", exact: true }).click();
     await expect(page.getByRole("list", { name: "Parameters" })).toContainText(name);
   }
