@@ -22,10 +22,6 @@ export function hospitalTodayIso(now: Date = new Date()): string {
   }).format(now);
 }
 
-export function formatMoneyMinor(minor: number | null | undefined): string {
-  return (minor ?? 0).toLocaleString("en-KE");
-}
-
 export function formatDate(value: string | null | undefined): string {
   if (!value) return "—";
   if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {

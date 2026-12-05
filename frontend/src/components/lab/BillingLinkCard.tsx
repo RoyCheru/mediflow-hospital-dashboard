@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { errorMessage } from "@/lib/api/client";
 import { labKeys, linkTestBilling } from "@/lib/api/lab";
 import { listServices } from "@/lib/api/management";
-import { formatMoneyMinor } from "@/lib/format";
+import { formatKshMinor } from "@/lib/format";
 import type { Service } from "@/types/api";
 
 /**
@@ -45,7 +45,7 @@ export function BillingLinkCard({
           ? `${current.name} (${current.code}) · ${
               current.current_price_minor === null
                 ? "no current price"
-                : formatMoneyMinor(current.current_price_minor)
+                : formatKshMinor(current.current_price_minor)
             }`
           : "No priced service linked: doctors cannot sign orders for this test."}
       </p>
@@ -71,7 +71,7 @@ export function BillingLinkCard({
                     {item.name} ({item.code})
                     {item.current_price_minor === null
                       ? " · no price"
-                      : ` · ${formatMoneyMinor(item.current_price_minor)}`}
+                      : ` · ${formatKshMinor(item.current_price_minor)}`}
                   </option>
                 ))}
             </select>

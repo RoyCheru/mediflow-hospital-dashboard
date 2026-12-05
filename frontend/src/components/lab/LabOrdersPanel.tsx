@@ -25,7 +25,7 @@ import {
   signLabOrder,
   type LabItemRef,
 } from "@/lib/api/lab";
-import { formatDateTime, formatMoneyMinor } from "@/lib/format";
+import { formatDateTime, formatKshMinor, invoiceStatusLabel } from "@/lib/format";
 import type { LabOrder, OrderableItem } from "@/types/lab";
 
 const BEFORE_COLLECTION = ["ordered", "cleared_for_lab"];
@@ -88,7 +88,8 @@ export function LabOrdersPanel({ visitId }: { visitId: string }) {
               {order.invoice && (
                 <p className="mt-1 text-xs text-muted-foreground">
                   Lab invoice {order.invoice.invoice_number} ·{" "}
-                  {formatMoneyMinor(order.invoice.total_minor)} · {order.invoice.status}
+                  {formatKshMinor(order.invoice.total_minor)} ·{" "}
+                  {invoiceStatusLabel(order.invoice.status)}
                 </p>
               )}
               <ul

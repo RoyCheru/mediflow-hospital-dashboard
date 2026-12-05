@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { adminAppointmentTimeLabel, formatTime, toHospitalDateTimeInput } from "@/lib/format";
+import {
+  adminAppointmentTimeLabel,
+  formatKshMinor,
+  formatTime,
+  toHospitalDateTimeInput,
+} from "@/lib/format";
 
 describe("adminAppointmentTimeLabel", () => {
   it("labels a null-slot walk-in with its arrival time in hospital time", () => {
@@ -37,5 +42,15 @@ describe("hospital timezone helpers", () => {
   it("converts ISO timestamps to datetime-local values in hospital time", () => {
     expect(toHospitalDateTimeInput("2026-11-17T21:30:00+00:00")).toBe("2026-11-18T00:30");
     expect(toHospitalDateTimeInput(null)).toBe("");
+  });
+});
+
+describe("formatKshMinor", () => {
+  // UAT UI-1: amounts arrive in minor units (cents) and display in shillings.
+  it("converts minor units to shillings with the currency", () => {
+    expect(formatKshMinor(30000).replace(/\s/g, " ")).toBe("Ksh 300");
+    expect(formatKshMinor(50000).replace(/\s/g, " ")).toBe("Ksh 500");
+    expect(formatKshMinor(250000).replace(/\s/g, " ")).toBe("Ksh 2,500");
+    expect(formatKshMinor(null).replace(/\s/g, " ")).toBe("Ksh 0");
   });
 });

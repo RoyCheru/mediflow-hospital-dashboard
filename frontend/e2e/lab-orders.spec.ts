@@ -142,6 +142,9 @@ test("STAT lab order: locked until paid, collected, processed, rejected and reco
   await expect(orders).toContainText(`Glucose ${suffix}`, { timeout: 60_000 });
   await expect(orders).toContainText("STAT");
   await expect(orders).toContainText("Locked: Awaiting payment");
+  // UAT UI-1: the lab invoice shows shillings (45000 minor units = Ksh 450), not cents.
+  await expect(orders).toContainText(/Lab invoice INV-\S+ · Ksh\s?450 · Finalized/);
+  await expect(orders).not.toContainText("45,000");
 
   // 2. The technician sees it locked in the worklist.
   await signIn(page, technician);
