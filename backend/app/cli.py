@@ -26,6 +26,15 @@ def register_cli(app):
         )
 
         ensure_default_templates()
+        # UAT finding: lab tests are billed under the Laboratory department.
+        # Added on existing databases too (nothing else is renamed or moved).
+        if Department.query.filter_by(code="LAB").first() is None and (
+            Department.query.filter_by(name="Laboratory").first() is None
+        ):
+            db.session.add(
+                Department(name="Laboratory", code="LAB", description="Laboratory department")
+            )
+            db.session.commit()
         if User.query.filter_by(email="admin@mediflow.test").first():
             click.echo("Seed data already present")
             return
@@ -40,6 +49,7 @@ def register_cli(app):
             department = Department(name=name, code=code, description=f"{name} department")
             db.session.add(department)
             departments[code] = department
+        departments["LAB"] = Department.query.filter_by(code="LAB").first()
         db.session.flush()
 
         services = {}

@@ -123,3 +123,28 @@ def test_seed_covers_every_pharmacy_state(seeded_app):
         assert service.reconciliation_report()["mismatches"] == []
         kinds = {alert.kind for alert in service.list_alerts(admin=True)}
         assert {"LOW_STOCK", "EXPIRED", "EXPIRY_CRITICAL", "EXPIRY_WARNING"} <= kinds
+
+
+def test_seed_has_a_laboratory_department_once_and_moves_nothing(seeded_app):
+    """UAT finding: lab services need a Laboratory department to be billed under."""
+    from app.scheduling.models import Department, Service
+
+    lab = Department.query.filter_by(code="LAB").one()
+    assert lab.name == "Laboratory" and lab.is_active
+    general = Department.query.filter_by(code="GEN").one()
+    # Existing records are not renamed or moved.
+    assert Service.query.filter_by(code="LAB-CBC").one().department_id == general.id
+    result = seeded_app.test_cli_runner().invoke(args=["seed"])
+    assert result.exit_code == 0, result.output
+    assert Department.query.filter_by(code="LAB").count() == 1
+    assert Department.query.filter_by(name="Laboratory").count() == 1
+
+
+def test_seed_adds_the_laboratory_department_to_an_existing_database(seeded_app):
+    from app.scheduling.models import Department
+
+    Department.query.filter_by(code="LAB").delete()
+    db.session.commit()
+    result = seeded_app.test_cli_runner().invoke(args=["seed"])
+    assert result.exit_code == 0 and "already present" in result.output
+    assert Department.query.filter_by(code="LAB").count() == 1
