@@ -14,7 +14,10 @@ def serialize_audit(item):
     return {
         "id": str(item.id),
         "actor_user_id": str(item.actor_user_id) if item.actor_user_id else None,
-        "actor_name": actor.full_name if actor is not None else None,
+        # Automatic changes (no user) are recorded with the role SYSTEM.
+        "actor_name": actor.full_name
+        if actor is not None
+        else ("System" if item.actor_role == "SYSTEM" else None),
         "actor_role": item.actor_role,
         "action": item.action,
         "entity_type": item.entity_type,

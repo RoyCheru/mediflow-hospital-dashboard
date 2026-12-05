@@ -146,9 +146,23 @@ def _lock_order(order):
     return order
 
 
-def _set_item_status(item, new_status, actor=None, when=None, stamp=True):
+SYSTEM_ACTOR = "SYSTEM"
+
+
+def _actor_fields(actor, trigger=None):
+    """Audit actor for a lab change: the user, or ``SYSTEM`` when the change is
+    automatic. Never empty (UAT K-2). ``trigger`` (what caused it, for example
+    a payment) is added to the entry as ``triggered_by``."""
+    fields = {"actor": actor}
+    if actor is None:
+        fields["actor_role"] = SYSTEM_ACTOR
+    return fields, ({"triggered_by": trigger} if trigger else {})
+
+
+def _set_item_status(item, new_status, actor=None, when=None, stamp=True, trigger=None):
     """``stamp=False`` keeps the step's first timestamp (a return to the
-    technician must not rewrite when processing started)."""
+    technician must not rewrite when processing started). Without an actor the
+    change is recorded as made by the system."""
     allowed = ITEM_TRANSITIONS.get(item.status, set())
     if new_status not in allowed:
         raise conflict(
@@ -162,13 +176,14 @@ def _set_item_status(item, new_status, actor=None, when=None, stamp=True):
     column = _ITEM_TIMESTAMP.get(new_status)
     if column and stamp:
         setattr(item, column, when)
+    who, extra = _actor_fields(actor, trigger)
     record_audit(
         "lab.item_status",
         "lab_order_item",
         item.id,
-        actor=actor,
+        **who,
         before={"status": before},
-        after={"status": new_status, "order_id": str(item.order_id), "at": _iso(when)},
+        after={"status": new_status, "order_id": str(item.order_id), "at": _iso(when), **extra},
     )
 
 
@@ -495,7 +510,16 @@ def sign_order(order, actor):
             "total_minor": invoice.total_minor,
         },
     )
-    refresh_clearance(order, actor=actor, invoice=invoice)
+    refresh_clearance(
+        order,
+        actor=actor,
+        invoice=invoice,
+        trigger={
+            "type": "order_signed",
+            "id": str(order.id),
+            "reference": str(order.id)[:8].upper(),
+        },
+    )
     db.session.commit()
     _after_sign_notifications(order)
     return order
@@ -541,31 +565,34 @@ def _sha_cover(invoice):
     return claims[0]
 
 
-def _clear_items(order, actor, when):
+def _clear_items(order, actor, when, trigger=None):
     for item in order.items:
         if item.status == ItemStatus.ORDERED:
-            _set_item_status(item, ItemStatus.CLEARED_FOR_LAB, actor=actor, when=when)
+            _set_item_status(
+                item, ItemStatus.CLEARED_FOR_LAB, actor=actor, when=when, trigger=trigger
+            )
     refresh_order_status(order)
 
 
-def _set_clearance(order, value, reason, actor):
+def _set_clearance(order, value, reason, actor, trigger=None):
     before = order.clearance
     when = utcnow()
     order.clearance = value
     order.clearance_reason = reason
     order.cleared_at = when
+    who, extra = _actor_fields(actor, trigger)
     record_audit(
         "lab.clearance",
         "lab_order",
         order.id,
-        actor=actor,
+        **who,
         before={"clearance": before},
-        after={"clearance": value, "reason": reason, "at": _iso(when)},
+        after={"clearance": value, "reason": reason, "at": _iso(when), **extra},
     )
-    _clear_items(order, actor, when)
+    _clear_items(order, actor, when, trigger)
 
 
-def refresh_clearance(order, actor=None, invoice=None):
+def refresh_clearance(order, actor=None, invoice=None, trigger=None):
     """Re-evaluate clearance. It only ever moves up (never auto-revoked); an
     override becomes ``cleared`` once the invoice is paid. Runs inside the
     caller's transaction (a payment, a claim, or signing)."""
@@ -577,24 +604,25 @@ def refresh_clearance(order, actor=None, invoice=None):
         return order.clearance
     invoice = invoice or order_invoice(order)
     if invoice is not None and invoice.status == InvoiceStatus.PAID:
-        _set_clearance(order, Clearance.CLEARED, "Invoice paid in full", actor)
+        _set_clearance(order, Clearance.CLEARED, "Invoice paid in full", actor, trigger)
     elif order.clearance == Clearance.OVERRIDE:
         return order.clearance
     elif order.patient is not None and order.patient.is_credit_patient:
-        _set_clearance(order, Clearance.EXEMPT, "Credit patient", actor)
+        _set_clearance(order, Clearance.EXEMPT, "Credit patient", actor, trigger)
     elif invoice is not None and _sha_cover(invoice) is not None:
-        _set_clearance(order, Clearance.EXEMPT, "Covered by a verified SHA claim", actor)
+        _set_clearance(order, Clearance.EXEMPT, "Covered by a verified SHA claim", actor, trigger)
     return order.clearance
 
 
-def refresh_clearance_for_invoice(invoice, actor=None):
-    """Billing hook: called from recompute_invoice and claim changes."""
+def refresh_clearance_for_invoice(invoice, actor=None, trigger=None):
+    """Billing hook: called from recompute_invoice and claim changes, with the
+    user and the payment or claim that caused it (UAT K-2)."""
     if getattr(invoice, "lab_order_id", None) is None:
         return None
     order = db.session.get(LabOrder, invoice.lab_order_id)
     if order is None:
         return None
-    return refresh_clearance(order, actor=actor, invoice=invoice)
+    return refresh_clearance(order, actor=actor, invoice=invoice, trigger=trigger)
 
 
 def override_clearance(order, data, actor):
@@ -613,7 +641,13 @@ def override_clearance(order, data, actor):
         )
     order.override_by_id = actor.id
     order.override_justification = justification
-    _set_clearance(order, Clearance.OVERRIDE, justification, actor)
+    _set_clearance(
+        order,
+        Clearance.OVERRIDE,
+        justification,
+        actor,
+        {"type": "override", "id": str(order.id), "reference": str(order.id)[:8].upper()},
+    )
     record_audit(
         "lab.override",
         "lab_order",

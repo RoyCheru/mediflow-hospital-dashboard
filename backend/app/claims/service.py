@@ -5,6 +5,7 @@ from app.billing.service import (
     alert_admins,
     estimate_appointment_charge_minor,
     lock_invoice,
+    payment_trigger,
     rebalance_patient_share,
     recompute_invoice,
 )
@@ -438,7 +439,11 @@ def _refresh_lab_clearance(claim, actor):
     invoice = getattr(claim, "invoice", None) or Invoice.query.get(claim.invoice_id)
     if invoice is None or invoice.lab_order_id is None:
         return lambda: None
-    refresh_clearance_for_invoice(invoice, actor=actor)
+    refresh_clearance_for_invoice(
+        invoice,
+        actor=actor,
+        trigger=payment_trigger("sha_claim", claim.id, claim.external_reference),
+    )
     return lambda: notify_cleared_for_invoice(invoice)
 
 
@@ -595,7 +600,13 @@ def _settle_claim(claim, actor, external_reference=None):
         if allocation is not None:
             allocation.status = AllocationStatus.PAID
     db.session.flush()
-    recompute_invoice(invoice)
+    recompute_invoice(
+        invoice,
+        actor=actor,
+        trigger=payment_trigger(
+            "sha_claim_settlement", claim.id, external_reference or claim.external_reference
+        ),
+    )
 
 
 def _apply_claim_outcome(claim, actor):

@@ -282,6 +282,101 @@ def test_full_payment_clears_atomically_and_partial_does_not(client, lab):
     _ok(*_call(client, tech, "post", f"/lab/specimens/{specimen['id']}/collect"))
 
 
+def _clearance_audits(order):
+    from app.lab.order_models import LabOrderItem
+
+    item_ids = [i.id for i in LabOrderItem.query.filter_by(order_id=uuid.UUID(order["id"]))]
+    clearance = AuditLog.query.filter_by(
+        action="lab.clearance", entity_id=uuid.UUID(order["id"])
+    ).all()
+    items = AuditLog.query.filter(
+        AuditLog.action == "lab.item_status", AuditLog.entity_id.in_(item_ids)
+    ).all()
+    cleared = [a for a in items if a.after.get("status") == "cleared_for_lab"]
+    return clearance, cleared
+
+
+def test_payment_clearance_audits_the_cashier_and_the_payment(client, lab):
+    """UAT K-2: clearance by payment names who paid and which payment."""
+    from app.auth.models import User
+    from app.billing.models import Transaction
+    from app.common.enums import Role
+
+    order = _order(client, lab, [_t(lab, "k")])
+    _pay(client, lab, order["invoice"]["id"], 80000)
+    payment = Transaction.query.filter_by(invoice_id=uuid.UUID(order["invoice"]["id"])).one()
+    cashier = User.query.filter_by(role=Role.CASHIER).first()
+    clearance, cleared = _clearance_audits(order)
+    assert len(clearance) == 1 and len(cleared) == 1
+    for entry in (clearance[0], cleared[0]):
+        assert entry.actor_user_id == cashier.id and entry.actor_role == "CASHIER"
+        assert entry.after["triggered_by"] == {
+            "type": "payment",
+            "id": str(payment.id),
+            "reference": payment.reference,
+        }
+    # The audit API shows the cashier by name.
+    _, events = _call(
+        client, lab["tokens"]["admin"], "get", f"/admin/audit-events?entity_id={order['id']}"
+    )
+    shown = next(e for e in events["items"] if e["action"] == "lab.clearance")
+    assert shown["actor_name"] == cashier.full_name
+
+
+def test_automatic_clearance_is_recorded_as_system_with_its_reference(client, lab):
+    """A provider callback (no user) clears as SYSTEM, never with an empty actor."""
+    from app.billing.models import Invoice, Transaction
+    from app.billing.service import payment_trigger, recompute_invoice
+    from app.common.enums import PaymentMethod, TransactionStatus
+
+    order = _order(client, lab, [_t(lab, "k")])
+    invoice = db.session.get(Invoice, uuid.UUID(order["invoice"]["id"]))
+    transaction = Transaction(
+        invoice_id=invoice.id,
+        method=PaymentMethod.MPESA,
+        amount_minor=invoice.balance_minor,
+        status=TransactionStatus.SUCCESS,
+        reference="MPESA-UATK2TEST",
+        paid_at=utcnow(),
+    )
+    db.session.add(transaction)
+    db.session.flush()
+    recompute_invoice(
+        invoice, trigger=payment_trigger("mpesa_callback", transaction.id, "MPESA-UATK2TEST")
+    )
+    db.session.commit()
+    clearance, cleared = _clearance_audits(order)
+    assert len(clearance) == 1 and len(cleared) == 1
+    for entry in (clearance[0], cleared[0]):
+        assert entry.actor_user_id is None and entry.actor_role == "SYSTEM"
+        assert entry.after["triggered_by"] == {
+            "type": "mpesa_callback",
+            "id": str(transaction.id),
+            "reference": "MPESA-UATK2TEST",
+        }
+    _, events = _call(
+        client, lab["tokens"]["admin"], "get", f"/admin/audit-events?entity_id={order['id']}"
+    )
+    shown = next(e for e in events["items"] if e["action"] == "lab.clearance")
+    assert shown["actor_name"] == "System" and shown["actor_role"] == "SYSTEM"
+
+
+def test_no_lab_clearance_audit_has_an_empty_actor(client, lab):
+    order = _order(client, lab, [_t(lab, "k")])
+    _ok(
+        *_call(
+            client,
+            lab["tokens"]["technician"],
+            "post",
+            f"/lab/orders/{order['id']}/override",
+            {"justification": "Emergency, patient deteriorating"},
+        )
+    )
+    _pay(client, lab, order["invoice"]["id"], 80000)
+    entries = AuditLog.query.filter(AuditLog.action.in_(["lab.clearance", "lab.item_status"]))
+    assert all(e.actor_user_id or e.actor_role == "SYSTEM" for e in entries)
+
+
 def test_failed_clearance_rolls_back_the_payment(client, lab, monkeypatch):
     """Clearance runs in the payment's transaction: if it fails, nothing is saved."""
     from app.lab import orders

@@ -633,7 +633,11 @@ def finalize_invoice(invoice, actor, commit=True):
     invoice.invoice_number = next_sequence_value("invoice_number", prefix="INV-{year}-", width=6)
     set_invoice_status(invoice, InvoiceStatus.ISSUED)
     db.session.flush()
-    recompute_invoice(invoice)
+    recompute_invoice(
+        invoice,
+        actor=actor,
+        trigger=payment_trigger("invoice_finalized", invoice.id, invoice.invoice_number),
+    )
     if any(item.status != AllocationStatus.VOIDED for item in invoice.allocations):
         rebalance_patient_share(invoice)
     enqueue_event(
@@ -962,11 +966,15 @@ def _ensure_discount_allowed(invoice, amount):
         )
 
 
-def _apply_discount(invoice, amount):
+def _apply_discount(invoice, amount, actor=None):
     invoice.discount_minor = amount
     invoice.total_minor = invoice.subtotal_minor - amount
     db.session.flush()
-    recompute_invoice(invoice)
+    recompute_invoice(
+        invoice,
+        actor=actor,
+        trigger=payment_trigger("discount", invoice.id, invoice.invoice_number),
+    )
     if any(item.status != AllocationStatus.VOIDED for item in invoice.allocations):
         rebalance_patient_share(invoice)
 
@@ -1030,7 +1038,7 @@ def decide_discount(invoice, data, actor):
     if data["approve"]:
         # Money or a claim may have arrived since the request; re-check.
         _ensure_discount_allowed(invoice, amount)
-        _apply_discount(invoice, amount)
+        _apply_discount(invoice, amount, actor)
         invoice.discount_status = DiscountStatus.APPLIED
     else:
         invoice.discount_status = DiscountStatus.REJECTED
@@ -1208,7 +1216,11 @@ def record_payment(invoice, data, actor):
     )
     db.session.add(transaction)
     db.session.flush()
-    recompute_invoice(invoice)
+    recompute_invoice(
+        invoice,
+        actor=actor,
+        trigger=payment_trigger("payment", transaction.id, transaction.reference),
+    )
     apply_patient_money(invoice, transaction)
     enqueue_event(
         "payment.received",
@@ -1237,7 +1249,16 @@ def record_payment(invoice, data, actor):
     return transaction
 
 
-def recompute_invoice(invoice):
+def payment_trigger(kind, record_id, reference=None):
+    """What caused an invoice recompute, for the audit trail of anything it
+    changes downstream (for example a lab order's clearance, UAT K-2)."""
+    return {"type": kind, "id": str(record_id) if record_id else None, "reference": reference}
+
+
+def recompute_invoice(invoice, actor=None, trigger=None):
+    """``actor`` and ``trigger`` (see ``payment_trigger``) are passed on to the
+    lab clearance it may cause; no actor means an automatic trigger (system).
+    """
     paid = (
         db.session.query(func.coalesce(func.sum(Transaction.amount_minor), 0))
         .filter(
@@ -1277,7 +1298,7 @@ def recompute_invoice(invoice):
         # LAB-7: a lab order clears in the same transaction as the payment.
         from app.lab.orders import refresh_clearance_for_invoice
 
-        refresh_clearance_for_invoice(invoice)
+        refresh_clearance_for_invoice(invoice, actor=actor, trigger=trigger)
     return invoice
 
 
@@ -1404,7 +1425,10 @@ def handle_mpesa_callback(payload):
             intent.status = PaymentIntentStatus.SUCCESS
             invoice.primary_method = PaymentMethod.MPESA
             db.session.flush()
-            recompute_invoice(invoice)
+            # Automatic: the provider's callback, recorded as the system.
+            recompute_invoice(
+                invoice, trigger=payment_trigger("mpesa_callback", transaction.id, receipt)
+            )
             apply_patient_money(invoice, transaction)
             enqueue_event(
                 "payment.received",
@@ -1537,7 +1561,11 @@ def decide_void(request_id, data, actor):
             if transaction is not None:
                 invoice = lock_invoice(transaction.invoice_id)
                 transaction.status = TransactionStatus.REVERSED
-                recompute_invoice(invoice)
+                recompute_invoice(
+                    invoice,
+                    actor=actor,
+                    trigger=payment_trigger("payment_reversal", transaction.id, item.reason),
+                )
                 apply_patient_money(invoice)
     record_audit(
         "void.decision",
@@ -1603,7 +1631,7 @@ def decide_refund(refund_id, data, actor):
     if data["approve"]:
         invoice = lock_invoice(refund.invoice_id)
         db.session.flush()
-        recompute_invoice(invoice)
+        recompute_invoice(invoice, actor=actor, trigger=payment_trigger("refund", refund.id))
         apply_patient_money(invoice)
     record_audit(
         "refund.decision",
@@ -1675,7 +1703,11 @@ def resolve_payment_intent(intent, data, actor):
         intent.status = PaymentIntentStatus.SUCCESS
         invoice.primary_method = PaymentMethod.MPESA
         db.session.flush()
-        recompute_invoice(invoice)
+        recompute_invoice(
+            invoice,
+            actor=actor,
+            trigger=payment_trigger("payment", transaction.id, transaction.reference),
+        )
         apply_patient_money(invoice, transaction)
         enqueue_event(
             "payment.received",
@@ -1749,7 +1781,11 @@ def resolve_transaction(transaction, data, actor):
         transaction.status = TransactionStatus.SUCCESS
     else:
         transaction.status = TransactionStatus.FAILED
-    recompute_invoice(invoice)
+    recompute_invoice(
+        invoice,
+        actor=actor,
+        trigger=payment_trigger("payment", transaction.id, transaction.reference),
+    )
     apply_patient_money(
         invoice, transaction if transaction.status == TransactionStatus.SUCCESS else None
     )
