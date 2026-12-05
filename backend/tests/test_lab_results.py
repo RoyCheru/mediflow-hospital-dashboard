@@ -415,7 +415,9 @@ def test_formula_awaits_inputs_recomputes_and_is_read_only(client, lab):
     _, item = _in_processing(client, lab)
     sheet = _save(client, t["technician"], item, [{"code": "k", "value": 4.0}])
     egfr = _rows(sheet)["egfr"]
-    assert egfr["value"] is None and egfr["calculation"]["reason"] == "Awaiting inputs"
+    assert egfr["value"] is None and egfr["calculation"]["status"] == "awaiting_inputs"
+    assert egfr["calculation"]["missing"] == ["creat"]
+    assert egfr["calculation"]["reason"] == "Awaiting inputs: creat"
     sheet = _save(client, t["technician"], item, [{"code": "creat", "value": 40}])
     egfr = _rows(sheet)["egfr"]
     assert egfr["value"] == 80 and egfr["calculation"]["formula_version"] == 1
@@ -432,6 +434,161 @@ def test_formula_awaits_inputs_recomputes_and_is_read_only(client, lab):
         {"results": [{"code": "egfr", "value": 99}]},
     )
     assert response.status_code == 422
+
+
+CKD_EPI_2021 = (
+    "142 * pow(min((creat / 88.4) / (0.7 if female else 0.9), 1), "
+    "(-0.241 if female else -0.302)) * pow(max((creat / 88.4) / (0.7 if female else 0.9), 1), "
+    "-1.2) * pow(0.9938, age) * (1.012 if female else 1)"
+)
+
+
+def _egfr_test(client, manager, ids):
+    """Creatinine with a CKD-EPI 2021 eGFR (1 decimal), approved and priced."""
+    ref = _call(client, manager, "get", "/lab/reference-data")[1]
+    dept = next(d for d in ref["departments"] if d["code"] == "BIOCHEM")
+    spec = next(s for s in ref["specimen_types"] if s["code"] == "SERUM")
+    test = _post(
+        client,
+        manager,
+        "/lab/tests",
+        {
+            "code": "EGFR21",
+            "name": "Creatinine with eGFR",
+            "department_id": dept["id"],
+            "specimen_type_id": spec["id"],
+        },
+        status=201,
+    )
+    tid = test["id"]
+    _post(
+        client,
+        manager,
+        f"/lab/tests/{tid}/parameters",
+        {"code": "creat", "name": "Creatinine", "unit": "µmol/L", "decimals": 0},
+        status=201,
+    )
+    egfr = _post(
+        client,
+        manager,
+        f"/lab/tests/{tid}/parameters",
+        {
+            "code": "egfr",
+            "name": "eGFR",
+            "unit": "mL/min/1.73m²",
+            "result_type": "calculated",
+            "decimals": 1,
+        },
+        status=201,
+    )
+    formula = _ok(
+        *_call(
+            client,
+            manager,
+            "put",
+            f"/lab/parameters/{egfr['id']}/formula",
+            {
+                "expression": CKD_EPI_2021,
+                "applicability": "age >= 18",
+                "output_decimals": 1,
+                "method": "CKD-EPI 2021",
+            },
+        )
+    )
+    _post(
+        client,
+        manager,
+        f"/lab/formulas/{formula['id']}/test-cases",
+        {"inputs": {"creat": 88.4, "age": 40, "sex": "male"}, "expected": 97.6, "tolerance": 0.05},
+        status=201,
+    )
+    _post(client, manager, f"/lab/tests/{tid}/submit")
+    _post(client, manager, f"/lab/tests/{tid}/approve", status=201)
+    _link_price(ids, tid, "EGFR21", 50000)
+    return test
+
+
+def _set_patient(lab, sex, dob):
+    from app.patients.models import PatientProfile
+
+    patient = db.session.get(PatientProfile, uuid.UUID(lab["visit"]["patient_id"]))
+    patient.sex = sex
+    patient.date_of_birth = dob
+    db.session.commit()
+
+
+def _years_ago(years):
+    """A birth date making the patient ``years`` old today (birthday yesterday)."""
+    today = hospital_today() - timedelta(days=1)
+    return today.replace(year=today.year - years)
+
+
+@pytest.mark.parametrize(
+    ("sex", "age", "expected"),
+    [("FEMALE", 30, 77.7), ("MALE", 40, 97.6)],
+)
+def test_egfr_for_known_sex(client, lab, sex, age, expected):
+    from app.common.enums import Sex
+
+    lab["tests"]["egfr"] = _egfr_test(client, lab["tokens"]["lab_manager"], lab["ids"])
+    _set_patient(lab, Sex[sex], _years_ago(age))
+    _, item = _in_processing(client, lab, "egfr")
+    sheet = _save(client, lab["tokens"]["technician"], item, [{"code": "creat", "value": 88.4}])
+    egfr = _rows(sheet)["egfr"]
+    assert egfr["value"] == expected and egfr["calculation"]["status"] == "ok"
+
+
+def test_unknown_sex_awaits_input_and_blocks_submission(client, lab):
+    """UAT B-6: unknown sex is never computed as male; the technician is told why."""
+    from app.common.enums import Sex
+
+    t = lab["tokens"]
+    lab["tests"]["egfr"] = _egfr_test(client, t["lab_manager"], lab["ids"])
+    _set_patient(lab, Sex.UNKNOWN, _years_ago(40))
+    _, item = _in_processing(client, lab, "egfr")
+    sheet = _save(client, t["technician"], item, [{"code": "creat", "value": 88.4}])
+    egfr = _rows(sheet)["egfr"]
+    assert egfr["value"] is None and egfr["display_value"] is None
+    assert egfr["calculation"]["status"] == "awaiting_inputs"
+    assert egfr["calculation"]["missing"] == ["patient sex"]
+    assert egfr["calculation"]["reason"] == "Awaiting inputs: patient sex"
+    # Stored the same way: no value, the reason kept on the row.
+    stored = LabResult.query.filter_by(item_id=uuid.UUID(item), parameter_code="egfr").one()
+    assert stored.value_numeric is None and stored.calculation["status"] == "awaiting_inputs"
+
+    response, body = _call(client, t["technician"], "post", f"/lab/items/{item}/submit")
+    assert response.status_code == 409
+    error = response.get_json()["error"]
+    assert error["details"]["code"] == "LAB_RESULTS_AWAITING_INPUTS"
+    assert error["details"]["parameters"] == {"egfr": ["patient sex"]}
+    assert "patient sex" in error["message"]
+
+    # Resolved by marking it not performed (with a reason) ...
+    _save(
+        client,
+        t["technician"],
+        item,
+        [{"code": "egfr", "not_performed_reason": "Patient sex not recorded"}],
+    )
+    sheet = _post(client, t["technician"], f"/lab/items/{item}/submit")
+    assert sheet["item"]["status"] == "results_entered"
+
+
+def test_correcting_the_patient_sex_resolves_awaiting_inputs(client, lab):
+    from app.common.enums import Sex
+
+    t = lab["tokens"]
+    lab["tests"]["egfr"] = _egfr_test(client, t["lab_manager"], lab["ids"])
+    _set_patient(lab, Sex.UNKNOWN, _years_ago(30))
+    _, item = _in_processing(client, lab, "egfr")
+    _save(client, t["technician"], item, [{"code": "creat", "value": 88.4}])
+    # A not-performed calculated result can be calculated again.
+    _save(client, t["technician"], item, [{"code": "egfr", "not_performed_reason": "Sex unknown"}])
+    _set_patient(lab, Sex.FEMALE, _years_ago(30))
+    sheet = _save(client, t["technician"], item, [{"code": "egfr", "value": None}])
+    egfr = _rows(sheet)["egfr"]
+    assert egfr["value"] == 77.7 and egfr["calculation"]["status"] == "ok"
+    _post(client, t["technician"], f"/lab/items/{item}/submit")
 
 
 def test_alternative_units_convert_only_through_approved_factors(client, lab):

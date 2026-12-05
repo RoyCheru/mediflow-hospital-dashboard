@@ -288,6 +288,64 @@ def test_egfr_is_not_reported_under_18():
     assert outcome == {"status": "not_calculable", "reason": "eGFR is not reported under 18 years"}
 
 
+EGFR_1DP = {**EGFR_FORMULA, "output_decimals": 1}
+
+
+@pytest.mark.parametrize(
+    ("creat_umol", "age", "sex", "expected"),
+    [(88.4, 30, "female", 77.7), (88.4, 40, "male", 97.6)],
+)
+def test_egfr_known_sex_unchanged(creat_umol, age, sex, expected):
+    outcome = engine.compute_formula(
+        EGFR_1DP, {"creat": creat_umol}, engine.context_variables(age, sex)
+    )
+    assert outcome == {"status": "ok", "value": expected}
+
+
+@pytest.mark.parametrize("sex", ["unknown", "other", None, ""])
+def test_unknown_sex_is_never_treated_as_male(sex):
+    """UAT B-6: an unknown sex awaits input; it is not computed as male."""
+    context = engine.context_variables(40, sex)
+    assert context["female"] is None and context["male"] is None
+    outcome = engine.compute_formula(EGFR_1DP, {"creat": 88.4}, context)
+    assert outcome == {
+        "status": "awaiting_inputs",
+        "reason": "Awaiting inputs: patient sex",
+        "missing": ["patient sex"],
+    }
+
+
+def test_unknown_age_and_missing_inputs_are_named():
+    outcome = engine.compute_formula(
+        EGFR_FORMULA, {"creat": 88.4}, engine.context_variables(None, "female")
+    )
+    # Applicability (age >= 18) cannot be decided either: still "awaiting".
+    assert outcome["status"] == "awaiting_inputs" and outcome["missing"] == ["patient age"]
+    both = engine.compute_formula(EGFR_FORMULA, {}, engine.context_variables(None, None))
+    assert both["status"] == "awaiting_inputs"
+    assert both["missing"] == ["patient age", "creat", "patient sex"]
+
+
+def test_pregnancy_unknown_unless_recorded_or_male():
+    formula = {"expression": "1 if pregnant else 2", "inputs": [], "output_decimals": 0}
+    unknown = engine.context_variables(30, "female", pregnancy_known=False)
+    assert unknown["pregnant"] is None
+    outcome = engine.compute_formula(formula, {}, unknown)
+    assert outcome["status"] == "awaiting_inputs" and outcome["missing"] == ["pregnancy status"]
+    assert engine.context_variables(30, "male", pregnancy_known=False)["pregnant"] is False
+    assert engine.context_variables(30, "female", "pregnant")["pregnant"] is True
+    assert engine.context_variables(30, "female")["pregnant"] is False
+    assert engine.context_variables(30, "unknown")["pregnant"] is None
+
+
+def test_a_formula_not_reading_sex_is_unaffected_by_unknown_sex():
+    formula = {"expression": "tc - hdl", "inputs": ["tc", "hdl"], "output_decimals": 1}
+    outcome = engine.compute_formula(
+        formula, {"tc": 5.2, "hdl": 1.3}, engine.context_variables(40, "unknown")
+    )
+    assert outcome == {"status": "ok", "value": 3.9}
+
+
 FRIEDEWALD = {
     "expression": "tc - hdl - tg / 2.2",
     "inputs": ["tc", "hdl", "tg"],

@@ -128,7 +128,9 @@ export function PreviewPanel({ test }: { test: LabTestDetail }) {
                     {row.value === null || row.value === undefined
                       ? row.calculation?.status === "not_calculable"
                         ? "not calculable"
-                        : "—"
+                        : row.calculation?.status === "awaiting_inputs"
+                          ? "awaiting inputs"
+                          : "—"
                       : String(row.value)}
                   </td>
                   <td className="py-1 pl-2 text-right">
@@ -142,12 +144,14 @@ export function PreviewPanel({ test }: { test: LabTestDetail }) {
           </table>
           {result.parameters
             .filter(
-              (row) => row.calculation?.status === "not_calculable" || row.range_status !== "found",
+              (row) =>
+                (row.calculation && row.calculation.status !== "ok") ||
+                row.range_status !== "found",
             )
             .map((row) => (
               <p key={`note-${row.code}`} className="mt-1 text-[11px] text-muted-foreground">
                 {row.code}:{" "}
-                {row.calculation?.status === "not_calculable"
+                {row.calculation && row.calculation.status !== "ok"
                   ? row.calculation.reason
                   : row.range_status === "no_range"
                     ? "no range for this age, sex and condition"

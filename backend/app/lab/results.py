@@ -210,7 +210,9 @@ def _recompute(item, actor=None):
     parameters = _parameters(snapshot)
     ctx = _patient_context(item)
     rows = _results(item)
-    context = engine.context_variables(ctx["age_years"], ctx["sex"])
+    # Pregnancy status is not recorded on the patient, so it is unknown (except
+    # for males): a formula reading it waits for input instead of assuming "no".
+    context = engine.context_variables(ctx["age_years"], ctx["sex"], pregnancy_known=False)
     lot = _active_lot()
     settings = {"isi": lot.isi, "mean_normal_pt": lot.mean_normal_pt} if lot else {}
     values = {code: _value_of(row) for code, row in rows.items() if _value_of(row) is not None}
@@ -241,11 +243,8 @@ def _recompute(item, actor=None):
         row.unit = formula.get("output_unit") or parameter.get("unit")
         row.calculation = {
             "status": outcome["status"],
-            "reason": None
-            if outcome["status"] == "ok"
-            else (
-                "Awaiting inputs" if "missing" in outcome.get("reason", "") else outcome["reason"]
-            ),
+            "reason": None if outcome["status"] == "ok" else outcome["reason"],
+            "missing": outcome.get("missing"),
             "formula_version": formula.get("version"),
             "method": formula.get("method"),
             "expression": formula.get("expression"),
@@ -377,6 +376,8 @@ def _parse_value(parameter, raw, unit):
     code = parameter["code"]
     kind = parameter["result_type"]
     if kind == "calculated":
+        if raw is None:  # clearing a "not performed": the formula fills it again
+            return None, None, None, None
         raise unprocessable(
             "Calculated fields are read-only", {code: ["Computed from the approved formula"]}
         )
@@ -711,6 +712,25 @@ def submit_item(item, actor):
         raise conflict(
             "Every parameter needs a value or a reason it was not performed",
             {"code": "LAB_RESULTS_INCOMPLETE", "missing": missing},
+        )
+    # B-6: a calculated result waiting for an input (an unknown patient sex or
+    # age, or a missing parameter) is never submitted. Resolve the input, or
+    # mark the calculated parameter not performed with a reason.
+    awaiting = {
+        p["code"]: (rows[p["code"]].calculation or {}).get("missing") or []
+        for p in _parameters(snapshot)
+        if p["result_type"] == "calculated"
+        and rows.get(p["code"]) is not None
+        and not rows[p["code"]].not_performed_reason
+        and (rows[p["code"]].calculation or {}).get("status") == "awaiting_inputs"
+    }
+    if awaiting:
+        labels = sorted({label for names in awaiting.values() for label in names})
+        raise conflict(
+            "A calculated result is awaiting inputs"
+            + (f" ({', '.join(labels)})" if labels else "")
+            + ": correct the patient record or the missing value, or mark it not performed",
+            {"code": "LAB_RESULTS_AWAITING_INPUTS", "parameters": awaiting},
         )
     unacknowledged = [
         code for code, row in rows.items() if row.delta_failed and not row.delta_acknowledged_at
@@ -1432,7 +1452,7 @@ def _row_view(parameter, row, item):
             "flag": Flag.NONE,
             "range_status": resolved["status"],
             "range": _range_view(range_) if range_ else None,
-            "calculation": {"status": "not_calculable", "reason": "Awaiting inputs"}
+            "calculation": {"status": "awaiting_inputs", "reason": "Awaiting inputs"}
             if parameter["result_type"] == "calculated"
             else None,
         }

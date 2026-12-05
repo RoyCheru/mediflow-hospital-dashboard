@@ -196,7 +196,12 @@ export type PreviewRow = {
   range: Partial<LabRange> | null;
   plausible: boolean;
   visibility: string;
-  calculation?: { status: "ok" | "not_calculable"; value?: number; reason?: string };
+  calculation?: {
+    status: CalculationStatus;
+    value?: number;
+    reason?: string;
+    missing?: string[];
+  };
 };
 
 export type PreviewResult = {
@@ -428,9 +433,13 @@ export type AppliedRange = {
   age_high_value?: number | null;
 };
 
+/** "awaiting_inputs": an input or a patient value (sex, age) is missing or unknown. */
+export type CalculationStatus = "ok" | "not_calculable" | "awaiting_inputs";
+
 export type Calculation = {
-  status: "ok" | "not_calculable";
+  status: CalculationStatus;
   reason: string | null;
+  missing?: string[] | null;
   formula_version?: number | null;
   method?: string | null;
   inputs?: string[];

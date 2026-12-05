@@ -98,6 +98,14 @@ function Loaded({ sheet, onChange }: { sheet: Worksheet; onChange: (data: Worksh
     next?.focus();
   };
   const valueRows = sheet.rows.filter((row) => row.result_type !== "calculated");
+  // B-6: a calculated result awaiting an input (for example an unknown patient
+  // sex) blocks submission on the server; say why here.
+  const awaiting = sheet.rows.filter(
+    (row) =>
+      row.result_type === "calculated" &&
+      !row.not_performed_reason &&
+      row.calculation?.status === "awaiting_inputs",
+  );
   const flags = sheet.flags;
 
   return (
@@ -196,6 +204,18 @@ function Loaded({ sheet, onChange }: { sheet: Worksheet; onChange: (data: Worksh
       )}
 
       <Panel>
+        {editable && awaiting.length > 0 && (
+          <p className="mb-3 text-sm text-warning" role="status">
+            Cannot submit yet:{" "}
+            {awaiting
+              .map(
+                (row) =>
+                  `${row.name} is awaiting ${row.calculation?.missing?.join(", ") || "inputs"}`,
+              )
+              .join("; ")}
+            . Correct the patient record or the missing value, or mark it not performed.
+          </p>
+        )}
         <div className="flex flex-wrap items-center gap-2">
           {editable && (
             <Button disabled={submit.isPending} onClick={() => submit.mutate()}>
@@ -363,16 +383,49 @@ function ResultRow({
       <td className="p-2">
         {row.result_type === "calculated" ? (
           <div aria-label={`${row.name} value`}>
-            {row.display_value ?? (
+            {row.not_performed_reason ? (
               <span className="text-xs text-muted-foreground">
-                {row.calculation?.reason ?? "Awaiting inputs"}
+                Not performed: {row.not_performed_reason}
               </span>
+            ) : (
+              (row.display_value ?? (
+                <span
+                  className={cn(
+                    "text-xs",
+                    row.calculation?.status === "awaiting_inputs"
+                      ? "font-medium text-warning"
+                      : "text-muted-foreground",
+                  )}
+                >
+                  {row.calculation?.reason ?? "Awaiting inputs"}
+                </span>
+              ))
             )}
             {row.formula && (
               <span className="block text-[11px] text-muted-foreground">
                 Calculated · formula v{row.formula.version}
                 {row.calculation?.lot ? ` · lot ${row.calculation.lot.reagent_lot}` : ""}
               </span>
+            )}
+            {editable &&
+              !row.not_performed_reason &&
+              row.calculation?.status === "awaiting_inputs" && (
+                <button
+                  type="button"
+                  className="mt-1 block text-[11px] text-muted-foreground underline"
+                  onClick={onNotPerformed}
+                >
+                  Not performed…
+                </button>
+              )}
+            {editable && row.not_performed_reason && (
+              <button
+                type="button"
+                className="mt-1 block text-[11px] text-muted-foreground underline"
+                onClick={() => onSave({ code: row.code, value: null })}
+              >
+                Calculate it instead
+              </button>
             )}
           </div>
         ) : row.not_performed_reason ? (

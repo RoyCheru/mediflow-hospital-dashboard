@@ -61,6 +61,14 @@ class NotCalculable(Exception):
     """A value cannot be computed for these inputs (missing input, constraint)."""
 
 
+class MissingInput(NotCalculable):
+    """A variable the expression reads is absent or unknown (None)."""
+
+    def __init__(self, name):
+        super().__init__(f"missing {name}")
+        self.name = name
+
+
 def _check_tree(tree, allowed_names):
     count = 0
 
@@ -187,7 +195,7 @@ def evaluate(expression, variables, allowed_names=None):
             if node.id in CONSTANTS:
                 return CONSTANTS[node.id]
             if node.id not in variables or variables[node.id] is None:
-                raise NotCalculable(f"missing {node.id}")
+                raise MissingInput(node.id)
             return variables[node.id]
         if isinstance(node, ast.BinOp):
             left, right = _number(run(node.left)), _number(run(node.right))
@@ -391,17 +399,66 @@ def convert(value, from_unit, to_unit, conversions, analyte=""):
 # --- formulas -------------------------------------------------------------------
 
 
-def context_variables(age_years, sex, condition=None):
+# What a technician is told is missing when a formula reads an unknown context value.
+CONTEXT_LABELS = {
+    "female": "patient sex",
+    "male": "patient sex",
+    "age": "patient age",
+    "pregnant": "pregnancy status",
+}
+
+
+def context_variables(age_years, sex, condition=None, pregnancy_known=True):
+    """Patient variables for formulas and rules.
+
+    Unknown values are None, never False: a formula that reads one is
+    "awaiting inputs" instead of silently using a default (for example an
+    unknown sex must not be computed as male). ``sex`` other than "male" or
+    "female" is unknown. ``pregnancy_known=False`` (no pregnancy status is
+    recorded for the patient) leaves ``pregnant`` unknown unless the patient
+    is male.
+    """
+    known_sex = sex in ("male", "female")
+    if sex == "male":
+        pregnant = False
+    elif known_sex and pregnancy_known:
+        pregnant = condition == "pregnant"
+    else:
+        pregnant = None
     return {
         "age": age_years,
-        "female": sex == "female",
-        "male": sex == "male",
-        "pregnant": condition == "pregnant",
+        "female": sex == "female" if known_sex else None,
+        "male": sex == "male" if known_sex else None,
+        "pregnant": pregnant,
     }
 
 
+def _missing_inputs(formula, variables):
+    """Every variable the formula reads that is absent or unknown, labelled for
+    the technician (context values by name, parameters by code), in order."""
+    names = []
+    for source in (formula.get("applicability"), formula.get("expression")):
+        if not source:
+            continue
+        tree = validate_expression(source, None)
+        calls = {id(node.func) for node in ast.walk(tree) if isinstance(node, ast.Call)}
+        found = [
+            node
+            for node in ast.walk(tree)
+            if isinstance(node, ast.Name)
+            and id(node) not in calls
+            and node.id not in CONSTANTS
+            and variables.get(node.id) is None
+        ]
+        for node in sorted(found, key=lambda item: (item.lineno, item.col_offset)):
+            names.append(CONTEXT_LABELS.get(node.id, node.id))
+    return list(dict.fromkeys(names))
+
+
 def compute_formula(formula, values, context, settings=None):
-    """{"status": "ok", "value": x} or {"status": "not_calculable", "reason": ...}.
+    """{"status": "ok", "value": x}, {"status": "not_calculable", "reason": ...}
+    or {"status": "awaiting_inputs", "reason": ..., "missing": [...]} when an
+    input or a patient value (sex, age, pregnancy) is absent or unknown.
 
     ``settings`` supplies per-lab values (for example INR's isi and
     mean_normal_pt). Missing required settings are reported by name.
@@ -425,6 +482,13 @@ def compute_formula(formula, values, context, settings=None):
                     "reason": formula.get("applicability_message") or "Not applicable",
                 }
         result = evaluate(formula["expression"], variables, allowed | set(variables))
+    except MissingInput as exc:
+        missing = _missing_inputs(formula, variables) or [CONTEXT_LABELS.get(exc.name, exc.name)]
+        return {
+            "status": "awaiting_inputs",
+            "reason": "Awaiting inputs: " + ", ".join(missing),
+            "missing": missing,
+        }
     except NotCalculable as exc:
         return {"status": "not_calculable", "reason": str(exc)}
     if isinstance(result, bool):
@@ -446,7 +510,7 @@ def run_test_cases(formula, cases):
         outcome = compute_formula(formula, inputs, context, settings)
         expected = case.get("expected")
         if expected is None:
-            passed = outcome["status"] == "not_calculable"
+            passed = outcome["status"] in ("not_calculable", "awaiting_inputs")
         else:
             passed = outcome["status"] == "ok" and abs(outcome["value"] - expected) <= case.get(
                 "tolerance", 0.05
