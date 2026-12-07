@@ -10,7 +10,7 @@ from app.common.decorators import auth_required, current_user
 from app.common.responses import created, ok
 from app.lab import orders
 from app.lab import permissions as P
-from app.lab.models import LabTest
+from app.lab.models import LabPanel, LabTest
 from app.lab.order_models import REJECTION_CODES
 from app.lab.routes import _body, bp
 
@@ -175,16 +175,16 @@ def worklist_processing():
 # --- billing link ---------------------------------------------------------------------
 
 
-@bp.put("/lab/tests/<uuid:test_id>/billing")
+@bp.put("/lab/<any(test, panel):kind>s/<uuid:item_id>/billing")
 @auth_required(*P.BILLING_LINK)
-def link_test_billing(test_id):
+def link_billing(kind, item_id):
     from app.common.errors import not_found
     from app.extensions import db
 
-    test = db.session.get(LabTest, test_id)
-    if test is None:
-        raise not_found("Lab test not found")
-    test = orders.link_billing_service(test, _body(), current_user())
+    item = db.session.get(LabTest if kind == "test" else LabPanel, item_id)
+    if item is None:
+        raise not_found(f"Lab {kind} not found")
+    item = orders.link_billing_service(item, _body(), current_user())
     from app.lab.routes import _billing_service
 
-    return ok({"id": str(test.id), "billing_service": _billing_service(test)})
+    return ok({"id": str(item.id), "billing_service": _billing_service(item)})

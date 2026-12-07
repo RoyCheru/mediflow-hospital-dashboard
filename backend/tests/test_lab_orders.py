@@ -124,8 +124,19 @@ def lab(client, tokens, ids, app):
     )
     _ok(*_call(client, manager, "post", f"/lab/panels/{panel['id']}/submit"))
     _ok(*_call(client, manager, "post", f"/lab/panels/{panel['id']}/approve"), status=201)
+    _price_panel(ids, panel["id"], "SVC-ELEC", 120000)
     _, visit = create_visit_flow(client, tokens, ids)
     return {"tokens": toks, "tests": tests, "panel": panel, "visit": visit}
+
+
+def _price_panel(ids, panel_id, code, price):
+    from app.lab.models import LabPanel
+
+    service = priced_service(ids, code, f"Lab {code}", price)
+    row = db.session.get(LabPanel, uuid.UUID(panel_id))
+    row.service_id = service.id
+    db.session.commit()
+    return service
 
 
 def _order(client, lab, items, priority="routine", sign=True):
@@ -251,13 +262,127 @@ def test_only_approved_active_tests_are_orderable(client, lab, ids):
     assert response.status_code == 409
 
 
-def test_unpriced_test_cannot_be_signed(client, lab):
-    order = _order(client, lab, [_t(lab, "unpriced")], sign=False)
+def _search(client, lab, q):
+    return {
+        item["code"]
+        for item in _ok(*_call(client, lab["tokens"]["doctor"], "get", f"/lab/search?q={q}"))[
+            "items"
+        ]
+    }
+
+
+def test_unpriced_test_is_not_offered_or_accepted_until_priced(client, lab, ids):
+    """UAT POT-1: approved but unpriced is not orderable; the doctor never reaches signing."""
+    doctor, admin = lab["tokens"]["doctor"], lab["tokens"]["admin"]
+    unpriced = lab["tests"]["unpriced"]["id"]
+    detail = _ok(*_call(client, lab["tokens"]["lab_manager"], "get", f"/lab/tests/{unpriced}"))
+    assert detail["orderable"] is False and detail["needs_price"] is True
+    assert "NOPRICE" not in _search(client, lab, "NOPRICE")
+    # Rejected when the order is created with it, and when it is added to a draft.
+    response, _ = _call(
+        client,
+        doctor,
+        "post",
+        "/lab/orders",
+        {"visit_id": lab["visit"]["id"], "items": [_t(lab, "unpriced")]},
+    )
+    assert response.status_code == 409
+    error = response.get_json()["error"]
+    assert error["details"]["code"] == "LAB_TEST_NO_PRICE"
+    assert error["details"]["hint"] == "An administrator must link this test to a priced service"
+    db.session.rollback()  # the test shares the session: check nothing was committed
+    assert LabOrder.query.count() == 0
+    draft = _order(client, lab, [_t(lab, "k")], sign=False)
+    response, _ = _call(
+        client, doctor, "post", f"/lab/orders/{draft['id']}/items", _t(lab, "unpriced")
+    )
+    assert response.status_code == 409
+    assert response.get_json()["error"]["details"]["code"] == "LAB_TEST_NO_PRICE"
+
+    # Only the admin links a price (unchanged); then the test is offered and accepted.
+    service = priced_service(ids, "SVC-NOPRICE", "Lab NOPRICE", 30000)
+    body = {"service_id": str(service.id)}
+    url = f"/lab/tests/{unpriced}/billing"
+    assert _call(client, lab["tokens"]["lab_manager"], "put", url, body)[0].status_code == 403
+    _ok(*_call(client, admin, "put", url, body))
+    assert "NOPRICE" in _search(client, lab, "NOPRICE")
+    order = _ok(
+        *_call(client, doctor, "post", f"/lab/orders/{draft['id']}/items", _t(lab, "unpriced"))
+    )
+    assert {item["code"] for item in order["items"]} == {"K1", "NOPRICE"}
+    signed = _ok(*_call(client, doctor, "post", f"/lab/orders/{draft['id']}/sign"))
+    assert signed["invoice"]["total_minor"] == 80000 + 30000
+
+
+def test_signing_still_checks_the_price(client, lab):
+    """The check at signing stays as a last-resort guard (price withdrawn after drafting)."""
+    from app.scheduling.models import Service
+
+    order = _order(client, lab, [_t(lab, "na")], sign=False)
+    service = Service.query.filter_by(code="SVC-NA1").one()
+    service.is_active = False
+    db.session.commit()
     response, _ = _call(client, lab["tokens"]["doctor"], "post", f"/lab/orders/{order['id']}/sign")
     assert response.status_code == 409
     assert response.get_json()["error"]["details"]["code"] == "LAB_TEST_NO_PRICE"
     db.session.expire_all()
     assert db.session.get(LabOrder, uuid.UUID(order["id"])).status == "draft"
+
+
+def test_panel_is_orderable_only_with_its_own_price(client, lab, ids):
+    manager, doctor = lab["tokens"]["lab_manager"], lab["tokens"]["doctor"]
+    dept = next(
+        d
+        for d in _call(client, manager, "get", "/lab/reference-data")[1]["departments"]
+        if d["code"] == "BIOCHEM"
+    )
+    # Every member is priced, but the panel itself is not.
+    panel = _ok(
+        *_call(
+            client,
+            manager,
+            "post",
+            "/lab/panels",
+            {
+                "code": "RENAL",
+                "name": "Renal mini",
+                "department_id": dept["id"],
+                "test_ids": [lab["tests"]["na"]["id"], lab["tests"]["ua"]["id"]],
+            },
+        ),
+        status=201,
+    )
+    _ok(*_call(client, manager, "post", f"/lab/panels/{panel['id']}/submit"))
+    _ok(*_call(client, manager, "post", f"/lab/panels/{panel['id']}/approve"), status=201)
+    detail = _ok(*_call(client, manager, "get", f"/lab/panels/{panel['id']}"))
+    assert detail["orderable"] is False and detail["needs_price"] is True
+    assert detail["billing_service"] is None
+    assert "RENAL" not in _search(client, lab, "RENAL")
+    response, _ = _call(
+        client,
+        doctor,
+        "post",
+        "/lab/orders",
+        {"visit_id": lab["visit"]["id"], "items": [{"kind": "panel", "id": panel["id"]}]},
+    )
+    assert response.status_code == 409
+    assert response.get_json()["error"]["details"]["code"] == "LAB_PANEL_NO_PRICE"
+
+    # The admin links the panel's own service: it is offered and billed as one line.
+    service = priced_service(ids, "SVC-RENAL", "Lab renal mini", 100000)
+    url = f"/lab/panels/{panel['id']}/billing"
+    body = {"service_id": str(service.id)}
+    assert _call(client, manager, "put", url, body)[0].status_code == 403
+    linked = _ok(*_call(client, lab["tokens"]["admin"], "put", url, body))
+    assert linked["billing_service"]["code"] == "SVC-RENAL"
+    assert "RENAL" in _search(client, lab, "RENAL")
+    order = _order(client, lab, [{"kind": "panel", "id": panel["id"]}])
+    invoice = db.session.get(Invoice, uuid.UUID(order["invoice"]["id"]))
+    assert [(line.service_id, line.line_total_minor) for line in invoice.lines] == [
+        (service.id, 100000)
+    ]
+    assert order["invoice"]["total_minor"] == 100000
+    assert AuditLog.query.filter_by(action="lab.panel_billing_link").count() == 1
 
 
 # --- clearance -----------------------------------------------------------------------------

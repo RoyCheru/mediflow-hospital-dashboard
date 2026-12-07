@@ -249,7 +249,27 @@ def _item_from_test(test, version, panel=None, panel_version=None):
     )
 
 
-def _orderable_test(test_id):
+NO_PRICE_HINT = "An administrator must link this test to a priced service"
+
+
+def _no_price(name, kind, item_id):
+    return conflict(
+        f"{name} has no price configured, so it cannot be ordered",
+        {
+            "code": "LAB_TEST_NO_PRICE" if kind == "test" else "LAB_PANEL_NO_PRICE",
+            f"{kind}_id": str(item_id),
+            "hint": NO_PRICE_HINT
+            if kind == "test"
+            else "An administrator must link this panel to a priced service",
+        },
+    )
+
+
+def _orderable_test(test_id, require_price=True):
+    """An approved, active test; priced too unless it is billed through its panel
+    (POT-1: an unpriced test is never accepted on an order)."""
+    from app.lab.service import is_priced
+
     test = db.session.get(LabTest, _uuid(test_id))
     if test is None:
         raise not_found("Lab test not found")
@@ -258,6 +278,8 @@ def _orderable_test(test_id):
             f"{test.name} is not orderable: only approved, active tests can be ordered",
             {"code": "LAB_NOT_ORDERABLE"},
         )
+    if require_price and not is_priced(test):
+        raise _no_price(test.name, "test", test.id)
     return test
 
 
@@ -277,10 +299,15 @@ def _resolve_items(kind, item_id):
             f"{panel.name} is not orderable: only approved, active panels can be ordered",
             {"code": "LAB_NOT_ORDERABLE"},
         )
+    from app.lab.service import is_priced
+
+    # A panel is billed at its own price, not its members' prices.
+    if not is_priced(panel):
+        raise _no_price(panel.name, "panel", panel.id)
     panel_version = _approved_version("panel", panel.id, panel.current_version_number)
     items = []
     for member in (panel_version.snapshot or {}).get("members", []):
-        test = _orderable_test(member["test_id"])
+        test = _orderable_test(member["test_id"], require_price=False)
         # The member version pinned by the panel's approval (else the current one).
         number = member.get("version_number") or test.current_version_number
         version = _approved_version("test", test.id, number)
@@ -403,21 +430,19 @@ def remove_item(order, item_id, actor):
 
 
 def _price_for(item):
+    """The service and price billing this item: its panel's when it came from a
+    panel (one line per panel), else the test's own. Last-resort guard at signing."""
     from app.scheduling.models import Service
     from app.scheduling.service import current_price
 
-    test = db.session.get(LabTest, item.test_id)
-    service = db.session.get(Service, test.service_id) if test.service_id else None
+    if item.panel_id:
+        owner, kind = db.session.get(LabPanel, item.panel_id), "panel"
+    else:
+        owner, kind = db.session.get(LabTest, item.test_id), "test"
+    service = db.session.get(Service, owner.service_id) if owner.service_id else None
     price = current_price(service.id) if service is not None and service.is_active else None
     if price is None:
-        raise conflict(
-            f"{item.name} has no price configured",
-            {
-                "code": "LAB_TEST_NO_PRICE",
-                "test_id": str(item.test_id),
-                "hint": "An administrator must link the test to a priced service",
-            },
-        )
+        raise _no_price(owner.name if kind == "panel" else item.name, kind, owner.id)
     return service, price
 
 
@@ -434,16 +459,25 @@ def _create_invoice(order, actor):
     )
     db.session.add(invoice)
     db.session.flush()
+    panel_lines = {}
     for item in order.items:
+        if item.panel_id and item.panel_id in panel_lines:
+            # One line per panel: its members share it.
+            item.invoice_line_id = panel_lines[item.panel_id].id
+            continue
         service, price = _price_for(item)
+        if item.panel_id:
+            members = [row for row in order.items if row.panel_id == item.panel_id]
+            sensitive = any(row.is_sensitive for row in members)
+            name = db.session.get(LabPanel, item.panel_id).name
+        else:
+            sensitive, name = item.is_sensitive, item.name
         line = InvoiceLine(
             invoice_id=invoice.id,
             service_id=service.id,
             # Generic billing views never show a sensitive test's name.
-            description=(
-                "Laboratory test (restricted)" if item.is_sensitive else f"Lab: {item.name}"
-            )[:255],
-            service_code=None if item.is_sensitive else service.code,
+            description=("Laboratory test (restricted)" if sensitive else f"Lab: {name}")[:255],
+            service_code=None if sensitive else service.code,
             quantity=1,
             unit_price_minor=int(price.amount_minor),
             line_total_minor=int(price.amount_minor),
@@ -451,6 +485,8 @@ def _create_invoice(order, actor):
         db.session.add(line)
         db.session.flush()
         item.invoice_line_id = line.id
+        if item.panel_id:
+            panel_lines[item.panel_id] = line
     db.session.refresh(invoice)
     # Finalized at signing (BIL-17): number, frozen prices, posted totals.
     return finalize_invoice(invoice, actor, commit=False)
@@ -486,7 +522,7 @@ def sign_order(order, actor):
     # Re-check before changing anything: every item must still be approved,
     # active and priced at signing.
     for item in order.items:
-        _orderable_test(item.test_id)
+        _orderable_test(item.test_id, require_price=item.panel_id is None)
         _price_for(item)
     now = utcnow()
     order.signed_at = now
@@ -1298,8 +1334,10 @@ def _notify_rejected(specimen):
 
 
 def link_billing_service(test, data, actor):
+    """Link a test or panel to its price-list service (admin only)."""
     from app.scheduling.models import Service
 
+    kind = "panel" if isinstance(test, LabPanel) else "test"
     value = data.get("service_id")
     service = db.session.get(Service, _uuid(value, "service_id")) if value else None
     if value and service is None:
@@ -1307,8 +1345,8 @@ def link_billing_service(test, data, actor):
     before = str(test.service_id) if test.service_id else None
     test.service_id = service.id if service else None
     record_audit(
-        "lab.test_billing_link",
-        "lab_test",
+        f"lab.{kind}_billing_link",
+        f"lab_{kind}",
         test.id,
         actor=actor,
         before={"service_id": before},

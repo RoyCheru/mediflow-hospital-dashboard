@@ -3,6 +3,7 @@
 import csv
 import json
 import os
+import uuid
 
 import pytest
 from sqlalchemy import text
@@ -10,7 +11,7 @@ from sqlalchemy import text
 from app.common.enums import Role
 from app.extensions import db
 from tests.conftest import login, make_user
-from tests.helpers import auth
+from tests.helpers import auth, priced_service
 
 POSTGRES = "postgresql" in os.getenv("MEDIFLOW_TEST_DATABASE_URL", "")
 LAB_USERS = {
@@ -187,8 +188,9 @@ def test_admin_creates_lab_staff_accounts(client, tokens):
 # --- workflow and versions ----------------------------------------------------------------
 
 
-def test_draft_approve_snapshot_and_immutability(client, ltokens, app):
+def test_draft_approve_snapshot_and_immutability(client, ltokens, app, ids):
     from app.lab import service
+    from app.lab.models import LabTest
 
     token = ltokens["lab_manager"]
     test, param = _potassium(client, token)
@@ -199,7 +201,17 @@ def test_draft_approve_snapshot_and_immutability(client, ltokens, app):
     version = _approve(client, token, "test", test["id"])
     assert version["version_number"] == 1
     _, detail = _call(client, token, "get", f"/api/v1/lab/tests/{test['id']}")
-    assert detail["orderable"] is True and detail["workflow_status"] == "approved"
+    # UAT POT-1: approved but unpriced is not orderable, and it is flagged.
+    assert detail["workflow_status"] == "approved"
+    assert detail["orderable"] is False and detail["needs_price"] is True
+    row = db.session.get(LabTest, uuid.UUID(test["id"]))
+    row.service_id = priced_service(ids, "SVC-K", "Lab potassium", 30000).id
+    db.session.commit()
+    _, detail = _call(client, token, "get", f"/api/v1/lab/tests/{test['id']}")
+    assert detail["orderable"] is True and detail["needs_price"] is False
+    # Price is not catalog content: it is never in an approved snapshot.
+    snapshot = service.active_snapshot("test", test["id"])["snapshot"]
+    assert not {"orderable", "priced", "needs_price"} & set(snapshot)
 
     # Editing creates a draft; the approved snapshot does not change.
     response, _ = _call(
@@ -569,7 +581,9 @@ def test_settings_validation(client, ltokens):
         assert _call(client, token, "patch", "/api/v1/lab/settings", bad)[0].status_code == 422
 
 
-def test_panel_needs_approved_members_and_doctor_search(client, ltokens):
+def test_panel_needs_approved_members_and_doctor_search(client, ltokens, ids):
+    from app.lab.models import LabPanel, LabTest
+
     token = ltokens["lab_manager"]
     test, _ = _potassium(client, token)
     ref = _ref(client, token)
@@ -593,8 +607,19 @@ def test_panel_needs_approved_members_and_doctor_search(client, ltokens):
     version = _approve(client, token, "panel", panel["id"])
     assert version["version_number"] == 1
 
-    found = client.get("/api/v1/lab/search?q=potassium", headers=auth(ltokens["doctor"]))
-    items = found.get_json()["data"]["items"]
+    def search():
+        found = client.get("/api/v1/lab/search?q=potassium", headers=auth(ltokens["doctor"]))
+        return found.get_json()["data"]["items"]
+
+    # UAT POT-1: approved but unpriced items are not offered to doctors.
+    assert search() == []
+    priced = ((LabTest, test["id"], "SVC-KT"), (LabPanel, panel["id"], "SVC-KP"))
+    for model, item_id, code in priced:
+        db.session.get(model, uuid.UUID(item_id)).service_id = priced_service(
+            ids, code, f"Lab {code}", 30000
+        ).id
+    db.session.commit()
+    items = search()
     assert {item["code"] for item in items} == {"K-TEST", "K-PANEL"}
     assert all("ranges" not in item and "parameters" not in item for item in items)
 

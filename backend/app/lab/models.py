@@ -189,6 +189,10 @@ class LabPanel(_Catalogued, BaseModel, TimestampMixin):
     department_id = db.Column(
         db.Uuid(as_uuid=True), db.ForeignKey("lab_departments.id", **RESTRICT), nullable=False
     )
+    # The panel's own price-list service: a panel is billed as one line (POT-1).
+    service_id = db.Column(
+        db.Uuid(as_uuid=True), db.ForeignKey("services.id", **RESTRICT), nullable=True
+    )
 
     department = db.relationship("LabDepartment", lazy="joined")
     members = db.relationship(

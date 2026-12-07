@@ -85,6 +85,7 @@ def get_panel(panel_id):
     panel = service._item("panel", panel_id)
     data = service.serialize_panel(panel, full=True)
     data["validation"] = service.validation_report(panel)
+    data["billing_service"] = _billing_service(panel)
     return ok(data)
 
 

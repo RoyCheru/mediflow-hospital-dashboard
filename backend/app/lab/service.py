@@ -255,7 +255,41 @@ def badges(test):
     return {"range_required": range_required, "loinc_pending": loinc_pending}
 
 
-def _catalogued(item):
+def priced_service_ids():
+    """Active services with a price in force now (one query, for lists)."""
+    from app.scheduling.models import Service, ServicePrice
+
+    now = utcnow()
+    rows = (
+        db.session.query(ServicePrice.service_id)
+        .join(Service, Service.id == ServicePrice.service_id)
+        .filter(
+            Service.is_active.is_(True),
+            ServicePrice.effective_from <= now,
+            or_(ServicePrice.effective_to.is_(None), ServicePrice.effective_to > now),
+        )
+        .distinct()
+    )
+    return {row[0] for row in rows}
+
+
+def is_priced(item, priced_ids=None):
+    """POT-1: linked to an active service with a current price. Price is not
+    catalog content (never in a snapshot); only an administrator links it."""
+    if item.service_id is None:
+        return False
+    if priced_ids is not None:
+        return item.service_id in priced_ids
+    from app.scheduling.models import Service
+    from app.scheduling.service import current_price
+
+    service = db.session.get(Service, item.service_id)
+    return bool(service is not None and service.is_active and current_price(service.id))
+
+
+def _catalogued(item, priced_ids=None):
+    priced = is_priced(item, priced_ids)
+    approved = item.current_version_number is not None
     return {
         "id": str(item.id),
         "code": item.code,
@@ -268,8 +302,11 @@ def _catalogued(item):
         "loinc_hint": item.loinc_hint,
         "workflow_status": item.workflow_status,
         "current_version_number": item.current_version_number,
-        "has_approved_version": item.current_version_number is not None,
-        "orderable": item.is_active and item.current_version_number is not None,
+        "has_approved_version": approved,
+        # POT-1: orderable means approved, active and priced.
+        "orderable": bool(item.is_active and approved and priced),
+        "priced": priced,
+        "needs_price": not priced,
         "seeded": item.seed_key is not None,
         "seed_untouched": item.seed_key is not None and not item.seed_touched,
         "source_note": item.source_note,
@@ -280,9 +317,9 @@ def _catalogued(item):
     }
 
 
-def serialize_test(test, full=False):
+def serialize_test(test, full=False, priced_ids=None):
     data = {
-        **_catalogued(test),
+        **_catalogued(test, priced_ids),
         "kind": "test",
         "short_code": test.short_code,
         "specimen_type": {
@@ -306,9 +343,9 @@ def serialize_test(test, full=False):
     return data
 
 
-def serialize_panel(panel, full=False):
+def serialize_panel(panel, full=False, priced_ids=None):
     data = {
-        **_catalogued(panel),
+        **_catalogued(panel, priced_ids),
         "kind": "panel",
         "members": [
             {
@@ -350,6 +387,8 @@ def build_snapshot(item):
         "current_version_number",
         "has_approved_version",
         "orderable",
+        "priced",
+        "needs_price",
         "updated_at",
         "seed_untouched",
     ):
@@ -402,8 +441,9 @@ def serialize_version(version, with_snapshot=False):
     return data
 
 
-def is_orderable(test):
-    return bool(test.is_active and test.current_version_number is not None)
+def is_orderable(item):
+    """Approved, active and priced (POT-1)."""
+    return bool(item.is_active and item.current_version_number is not None and is_priced(item))
 
 
 def diff(old, new, path=""):
@@ -1880,6 +1920,7 @@ LOINC_NOTICE = (
 def catalog_query(filters):
     """Tests and panels together, filtered (for the catalog list)."""
     items = []
+    priced_ids = priced_service_ids()
     kinds = filters.get("kind")
     if kinds in (None, "", "test"):
         query = LabTest.query
@@ -1887,9 +1928,9 @@ def catalog_query(filters):
             query = query.filter(
                 LabTest.specimen_type_id == _uuid(filters["specimen_type_id"], "specimen_type_id")
             )
-        items += [serialize_test(test) for test in query.all()]
+        items += [serialize_test(test, priced_ids=priced_ids) for test in query.all()]
     if kinds in (None, "", "panel") and not filters.get("specimen_type_id"):
-        items += [serialize_panel(panel) for panel in LabPanel.query.all()]
+        items += [serialize_panel(panel, priced_ids=priced_ids) for panel in LabPanel.query.all()]
     q = (filters.get("q") or "").strip().lower()
     if q:
         items = [
@@ -1912,6 +1953,8 @@ def catalog_query(filters):
         items = [i for i in items if not i["is_active"]]
     elif status == "range_required":
         items = [i for i in items if i["range_required"]]
+    elif status == "needs_price":
+        items = [i for i in items if i["needs_price"]]
     if filters.get("sensitive") in ("true", "false"):
         items = [i for i in items if i["is_sensitive"] == (filters["sensitive"] == "true")]
     if filters.get("loinc_status") in LoincStatus.ALL:
