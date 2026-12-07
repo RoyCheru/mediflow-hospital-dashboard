@@ -10,6 +10,7 @@ authorization matrix.
 """
 
 import io
+import re
 import uuid
 from datetime import date, timedelta
 
@@ -879,7 +880,9 @@ def test_unreleased_results_are_invisible_to_clinicians(client, lab):
     assert seen["items"][0]["result_state"] == "awaiting_verification"
     assert seen["items"][0]["results"] == []
     assert all(i["results"] == [] for o in listed["items"] for i in o["items"])
-    assert "4.9" not in str(seen) and "4.9" not in str(listed)
+    # The value as a number, not digits inside a timestamp such as "10:12:14.943".
+    value = re.compile(r"(?<![\d:.])4\.9(?!\d)")
+    assert not value.search(str(seen)) and not value.search(str(listed))
     for role in ("doctor", "cashier", "reception", "patient"):
         response, _ = _call(client, t[role], "get", f"/lab/items/{item}/worksheet")
         assert response.status_code == 403, role
