@@ -298,6 +298,7 @@ export type LabOrderItem = {
   is_sensitive: boolean;
   version_number: number;
   panel_id: string | null;
+  pregnancy_status: PregnancyStatus | "not_applicable" | null;
   specimen_type: string;
   specimen_id: string | null;
   status: LabItemStatus;
@@ -353,6 +354,12 @@ export type LabOrder = {
   priority: "routine" | "stat";
   status: LabOrderStatus;
   clinical_notes: string | null;
+  /** Set by the ordering doctor for female patients aged 12 to 55 (UAT round 2). */
+  pregnancy: {
+    status: PregnancyStatus | "not_applicable" | null;
+    applicable: boolean;
+    required: boolean | null;
+  };
   signed_at: string | null;
   created_at: string | null;
   clearance: LabClearance;
@@ -419,7 +426,11 @@ export type OrderableItem = {
   patient_preparation: string | null;
   version_number: number | null;
   loinc_code?: string | null;
+  /** Has a pregnancy-specific range or a formula reading `pregnant` (UAT round 2). */
+  pregnancy_sensitive?: boolean;
 };
+
+export type PregnancyStatus = "yes" | "no" | "unknown";
 
 // --- Phase 3: results, verification, release (LAB-10..14) -------------------------------
 
@@ -435,6 +446,7 @@ export type AppliedRange = {
   normal_text: string | null;
   text: string | null;
   sex?: string | null;
+  condition?: string | null;
   age_unit?: string | null;
   age_low_value?: number | null;
   age_high_value?: number | null;
@@ -499,6 +511,8 @@ export type WorksheetRow = {
   not_performed_reason?: string | null;
   flag: ResultFlag;
   range_status: string | null;
+  /** What the range waits for (for example "pregnancy status"). */
+  range_missing?: string[] | null;
   range: AppliedRange | null;
   calculation: Calculation | null;
   interpretation_system?: string | null;
@@ -586,6 +600,7 @@ export type Worksheet = {
     sex: string;
     age_years: number | null;
     date_of_birth: string | null;
+    pregnancy_status: PregnancyStatus | "not_applicable";
   };
   specimen: {
     id: string;

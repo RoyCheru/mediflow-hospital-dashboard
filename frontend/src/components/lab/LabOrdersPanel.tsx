@@ -17,7 +17,9 @@ import { errorMessage } from "@/lib/api/client";
 import {
   cancelLabOrder,
   cancelLabOrderItem,
+  changePregnancyStatus,
   createLabOrder,
+  getLabOrderContext,
   labKeys,
   listLabOrders,
   overrideLabOrder,
@@ -26,9 +28,15 @@ import {
   type LabItemRef,
 } from "@/lib/api/lab";
 import { formatDateTime, formatKshMinor, invoiceStatusLabel } from "@/lib/format";
-import type { LabOrder, OrderableItem } from "@/types/lab";
+import { pregnancyForm } from "@/lib/labPregnancy";
+import type { LabOrder, OrderableItem, PregnancyStatus } from "@/types/lab";
 
 const BEFORE_COLLECTION = ["ordered", "cleared_for_lab"];
+const PREGNANCY_LABEL: Record<PregnancyStatus, string> = {
+  yes: "Pregnant",
+  no: "Not pregnant",
+  unknown: "Unknown",
+};
 
 /**
  * LAB-6, LAB-12: the visit's lab orders with live status per item, released
@@ -49,6 +57,7 @@ export function LabOrdersPanel({ visitId }: { visitId: string }) {
     | { kind: "override"; order: LabOrder }
     | null
   >(null);
+  const [pregnancyFor, setPregnancyFor] = useState<LabOrder | null>(null);
   const refresh = () => void queryClient.invalidateQueries({ queryKey: labKeys.all });
 
   return (
@@ -85,6 +94,25 @@ export function LabOrdersPanel({ visitId }: { visitId: string }) {
               {order.locked && order.status !== "cancelled" && (
                 <p className="mt-1 text-xs text-destructive">Locked: {order.lock_reason}</p>
               )}
+              {order.pregnancy.applicable &&
+                order.status !== "draft" &&
+                order.pregnancy.status &&
+                order.pregnancy.status !== "not_applicable" && (
+                  <p className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+                    <span aria-label={`Pregnancy status for order ${order.reference}`}>
+                      Pregnancy status: {PREGNANCY_LABEL[order.pregnancy.status]}
+                    </span>
+                    {order.status !== "cancelled" && (
+                      <button
+                        type="button"
+                        className="underline"
+                        onClick={() => setPregnancyFor(order)}
+                      >
+                        Change
+                      </button>
+                    )}
+                  </p>
+                )}
               {order.invoice && (
                 <p className="mt-1 text-xs text-muted-foreground">
                   Lab invoice {order.invoice.invoice_number} ·{" "}
@@ -160,6 +188,16 @@ export function LabOrdersPanel({ visitId }: { visitId: string }) {
           }}
         />
       )}
+      {pregnancyFor && (
+        <PregnancyDialog
+          order={pregnancyFor}
+          onClose={() => setPregnancyFor(null)}
+          onDone={() => {
+            setPregnancyFor(null);
+            refresh();
+          }}
+        />
+      )}
       {action && (
         <ReasonDialog
           title={
@@ -209,7 +247,18 @@ function OrderDialog({
   const [selected, setSelected] = useState<OrderableItem[]>([]);
   const [stat, setStat] = useState(false);
   const [notes, setNotes] = useState("");
+  const [pregnancy, setPregnancy] = useState<PregnancyStatus | "">("");
   const [error, setError] = useState<string | null>(null);
+  const context = useQuery({
+    queryKey: labKeys.orderContext(visitId),
+    queryFn: () => getLabOrderContext(visitId),
+  });
+  const {
+    asks: asksPregnancy,
+    required: pregnancyRequired,
+    choice: pregnancyChoice,
+    missing: pregnancyMissing,
+  } = pregnancyForm(context.data?.pregnancy_applicable ?? false, selected, pregnancy);
   useEffect(() => {
     const timer = setTimeout(() => setDebounced(query.trim()), 250);
     return () => clearTimeout(timer);
@@ -225,6 +274,7 @@ function OrderDialog({
         visit_id: visitId,
         priority: stat ? "stat" : "routine",
         clinical_notes: notes.trim() || null,
+        ...(asksPregnancy && pregnancyChoice ? { pregnancy_status: pregnancyChoice } : {}),
         items,
       });
       return signLabOrder(draft.id);
@@ -249,7 +299,7 @@ function OrderDialog({
             Close
           </Button>
           <Button
-            disabled={selected.length === 0 || submit.isPending}
+            disabled={selected.length === 0 || submit.isPending || pregnancyMissing}
             onClick={() => {
               setError(null);
               submit.mutate();
@@ -333,6 +383,33 @@ function OrderDialog({
         <span className="font-semibold">STAT</span>
         <span className="text-xs text-muted-foreground">(urgent: the lab is alerted)</span>
       </label>
+      {asksPregnancy && (
+        <fieldset className="mt-4 text-sm" aria-label="Pregnancy status">
+          <legend className="font-semibold">
+            Pregnancy status{pregnancyRequired ? " (required)" : ""}
+          </legend>
+          <div className="mt-1 flex flex-wrap gap-4">
+            {(["yes", "no", "unknown"] as const).map((value) => (
+              <label key={value} className="flex items-center gap-1">
+                <input
+                  type="radio"
+                  name="pregnancy-status"
+                  value={value}
+                  checked={pregnancyChoice === value}
+                  onChange={() => setPregnancy(value)}
+                />
+                {PREGNANCY_LABEL[value]}
+              </label>
+            ))}
+          </div>
+          {pregnancyMissing && (
+            <p className="mt-1 text-xs text-warning" role="status">
+              A selected test has pregnancy-specific ranges or calculations: choose a status
+              (Unknown is allowed) before signing.
+            </p>
+          )}
+        </fieldset>
+      )}
       <Field label="Clinical notes (optional)">
         <textarea
           className={textareaCls}
@@ -407,6 +484,81 @@ export function ReasonDialog({
         />
       </Field>
       <p className="mt-1 text-xs text-muted-foreground">At least {minimum} characters.</p>
+      {error && (
+        <p role="alert" className="mt-2 text-sm text-destructive">
+          {error}
+        </p>
+      )}
+    </Modal>
+  );
+}
+
+/** UAT round 2: the ordering doctor changes the pregnancy status after signing. */
+function PregnancyDialog({
+  order,
+  onClose,
+  onDone,
+}: {
+  order: LabOrder;
+  onClose: () => void;
+  onDone: () => void;
+}) {
+  const current = order.pregnancy.status;
+  const [status, setStatus] = useState<PregnancyStatus | "">("");
+  const [reason, setReason] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const mutation = useMutation({
+    mutationFn: () => changePregnancyStatus(order.id, status as PregnancyStatus, reason.trim()),
+    onSuccess: () => {
+      toast.success("Pregnancy status changed");
+      onDone();
+    },
+    onError: (failure: unknown) => setError(errorMessage(failure)),
+  });
+  const ready = status !== "" && status !== current && reason.trim().length >= 5;
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      title={`Pregnancy status for order ${order.reference}`}
+      subtitle="Results already released keep the status they were reported with. This is audit-logged."
+      footer={
+        <>
+          <Button variant="outline" onClick={onClose}>
+            Back
+          </Button>
+          <Button disabled={!ready || mutation.isPending} onClick={() => mutation.mutate()}>
+            Change
+          </Button>
+        </>
+      }
+    >
+      <Field label="New status">
+        <select
+          className={inputCls}
+          value={status}
+          onChange={(event) => setStatus(event.target.value as PregnancyStatus | "")}
+        >
+          <option value="">Choose…</option>
+          {(["yes", "no", "unknown"] as const)
+            .filter((value) => value !== current)
+            .map((value) => (
+              <option key={value} value={value}>
+                {PREGNANCY_LABEL[value]}
+              </option>
+            ))}
+        </select>
+      </Field>
+      <Field label="Reason">
+        <textarea
+          className={textareaCls}
+          rows={2}
+          value={reason}
+          onChange={(event) => setReason(event.target.value)}
+          aria-label="Reason"
+        />
+      </Field>
+      <p className="mt-1 text-xs text-muted-foreground">At least 5 characters.</p>
       {error && (
         <p role="alert" className="mt-2 text-sm text-destructive">
           {error}

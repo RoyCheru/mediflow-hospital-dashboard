@@ -22,6 +22,7 @@ import type {
   LabOrder,
   LabSpecimen,
   OrderableItem,
+  PregnancyStatus,
   ProcessingRow,
   SpecimenLabel,
   WorklistSummary,
@@ -49,6 +50,7 @@ export const labKeys = {
   loincStatus: ["lab", "loinc-status"] as const,
   loincSearch: (q: string) => ["lab", "loinc", q] as const,
   orders: (params?: ListParams) => ["lab", "orders", params] as const,
+  orderContext: (visitId: string) => ["lab", "order-context", visitId] as const,
   order: (id: string) => ["lab", "order", id] as const,
   orderable: (q: string) => ["lab", "orderable", q] as const,
   worklist: ["lab", "worklist"] as const,
@@ -166,8 +168,18 @@ export const createLabOrder = (body: {
   visit_id: string;
   priority: "routine" | "stat";
   clinical_notes?: string | null;
+  pregnancy_status?: PregnancyStatus;
   items: LabItemRef[];
 }) => api.post<LabOrder>("/lab/orders", body);
+/** Whether the order form asks for a pregnancy status (the visit's patient). */
+export const getLabOrderContext = (visitId: string) =>
+  api.get<{ pregnancy_applicable: boolean; pregnancy_age_band: [number, number] }>(
+    "/lab/order-context",
+    { visit_id: visitId },
+  );
+/** After signing: the ordering doctor changes it with a reason (audited). */
+export const changePregnancyStatus = (id: string, status: PregnancyStatus, reason: string) =>
+  api.post<LabOrder>(`/lab/orders/${id}/pregnancy-status`, { pregnancy_status: status, reason });
 export const signLabOrder = (id: string) => api.post<LabOrder>(`/lab/orders/${id}/sign`);
 export const cancelLabOrder = (id: string, reason: string) =>
   api.post<LabOrder>(`/lab/orders/${id}/cancel`, { reason });

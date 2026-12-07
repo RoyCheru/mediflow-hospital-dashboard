@@ -100,12 +100,19 @@ function Loaded({ sheet, onChange }: { sheet: Worksheet; onChange: (data: Worksh
   const valueRows = sheet.rows.filter((row) => row.result_type !== "calculated");
   // B-6: a calculated result awaiting an input (for example an unknown patient
   // sex) blocks submission on the server; say why here.
-  const awaiting = sheet.rows.filter(
-    (row) =>
-      row.result_type === "calculated" &&
-      !row.not_performed_reason &&
-      row.calculation?.status === "awaiting_inputs",
-  );
+  // Round 2: the same for a range waiting for the pregnancy status.
+  const awaiting = sheet.rows
+    .filter((row) => !row.not_performed_reason)
+    .map((row) => ({
+      name: row.name,
+      missing: [
+        ...(row.result_type === "calculated" && row.calculation?.status === "awaiting_inputs"
+          ? (row.calculation.missing ?? ["inputs"])
+          : []),
+        ...(row.range_status === "awaiting_inputs" ? (row.range_missing ?? ["inputs"]) : []),
+      ],
+    }))
+    .filter((row) => row.missing.length > 0);
   const flags = sheet.flags;
 
   return (
@@ -130,6 +137,10 @@ function Loaded({ sheet, onChange }: { sheet: Worksheet; onChange: (data: Worksh
             label="Sex and age"
             value={`${sheet.patient.sex} · ${
               sheet.patient.age_years == null ? "age unknown" : `${sheet.patient.age_years} y`
+            }${
+              sheet.patient.pregnancy_status && sheet.patient.pregnancy_status !== "not_applicable"
+                ? ` · pregnancy: ${sheet.patient.pregnancy_status}`
+                : ""
             }`}
           />
           <DetailRow
@@ -208,12 +219,10 @@ function Loaded({ sheet, onChange }: { sheet: Worksheet; onChange: (data: Worksh
           <p className="mb-3 text-sm text-warning" role="status">
             Cannot submit yet:{" "}
             {awaiting
-              .map(
-                (row) =>
-                  `${row.name} is awaiting ${row.calculation?.missing?.join(", ") || "inputs"}`,
-              )
+              .map((row) => `${row.name} is awaiting ${[...new Set(row.missing)].join(", ")}`)
               .join("; ")}
-            . Correct the patient record or the missing value, or mark it not performed.
+            . Correct the patient record (the ordering doctor sets the pregnancy status) or the
+            missing value, or mark it not performed.
           </p>
         )}
         <div className="flex flex-wrap items-center gap-2">
@@ -327,13 +336,16 @@ export function FlagBadge({ flag }: { flag: ResultFlag }) {
   return <Badge tone={tone}>{FLAG_LABEL[flag]}</Badge>;
 }
 
-function rangeText(row: Pick<WorksheetRow, "range" | "range_status">) {
+function rangeText(row: Pick<WorksheetRow, "range" | "range_status" | "range_missing">) {
+  if (row.range_status === "awaiting_inputs")
+    return `Awaiting ${row.range_missing?.join(", ") || "inputs"}`;
   if (!row.range) return row.range_status === "ambiguous" ? "Ambiguous range" : "No approved range";
   const critical = [
     row.range.critical_low != null ? `crit ≤ ${row.range.critical_low}` : null,
     row.range.critical_high != null ? `crit ≥ ${row.range.critical_high}` : null,
   ].filter(Boolean);
-  return `${row.range.text ?? "—"}${critical.length ? ` (${critical.join(", ")})` : ""}`;
+  const pregnant = row.range.condition === "pregnant" ? " · pregnant" : "";
+  return `${row.range.text ?? "—"}${pregnant}${critical.length ? ` (${critical.join(", ")})` : ""}`;
 }
 
 function ResultRow({
