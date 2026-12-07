@@ -155,7 +155,19 @@ def _patient_context(item):
     else:
         age = engine.age_parts(birth, on_date)
         age_years = age["days"] / 365.25
-    return {"sex": sex, "age": age, "age_years": age_years, "on_date": on_date}
+    # UAT round 2: the order's pregnancy status, for female patients in the
+    # pregnancy age band only. Anything else is not applicable (never pregnant).
+    if engine.pregnancy_applicable(sex, age["years"] if age else None):
+        pregnancy = item.pregnancy_status if item.pregnancy_status in ("yes", "no") else "unknown"
+    else:
+        pregnancy = engine.PREGNANCY_NOT_APPLICABLE
+    return {
+        "sex": sex,
+        "age": age,
+        "age_years": age_years,
+        "on_date": on_date,
+        "pregnancy": pregnancy,
+    }
 
 
 def _active_lot():
@@ -169,14 +181,25 @@ def _active_lot():
 # --- computation (live flags, ranges, calculated fields, interpretation) ---------------
 
 
+PREGNANCY_LABEL = engine.CONTEXT_LABELS["pregnant"]
+
+
 def _range_for(parameter, ctx):
+    """yes selects the "Pregnant" ranges, no the others; unknown on a parameter
+    with a pregnancy-specific range waits for the status (never guesses)."""
     if ctx["age"] is None:
         return {"status": "no_range", "reason": "Date of birth unknown"}
+    if ctx.get("pregnancy") == "unknown" and engine.has_pregnancy_range(parameter):
+        return {
+            "status": "awaiting_inputs",
+            "reason": f"Awaiting inputs: {PREGNANCY_LABEL}",
+            "missing": [PREGNANCY_LABEL],
+        }
     return engine.resolve_range(
         parameter.get("ranges", []),
         ctx["sex"],
         ctx["age"],
-        condition=None,
+        condition="pregnant" if ctx.get("pregnancy") == "yes" else None,
         on_date=ctx["on_date"],
         approved_only=True,
     )
@@ -211,9 +234,14 @@ def _recompute(item, actor=None):
     parameters = _parameters(snapshot)
     ctx = _patient_context(item)
     rows = _results(item)
-    # Pregnancy status is not recorded on the patient, so it is unknown (except
-    # for males): a formula reading it waits for input instead of assuming "no".
-    context = engine.context_variables(ctx["age_years"], ctx["sex"], pregnancy_known=False)
+    # ``pregnant`` comes from the order's pregnancy status: unknown stays None,
+    # so a formula reading it waits for input instead of assuming "no".
+    context = engine.context_variables(
+        ctx["age_years"],
+        ctx["sex"],
+        condition="pregnant" if ctx["pregnancy"] == "yes" else None,
+        pregnancy_known=ctx["pregnancy"] != "unknown",
+    )
     lot = _active_lot()
     settings = {"isi": lot.isi, "mean_normal_pt": lot.mean_normal_pt} if lot else {}
     values = {code: _value_of(row) for code, row in rows.items() if _value_of(row) is not None}
@@ -273,6 +301,7 @@ def _recompute(item, actor=None):
         row.range_applied = {
             "status": resolved["status"],
             "reason": resolved.get("reason"),
+            "missing": resolved.get("missing"),
             "range": _range_view(range_) if range_ else None,
         }
         flags[parameter["code"]] = row.flag
@@ -323,6 +352,7 @@ def _range_view(range_):
     return {
         "id": range_.get("id"),
         "sex": range_.get("sex"),
+        "condition": range_.get("condition"),
         "age_unit": range_.get("age_unit"),
         "age_low_value": range_.get("age_low_value"),
         "age_high_value": range_.get("age_high_value"),
@@ -717,14 +747,23 @@ def submit_item(item, actor):
     # B-6: a calculated result waiting for an input (an unknown patient sex or
     # age, or a missing parameter) is never submitted. Resolve the input, or
     # mark the calculated parameter not performed with a reason.
-    awaiting = {
-        p["code"]: (rows[p["code"]].calculation or {}).get("missing") or []
-        for p in _parameters(snapshot)
-        if p["result_type"] == "calculated"
-        and rows.get(p["code"]) is not None
-        and not rows[p["code"]].not_performed_reason
-        and (rows[p["code"]].calculation or {}).get("status") == "awaiting_inputs"
-    }
+    # Round 2: the same for a range that waits for the pregnancy status.
+    awaiting = {}
+    for p in _parameters(snapshot):
+        row = rows.get(p["code"])
+        if row is None or row.not_performed_reason:
+            continue
+        missing = []
+        calculation = row.calculation or {}
+        if p["result_type"] == "calculated" and calculation.get("status") == "awaiting_inputs":
+            missing += calculation.get("missing") or []
+        applied = row.range_applied or {}
+        if applied.get("status") == "awaiting_inputs":
+            missing += applied.get("missing") or []
+        if missing or (
+            p["result_type"] == "calculated" and calculation.get("status") == "awaiting_inputs"
+        ):
+            awaiting[p["code"]] = list(dict.fromkeys(missing))
     if awaiting:
         labels = sorted({label for names in awaiting.values() for label in names})
         raise conflict(
@@ -864,6 +903,7 @@ def _release_snapshot(item, row, parameter, ctx, version, when, actor, self_veri
                 "normal_text",
                 "text",
                 "sex",
+                "condition",
                 "age_unit",
                 "age_low_value",
                 "age_high_value",
@@ -878,6 +918,8 @@ def _release_snapshot(item, row, parameter, ctx, version, when, actor, self_veri
             "sex": ctx["sex"],
             "age_years": round(ctx["age_years"], 2) if ctx["age_years"] is not None else None,
             "on_date": ctx["on_date"].isoformat(),
+            # LAB-14: the pregnancy status the result was computed with.
+            "pregnancy_status": ctx["pregnancy"],
         },
         "catalog": {
             "version_id": str(item.catalog_version_id),
@@ -1452,6 +1494,7 @@ def _row_view(parameter, row, item):
             "display_value": None,
             "flag": Flag.NONE,
             "range_status": resolved["status"],
+            "range_missing": resolved.get("missing"),
             "range": _range_view(range_) if range_ else None,
             "calculation": {"status": "awaiting_inputs", "reason": "Awaiting inputs"}
             if parameter["result_type"] == "calculated"
@@ -1469,6 +1512,7 @@ def _row_view(parameter, row, item):
         "not_performed_reason": row.not_performed_reason,
         "flag": row.flag,
         "range_status": applied.get("status"),
+        "range_missing": applied.get("missing"),
         "range": applied.get("range"),
         "calculation": row.calculation,
         "interpretation_system": row.interpretation_system,
@@ -1600,6 +1644,8 @@ def worksheet(item, user):
             "sex": ctx["sex"],
             "age_years": round(ctx["age_years"], 1) if ctx["age_years"] is not None else None,
             "date_of_birth": patient.date_of_birth.isoformat() if patient.date_of_birth else None,
+            # Set by the ordering doctor; the lab sees it but cannot change it.
+            "pregnancy_status": ctx["pregnancy"],
         },
         "specimen": {
             "id": str(specimen.id),

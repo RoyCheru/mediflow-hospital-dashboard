@@ -1966,14 +1966,59 @@ def catalog_query(filters):
     return items
 
 
+def _approved_snapshots(keys):
+    """{(item_type, item_id, version): snapshot} for the given approved versions."""
+    ids = {_uuid(item_id) for _, item_id, _ in keys}
+    if not ids:
+        return {}
+    rows = LabCatalogVersion.query.filter(LabCatalogVersion.item_id.in_(ids)).all()
+    return {
+        (row.item_type, str(row.item_id), row.version_number): row.snapshot
+        for row in rows
+        if (row.item_type, str(row.item_id), row.version_number) in keys
+    }
+
+
+def _pregnancy_sensitive_items(items):
+    """UAT round 2: which orderable items need a pregnancy status (a test with a
+    pregnancy-specific range or a formula reading ``pregnant``; a panel when one
+    of its pinned members does)."""
+    keys = {(i["kind"], i["id"], i["current_version_number"]) for i in items}
+    snapshots = _approved_snapshots(keys)
+    members = {
+        ("test", member["test_id"], member.get("version_number"))
+        for (kind, _, _), snapshot in snapshots.items()
+        if kind == "panel"
+        for member in (snapshot or {}).get("members", [])
+    }
+    snapshots.update(_approved_snapshots(members))
+    result = {}
+    for kind, item_id, number in keys:
+        snapshot = snapshots.get((kind, item_id, number))
+        if kind == "panel":
+            result[item_id] = any(
+                engine.pregnancy_sensitive(
+                    snapshots.get(("test", m["test_id"], m.get("version_number")))
+                )
+                for m in (snapshot or {}).get("members", [])
+            )
+        else:
+            result[item_id] = engine.pregnancy_sensitive(snapshot)
+    return result
+
+
 def doctor_search(q=None, department_id=None, specimen_type_id=None):
     """Orderable tests and panels only, without ranges, formulas or rules."""
     results = []
-    for item in catalog_query(
-        {"q": q, "department_id": department_id, "specimen_type_id": specimen_type_id}
-    ):
-        if not item["orderable"]:
-            continue
+    orderable = [
+        item
+        for item in catalog_query(
+            {"q": q, "department_id": department_id, "specimen_type_id": specimen_type_id}
+        )
+        if item["orderable"]
+    ]
+    sensitive = _pregnancy_sensitive_items(orderable)
+    for item in orderable:
         results.append(
             {
                 "id": item["id"],
@@ -1988,6 +2033,7 @@ def doctor_search(q=None, department_id=None, specimen_type_id=None):
                 "patient_preparation": item.get("patient_preparation"),
                 "version_number": item["current_version_number"],
                 "loinc_code": item.get("loinc_code"),
+                "pregnancy_sensitive": sensitive.get(item["id"], False),
             }
         )
     return results

@@ -433,6 +433,56 @@ def context_variables(age_years, sex, condition=None, pregnancy_known=True):
     }
 
 
+# UAT round 2: pregnancy status is asked for, and used, only for female patients
+# whose age in completed years is within this band (inclusive). One constant for
+# the order form, range selection and formulas.
+PREGNANCY_AGE_BAND = (12, 55)
+PREGNANCY_STATUSES = ("yes", "no", "unknown")
+PREGNANCY_NOT_APPLICABLE = "not_applicable"
+
+
+def pregnancy_applicable(sex, age_years):
+    """sex: "female", "male" or anything else; age_years: completed years or None."""
+    low, high = PREGNANCY_AGE_BAND
+    return sex == "female" and age_years is not None and low <= age_years <= high
+
+
+def formula_reads_pregnant(formula):
+    for source in ((formula or {}).get("applicability"), (formula or {}).get("expression")):
+        if not source:
+            continue
+        try:
+            tree = validate_expression(source)
+        except ExpressionError:
+            continue
+        if any(isinstance(node, ast.Name) and node.id == "pregnant" for node in ast.walk(tree)):
+            return True
+    return False
+
+
+def has_pregnancy_range(parameter, approved_only=True):
+    return any(
+        item.get("condition") == "pregnant"
+        and item.get("is_active", True)
+        and (not approved_only or item.get("status") == "approved")
+        for item in parameter.get("ranges") or []
+    )
+
+
+def parameter_pregnancy_sensitive(parameter):
+    """A pregnancy-specific range, or a formula that reads ``pregnant``."""
+    return has_pregnancy_range(parameter) or formula_reads_pregnant(parameter.get("formula"))
+
+
+def pregnancy_sensitive(snapshot):
+    """Whether an approved test snapshot needs a pregnancy status."""
+    return any(
+        parameter_pregnancy_sensitive(parameter)
+        for parameter in (snapshot or {}).get("parameters", [])
+        if parameter.get("is_active", True)
+    )
+
+
 def _missing_inputs(formula, variables):
     """Every variable the formula reads that is absent or unknown, labelled for
     the technician (context values by name, parameters by code), in order."""

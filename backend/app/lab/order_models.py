@@ -85,6 +85,11 @@ def _in(values):
     return ", ".join(f"'{value}'" for value in values)
 
 
+PREGNANCY_CHECK = (
+    "pregnancy_status IS NULL OR pregnancy_status IN ('yes', 'no', 'unknown', 'not_applicable')"
+)
+
+
 def _uuid_init(self, **kwargs):
     kwargs.setdefault("id", uuid4())
     BaseModel.__init__(self, **kwargs)
@@ -99,6 +104,7 @@ class LabOrder(BaseModel, TimestampMixin):
         db.CheckConstraint(
             "status = 'draft' OR signed_at IS NOT NULL", name="ck_lab_orders_signed"
         ),
+        db.CheckConstraint(PREGNANCY_CHECK, name="ck_lab_orders_pregnancy"),
         db.Index("ix_lab_orders_status", "status", "clearance"),
     )
 
@@ -120,6 +126,9 @@ class LabOrder(BaseModel, TimestampMixin):
     priority = db.Column(db.String(10), nullable=False, default="routine")
     status = db.Column(db.String(24), nullable=False, default=OrderStatus.DRAFT)
     clinical_notes = db.Column(db.Text, nullable=True)
+    # yes / no / unknown, set by the ordering doctor (female patients in the
+    # pregnancy age band); not_applicable otherwise. NULL on a draft until chosen.
+    pregnancy_status = db.Column(db.String(16), nullable=True)
     signed_at = db.Column(db.DateTime(timezone=True), nullable=True)
     clearance = db.Column(db.String(16), nullable=False, default=Clearance.NOT_CLEARED)
     clearance_reason = db.Column(db.Text, nullable=True)
@@ -152,6 +161,7 @@ class LabOrderItem(BaseModel, TimestampMixin):
     __tablename__ = "lab_order_items"
     __table_args__ = (
         db.CheckConstraint(f"status IN ({_in(ItemStatus.ALL)})", name="ck_lab_items_status"),
+        db.CheckConstraint(PREGNANCY_CHECK, name="ck_lab_items_pregnancy"),
         db.UniqueConstraint("order_id", "test_id", name="uq_lab_order_items_test"),
     )
 
@@ -182,6 +192,9 @@ class LabOrderItem(BaseModel, TimestampMixin):
     specimen_type_name = db.Column(db.String(120), nullable=False)
     container = db.Column(db.String(160), nullable=True)
     is_sensitive = db.Column(db.Boolean, nullable=False, default=False)
+    # The order's pregnancy status for this item (copied at signing; kept as it
+    # was on a released item when the doctor later changes the order's status).
+    pregnancy_status = db.Column(db.String(16), nullable=True)
     status = db.Column(db.String(24), nullable=False, default=ItemStatus.ORDERED)
     specimen_id = db.Column(
         db.Uuid(as_uuid=True), db.ForeignKey("lab_specimens.id", **RESTRICT), nullable=True

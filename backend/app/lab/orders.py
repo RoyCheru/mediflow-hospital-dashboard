@@ -24,6 +24,7 @@ from app.common.locking import lock_row
 from app.common.sequences import next_sequence_value
 from app.common.time import hospital_today, hospital_tz
 from app.extensions import db
+from app.lab import engine
 from app.lab import permissions as P
 from app.lab.models import LabPanel, LabSpecimenType, LabTest
 from app.lab.order_models import (
@@ -340,6 +341,122 @@ def _priority(value):
     return value
 
 
+# --- pregnancy status (UAT round 2) ---------------------------------------------------
+
+
+def patient_age_years(patient, on_date=None):
+
+    birth = getattr(patient, "date_of_birth", None)
+    on_date = on_date or hospital_today()
+    if birth is None or birth > on_date:
+        return None
+    return engine.age_parts(birth, on_date)["years"]
+
+
+def patient_sex(patient):
+    raw = getattr(getattr(patient, "sex", None), "value", None) or ""
+    return raw.lower() if raw in ("MALE", "FEMALE") else "unknown"
+
+
+def pregnancy_applicable(patient):
+    """Female and aged 12 to 55 today (``engine.PREGNANCY_AGE_BAND``)."""
+
+    return engine.pregnancy_applicable(patient_sex(patient), patient_age_years(patient))
+
+
+def pregnancy_required(order):
+    """The doctor must choose a status before signing: the patient is in the
+    pregnancy group and a test on the order has a pregnancy-specific range or a
+    formula that reads ``pregnant`` (from its pinned approved version)."""
+    from app.lab.models import LabCatalogVersion
+
+    if not pregnancy_applicable(order.patient):
+        return False
+    for item in order.items:
+        version = db.session.get(LabCatalogVersion, item.catalog_version_id)
+        if version is not None and engine.pregnancy_sensitive(version.snapshot):
+            return True
+    return False
+
+
+def _pregnancy_choice(order, value):
+    """Validate the doctor's choice for this order's patient (None: not chosen)."""
+
+    if value in (None, ""):
+        return None
+    if value not in engine.PREGNANCY_STATUSES:
+        raise unprocessable(
+            "Invalid pregnancy status", {"pregnancy_status": ["Use yes, no or unknown"]}
+        )
+    if not pregnancy_applicable(order.patient):
+        low, high = engine.PREGNANCY_AGE_BAND
+        raise unprocessable(
+            "Pregnancy status does not apply to this patient",
+            {"pregnancy_status": [f"Only for female patients aged {low} to {high}"]},
+        )
+    return value
+
+
+def order_context(visit_id, actor):
+    """What the order form needs before a draft exists (the visit's patient)."""
+
+    from app.patients.models import PatientProfile
+
+    visit, _ = _visit_for_doctor(visit_id, actor)
+    patient = db.session.get(PatientProfile, visit.patient_id)
+    return {
+        "pregnancy_applicable": pregnancy_applicable(patient),
+        "pregnancy_age_band": list(engine.PREGNANCY_AGE_BAND),
+    }
+
+
+def change_pregnancy_status(order, data, actor):
+    """After signing: the ordering doctor changes the status with a reason
+    (audited). Items already released keep the status their results used; an
+    item awaiting verification must be returned to the lab first."""
+    if not _is_own(order, actor):
+        raise forbidden("Only the ordering doctor can change the pregnancy status")
+    if order.status == OrderStatus.DRAFT:
+        raise conflict(
+            "Set the pregnancy status on the draft before signing",
+            {"code": "LAB_ORDER_NOT_SIGNED"},
+        )
+    if order.status == ItemStatus.CANCELLED:
+        raise conflict("This order is cancelled", {"code": "LAB_ORDER_CANCELLED"})
+    _lock_order(order)
+    value = _pregnancy_choice(order, data.get("pregnancy_status"))
+    if value is None:
+        raise unprocessable(
+            "Choose a pregnancy status", {"pregnancy_status": ["Use yes, no or unknown"]}
+        )
+    reason = _text(data, "reason", MIN_REASON)
+    if value == order.pregnancy_status:
+        raise conflict("The pregnancy status is already set to that", {"code": "LAB_UNCHANGED"})
+    if any(item.status == ItemStatus.RESULTS_ENTERED for item in order.items):
+        raise conflict(
+            "Results are awaiting verification: ask the lab to return the test first",
+            {"code": "LAB_PREGNANCY_LOCKED"},
+        )
+    before = order.pregnancy_status
+    order.pregnancy_status = value
+    changed = []
+    for item in order.items:
+        if item.status in (ItemStatus.VERIFIED, ItemStatus.CANCELLED):
+            continue
+        item.pregnancy_status = value
+        changed.append(str(item.id))
+    record_audit(
+        "lab.pregnancy_status_changed",
+        "lab_order",
+        order.id,
+        actor=actor,
+        before={"pregnancy_status": before},
+        after={"pregnancy_status": value, "reason": reason, "items": changed},
+    )
+    db.session.commit()
+    return order
+
+
 def create_draft(data, actor):
     visit, doctor = _visit_for_doctor(data.get("visit_id"), actor)
     order = LabOrder(
@@ -354,6 +471,7 @@ def create_draft(data, actor):
     )
     db.session.add(order)
     db.session.flush()
+    order.pregnancy_status = _pregnancy_choice(order, data.get("pregnancy_status"))
     for entry in data.get("items") or []:
         _add_items(order, entry)
     record_audit(
@@ -361,7 +479,11 @@ def create_draft(data, actor):
         "lab_order",
         order.id,
         actor=actor,
-        after={"visit_id": str(visit.id), "priority": order.priority},
+        after={
+            "visit_id": str(visit.id),
+            "priority": order.priority,
+            "pregnancy_status": order.pregnancy_status,
+        },
     )
     db.session.commit()
     return order
@@ -380,6 +502,8 @@ def update_draft(order, data, actor):
         order.priority = _priority(data.get("priority"))
     if "clinical_notes" in data:
         order.clinical_notes = (data.get("clinical_notes") or "").strip() or None
+    if "pregnancy_status" in data:
+        order.pregnancy_status = _pregnancy_choice(order, data.get("pregnancy_status"))
     db.session.commit()
     return order
 
@@ -524,11 +648,24 @@ def sign_order(order, actor):
     for item in order.items:
         _orderable_test(item.test_id, require_price=item.panel_id is None)
         _price_for(item)
+    # UAT round 2: a deliberate pregnancy status when a test depends on it.
+    if pregnancy_applicable(order.patient):
+        if order.pregnancy_status is None and pregnancy_required(order):
+            raise conflict(
+                "Choose the pregnancy status (yes, no or unknown) before signing: "
+                "a test on this order has pregnancy-specific ranges or calculations",
+                {"code": "LAB_PREGNANCY_STATUS_REQUIRED"},
+            )
+        pregnancy = order.pregnancy_status or "unknown"
+    else:
+        pregnancy = "not_applicable"
     now = utcnow()
     order.signed_at = now
     order.status = ItemStatus.ORDERED
+    order.pregnancy_status = pregnancy
     for item in order.items:
         item.status_changed_at = now
+        item.pregnancy_status = pregnancy
     invoice = _create_invoice(order, actor)
     _create_specimens(order)
     record_audit(
@@ -544,6 +681,7 @@ def sign_order(order, actor):
             "invoice_id": str(invoice.id),
             "invoice_number": invoice.invoice_number,
             "total_minor": invoice.total_minor,
+            "pregnancy_status": order.pregnancy_status,
         },
     )
     refresh_clearance(
@@ -1010,6 +1148,7 @@ def serialize_item(item, show_sensitive):
         "specimen_type": item.specimen_type_name,
         "specimen_id": str(item.specimen_id) if item.specimen_id else None,
         "status": item.status,
+        "pregnancy_status": item.pregnancy_status,
         "status_changed_at": _iso(item.status_changed_at),
         "cleared_at": _iso(item.cleared_at),
         "collected_at": _iso(item.collected_at),
@@ -1080,6 +1219,11 @@ def serialize_order(order, user):
         "priority": order.priority,
         "status": order.status,
         "clinical_notes": order.clinical_notes,
+        "pregnancy": {
+            "status": order.pregnancy_status,
+            "applicable": pregnancy_applicable(patient) if patient else False,
+            "required": pregnancy_required(order) if order.status == OrderStatus.DRAFT else None,
+        },
         "signed_at": _iso(order.signed_at),
         "created_at": _iso(order.created_at),
         "clearance": order.clearance,

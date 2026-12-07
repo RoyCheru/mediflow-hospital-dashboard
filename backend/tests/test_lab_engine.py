@@ -452,3 +452,52 @@ def test_preview_computes_flags_and_interpretation():
     assert rows["creat"]["flag"] == "high"
     assert rows["egfr"]["value"] == 35 and rows["egfr"]["flag"] == "low"
     assert result["interpretations"] == [{"text": "Reduced eGFR", "severity": "abnormal"}]
+
+
+# --- pregnancy (UAT round 2) ------------------------------------------------------------
+
+
+def test_pregnancy_applies_to_females_in_the_age_band_only():
+    assert engine.PREGNANCY_AGE_BAND == (12, 55)
+    assert engine.pregnancy_applicable("female", 12) and engine.pregnancy_applicable("female", 55)
+    assert not engine.pregnancy_applicable("female", 11)
+    assert not engine.pregnancy_applicable("female", 56)
+    assert not engine.pregnancy_applicable("female", None)
+    assert not engine.pregnancy_applicable("male", 30)
+    assert not engine.pregnancy_applicable("unknown", 30)
+
+
+def test_pregnancy_sensitive_tests():
+    plain = {"code": "a", "ranges": [{"sex": "female", "status": "approved"}]}
+    ranged = {
+        "code": "b",
+        "ranges": [{"sex": "female", "condition": "pregnant", "status": "approved"}],
+    }
+    draft_range = {
+        "code": "c",
+        "ranges": [{"sex": "female", "condition": "pregnant", "status": "draft"}],
+    }
+    formula = {"code": "d", "formula": {"expression": "a * (2 if pregnant else 1)"}}
+    applicability = {"code": "e", "formula": {"expression": "a", "applicability": "not pregnant"}}
+    assert not engine.parameter_pregnancy_sensitive(plain)
+    assert engine.parameter_pregnancy_sensitive(ranged)
+    assert not engine.parameter_pregnancy_sensitive(draft_range)
+    assert engine.parameter_pregnancy_sensitive(formula)
+    assert engine.parameter_pregnancy_sensitive(applicability)
+    assert engine.pregnancy_sensitive({"parameters": [plain, formula]})
+    assert not engine.pregnancy_sensitive({"parameters": [plain]})
+    assert not engine.pregnancy_sensitive({"parameters": [{**ranged, "is_active": False}]})
+    assert not engine.pregnancy_sensitive(None)
+
+
+def test_pregnant_formula_variable_follows_the_status():
+    formula = {"expression": "a * (2 if pregnant else 1)", "inputs": ["a"]}
+    yes = engine.context_variables(30, "female", condition="pregnant")
+    no = engine.context_variables(30, "female", condition=None)
+    unknown = engine.context_variables(30, "female", pregnancy_known=False)
+    male = engine.context_variables(30, "male", pregnancy_known=False)
+    assert engine.compute_formula(formula, {"a": 3}, yes)["value"] == 6
+    assert engine.compute_formula(formula, {"a": 3}, no)["value"] == 3
+    assert engine.compute_formula(formula, {"a": 3}, male)["value"] == 3
+    waiting = engine.compute_formula(formula, {"a": 3}, unknown)
+    assert waiting["status"] == "awaiting_inputs" and waiting["missing"] == ["pregnancy status"]

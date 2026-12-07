@@ -255,7 +255,7 @@ def lab(client, tokens, ids, app):
     return {"tokens": toks, "tests": tests, "visit": visit, "ids": ids}
 
 
-def _in_processing(client, lab, key="chem"):
+def _in_processing(client, lab, key="chem", pregnancy=None):
     """Order, pay, collect, receive and process: returns (order, item_id)."""
     t = lab["tokens"]
     order = _post(
@@ -266,6 +266,7 @@ def _in_processing(client, lab, key="chem"):
             "visit_id": lab["visit"]["id"],
             "priority": "routine",
             "items": [{"kind": "test", "id": lab["tests"][key]["id"]}],
+            **({"pregnancy_status": pregnancy} if pregnancy else {}),
         },
         status=201,
     )
@@ -652,6 +653,261 @@ def test_opening_the_worksheet_keeps_not_performed_and_submitted_results(client,
     sheet = _worksheet(client, t["senior"], item)
     assert _rows(sheet)["egfr"]["not_performed_reason"] == "Sex unknown"
     assert _recomputed(item) == []
+
+
+# --- pregnancy status (UAT round 2) ----------------------------------------------------
+
+
+def _pregnancy_test(client, manager, ids):
+    """hCG-like test: a female "Pregnant" range and a non-pregnant female range."""
+    ref = _call(client, manager, "get", "/lab/reference-data")[1]
+    dept = next(d for d in ref["departments"] if d["code"] == "BIOCHEM")
+    serum = next(x for x in ref["specimen_types"] if x["code"] == "SERUM")
+    test = _post(
+        client,
+        manager,
+        "/lab/tests",
+        {
+            "code": "PREG1",
+            "name": "Pregnancy marker",
+            "department_id": dept["id"],
+            "specimen_type_id": serum["id"],
+        },
+        status=201,
+    )
+    tid = test["id"]
+    p = _post(
+        client,
+        manager,
+        f"/lab/tests/{tid}/parameters",
+        {"code": "pm", "name": "Marker", "unit": "IU/L", "decimals": 0},
+        status=201,
+    )
+    for body in (
+        {
+            "sex": "female",
+            "condition": "pregnant",
+            "age_low_value": 12,
+            "age_high_value": 56,
+            "low": 10,
+            "high": 20,
+        },
+        {"sex": "female", "age_low_value": 12, "age_high_value": 150, "low": 1, "high": 5},
+        {"sex": "male", "age_low_value": 12, "age_high_value": 150, "low": 1, "high": 5},
+    ):
+        _post(
+            client,
+            manager,
+            f"/lab/parameters/{p['id']}/ranges",
+            {"age_unit": "years", **body},
+            status=201,
+        )
+    _post(client, manager, f"/lab/tests/{tid}/submit")
+    _post(client, manager, f"/lab/tests/{tid}/approve", status=201)
+    _link_price(ids, tid, "PREG1", 40000)
+    return test
+
+
+@pytest.fixture()
+def preg(client, lab):
+    lab["tests"]["preg"] = _pregnancy_test(client, lab["tokens"]["lab_manager"], lab["ids"])
+    return lab
+
+
+def _pm(client, lab, item, value=15):
+    return _rows(
+        _save(client, lab["tokens"]["technician"], item, [{"code": "pm", "value": value}])
+    )["pm"]
+
+
+@pytest.mark.parametrize(
+    ("status", "flag", "range_text"),
+    [("yes", "normal", "10 – 20"), ("no", "high", "1 – 5")],
+)
+def test_pregnancy_status_selects_the_range(client, preg, status, flag, range_text):
+    from app.common.enums import Sex
+
+    _set_patient(preg, Sex.FEMALE, _years_ago(30))
+    order, item = _in_processing(client, preg, "preg", pregnancy=status)
+    assert order["pregnancy"]["status"] == status
+    assert order["items"][0]["pregnancy_status"] == status
+    row = _pm(client, preg, item)
+    assert row["flag"] == flag and row["range"]["text"] == range_text
+    sheet = _worksheet(client, preg["tokens"]["technician"], item)
+    assert sheet["patient"]["pregnancy_status"] == status
+    _post(client, preg["tokens"]["technician"], f"/lab/items/{item}/submit")
+
+
+def test_unknown_pregnancy_awaits_and_blocks_submission(client, preg):
+    from app.common.enums import Sex
+
+    t = preg["tokens"]
+    _set_patient(preg, Sex.FEMALE, _years_ago(30))
+    order, item = _in_processing(client, preg, "preg", pregnancy="unknown")
+    row = _pm(client, preg, item)
+    assert row["value"] == 15 and row["flag"] == "none" and row["range"] is None
+    assert row["range_status"] == "awaiting_inputs"
+    assert row["range_missing"] == ["pregnancy status"]
+    response, _ = _call(client, t["technician"], "post", f"/lab/items/{item}/submit")
+    assert response.status_code == 409
+    error = response.get_json()["error"]
+    assert error["details"]["code"] == "LAB_RESULTS_AWAITING_INPUTS"
+    assert error["details"]["parameters"] == {"pm": ["pregnancy status"]}
+    assert "pregnancy status" in error["message"]
+
+    # Way out 1: the ordering doctor records the status (with a reason); the
+    # worksheet picks it up when it opens.
+    _post(
+        client,
+        t["doctor"],
+        f"/lab/orders/{order['id']}/pregnancy-status",
+        {"pregnancy_status": "no", "reason": "Patient confirms not pregnant"},
+    )
+    row = _rows(_worksheet(client, t["technician"], item))["pm"]
+    assert row["range_status"] == "found" and row["flag"] == "high"
+    _post(client, t["technician"], f"/lab/items/{item}/submit")
+
+    # Way out 2: mark the parameter not performed with a reason.
+    _, second = _in_processing(client, preg, "preg", pregnancy="unknown")
+    _pm(client, preg, second)
+    _save(
+        client, t["technician"], second, [{"code": "pm", "not_performed_reason": "Status unknown"}]
+    )
+    _post(client, t["technician"], f"/lab/items/{second}/submit")
+
+
+def test_signing_needs_a_deliberate_pregnancy_status_only_when_it_matters(client, preg):
+    from app.common.enums import Sex
+
+    t = preg["tokens"]
+    _set_patient(preg, Sex.FEMALE, _years_ago(30))
+    context = _ok(
+        *_call(client, t["doctor"], "get", f"/lab/order-context?visit_id={preg['visit']['id']}")
+    )
+    assert context == {"pregnancy_applicable": True, "pregnancy_age_band": [12, 55]}
+    found = _ok(*_call(client, t["doctor"], "get", "/lab/search?q=PREG1"))["items"]
+    assert [i["pregnancy_sensitive"] for i in found] == [True]
+    chem = _ok(*_call(client, t["doctor"], "get", "/lab/search?q=CHEM1"))["items"]
+    assert [i["pregnancy_sensitive"] for i in chem] == [False]
+
+    draft = _post(
+        client,
+        t["doctor"],
+        "/lab/orders",
+        {
+            "visit_id": preg["visit"]["id"],
+            "items": [{"kind": "test", "id": preg["tests"]["preg"]["id"]}],
+        },
+        status=201,
+    )
+    assert draft["pregnancy"] == {"status": None, "applicable": True, "required": True}
+    response, _ = _call(client, t["doctor"], "post", f"/lab/orders/{draft['id']}/sign")
+    assert response.status_code == 409
+    assert response.get_json()["error"]["details"]["code"] == "LAB_PREGNANCY_STATUS_REQUIRED"
+    # "Unknown" is a valid deliberate choice.
+    _ok(
+        *_call(
+            client,
+            t["doctor"],
+            "patch",
+            f"/lab/orders/{draft['id']}",
+            {"pregnancy_status": "unknown"},
+        )
+    )
+    signed = _post(client, t["doctor"], f"/lab/orders/{draft['id']}/sign")
+    assert signed["pregnancy"]["status"] == "unknown"
+
+    # A test without pregnancy-specific ranges never asks, and is not affected.
+    order, item = _in_processing(client, preg, "chem")
+    assert order["pregnancy"]["status"] == "unknown"
+    sheet = _complete(client, t["technician"], item)
+    assert all(row["range_status"] != "awaiting_inputs" for row in sheet["rows"])
+    _post(client, t["technician"], f"/lab/items/{item}/submit")
+
+
+@pytest.mark.parametrize(("sex", "age"), [("MALE", 30), ("FEMALE", 60), ("FEMALE", 11)])
+def test_pregnancy_not_applicable_outside_the_group(client, preg, sex, age):
+    from app.common.enums import Sex
+
+    t = preg["tokens"]
+    _set_patient(preg, Sex[sex], _years_ago(age))
+    context = _ok(
+        *_call(client, t["doctor"], "get", f"/lab/order-context?visit_id={preg['visit']['id']}")
+    )
+    assert context["pregnancy_applicable"] is False
+    response, _ = _call(
+        client,
+        t["doctor"],
+        "post",
+        "/lab/orders",
+        {
+            "visit_id": preg["visit"]["id"],
+            "pregnancy_status": "yes",
+            "items": [{"kind": "test", "id": preg["tests"]["preg"]["id"]}],
+        },
+    )
+    assert response.status_code == 422
+    order, item = _in_processing(client, preg, "preg")
+    assert order["pregnancy"]["status"] == "not_applicable"
+    row = _pm(client, preg, item, 3)
+    if age >= 12:
+        assert row["range_status"] == "found" and row["range"]["text"] == "1 – 5"
+        assert row["flag"] == "normal"
+    _post(client, t["technician"], f"/lab/items/{item}/submit")
+
+
+def test_pregnancy_change_after_signing_is_reasoned_audited_and_snapshotted(client, preg):
+    from app.common.enums import Sex
+
+    t = preg["tokens"]
+    _set_patient(preg, Sex.FEMALE, _years_ago(30))
+    order, item = _in_processing(client, preg, "preg", pregnancy="yes")
+    url = f"/lab/orders/{order['id']}/pregnancy-status"
+    body = {"pregnancy_status": "no", "reason": "Test result negative"}
+    # The technician sees it but cannot change it; another doctor cannot find it.
+    assert _call(client, t["technician"], "post", url, body)[0].status_code == 403
+    from app.scheduling.models import DoctorProfile
+
+    other = make_user("doc4@test.local", "0700000041", "Doctor12345!", Role.DOCTOR, "O", "D")
+    db.session.add(
+        DoctorProfile(
+            user_id=other.id,
+            department_id=preg["ids"]["department_id"],
+            specialty="GP",
+            license_number="LIC-4",
+            consultation_fee_minor=1000,
+        )
+    )
+    db.session.commit()
+    other_token = login(client, "doc4@test.local", "Doctor12345!")
+    assert _call(client, other_token, "post", url, body)[0].status_code == 404
+    response, _ = _call(client, t["doctor"], "post", url, {"pregnancy_status": "no"})
+    assert response.status_code == 422  # a reason is required
+
+    _pm(client, preg, item)
+    _post(client, t["technician"], f"/lab/items/{item}/submit")
+    response, _ = _call(client, t["doctor"], "post", url, body)
+    assert response.status_code == 409  # awaiting verification: the lab returns it first
+    assert response.get_json()["error"]["details"]["code"] == "LAB_PREGNANCY_LOCKED"
+
+    released = _post(client, t["senior"], f"/lab/items/{item}/verify")
+    snapshot = (
+        LabResult.query.filter_by(item_id=uuid.UUID(item), parameter_code="pm").one().snapshot
+    )
+    assert snapshot["patient"]["pregnancy_status"] == "yes"
+    assert snapshot["range"]["condition"] == "pregnant" and snapshot["flag"] == "normal"
+    assert released
+
+    # A change after release is recorded on the order; the released item keeps its status.
+    changed = _post(client, t["doctor"], url, body)
+    assert changed["pregnancy"]["status"] == "no"
+    assert changed["items"][0]["pregnancy_status"] == "yes"
+    entry = AuditLog.query.filter_by(action="lab.pregnancy_status_changed").one()
+    assert entry.before == {"pregnancy_status": "yes"}
+    assert entry.after["pregnancy_status"] == "no" and entry.after["reason"] == body["reason"]
+    db.session.expire_all()
+    again = LabResult.query.filter_by(item_id=uuid.UUID(item), parameter_code="pm").one().snapshot
+    assert again == snapshot
 
 
 def test_alternative_units_convert_only_through_approved_factors(client, lab):

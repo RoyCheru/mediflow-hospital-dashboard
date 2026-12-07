@@ -92,6 +92,22 @@ def cancel_order_item(order_id, item_id):
     return ok(_order(orders.cancel_item(order, item_id, _body(), user)))
 
 
+@bp.post("/lab/orders/<uuid:order_id>/pregnancy-status")
+@auth_required(*P.ORDER_CREATE)
+def change_pregnancy_status(order_id):
+    """UAT round 2: the ordering doctor changes it after signing, with a reason."""
+    user = current_user()
+    order = orders.get_order_for(order_id, user)
+    return ok(_order(orders.change_pregnancy_status(order, _body(), user)))
+
+
+@bp.get("/lab/order-context")
+@auth_required(*P.ORDER_CREATE)
+def order_context():
+    """Whether the order form asks for a pregnancy status (the visit's patient)."""
+    return ok(orders.order_context(request.args.get("visit_id"), current_user()))
+
+
 @bp.post("/lab/orders/<uuid:order_id>/override")
 @auth_required(*P.ORDER_OVERRIDE)
 def override_order(order_id):
