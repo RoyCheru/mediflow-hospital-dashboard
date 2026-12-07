@@ -2,7 +2,7 @@ from datetime import datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from flask import current_app
-from sqlalchemy import and_, or_
+from sqlalchemy import or_
 
 from app.common.audit import record_audit
 from app.common.base import utcnow
@@ -13,6 +13,7 @@ from app.common.enums import (
     Urgency,
 )
 from app.common.errors import bad_request, conflict, forbidden, not_found
+from app.common.locking import lock_row
 from app.common.outbox import enqueue_event
 from app.common.time import (
     hospital_day_bounds,
@@ -109,7 +110,32 @@ def serialize_doctor(doctor):
     }
 
 
-def serialize_appointment(appointment, payer=None):
+def visit_links_for_appointments(appointments):
+    """Map appointment id -> {visit_id, visit_completed_at} in one query.
+
+    Lets the queue tell a doctor which consultations are already open, so a
+    reload can resume the visit instead of trying to create a second one.
+    """
+    from app.clinical_records.models import Visit
+
+    appointment_ids = [item.id for item in appointments]
+    if not appointment_ids:
+        return {}
+    rows = (
+        db.session.query(Visit.appointment_id, Visit.id, Visit.completed_at)
+        .filter(Visit.appointment_id.in_(appointment_ids))
+        .all()
+    )
+    return {
+        str(appointment_id): {
+            "visit_id": str(visit_id),
+            "visit_completed_at": _iso(_aware(completed_at)),
+        }
+        for appointment_id, visit_id, completed_at in rows
+    }
+
+
+def serialize_appointment(appointment, payer=None, visit_links=None):
     patient = getattr(appointment, "patient", None)
     doctor = getattr(appointment, "doctor", None)
     doctor_user = getattr(doctor, "user", None) if doctor is not None else None
@@ -150,10 +176,18 @@ def serialize_appointment(appointment, payer=None):
         if appointment.follow_up_of_visit_id
         else None,
         "created_at": _iso(_aware(appointment.created_at)),
+        "no_show_overridden_at": _iso(_aware(appointment.no_show_overridden_at)),
+        "no_show_overridden_by_id": str(appointment.no_show_overridden_by_id)
+        if appointment.no_show_overridden_by_id
+        else None,
     }
     if payer is not None:
         data["payer"] = payer
         data["copay_due_minor"] = payer.get("copay_due_minor", 0)
+    if visit_links is not None:
+        link = visit_links.get(str(appointment.id), {})
+        data["visit_id"] = link.get("visit_id")
+        data["visit_completed_at"] = link.get("visit_completed_at")
     return data
 
 
@@ -249,6 +283,8 @@ def create_service(data, actor):
             service_id=service.id,
             amount_minor=data["amount_minor"],
             effective_from=utcnow(),
+            reason="Initial price",
+            changed_by_id=getattr(actor, "id", None),
         )
     )
     record_audit("service.create", "service", service.id, actor=actor)
@@ -266,13 +302,23 @@ def update_service(service, data, actor):
 
 
 def add_service_price(service, data, actor):
+    """Close the current price and open the new one in one transaction (PHM-5).
+
+    Invoices already finalized keep their own line prices; drafts pick up the
+    new price at finalization (BIL-17).
+    """
+    lock_row(Service, service.id)
     previous = current_price(service.id)
+    starts = data.get("effective_from") or utcnow()
     if previous is not None:
-        previous.effective_to = data.get("effective_from") or utcnow()
+        previous.effective_to = starts
+        db.session.flush()
     price = ServicePrice(
         service_id=service.id,
         amount_minor=data["amount_minor"],
-        effective_from=data.get("effective_from") or utcnow(),
+        effective_from=starts,
+        reason=data["reason"].strip(),
+        changed_by_id=getattr(actor, "id", None),
     )
     db.session.add(price)
     record_audit(
@@ -280,7 +326,8 @@ def add_service_price(service, data, actor):
         "service_price",
         price.id,
         actor=actor,
-        after={"amount_minor": price.amount_minor},
+        before={"amount_minor": previous.amount_minor if previous else None},
+        after={"amount_minor": price.amount_minor, "reason": price.reason},
     )
     db.session.commit()
     return price
@@ -638,9 +685,7 @@ def create_appointment(
             raise bad_request("Cannot book an appointment in the past")
 
         # Serialize bookings per doctor to protect against concurrent double booking.
-        db.session.execute(
-            db.select(DoctorProfile).where(DoctorProfile.id == doctor.id).with_for_update()
-        )
+        lock_row(DoctorProfile, doctor.id)
         if not _assert_slot_free(doctor.id, start, end):
             raise conflict("That appointment slot is already booked")
         status = AppointmentStatus.SCHEDULED
@@ -707,6 +752,28 @@ def create_appointment(
     return appointment
 
 
+def _refuse_duplicate_walk_in(patient_id, doctor_id):
+    """A patient already waiting or in consultation with this doctor today is
+    not queued twice (double submit, or two desks adding the same person)."""
+    from uuid import UUID
+
+    if isinstance(doctor_id, str):
+        doctor_id = UUID(doctor_id)
+    active = next(
+        (
+            item
+            for item in queue(doctor_id=doctor_id, target_date=hospital_today())
+            if item.patient_id == patient_id
+        ),
+        None,
+    )
+    if active is not None:
+        raise conflict(
+            "This patient is already in today's queue for this doctor",
+            {"appointment_id": str(active.id), "status": active.status.value},
+        )
+
+
 def create_walk_in_appointment(data, actor):
     """Create a walk-in appointment and its patient in a single transaction."""
     from app.patients import service as patients_service
@@ -725,6 +792,7 @@ def create_walk_in_appointment(data, actor):
             patient = PatientProfile.query.get(patient_id)
             if patient is None:
                 raise not_found("Patient not found")
+            _refuse_duplicate_walk_in(patient.id, data.get("doctor_id"))
         else:
             patient, duplicates = patients_service.register_patient(
                 patient_payload, actor=actor, commit=False
@@ -739,7 +807,7 @@ def create_walk_in_appointment(data, actor):
         )
         queue_items = queue(
             doctor_id=appointment.doctor_id,
-            target_date=utcnow().date(),
+            target_date=hospital_today(),
         )
         position = next(
             (index + 1 for index, item in enumerate(queue_items) if item.id == appointment.id),
@@ -752,17 +820,30 @@ def create_walk_in_appointment(data, actor):
         raise
 
 
-def transition(appointment, new_status, actor, reason=None):
+def transition(appointment, new_status, actor, reason=None, commit=True):
+    # Re-read the status under a row lock: the automatic no-show job (or another
+    # desk) may have changed it since this request loaded the row.
+    lock_row(Appointment, appointment.id)
+    db.session.refresh(appointment, ["status"])
     if new_status == appointment.status:
         return appointment
     if new_status == AppointmentStatus.NO_SHOW and appointment.source == AppointmentSource.WALK_IN:
         raise conflict("Walk-in appointments cannot be marked as no-show")
     allowed = TRANSITIONS.get(appointment.status, set())
     if new_status not in allowed:
+        if appointment.status == AppointmentStatus.NO_SHOW:
+            raise conflict(
+                "This appointment was marked as a no-show. Use Override no-show, with a "
+                "reason, to check the patient in.",
+                {"status": appointment.status.value},
+            )
         raise conflict(
             f"Cannot move appointment from {appointment.status.value} to {new_status.value}"
         )
     now = utcnow()
+    from app.scheduling.no_show import record_status_change
+
+    record_status_change(appointment.id, appointment.status, new_status, actor=actor, reason=reason)
     appointment.status = new_status
     if new_status == AppointmentStatus.CHECKED_IN:
         appointment.checked_in_at = now
@@ -779,6 +860,11 @@ def transition(appointment, new_status, actor, reason=None):
         from app.billing.service import ensure_draft_invoice_for_appointment
 
         ensure_draft_invoice_for_appointment(appointment, actor, commit=False)
+    elif new_status in {AppointmentStatus.CANCELLED, AppointmentStatus.NO_SHOW}:
+        # The patient was not seen: their open draft can never become payable.
+        from app.billing.service import void_open_draft
+
+        void_open_draft(appointment, actor, f"Appointment {new_status.value.lower()}")
     record_audit(
         "appointment.status_change",
         "appointment",
@@ -796,7 +882,8 @@ def transition(appointment, new_status, actor, reason=None):
         appointment.id,
         {"appointment_id": str(appointment.id), "status": new_status.value},
     )
-    db.session.commit()
+    if commit:
+        db.session.commit()
     return appointment
 
 
@@ -821,11 +908,18 @@ def reschedule(appointment, new_start, actor, reason=None):
     if new_start < utcnow():
         raise bad_request("New appointment time is in the past")
     end = new_start + (appointment.scheduled_end - appointment.scheduled_start)
-    db.session.execute(
-        db.select(DoctorProfile).where(DoctorProfile.id == appointment.doctor_id).with_for_update()
-    )
+    lock_row(DoctorProfile, appointment.doctor_id)
     if not _assert_slot_free(appointment.doctor_id, new_start, end, exclude_id=appointment.id):
         raise conflict("That appointment slot is already booked")
+    from app.scheduling.no_show import record_status_change
+
+    record_status_change(
+        appointment.id,
+        appointment.status,
+        AppointmentStatus.CANCELLED,
+        actor=actor,
+        reason=reason or "RESCHEDULED",
+    )
     appointment.status = AppointmentStatus.CANCELLED
     appointment.cancelled_at = utcnow()
     appointment.cancellation_reason = reason or "RESCHEDULED"
@@ -870,6 +964,9 @@ def _effective_time(appointment):
 def queue(doctor_id=None, target_date=None, department_id=None):
     target_date = target_date or hospital_today()
     start, end = hospital_day_bounds(target_date)
+    from app.scheduling.today import effective_time_between
+
+    # Same day rule as today's schedule, so the queue is always a subset of it.
     query = Appointment.query.filter(
         Appointment.status.in_(
             {
@@ -877,18 +974,7 @@ def queue(doctor_id=None, target_date=None, department_id=None):
                 AppointmentStatus.IN_CONSULTATION,
             }
         ),
-        or_(
-            and_(
-                Appointment.source != AppointmentSource.WALK_IN,
-                Appointment.scheduled_start >= start,
-                Appointment.scheduled_start < end,
-            ),
-            and_(
-                Appointment.source == AppointmentSource.WALK_IN,
-                Appointment.arrived_at >= start,
-                Appointment.arrived_at < end,
-            ),
-        ),
+        effective_time_between(start, end),
     )
     if doctor_id is not None:
         from uuid import UUID

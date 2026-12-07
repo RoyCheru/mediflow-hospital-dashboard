@@ -11,7 +11,7 @@ from app.clinical_records.schemas import (
 )
 from app.common.audit import record_audit
 from app.common.decorators import auth_required, current_user
-from app.common.enums import AppointmentSource, AttachmentType, Role
+from app.common.enums import AppointmentSource, AppointmentStatus, AttachmentType, Role
 from app.common.errors import forbidden, not_found
 from app.common.permissions import assert_doctor_owns_visit, patient_profile_for_user
 from app.common.responses import created, ok
@@ -53,8 +53,51 @@ def create_visit(appointment_id):
     if appointment.doctor_id != _doctor(current_user()).id:
         raise forbidden()
     data = VisitCreateSchema().load(request.get_json(silent=True) or {})
+    skipped_check_in = appointment.status == AppointmentStatus.SCHEDULED
     visit = service.create_visit(appointment, data, current_user())
+    if skipped_check_in:
+        # The doctor started a booked patient that reception never checked in. The
+        # draft bill was created on the implicit check-in; run the SHA check now too,
+        # after the visit is committed. A provider failure is stored as UNKNOWN and
+        # never blocks the consultation.
+        from app.claims.service import ensure_check_in_eligibility
+
+        ensure_check_in_eligibility(appointment, current_user())
     return created(service.serialize_visit(visit))
+
+
+@bp.get("/visits/mine")
+@auth_required(Role.DOCTOR)
+def list_my_visits():
+    """The signed-in doctor's visits, newest first, without clinical text.
+
+    Filters: completed=true|false, date=YYYY-MM-DD (hospital day of started_at).
+    """
+    from datetime import date
+
+    from app.clinical_records.models import Visit
+    from app.common.errors import bad_request
+    from app.common.pagination import paginated
+    from app.common.time import hospital_day_bounds
+
+    query = Visit.query.filter(Visit.doctor_id == _doctor(current_user()).id)
+    completed = request.args.get("completed")
+    if completed == "true":
+        query = query.filter(Visit.completed_at.isnot(None))
+    elif completed == "false":
+        query = query.filter(Visit.completed_at.is_(None))
+    elif completed is not None:
+        raise bad_request("completed must be true or false")
+    if request.args.get("date"):
+        try:
+            start, end = hospital_day_bounds(date.fromisoformat(request.args["date"]))
+        except ValueError as exc:
+            raise bad_request("Invalid date") from exc
+        query = query.filter(Visit.started_at >= start, Visit.started_at < end)
+    query = query.order_by(Visit.started_at.desc())
+    return ok(
+        paginated(query, lambda visit: service.serialize_visit(visit, include_clinical=False))
+    )
 
 
 @bp.get("/visits/<uuid:visit_id>")
@@ -84,8 +127,15 @@ def update_visit(visit_id):
 def complete_visit(visit_id):
     visit = service.get_visit_or_404(visit_id)
     _assert_write(current_user(), visit)
-    visit = service.complete_visit(visit, current_user())
-    return ok(service.serialize_visit(visit))
+    visit, invoice = service.complete_visit(visit, current_user())
+    return ok(_with_invoice(service.serialize_visit(visit), invoice))
+
+
+def _with_invoice(payload, invoice):
+    from app.billing.service import serialize_invoice
+
+    payload["invoice"] = serialize_invoice(invoice) if invoice is not None else None
+    return payload
 
 
 @bp.post("/visits/<uuid:visit_id>/prescriptions")
@@ -107,6 +157,19 @@ def list_prescriptions(visit_id):
     db.session.commit()
     items = Prescription.query.filter_by(visit_id=visit.id).order_by(Prescription.issued_at.desc())
     return ok({"items": [service.serialize_prescription(item) for item in items.all()]})
+
+
+@bp.get("/visits/<uuid:visit_id>/attachments")
+@auth_required(Role.DOCTOR, Role.ADMIN, Role.PATIENT)
+def list_attachments(visit_id):
+    visit = service.get_visit_or_404(visit_id)
+    _assert_read(current_user(), visit)
+    record_audit("attachment.list", "visit", visit.id, actor=current_user())
+    db.session.commit()
+    items = (
+        Attachment.query.filter_by(visit_id=visit.id).order_by(Attachment.created_at.desc()).all()
+    )
+    return ok({"items": [service.serialize_attachment(item) for item in items]})
 
 
 @bp.post("/visits/<uuid:visit_id>/attachments")

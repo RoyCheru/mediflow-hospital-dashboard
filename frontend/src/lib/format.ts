@@ -12,8 +12,14 @@ export function formatKshMinor(minor: number | null | undefined): string {
   }).format(value);
 }
 
-export function formatMoneyMinor(minor: number | null | undefined): string {
-  return (minor ?? 0).toLocaleString("en-KE");
+/** Today's date (YYYY-MM-DD) in the hospital timezone, matching the API's business day. */
+export function hospitalTodayIso(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: HOSPITAL_TZ,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
 }
 
 export function formatDate(value: string | null | undefined): string {
@@ -145,4 +151,22 @@ export function toHospitalDateTimeInput(value: string | null | undefined): strin
   const get = (type: Intl.DateTimeFormatPartTypes) =>
     parts.find((part) => part.type === type)?.value ?? "00";
   return `${get("year")}-${get("month")}-${get("day")}T${get("hour")}:${get("minute")}`;
+}
+
+const INVOICE_STATUS_LABELS: Record<string, string> = {
+  DRAFT: "Draft",
+  ISSUED: "Finalized",
+  PARTIALLY_PAID: "Partially Paid",
+  PAID: "Paid",
+  VOIDED: "Voided",
+  REFUNDED: "Refunded",
+};
+
+/**
+ * Invoice lifecycle names shown to staff: Draft, Finalized (ISSUED: submitted
+ * and awaiting payment), Partially Paid, Paid, Voided, Refunded.
+ */
+export function invoiceStatusLabel(status: string | null | undefined): string {
+  if (!status) return "—";
+  return INVOICE_STATUS_LABELS[status] ?? titleize(status);
 }

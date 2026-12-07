@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle, BadgePercent, CreditCard, ShieldCheck } from "lucide-react";
+import {
+  AlertTriangle,
+  BadgePercent,
+  Clock,
+  CreditCard,
+  Download,
+  ShieldCheck,
+} from "lucide-react";
 import {
   Badge,
   DetailRow,
@@ -15,18 +22,27 @@ import {
 } from "@/components/kit";
 import { ErrorBlock, LoadingRows } from "@/components/DataState";
 import { Button } from "@/components/ui/button";
-import { ApiError } from "@/lib/api/client";
+import { ApiError, errorMessage } from "@/lib/api/client";
 import {
   billingKeys,
   createPaymentIntent,
-  finalizeInvoice,
+  downloadInvoicePdf,
+  downloadReceipt,
   getInvoice,
+  listTransactions,
   recordPayment,
   requestDiscount,
 } from "@/lib/api/billing";
-import { claimKeys, createClaim, runEligibilityCheck } from "@/lib/api/claims";
+import { createClaim, runEligibilityCheck } from "@/lib/api/claims";
 import { kesToMinor, newIdempotencyKey, payerShares } from "@/lib/billingShares";
-import { formatDateTime, formatKshMinor, paymentMethodLabel, titleize } from "@/lib/format";
+import {
+  formatDateTime,
+  formatKshMinor,
+  invoiceStatusLabel,
+  paymentMethodLabel,
+  titleize,
+} from "@/lib/format";
+import { encounterRef } from "@/lib/invoices";
 import { toast } from "sonner";
 import type {
   EligibilityCheck,
@@ -35,6 +51,8 @@ import type {
   PaymentMethod,
   Transaction,
 } from "@/types/api";
+import { invalidateBillingViews } from "@/lib/billingQueries";
+import { billingStateLabel, billingStateMessage } from "@/lib/billingState";
 
 type Panel = "none" | "payment" | "sha" | "discount";
 type DeskMethod = Extract<PaymentMethod, "CASH" | "CARD" | "BANK" | "MPESA">;
@@ -83,22 +101,12 @@ export function InvoiceCheckout({
   });
   const invoice = invoiceQuery.data;
   const shares = invoice ? payerShares(invoice) : null;
-  const closed = invoice ? ["VOIDED", "REFUNDED", "PAID"].includes(invoice.status) : true;
-  const isDraft = invoice?.status === "DRAFT";
+  // BIL-18: the server decides; the desk never derives payability from the status.
+  const payable = invoice?.payable ?? false;
 
   const refresh = () => {
-    void queryClient.invalidateQueries({ queryKey: billingKeys.all });
-    void queryClient.invalidateQueries({ queryKey: claimKeys.all });
+    invalidateBillingViews(queryClient); // includes claims (under "admin")
   };
-
-  const finalizeMutation = useMutation({
-    mutationFn: () => finalizeInvoice(invoiceId),
-    onSuccess: (finalized) => {
-      toast.success(`Invoice ${finalized.invoice_number} finalized`);
-      refresh();
-    },
-    onError: (error: Error) => toast.error(error.message),
-  });
 
   const openPayment = (current: Invoice, method: DeskMethod = "CASH") => {
     const due = payerShares(current).patientDue;
@@ -167,7 +175,11 @@ export function InvoiceCheckout({
       if (payment.method === "MPESA") {
         if (amount % 100 !== 0) throw new Error("M-Pesa payments must be whole shillings");
         if (!payment.phone.trim()) throw new Error("Enter the M-Pesa phone number");
-        return createPaymentIntent(invoiceId, { amount_minor: amount, phone: payment.phone });
+        return createPaymentIntent(
+          invoiceId,
+          { amount_minor: amount, phone: payment.phone },
+          payment.key,
+        );
       }
       const tendered = payment.tendered ? kesToMinor(payment.tendered) : undefined;
       if (payment.method === "CASH" && tendered !== undefined && tendered !== null) {
@@ -188,9 +200,16 @@ export function InvoiceCheckout({
       if (payment.method === "MPESA") {
         toast.success("STK push sent. The payment appears once the customer confirms.");
       } else {
-        const change = (result as Transaction).change_minor;
+        const transaction = result as Transaction;
+        const change = transaction.change_minor;
         toast.success(
           change ? `Payment recorded. Change: ${formatKshMinor(change)}` : "Payment recorded",
+          {
+            action: {
+              label: "Receipt",
+              onClick: () => void saveReceipt(transaction.id, transaction.reference),
+            },
+          },
         );
       }
       setPanel("none");
@@ -219,6 +238,21 @@ export function InvoiceCheckout({
     onError: (error: Error) => toast.error(error.message),
   });
 
+  async function downloadPdf() {
+    if (!invoice) return;
+    try {
+      const blob = await downloadInvoicePdf(invoice.id);
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `${invoice.invoice_number ?? "invoice"}.pdf`;
+      anchor.click();
+      URL.revokeObjectURL(url);
+    } catch (error: unknown) {
+      toast.error(errorMessage(error));
+    }
+  }
+
   const tendered = kesToMinor(payment.tendered);
   const amountMinor = kesToMinor(payment.amount);
   const change =
@@ -230,40 +264,42 @@ export function InvoiceCheckout({
     <Modal
       open
       onClose={onClose}
-      title={invoice?.invoice_number ?? (isDraft ? "Draft invoice" : "Invoice")}
+      title={invoice ? (invoice.invoice_number ?? "Draft invoice") : "Invoice"}
       subtitle={
         invoice
-          ? `${invoice.patient_name ?? "Patient"} · ${invoice.department_name ?? "Department"}`
+          ? [
+              invoice.lab_order_id ? "Lab order" : null,
+              invoice.patient_name ?? "Patient",
+              invoice.patient_number,
+              invoice.department_name,
+              encounterRef(invoice) ? `Encounter ${encounterRef(invoice)}` : null,
+            ]
+              .filter(Boolean)
+              .join(" · ")
           : "Loading invoice…"
       }
       wide
       footer={
         <>
+          <Button variant="outline" onClick={() => void downloadPdf()} disabled={!invoice}>
+            <Download /> PDF
+          </Button>
           <Button variant="outline" onClick={onClose}>
             Close
           </Button>
-          {invoice && !closed && (
+          {/* Only an invoice the server reports as payable takes money (BIL-16/18):
+              finalized, its visit completed, and the visit's active bill. */}
+          {invoice && payable && (
             <>
               <Button variant="outline" onClick={() => setPanel("discount")}>
                 <BadgePercent /> Discount
               </Button>
-              {isDraft ? (
-                <Button
-                  onClick={() => finalizeMutation.mutate()}
-                  disabled={finalizeMutation.isPending || !invoice.lines.length}
-                >
-                  {finalizeMutation.isPending ? "Finalizing…" : "Finalize invoice"}
-                </Button>
-              ) : (
-                <>
-                  <Button variant="outline" onClick={() => setPanel("sha")}>
-                    <ShieldCheck /> Pay via SHA
-                  </Button>
-                  <Button onClick={() => openPayment(invoice)} disabled={!shares?.patientDue}>
-                    <CreditCard /> Collect payment
-                  </Button>
-                </>
-              )}
+              <Button variant="outline" onClick={() => setPanel("sha")}>
+                <ShieldCheck /> Pay via SHA
+              </Button>
+              <Button onClick={() => openPayment(invoice)} disabled={!shares?.patientDue}>
+                <CreditCard /> Collect payment
+              </Button>
             </>
           )}
         </>
@@ -275,9 +311,27 @@ export function InvoiceCheckout({
         <ErrorBlock error={invoiceQuery.error} onRetry={() => void invoiceQuery.refetch()} />
       ) : invoice && shares ? (
         <div className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-4">
+          {payable ? (
+            <p className="text-sm font-semibold text-success">
+              {billingStateLabel(invoice.billing_state)}
+            </p>
+          ) : (
+            <div
+              role="status"
+              className="flex items-start gap-2 rounded-xl border border-border bg-secondary/60 p-3 text-sm"
+            >
+              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+              <p>
+                <span className="font-semibold">{billingStateLabel(invoice.billing_state)}.</span>{" "}
+                {billingStateMessage(invoice)}
+                {invoice.void_reason ? ` Void reason: ${invoice.void_reason}.` : ""}
+              </p>
+            </div>
+          )}
+          <div className="grid gap-3 sm:grid-cols-5">
             <DetailRow label="Total" value={formatKshMinor(invoice.total_minor)} />
             <DetailRow label="Paid" value={formatKshMinor(invoice.amount_paid_minor)} />
+            <DetailRow label="Balance" value={formatKshMinor(invoice.balance_minor)} />
             <DetailRow label="SHA pending" value={formatKshMinor(shares.payerPending)} />
             <DetailRow label="Patient due" value={formatKshMinor(shares.patientDue)} />
           </div>
@@ -333,8 +387,10 @@ export function InvoiceCheckout({
             </table>
           </div>
 
+          <PaymentHistory invoiceId={invoice.id} />
+
           <div className="flex flex-wrap items-center gap-2">
-            <Badge>{titleize(invoice.status)}</Badge>
+            <Badge>{invoiceStatusLabel(invoice.status)}</Badge>
             {invoice.primary_method && (
               <Badge tone="muted">{paymentMethodLabel(invoice.primary_method)}</Badge>
             )}
@@ -544,5 +600,85 @@ export function InvoiceCheckout({
         </div>
       ) : null}
     </Modal>
+  );
+}
+
+async function saveReceipt(transactionId: string, reference: string | null) {
+  try {
+    const blob = await downloadReceipt(transactionId);
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = `receipt-${reference ?? transactionId.slice(0, 8)}.pdf`;
+    anchor.click();
+    URL.revokeObjectURL(url);
+  } catch (error: unknown) {
+    toast.error(errorMessage(error));
+  }
+}
+
+/** Payments recorded against the invoice, with a receipt for each successful one. */
+function PaymentHistory({ invoiceId }: { invoiceId: string }) {
+  const params = { invoice_id: invoiceId, page_size: 50 };
+  const payments = useQuery({
+    queryKey: billingKeys.transactions(params),
+    queryFn: () => listTransactions(params),
+  });
+  const items = payments.data?.items ?? [];
+  return (
+    <section aria-label="Payment history">
+      <h3 className="mb-2 text-sm font-semibold">Payments</h3>
+      {payments.isLoading ? (
+        <LoadingRows rows={2} />
+      ) : payments.error ? (
+        <ErrorBlock error={payments.error} onRetry={() => void payments.refetch()} />
+      ) : items.length === 0 ? (
+        <p className="text-sm text-muted-foreground">No payments recorded yet.</p>
+      ) : (
+        <div className={tableWrap}>
+          <table className="w-full">
+            <thead>
+              <tr className={theadRow}>
+                <th className={th}>Date</th>
+                <th className={th}>Method</th>
+                <th className={th}>Reference</th>
+                <th className={th}>Amount</th>
+                <th className={th}>Status</th>
+                <th className={th}>Receipt</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((payment) => (
+                <tr key={payment.id} className={tbodyRow}>
+                  <td className={td}>{formatDateTime(payment.paid_at ?? payment.created_at)}</td>
+                  <td className={td}>{paymentMethodLabel(payment.method)}</td>
+                  <td className={td}>{payment.reference ?? "—"}</td>
+                  <td className={td}>{formatKshMinor(payment.amount_minor)}</td>
+                  <td className={td}>
+                    <Badge>{titleize(payment.status)}</Badge>
+                  </td>
+                  <td className={td}>
+                    {payment.status === "SUCCESS" ? (
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        aria-label={`Download receipt ${payment.reference ?? ""}`}
+                        onClick={() => void saveReceipt(payment.id, payment.reference)}
+                      >
+                        <Download /> Receipt
+                      </Button>
+                    ) : (
+                      <span className="text-xs text-muted-foreground">
+                        {payment.status === "PENDING" ? "Awaiting confirmation" : "—"}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
   );
 }

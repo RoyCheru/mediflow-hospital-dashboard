@@ -311,15 +311,34 @@ Roles: `ADMIN`, `DOCTOR`, `RECEPTIONIST`, `CASHIER`, `PATIENT`.
 
 ## Background Jobs
 
-With Redis and Celery installed:
+Scheduled jobs only run while a Celery worker and the beat scheduler are
+running (Redis at `CELERY_BROKER_URL`). Start them with:
 
 ```bash
-celery -A app.tasks.celery_app.celery worker -l info
-celery -A app.tasks.celery_app.celery beat -l info
+scripts/run-worker.sh          # worker + beat in one process (development, one host)
+scripts/run-worker.sh worker   # production: worker process(es)
+scripts/run-worker.sh beat     # production: exactly one beat process
 ```
 
-Jobs cover notification dispatch, outbox event processing, SHA claim aging,
-and report exports. Synchronous CLI fallbacks are available:
+The script loads `backend/.env` the way `flask` does (Celery itself does not);
+variables already set in the environment take precedence. In production, run
+the worker and beat as their own always-on services next to the web process
+(for example a systemd unit, a Docker Compose service, or a Render/Railway
+background worker), with the same environment as the API.
+
+Beat schedule:
+
+| Job | Every |
+| --- | --- |
+| Automatic no-show (APT-12) | 1 minute |
+| Queue-wait alerts | 1 minute |
+| Outbox processing | 1 minute |
+| Notification dispatch | `NOTIFICATION_QUEUE_POLL_SECONDS` |
+| Appointment reminders | 5 minutes |
+| Claim aging, notification retention, cash reconciliation check | daily |
+
+Synchronous CLI fallbacks are available (for example `flask mark-no-shows`
+runs the no-show job once):
 
 ```bash
 flask dispatch-notifications

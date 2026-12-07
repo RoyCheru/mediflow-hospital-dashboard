@@ -12,8 +12,8 @@ from app.clinical_records.models import (
 )
 from app.common.audit import record_audit
 from app.common.base import utcnow
-from app.common.enums import AppointmentStatus
-from app.common.errors import bad_request, conflict, forbidden, not_found
+from app.common.enums import AppointmentStatus, InvoiceStatus
+from app.common.errors import bad_request, conflict, forbidden, not_found, unprocessable
 from app.common.outbox import enqueue_event
 from app.extensions import db
 from app.integrations.documents import get_document_renderer
@@ -82,6 +82,10 @@ def serialize_prescription(prescription):
                 "route": item.route,
                 "instructions": item.instructions,
                 "quantity": item.quantity,
+                "drug_id": str(item.drug_id) if item.drug_id else None,
+                "drug_strength": item.drug_strength,
+                "drug_form": item.drug_form,
+                "unit_price_minor": item.unit_price_minor,
             }
             for item in prescription.items
         ],
@@ -167,13 +171,15 @@ def create_visit(appointment, data, doctor_user):
     db.session.flush()
 
     from app.billing.models import Invoice
-    from app.common.enums import InvoiceStatus
 
-    draft = Invoice.query.filter_by(
-        appointment_id=appointment.id, status=InvoiceStatus.DRAFT
+    # Link the appointment's active bill to the visit, whatever its status: a
+    # bill finalized before the visit existed (legacy desk flow) must not stay
+    # linked by appointment only (BIL-18 root cause).
+    bill = Invoice.query.filter(
+        Invoice.appointment_id == appointment.id, Invoice.status != InvoiceStatus.VOIDED
     ).first()
-    if draft is not None and draft.visit_id is None:
-        draft.visit_id = visit.id
+    if bill is not None and bill.visit_id is None:
+        bill.visit_id = visit.id
         db.session.flush()
 
     record_audit(
@@ -234,33 +240,124 @@ def update_visit(visit, data, doctor_user):
     return visit
 
 
-def complete_visit(visit, doctor_user):
-    from app.scheduling.models import Appointment, DoctorProfile
+FORCE_COMPLETE_MIN_REASON = 10
+
+
+def complete_encounter(visit, actor, reason=None):
+    """Complete the visit and finalize its bill in one transaction (BIL-17).
+
+    Marks the visit completed, moves the appointment to COMPLETED, snapshots the
+    service prices and finalizes the invoice (official number, fixed totals).
+    Any failure rolls all of it back. Idempotent: on a completed visit whose
+    bill is already finalized nothing changes; a completed visit whose bill was
+    left in draft (legacy data) gets it finalized.
+    Returns (visit, invoice).
+    """
+    from app.billing.service import finalize_encounter_invoice
+    from app.scheduling.models import Appointment
     from app.scheduling.service import transition
+
+    try:
+        newly_completed = visit.completed_at is None
+        if newly_completed:
+            visit.completed_at = utcnow()
+            if visit.appointment_id:
+                appointment = db.session.get(Appointment, visit.appointment_id)
+                if appointment is not None and appointment.status in {
+                    AppointmentStatus.CHECKED_IN,
+                    AppointmentStatus.IN_CONSULTATION,
+                }:
+                    # commit=False: everything commits together below (or not at all).
+                    if appointment.status == AppointmentStatus.CHECKED_IN:
+                        transition(
+                            appointment, AppointmentStatus.IN_CONSULTATION, actor, commit=False
+                        )
+                    transition(appointment, AppointmentStatus.COMPLETED, actor, commit=False)
+            enqueue_event(
+                "visit.completed",
+                "visit",
+                visit.id,
+                {
+                    "visit_id": str(visit.id),
+                    "patient_id": str(visit.patient_id),
+                    "doctor_id": str(visit.doctor_id),
+                },
+            )
+            record_audit(
+                "visit.complete",
+                "visit",
+                visit.id,
+                actor=actor,
+                after={"forced": bool(reason)},
+            )
+        invoice = finalize_encounter_invoice(visit, actor)
+        if reason:
+            record_audit(
+                "visit.force_complete",
+                "visit",
+                visit.id,
+                actor=actor,
+                after={
+                    "reason": reason,
+                    "visit_was_open": newly_completed,
+                    "invoice_id": str(invoice.id) if invoice else None,
+                    "invoice_number": invoice.invoice_number if invoice else None,
+                },
+            )
+        db.session.commit()
+        from app.notifications.emitters import invoice_issued, visit_completed
+
+        visit_completed(visit, invoice)
+        invoice_issued(invoice, visit)
+    except Exception:
+        db.session.rollback()
+        raise
+    return visit, invoice
+
+
+def complete_visit(visit, doctor_user):
+    """The doctor completes their own visit; the bill finalizes with it."""
+    from app.scheduling.models import DoctorProfile
 
     doctor = DoctorProfile.query.filter_by(user_id=doctor_user.id).first()
     if doctor is None or visit.doctor_id != doctor.id:
         raise forbidden()
+    return complete_encounter(visit, doctor_user)
+
+
+def force_complete_visit(visit, admin_user, reason):
+    """Admin completes a stuck (not completed) visit with a mandatory reason; same
+    transaction as a doctor's completion.
+
+    A completed visit is refused: its voided bill is replaced through "Reissue
+    invoice" (BIL-18). The only exception is legacy data, a completed visit whose
+    draft was never finalized, which this finalizes.
+    """
+    from app.billing.state import visit_billing_state
+
+    reason = (reason or "").strip()
+    if len(reason) < FORCE_COMPLETE_MIN_REASON:
+        raise bad_request(
+            "A reason is required to force-complete a visit",
+            {"reason": [f"At least {FORCE_COMPLETE_MIN_REASON} characters"]},
+        )
     if visit.completed_at is not None:
-        return visit
-    visit.completed_at = utcnow()
-    if visit.appointment_id:
-        appointment = Appointment.query.get(visit.appointment_id)
-        if appointment and appointment.status == AppointmentStatus.IN_CONSULTATION:
-            transition(appointment, AppointmentStatus.COMPLETED, doctor_user)
-    enqueue_event(
-        "visit.completed",
-        "visit",
-        visit.id,
-        {
-            "visit_id": str(visit.id),
-            "patient_id": str(visit.patient_id),
-            "doctor_id": str(visit.doctor_id),
-        },
-    )
-    record_audit("visit.complete", "visit", visit.id, actor=doctor_user)
-    db.session.commit()
-    return visit
+        state = visit_billing_state(visit)
+        if state.reason_code != "DRAFT_AFTER_COMPLETION":
+            hint = (
+                " Use Reissue invoice to replace its voided bill."
+                if state.billing_state == "needs_reissue"
+                else ""
+            )
+            raise conflict(
+                f"This visit is already completed.{hint}",
+                {
+                    "code": "VISIT_ALREADY_COMPLETED",
+                    "visit_id": str(visit.id),
+                    "billing_state": state.billing_state,
+                },
+            )
+    return complete_encounter(visit, admin_user, reason=reason)
 
 
 def create_prescription(visit, data, doctor_user):
@@ -275,20 +372,36 @@ def create_prescription(visit, data, doctor_user):
         notes=data.get("notes"),
         issued_at=utcnow(),
     )
+    from app.pharmacy.models import Drug
+    from app.pharmacy.service import current_drug_price
+
     for item in data["items"]:
+        drug = db.session.get(Drug, item["drug_id"])
+        if drug is None or not drug.is_active:
+            raise unprocessable(
+                "Choose an active drug from the catalog",
+                {"drug_id": [f"{item['drug_id']} is not an active catalog drug"]},
+            )
+        price = current_drug_price(drug.id)
         prescription.items.append(
             PrescriptionItem(
-                drug_name=item["drug_name"],
+                drug_id=drug.id,
+                # Copies, so a later catalog or price change never alters this item.
+                drug_name=drug.display_name,
+                drug_strength=drug.strength,
+                drug_form=drug.dosage_form,
+                unit_price_minor=int(price.price_minor) if price else None,
                 dose=item["dose"],
                 frequency=item["frequency"],
                 duration=item["duration"],
                 route=item.get("route"),
                 instructions=item.get("instructions"),
-                quantity=item.get("quantity"),
+                quantity=item["quantity"],
             )
         )
     db.session.add(prescription)
     db.session.flush()
+    _bill_prescribed_drugs(visit, prescription, doctor_user)
     enqueue_event(
         "prescription.issued",
         "prescription",
@@ -306,7 +419,56 @@ def create_prescription(visit, data, doctor_user):
         after={"items": len(data["items"])},
     )
     db.session.commit()
+    from app.notifications.emitters import prescription_issued
+
+    prescription_issued(visit, prescription)
     return prescription
+
+
+def _bill_prescribed_drugs(visit, prescription, actor):
+    """Add each priced catalog item to the visit's open draft bill (PHM-5).
+
+    The line carries the price at prescribing; finalization re-prices only
+    service lines, so it never changes afterwards. Without an open draft (a
+    completed visit) nothing is billed here.
+    """
+    from app.billing.models import InvoiceLine
+    from app.billing.service import _recalculate_draft_totals
+    from app.billing.state import active_invoice_of_visit
+    from app.common.enums import InvoiceStatus
+
+    invoice = active_invoice_of_visit(visit)
+    if invoice is None or invoice.status != InvoiceStatus.DRAFT:
+        return None
+    added = []
+    for item in prescription.items:
+        if item.drug_id is None or item.unit_price_minor is None:
+            continue
+        line = InvoiceLine(
+            drug_id=item.drug_id,
+            prescription_item_id=item.id,
+            description=item.drug_name,
+            service_code="DRUG",
+            quantity=item.quantity,
+            unit_price_minor=item.unit_price_minor,
+            line_total_minor=item.quantity * item.unit_price_minor,
+        )
+        invoice.lines.append(line)
+        added.append(line)
+    if added:
+        db.session.flush()
+        _recalculate_draft_totals(invoice)
+        record_audit(
+            "invoice.line_add",
+            "invoice",
+            invoice.id,
+            actor=actor,
+            after={
+                "drug_lines": [line.description for line in added],
+                "prescription_id": str(prescription.id),
+            },
+        )
+    return invoice
 
 
 def create_attachment(visit, file_storage, attachment_type, doctor_user):
@@ -350,6 +512,9 @@ def create_attachment(visit, file_storage, attachment_type, doctor_user):
         after={"file_name": attachment.file_name, "type": attachment_type.value},
     )
     db.session.commit()
+    from app.notifications.emitters import attachment_uploaded
+
+    attachment_uploaded(visit, attachment)
     return attachment
 
 
@@ -375,7 +540,7 @@ def create_referral(visit, data, doctor_user):
         visit_id=visit.id,
         destination=data["destination"],
         reason=data["reason"],
-        content=content.decode(errors="replace"),
+        content=f"Referral to {data['destination']}: {data['reason']}",
         storage_key=key,
         generated_by_id=doctor_user.id,
     )

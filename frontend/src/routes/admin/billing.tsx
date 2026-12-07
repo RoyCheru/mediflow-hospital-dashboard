@@ -9,7 +9,7 @@ import {
   CreditCard,
   Eye,
   FileClock,
-  Plus,
+  FileWarning,
   ShieldCheck,
   Wallet,
 } from "lucide-react";
@@ -33,16 +33,18 @@ import {
 } from "@/components/kit";
 import { DataState, EmptyBlock, ErrorBlock, LoadingRows } from "@/components/DataState";
 import { Button } from "@/components/ui/button";
+import { CashReconciliationPanel } from "@/components/billing/CashReconciliationPanel";
 import {
   billingKeys,
-  createCashReconciliation,
   createPaymentIntent,
+  decideDiscount,
   decideRefund,
   decideVoid,
+  downloadInvoicePdf,
+  downloadReceipt,
   getCashSummary,
   getInvoice,
-  getReconciliationQueue,
-  listCashReconciliations,
+  listDiscountRequests,
   listInvoices,
   listRefunds,
   listTransactions,
@@ -50,6 +52,10 @@ import {
   recordPayment,
 } from "@/lib/api/billing";
 import { getInvoiceTotals } from "@/lib/api/dashboard";
+import { newIdempotencyKey } from "@/lib/billingShares";
+import { invalidateBillingViews } from "@/lib/billingQueries";
+import { billingStateLabel, billingStateMessage, billingStateTone } from "@/lib/billingState";
+import { ReadyToBillPanel } from "@/components/billing/ReadyToBillPanel";
 import { listDepartments } from "@/lib/api/management";
 import {
   formatDate,
@@ -82,9 +88,10 @@ export const Route = createFileRoute("/admin/billing")({
   component: Page,
 });
 
-type Tab = "invoices" | "payments" | "approvals" | "reconciliation";
+type Tab = "invoices" | "attention" | "payments" | "approvals" | "reconciliation";
 const tabs: { id: Tab; label: string; icon: typeof Wallet }[] = [
   { id: "invoices", label: "Invoices", icon: FileClock },
+  { id: "attention", label: "Needs attention", icon: FileWarning },
   { id: "payments", label: "Payments", icon: Banknote },
   { id: "approvals", label: "Approvals", icon: ShieldCheck },
   { id: "reconciliation", label: "Reconciliation", icon: Wallet },
@@ -110,14 +117,14 @@ function Page() {
     reference: "",
     tendered: "",
     notes: "",
+    key: newIdempotencyKey(),
   });
   const [decision, setDecision] = useState<{
-    kind: "void" | "refund";
+    kind: "void" | "refund" | "discount";
     id: string;
     approve: boolean;
   } | null>(null);
   const [decisionReason, setDecisionReason] = useState("");
-  const [reconForm, setReconForm] = useState({ counted: "", notes: "" });
 
   const departmentsQuery = useQuery({
     queryKey: ["admin", "departments"],
@@ -186,20 +193,13 @@ function Page() {
     staleTime: 15_000,
     enabled: tab === "approvals",
   });
-  const queueQuery = useQuery({
-    queryKey: billingKeys.reconciliationQueue,
-    queryFn: getReconciliationQueue,
+  const discountsQuery = useQuery({
+    queryKey: billingKeys.discounts({ page_size: 20 }),
+    queryFn: () => listDiscountRequests({ page_size: 20 }),
     staleTime: 15_000,
-    enabled: tab === "reconciliation",
+    enabled: tab === "approvals",
   });
-  const reconciliationsQuery = useQuery({
-    queryKey: billingKeys.reconciliations({ page_size: 10 }),
-    queryFn: () => listCashReconciliations({ page_size: 10 }),
-    staleTime: 30_000,
-    enabled: tab === "reconciliation",
-  });
-
-  const invalidateBilling = () => queryClient.invalidateQueries({ queryKey: billingKeys.all });
+  const invalidateBilling = () => invalidateBillingViews(queryClient);
 
   const paymentMutation = useMutation({
     mutationFn: async () => {
@@ -209,20 +209,28 @@ function Page() {
         throw new Error("Enter a valid payment amount");
       }
       if (paymentForm.method === "MPESA") {
-        return createPaymentIntent(selectedId, {
-          amount_minor: amountMinor,
-          phone: paymentForm.phone,
-        });
+        return createPaymentIntent(
+          selectedId,
+          {
+            amount_minor: amountMinor,
+            phone: paymentForm.phone,
+          },
+          paymentForm.key,
+        );
       }
-      return recordPayment(selectedId, {
-        method: paymentForm.method,
-        amount_minor: amountMinor,
-        tendered_minor: paymentForm.tendered
-          ? Math.round(Number(paymentForm.tendered) * 100)
-          : undefined,
-        reference: paymentForm.reference || undefined,
-        notes: paymentForm.notes || undefined,
-      });
+      return recordPayment(
+        selectedId,
+        {
+          method: paymentForm.method,
+          amount_minor: amountMinor,
+          tendered_minor: paymentForm.tendered
+            ? Math.round(Number(paymentForm.tendered) * 100)
+            : undefined,
+          reference: paymentForm.reference || undefined,
+          notes: paymentForm.notes || undefined,
+        },
+        paymentForm.key,
+      );
     },
     onSuccess: () => {
       toast.success(
@@ -238,8 +246,9 @@ function Page() {
         reference: "",
         tendered: "",
         notes: "",
+        key: newIdempotencyKey(),
       });
-      void invalidateBilling();
+      invalidateBilling();
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -248,37 +257,15 @@ function Page() {
     mutationFn: async () => {
       if (!decision) throw new Error("No approval selected");
       const body = { approve: decision.approve, reason: decisionReason || undefined };
-      return decision.kind === "void"
-        ? decideVoid(decision.id, body)
-        : decideRefund(decision.id, body);
+      if (decision.kind === "void") return decideVoid(decision.id, body);
+      if (decision.kind === "discount") return decideDiscount(decision.id, body);
+      return decideRefund(decision.id, body);
     },
     onSuccess: () => {
       toast.success(decision?.approve ? "Approval accepted" : "Request rejected");
       setDecision(null);
       setDecisionReason("");
-      void invalidateBilling();
-      void queryClient.invalidateQueries({ queryKey: ["admin", "dashboard"] });
-    },
-    onError: (error: Error) => toast.error(error.message),
-  });
-
-  const reconMutation = useMutation({
-    mutationFn: async () => {
-      const countedMinor = Math.round(Number(reconForm.counted) * 100);
-      if (!Number.isFinite(countedMinor) || countedMinor < 0) {
-        throw new Error("Enter a valid counted cash amount");
-      }
-      const today = new Date().toISOString().slice(0, 10);
-      return createCashReconciliation({
-        business_date: today,
-        counted_cash_minor: countedMinor,
-        notes: reconForm.notes || undefined,
-      });
-    },
-    onSuccess: () => {
-      toast.success("Cash reconciliation saved");
-      setReconForm({ counted: "", notes: "" });
-      void invalidateBilling();
+      invalidateBilling();
     },
     onError: (error: Error) => toast.error(error.message),
   });
@@ -286,9 +273,40 @@ function Page() {
   const totals = totalsQuery.data ?? {};
   const outstanding = Object.values(totals).reduce((sum, item) => sum + item.balance_minor, 0);
   const pendingApprovals =
-    (voidsQuery.data?.meta.total ?? 0) + (refundsQuery.data?.meta.total ?? 0);
+    (voidsQuery.data?.meta.total ?? 0) +
+    (refundsQuery.data?.meta.total ?? 0) +
+    (discountsQuery.data?.meta.total ?? 0);
   const cashCollected =
     cashQuery.data?.methods.reduce((sum, item) => sum + item.amount_minor, 0) ?? 0;
+
+  async function downloadPaymentReceipt(id: string, reference: string | null) {
+    try {
+      const blob = await downloadReceipt(id);
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `receipt-${reference ?? id}.pdf`;
+      anchor.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      toast.error("Unable to download this receipt");
+    }
+  }
+
+  async function downloadPdf() {
+    if (!invoiceQuery.data) return;
+    try {
+      const blob = await downloadInvoicePdf(invoiceQuery.data.id);
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `${invoiceQuery.data.invoice_number ?? "invoice"}.pdf`;
+      anchor.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      toast.error("Unable to download this invoice");
+    }
+  }
 
   const resetPage = (fn: () => void) => {
     fn();
@@ -443,7 +461,9 @@ function Page() {
                       <td className={td}>{formatKshMinor(invoice.total_minor)}</td>
                       <td className={td}>{formatKshMinor(invoice.balance_minor)}</td>
                       <td className={td}>
-                        <Badge>{titleize(invoice.status)}</Badge>
+                        <Badge tone={billingStateTone(invoice.billing_state)}>
+                          {billingStateLabel(invoice.billing_state)}
+                        </Badge>
                       </td>
                       <td className={cn(td, "text-muted-foreground")}>
                         {formatDate(invoice.created_at)}
@@ -508,6 +528,7 @@ function Page() {
                   <th className={th}>Amount</th>
                   <th className={th}>Status</th>
                   <th className={th}>Paid</th>
+                  <th className={th}>Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -517,12 +538,12 @@ function Page() {
                   isEmpty={(transactionsQuery.data?.items.length ?? 0) === 0}
                   loading={
                     <tr>
-                      <td colSpan={7} className="p-0">
+                      <td colSpan={8} className="p-0">
                         <LoadingRows rows={4} className="p-3" />
                       </td>
                     </tr>
                   }
-                  empty={<EmptyState cols={7} message="No transactions match these filters." />}
+                  empty={<EmptyState cols={8} message="No transactions match these filters." />}
                 >
                   {transactionsQuery.data?.items.map((transaction) => (
                     <tr key={transaction.id} className={tbodyRow}>
@@ -538,6 +559,17 @@ function Page() {
                       </td>
                       <td className={cn(td, "text-muted-foreground")}>
                         {formatDateTime(transaction.paid_at)}
+                      </td>
+                      <td className={td}>
+                        <button
+                          type="button"
+                          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+                          onClick={() =>
+                            void downloadPaymentReceipt(transaction.id, transaction.reference)
+                          }
+                        >
+                          Receipt
+                        </button>
                       </td>
                     </tr>
                   ))}
@@ -674,153 +706,77 @@ function Page() {
               </ul>
             </DataState>
           </Panel>
-        </div>
-      )}
 
-      {tab === "reconciliation" && (
-        <div className="space-y-6">
-          <div className="grid gap-4 lg:grid-cols-3">
-            <Panel title="Cash expected">
-              <p className="text-2xl font-bold">
-                {formatKshMinor(cashQuery.data?.cash_expected_minor ?? 0)}
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                {cashQuery.data?.business_date ?? new Date().toISOString().slice(0, 10)}
-              </p>
-              <ul className="mt-3 space-y-2">
-                {(cashQuery.data?.methods ?? []).map((item) => (
-                  <li key={item.method} className="flex justify-between text-sm">
-                    <span>{paymentMethodLabel(item.method)}</span>
-                    <span className="font-semibold">{formatKshMinor(item.amount_minor)}</span>
-                  </li>
-                ))}
-              </ul>
-            </Panel>
-            <Panel title="Record reconciliation">
-              <div className="space-y-3">
-                <Field label="Counted cash (KES)">
-                  <input
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    className={inputCls}
-                    value={reconForm.counted}
-                    onChange={(event) =>
-                      setReconForm((current) => ({ ...current, counted: event.target.value }))
-                    }
-                  />
-                </Field>
-                <Field label="Notes">
-                  <textarea
-                    className={textareaCls}
-                    value={reconForm.notes}
-                    onChange={(event) =>
-                      setReconForm((current) => ({ ...current, notes: event.target.value }))
-                    }
-                    placeholder="Any variance explanation"
-                  />
-                </Field>
-                <Button
-                  className="w-full"
-                  onClick={() => reconMutation.mutate()}
-                  disabled={reconMutation.isPending}
-                >
-                  <Plus /> {reconMutation.isPending ? "Saving…" : "Save reconciliation"}
-                </Button>
-              </div>
-            </Panel>
-            <Panel title="Reconciliation queue">
-              <DataState
-                isLoading={queueQuery.isLoading}
-                error={queueQuery.error}
-                isEmpty={
-                  (queueQuery.data?.payment_intents.length ?? 0) +
-                    (queueQuery.data?.transactions.length ?? 0) ===
-                  0
-                }
-                loading={<LoadingRows rows={3} />}
-                empty={
-                  <EmptyBlock
-                    title="Queue is clear"
-                    message="No unconfirmed payments need attention."
-                  />
-                }
-              >
-                <ul className="space-y-2 text-sm">
-                  {queueQuery.data?.payment_intents.map((intent) => (
-                    <li
-                      key={intent.id}
-                      className="flex justify-between rounded-lg bg-secondary/50 p-2"
-                    >
-                      <span>M-Pesa intent</span>
-                      <span className="font-semibold">{formatKshMinor(intent.amount_minor)}</span>
-                    </li>
-                  ))}
-                  {queueQuery.data?.transactions.map((transaction) => (
-                    <li
-                      key={transaction.id}
-                      className="flex justify-between rounded-lg bg-secondary/50 p-2"
-                    >
-                      <span>{paymentMethodLabel(transaction.method)}</span>
-                      <span className="font-semibold">
-                        {formatKshMinor(transaction.amount_minor)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </DataState>
-            </Panel>
-          </div>
-
-          <Panel title="Reconciliation history">
+          <Panel
+            title="Discount requests"
+            action={
+              <Badge tone="warning">{`${discountsQuery.data?.meta.total ?? 0} pending`}</Badge>
+            }
+            className="xl:col-span-2"
+          >
             <DataState
-              isLoading={reconciliationsQuery.isLoading}
-              error={reconciliationsQuery.error}
-              isEmpty={(reconciliationsQuery.data?.items.length ?? 0) === 0}
+              isLoading={discountsQuery.isLoading}
+              error={discountsQuery.error}
+              isEmpty={(discountsQuery.data?.items.length ?? 0) === 0}
               loading={<LoadingRows rows={3} />}
               empty={
                 <EmptyBlock
-                  title="No reconciliations yet"
-                  message="Saved shifts will appear here."
+                  title="No pending discounts"
+                  message="Discounts above the approval threshold appear here."
                 />
               }
             >
-              <div className={tableWrap}>
-                <table className="w-full">
-                  <thead>
-                    <tr className={theadRow}>
-                      <th className={th}>Date</th>
-                      <th className={th}>Expected</th>
-                      <th className={th}>Counted</th>
-                      <th className={th}>Variance</th>
-                      <th className={th}>Status</th>
-                      <th className={th}>Notes</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {reconciliationsQuery.data?.items.map((item) => (
-                      <tr key={item.id} className={tbodyRow}>
-                        <td className={td}>{formatDate(item.business_date)}</td>
-                        <td className={td}>{formatKshMinor(item.expected_cash_minor)}</td>
-                        <td className={td}>{formatKshMinor(item.counted_cash_minor)}</td>
-                        <td className={cn(td, item.variance_minor !== 0 && "text-destructive")}>
-                          {formatKshMinor(item.variance_minor)}
-                        </td>
-                        <td className={td}>
-                          <Badge>{titleize(item.status)}</Badge>
-                        </td>
-                        <td className={cn(td, "max-w-64 truncate text-muted-foreground")}>
-                          {item.notes ?? "—"}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <ul className="space-y-3">
+                {discountsQuery.data?.items.map((item) => (
+                  <li key={item.id} className="rounded-xl bg-secondary/50 p-3">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold">
+                          {formatKshMinor(item.discount_requested_minor ?? 0)} ·{" "}
+                          {item.invoice_number ?? "Draft invoice"}
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          {item.patient_name ?? "Patient"} · subtotal{" "}
+                          {formatKshMinor(item.subtotal_minor)}
+                        </p>
+                      </div>
+                      <Badge>{titleize(item.discount_status ?? "PENDING_APPROVAL")}</Badge>
+                    </div>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      {item.discount_reason ?? "No reason supplied"}
+                    </p>
+                    <div className="mt-3 flex gap-2">
+                      <Button
+                        size="sm"
+                        onClick={() => {
+                          setDecision({ kind: "discount", id: item.id, approve: true });
+                          setDecisionReason("");
+                        }}
+                      >
+                        <CheckCircle2 /> Approve
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => {
+                          setDecision({ kind: "discount", id: item.id, approve: false });
+                          setDecisionReason("");
+                        }}
+                      >
+                        <Ban /> Reject
+                      </Button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </DataState>
           </Panel>
         </div>
       )}
+
+      {tab === "attention" && <ReadyToBillPanel />}
+
+      {tab === "reconciliation" && <CashReconciliationPanel />}
 
       <Modal
         open={Boolean(selectedId)}
@@ -837,6 +793,9 @@ function Page() {
             <Button variant="outline" onClick={() => setSelectedId(null)}>
               Close
             </Button>
+            <Button variant="outline" onClick={() => void downloadPdf()}>
+              <Eye /> Download PDF
+            </Button>
             <Button
               onClick={() => {
                 const balance = invoiceQuery.data?.balance_minor ?? 0;
@@ -847,13 +806,19 @@ function Page() {
                   reference: "",
                   tendered: "",
                   notes: "",
+                  key: newIdempotencyKey(),
                 });
                 setPaymentOpen(true);
               }}
-              disabled={!invoiceQuery.data || (invoiceQuery.data.balance_minor ?? 0) <= 0}
+              disabled={!invoiceQuery.data?.payable}
             >
               <CreditCard /> Record payment
             </Button>
+            {invoiceQuery.data && !invoiceQuery.data.payable && (
+              <p className="basis-full text-right text-xs text-muted-foreground">
+                No payment can be recorded: {billingStateMessage(invoiceQuery.data, "admin")}
+              </p>
+            )}
           </>
         }
       >
@@ -891,13 +856,21 @@ function Page() {
               </table>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <Badge>{titleize(invoiceQuery.data.status)}</Badge>
+              <Badge tone={billingStateTone(invoiceQuery.data.billing_state)}>
+                {billingStateLabel(invoiceQuery.data.billing_state)}
+              </Badge>
               {invoiceQuery.data.primary_method && (
                 <Badge tone="muted">{paymentMethodLabel(invoiceQuery.data.primary_method)}</Badge>
               )}
               <span className="text-xs text-muted-foreground">
                 Issued {formatDateTime(invoiceQuery.data.issued_at)}
               </span>
+              <p className="basis-full text-xs text-muted-foreground">
+                {billingStateMessage(invoiceQuery.data, "admin")}
+                {invoiceQuery.data.void_reason
+                  ? ` Void reason: ${invoiceQuery.data.void_reason}.`
+                  : ""}
+              </p>
             </div>
           </div>
         ) : null}

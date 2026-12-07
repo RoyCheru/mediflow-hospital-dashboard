@@ -1,4 +1,13 @@
-export type Role = "ADMIN" | "DOCTOR" | "RECEPTIONIST" | "CASHIER" | "PATIENT";
+export type Role =
+  | "ADMIN"
+  | "DOCTOR"
+  | "RECEPTIONIST"
+  | "CASHIER"
+  | "PATIENT"
+  | "PHARMACIST"
+  | "LAB_TECHNICIAN"
+  | "SENIOR_LAB_TECHNOLOGIST"
+  | "LAB_MANAGER";
 export type UserStatus = "ACTIVE" | "INACTIVE" | "SUSPENDED" | "PENDING_VERIFICATION";
 
 export type AuthUser = {
@@ -24,6 +33,15 @@ export type AuthTokens = {
   user: AuthUser;
 };
 
+export type PatientRegistrationResult = Patient & {
+  verification_token?: string | null;
+};
+
+export type PasswordResetRequestResult = {
+  message: string;
+  reset_token?: string | null;
+};
+
 export type PaginationMeta = {
   page: number;
   per_page: number;
@@ -35,6 +53,20 @@ export type PaginationMeta = {
 export type Paginated<T> = {
   items: T[];
   meta: PaginationMeta;
+  /** Set when the list was narrowed by a quick date range (APT-11). */
+  range?: string | null;
+  date_from?: string | null;
+  date_to?: string | null;
+};
+
+/** Today's appointments per status, cancelled left out (APT-11). */
+export type TodayCounts = {
+  SCHEDULED: number;
+  CHECKED_IN: number;
+  IN_CONSULTATION: number;
+  COMPLETED: number;
+  NO_SHOW: number;
+  total: number;
 };
 
 export type ListParams = {
@@ -73,6 +105,7 @@ export type DashboardSummary = {
   };
   payment_split: { method: string; amount_minor: number; percentage: number }[];
   today_schedule: Appointment[];
+  today_counts: TodayCounts;
   recent_claims: Claim[];
   recent_audit: AuditEntry[];
 };
@@ -111,6 +144,9 @@ export type Invoice = {
   patient_number: string | null;
   appointment_id: string | null;
   visit_id: string | null;
+  /** LAB-6: set on a lab order's own invoice. */
+  lab_order_id?: string | null;
+  invoice_kind?: "encounter" | "lab_order";
   doctor_name: string | null;
   department_id: string | null;
   department_name: string | null;
@@ -131,6 +167,60 @@ export type Invoice = {
   created_at: string;
   lines: InvoiceLine[];
   allocations: InvoiceAllocation[];
+  void_reason: string | null;
+  replaces_invoice_id: string | null;
+  replaced_by_invoice_id: string | null;
+} & BillingStateFields;
+
+/**
+ * BIL-18: the single billing state computed by the server (app/billing/state.py).
+ * Screens render it; they never derive payable or unbilled from `status`.
+ */
+export type BillingState =
+  | "awaiting_completion"
+  | "ready_for_payment"
+  | "partially_paid"
+  | "paid"
+  | "no_charge"
+  | "refunded"
+  | "needs_reissue"
+  | "voided";
+
+export type BillingReasonCode =
+  | "NO_INVOICE_YET"
+  | "DRAFT_OPEN"
+  | "DRAFT_AFTER_COMPLETION"
+  | "FINALIZED_BEFORE_COMPLETION"
+  | "NOT_SEEN"
+  | "FINALIZED"
+  | "BALANCE_DUE"
+  | "PAID"
+  | "NOTHING_DUE"
+  | "ZERO_TOTAL"
+  | "REFUNDED"
+  | "INVOICE_VOIDED"
+  | "NO_INVOICE"
+  | "VOIDED"
+  | "REPLACED"
+  | "NOT_ACTIVE";
+
+export type BillingStateFields = {
+  billing_state: BillingState;
+  reason_code: BillingReasonCode;
+  active_invoice_id: string | null;
+  payable: boolean;
+  void_pending: boolean;
+};
+
+export type VisitBillingState = BillingStateFields & {
+  visit_id: string;
+  invoices: {
+    id: string;
+    invoice_number: string | null;
+    status: InvoiceStatus;
+    replaces_invoice_id: string | null;
+    void_reason: string | null;
+  }[];
 };
 
 export type Transaction = {
@@ -313,6 +403,9 @@ export type PatientBrief = {
 };
 
 export type Patient = PatientBrief & {
+  /** LAB-7: credit (account) patient, exempt from paying before lab collection. */
+  is_credit_patient?: boolean;
+  consents?: { channel: "WHATSAPP" | "EMAIL" | "SMS"; granted: boolean; created_at: string }[];
   user_id: string | null;
   middle_name: string | null;
   email: string | null;
@@ -402,6 +495,33 @@ export type Appointment = {
   queue_position?: number | null;
   payer?: PayerSummary;
   copay_due_minor?: number;
+  /** Present on queue rows and appointment detail: the visit opened for this appointment. */
+  visit_id?: string | null;
+  visit_completed_at?: string | null;
+  /** Set when staff overrode an automatic no-show (APT-13). */
+  no_show_overridden_at?: string | null;
+  no_show_overridden_by_id?: string | null;
+};
+
+export type NoShowOverrideTarget = "CHECKED_IN" | "SCHEDULED";
+
+/** One append-only status change (APT-12/13). actor_type "system" is the no-show job. */
+export type AppointmentStatusChange = {
+  id: string;
+  appointment_id: string;
+  from_status: AppointmentStatus | null;
+  to_status: AppointmentStatus;
+  actor_type: "system" | "user";
+  actor_user_id: string | null;
+  actor_name: string | null;
+  actor_role: string | null;
+  reason: string | null;
+  created_at: string;
+};
+
+export type AppointmentSettings = {
+  no_show_auto_enabled: boolean;
+  no_show_grace_minutes: number;
 };
 
 export type Visit = {
@@ -427,6 +547,90 @@ export type Visit = {
   ai_summary?: string | null;
 };
 
+export type VisitVitals = {
+  temperature?: number;
+  pulse?: number;
+  respiratory_rate?: number;
+  systolic?: number;
+  diastolic?: number;
+  spo2?: number;
+  weight_kg?: number;
+  height_cm?: number;
+};
+
+export type VisitUpdateInput = {
+  presenting_complaint?: string | null;
+  vitals?: VisitVitals;
+  notes?: string | null;
+  diagnosis?: string | null;
+  plan?: string | null;
+};
+
+export type PrescriptionItem = {
+  id: string;
+  drug_name: string;
+  dose: string;
+  frequency: string;
+  duration: string;
+  route: string | null;
+  instructions: string | null;
+  quantity: number | null;
+  /** PHM-1: catalog reference and the copy kept at prescribing (null on legacy items). */
+  drug_id?: string | null;
+  drug_strength?: string | null;
+  drug_form?: string | null;
+  unit_price_minor?: number | null;
+};
+
+/** New items must name a catalog drug and a quantity (PHM-1). */
+export type PrescriptionItemInput = {
+  drug_id: string;
+  dose: string;
+  frequency: string;
+  duration: string;
+  quantity: number;
+  route?: string | null;
+  instructions?: string | null;
+};
+
+export type Attachment = {
+  id: string;
+  visit_id: string;
+  patient_id: string;
+  attachment_type: string;
+  file_name: string;
+  content_type: string;
+  byte_size: number;
+  checksum_sha256: string;
+  scan_state: string;
+  created_at: string | null;
+};
+
+export type Referral = {
+  id: string;
+  visit_id: string;
+  destination: string;
+  reason: string;
+  created_at: string | null;
+};
+
+export type TimelineEvent = {
+  type: "visit" | "prescription" | "attachment" | string;
+  id: string;
+  occurred_at: string;
+  summary: Record<string, unknown>;
+};
+
+export type Prescription = {
+  id: string;
+  visit_id: string;
+  doctor_id: string;
+  status: string;
+  notes: string | null;
+  issued_at: string | null;
+  items: PrescriptionItem[];
+};
+
 export type NotificationChannel = "WHATSAPP" | "EMAIL" | "SMS" | "IN_APP";
 export type NotificationStatus =
   "QUEUED" | "SENDING" | "SENT" | "DELIVERED" | "FAILED" | "CANCELLED";
@@ -434,6 +638,15 @@ export type NotificationStatus =
 export type Notification = {
   id: string;
   channel: NotificationChannel;
+  event_type: string | null;
+  title: string | null;
+  body: string | null;
+  entity_type: string | null;
+  entity_id: string | null;
+  severity: string;
+  read_at: string | null;
+  resolved_at: string | null;
+  is_read: boolean;
   template_key: string;
   status: NotificationStatus;
   attempts: number;
@@ -447,6 +660,65 @@ export type Notification = {
     error_class: string | null;
     attempted_at: string;
   }[];
+};
+
+export type NotificationRule = {
+  id: string;
+  event_type: string;
+  name: string;
+  description: string | null;
+  recipient_roles: Role[];
+  channels: NotificationChannel[];
+  template_key: string | null;
+  enabled: boolean;
+  severity: string;
+  threshold_minutes: number | null;
+  escalation_minutes: number | null;
+  aging_days: number[] | null;
+  reminder_offsets: number[] | null;
+  quiet_hours_exempt: boolean;
+};
+
+export type NotificationChannelConfig = {
+  channel: NotificationChannel;
+  provider: string;
+  settings: Record<string, unknown>;
+  enabled: boolean;
+  configured: boolean;
+  configured_secrets: string[];
+  last_success_at: string | null;
+  last_error: string | null;
+};
+
+export type NotificationDelivery = {
+  id: string;
+  notification_id: string | null;
+  patient_id: string | null;
+  channel: NotificationChannel;
+  template_key: string;
+  status: NotificationStatus;
+  attempts: number;
+  provider_reference: string | null;
+  last_error: string | null;
+  scheduled_at: string | null;
+  next_attempt_at: string | null;
+  sent_at: string | null;
+  delivered_at: string | null;
+  created_at: string | null;
+};
+
+export type NotificationSettings = {
+  queue_warning_minutes: number;
+  queue_escalation_minutes: number;
+  reminder_offsets: number[];
+  claim_aging_days: number[];
+  quiet_hours_start: string;
+  quiet_hours_end: string;
+  retry_max_attempts: number;
+  retry_backoff_seconds: number;
+  retention_days: number;
+  default_sender_name: string;
+  default_sender_email: string;
 };
 
 export type NotificationTemplate = {
@@ -501,6 +773,10 @@ export type AdminListMeta = {
   page_size: number;
   total: number;
   pages: number;
+  range?: string | null;
+  date_from?: string | null;
+  date_to?: string | null;
+  timezone?: string;
 };
 
 export type AdminList<T> = {
@@ -525,6 +801,7 @@ export type AdminAppointment = {
   started_at: string | null;
   completed_at: string | null;
   created_at: string;
+  no_show_overridden_at?: string | null;
   payer?: PayerSummary;
   copay_due_minor?: number;
 };
@@ -556,6 +833,7 @@ export type AdminQueue = {
   generated_at: string;
   waiting_threshold_minutes: number;
   total_waiting: number;
+  today_counts: TodayCounts;
   doctors: AdminQueueDoctor[];
 };
 
@@ -630,6 +908,19 @@ export type AdminAvailabilityDay = {
   slots: AdminAvailabilitySlot[];
 };
 
+export type DoctorAvailability = {
+  rules: AvailabilityRule[];
+  exceptions: AvailabilityException[];
+};
+
+export type DoctorStats = {
+  doctor_id: string;
+  patients_seen: number;
+  consultations: number;
+  average_consultation_minutes: number | null;
+  revenue_minor: number;
+};
+
 export type AdminStaffAvailability = {
   staff: {
     id: string;
@@ -672,7 +963,215 @@ export type ReadyToBillVisit = {
   doctor_name: string | null;
   department_name: string | null;
   expected_line: { description: string; unit_price_minor: number } | null;
-  draft_invoice_id: string | null;
-  draft_total_minor: number | null;
-  draft_line_count: number;
+  voided_invoice: {
+    id: string;
+    invoice_number: string | null;
+    total_minor: number;
+    void_reason: string | null;
+    voided_at: string | null;
+  } | null;
+} & BillingStateFields;
+
+// --- Pharmacy (PHM-1..8, ADM-6, ADM-7) ---------------------------------------------
+
+export type StockStatus = "IN_STOCK" | "LOW" | "OUT_OF_STOCK" | "EXPIRING_SOON";
+export type BatchStatus = "ACTIVE" | "QUARANTINED" | "EXPIRED" | "DEPLETED";
+
+export type DrugStock = {
+  available: number;
+  on_hand: number;
+  nearest_expiry: string | null;
+  status: StockStatus;
+};
+
+export type Drug = {
+  id: string;
+  generic_name: string;
+  brand_name: string | null;
+  strength: string;
+  dosage_form: string;
+  display_name: string;
+  unit_of_measure: string;
+  category: string | null;
+  reorder_level: number;
+  requires_prescription: boolean;
+  is_active: boolean;
+  price_minor: number | null;
+  price_changed_at: string | null;
+  identity_locked: boolean;
+  created_at: string | null;
+  stock?: DrugStock;
+};
+
+export type DrugPrice = {
+  id: string;
+  drug_id: string;
+  price_minor: number;
+  effective_from: string | null;
+  effective_to: string | null;
+  reason: string;
+  changed_by: string | null;
+};
+
+export type StockBatch = {
+  id: string;
+  drug_id: string;
+  drug_name: string | null;
+  batch_number: string;
+  supplier: string | null;
+  received_date: string;
+  expiry_date: string;
+  days_to_expiry: number;
+  quantity_received: number;
+  quantity_on_hand: number;
+  unit_cost_minor: number;
+  status: BatchStatus;
+  dispensable: boolean;
+  created_at: string | null;
+};
+
+export type StockMovement = {
+  id: string;
+  batch_id: string;
+  drug_id: string;
+  movement_type: string;
+  quantity_delta: number;
+  reason: string | null;
+  reference_type: string | null;
+  reference_id: string | null;
+  actor: string | null;
+  created_at: string | null;
+};
+
+export type DrugDetail = Drug & {
+  batches: StockBatch[];
+  movements: StockMovement[];
+  prices: DrugPrice[];
+};
+
+export type DrugAvailability = {
+  id: string;
+  display_name: string;
+  generic_name: string;
+  brand_name: string | null;
+  strength: string;
+  dosage_form: string;
+  requires_prescription: boolean;
+  availability: "IN_STOCK" | "LOW" | "OUT_OF_STOCK";
+  price_minor: number | null;
+};
+
+export type DispensePlanRow = {
+  batch_id: string;
+  batch_number: string;
+  expiry_date: string;
+  quantity: number;
+};
+
+export type QueueItem = {
+  id: string;
+  drug_id: string | null;
+  drug_name: string;
+  strength: string | null;
+  form: string | null;
+  dose: string;
+  frequency: string;
+  duration: string;
+  prescribed: number | null;
+  dispensed: number;
+  remaining: number;
+  in_catalog: boolean;
+  available: number | null;
+  plan: DispensePlanRow[];
+};
+
+export type QueuePrescription = {
+  prescription_id: string;
+  issued_at: string | null;
+  patient_id: string | null;
+  patient_name: string | null;
+  patient_number: string | null;
+  allergies: string | null;
+  items: QueueItem[];
+};
+
+export type DispenseResult = {
+  prescription_id: string;
+  prescription_item_id: string;
+  drug_id: string;
+  quantity: number;
+  unit_price_minor: number;
+  remaining: number;
+  replayed: boolean;
+  allocations: (DispensePlanRow & { dispensing_record_id: string })[];
+};
+
+export type DispensingLogRow = {
+  id: string;
+  drug_id: string;
+  drug_name: string | null;
+  batch_number: string;
+  qty: number;
+  patient_id: string;
+  patient_name: string | null;
+  prescription_id: string;
+  prescription_item_id: string;
+  dispensed_by: string;
+  dispensed_by_name: string | null;
+  timestamp: string | null;
+  dispensing_record_id: string;
+  unit_price_snapshot: number;
+  reversal_of: string | null;
+};
+
+export type PharmacyAlert = {
+  id: string;
+  kind: "LOW_STOCK" | "EXPIRY_WARNING" | "EXPIRY_CRITICAL" | "EXPIRED" | "RECONCILIATION";
+  drug_id: string;
+  drug_name: string | null;
+  batch_id: string | null;
+  detail: {
+    available?: number;
+    reorder_level?: number;
+    batch_number?: string;
+    expiry_date?: string;
+    days?: number;
+    quantity?: number;
+    cached_on_hand?: number;
+    ledger_on_hand?: number;
+    difference?: number;
+  };
+  opened_at: string | null;
+  resolved_at: string | null;
+};
+
+export type ReconciliationReport = {
+  checked_batches: number;
+  generated_at: string | null;
+  mismatches: {
+    batch_id: string;
+    drug_id: string;
+    drug_name: string | null;
+    batch_number: string;
+    cached_on_hand: number;
+    ledger_on_hand: number;
+    difference: number;
+  }[];
+};
+
+export type StorageSettings = {
+  provider: string;
+  endpoint: string | null;
+  bucket: string | null;
+  region: string | null;
+  use_tls: boolean;
+  enabled: boolean;
+  access_key_configured: boolean;
+  access_key_hint: string | null;
+  secret_key_configured: boolean;
+  configured: boolean;
+  status: "NOT_CONFIGURED" | "UNTESTED" | "TESTED" | "CONNECTED" | "ERROR";
+  last_tested_at: string | null;
+  last_success_at: string | null;
+  last_error: string | null;
 };

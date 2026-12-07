@@ -26,8 +26,6 @@ from app.common.enums import (
     CashReconciliationStatus,
     ClaimStatus,
     InvoiceStatus,
-    NotificationChannel,
-    NotificationStatus,
     PaymentMethod,
     RefundStatus,
     Role,
@@ -39,7 +37,6 @@ from app.common.enums import (
 from app.common.security import hash_password
 from app.common.sequences import next_sequence_value
 from app.extensions import db
-from app.notifications.models import Notification
 from app.patients.service import create_patient_profile
 from app.scheduling.models import (
     Appointment,
@@ -120,6 +117,44 @@ def _invoice(patient, department, description, amount, method, when, status=Invo
     return invoice
 
 
+def _completed_encounter(patient, doctor, department, service, when, actor):
+    """A completed appointment and its completed visit, as a seen patient leaves
+    them. Returns (appointment, visit); the caller attaches the invoice."""
+    from app.clinical_records.models import Visit
+
+    appointment = Appointment(
+        patient_id=patient.id,
+        doctor_id=doctor.id,
+        service_id=service.id,
+        department_id=department.id,
+        scheduled_start=when,
+        scheduled_end=when + timedelta(minutes=30),
+        arrived_at=when,
+        checked_in_at=when,
+        started_at=when + timedelta(minutes=10),
+        completed_at=when + timedelta(minutes=40),
+        status=AppointmentStatus.COMPLETED,
+        source=AppointmentSource.RECEPTION,
+        urgency=Urgency.ROUTINE,
+        booked_by_id=actor.id,
+    )
+    db.session.add(appointment)
+    db.session.flush()
+    visit = Visit(
+        appointment_id=appointment.id,
+        patient_id=patient.id,
+        doctor_id=doctor.id,
+        department_id=department.id,
+        presenting_complaint="Seeded completed consultation",
+        vitals={},
+        started_at=appointment.started_at,
+        completed_at=appointment.completed_at,
+    )
+    db.session.add(visit)
+    db.session.flush()
+    return appointment, visit
+
+
 def _transaction(invoice, method, amount, when, actor, status=TransactionStatus.SUCCESS):
     transaction = Transaction(
         invoice_id=invoice.id,
@@ -142,9 +177,8 @@ def _claim(invoice, patient, amount, status, submitted_days_ago, actor):
         invoice_id=invoice.id,
         payer=AllocationPayer.SHA,
         amount_minor=amount,
-        status=AllocationStatus.PAID
-        if status in {ClaimStatus.APPROVED, ClaimStatus.PAID}
-        else AllocationStatus.PENDING,
+        # Only a paid claim has settled its SHA share; an approved one still awaits payment.
+        status=AllocationStatus.PAID if status == ClaimStatus.PAID else AllocationStatus.PENDING,
         external_reference=f"SHA-{uuid4().hex[:10].upper()}",
     )
     db.session.add(allocation)
@@ -175,6 +209,11 @@ def _claim(invoice, patient, amount, status, submitted_days_ago, actor):
     )
     db.session.add(claim)
     db.session.flush()
+    if status == ClaimStatus.REJECTED:
+        # Same as a live rejection: release the SHA share and bill the patient.
+        from app.claims.service import _apply_claim_outcome
+
+        _apply_claim_outcome(claim, actor)
     db.session.add(
         ClaimStatusHistory(
             claim_id=claim.id,
@@ -571,6 +610,141 @@ def seed_demo_activity(admin, doctor_user, doctor, departments, services, main_p
             )
         )
 
+    # Today's encounters carry their bill as the live workflow would (BIL-17):
+    # checked-in patients have a draft; patients in consultation also have an
+    # open visit linked to it. The draft finalizes when the doctor completes.
+    from app.billing.service import ensure_draft_invoice_for_appointment
+    from app.clinical_records.models import Visit
+
+    db.session.flush()
+    for open_appointment in Appointment.query.filter(
+        Appointment.status.in_([AppointmentStatus.CHECKED_IN, AppointmentStatus.IN_CONSULTATION])
+    ).all():
+        draft = ensure_draft_invoice_for_appointment(
+            open_appointment, reception or admin, commit=False
+        )
+        if open_appointment.status == AppointmentStatus.IN_CONSULTATION:
+            visit = Visit(
+                appointment_id=open_appointment.id,
+                patient_id=open_appointment.patient_id,
+                doctor_id=open_appointment.doctor_id,
+                department_id=open_appointment.department_id,
+                presenting_complaint="Seeded consultation in progress",
+                vitals={},
+                started_at=open_appointment.started_at or utcnow(),
+            )
+            db.session.add(visit)
+            db.session.flush()
+            draft.visit_id = visit.id
+    db.session.flush()
+
+    # Legacy encounter (the "Amina" case): the desk finalized the bill before the
+    # doctor saw the patient (allowed before BIL-17), so the finalized invoice is
+    # linked to the appointment only and never received the visit's id.
+    legacy_when = utcnow() - timedelta(hours=6)
+    legacy_appointment, _legacy_visit = _completed_encounter(
+        patients[3],
+        doctor,
+        departments["GEN"],
+        services["CONS-GEN"],
+        legacy_when,
+        reception or admin,
+    )
+    legacy_invoice = _invoice(
+        patients[3],
+        departments["GEN"],
+        "General consultation",
+        250000,
+        PaymentMethod.CASH,
+        legacy_when,
+        status=InvoiceStatus.ISSUED,
+    )
+    legacy_invoice.appointment_id = legacy_appointment.id
+    db.session.flush()
+
+    # One completed encounter per billing state (BIL-18), each invoice linked to
+    # its visit and appointment as the live workflow links them. (Drafts awaiting
+    # completion are today's checked-in and in-consultation encounters above.)
+    desk = reception or admin
+
+    def encounter_bill(patient, hours_ago, description, amount, status):
+        when = utcnow() - timedelta(hours=hours_ago)
+        appointment, visit = _completed_encounter(
+            patient, doctor, departments["GEN"], services["CONS-GEN"], when, desk
+        )
+        invoice = _invoice(
+            patient,
+            departments["GEN"],
+            description,
+            amount,
+            PaymentMethod.CASH,
+            when + timedelta(minutes=40),
+            status=status,
+        )
+        invoice.visit_id = visit.id
+        invoice.appointment_id = appointment.id
+        db.session.flush()
+        return visit, invoice
+
+    def approve_void(invoice, reason, hours_ago):
+        invoice.status = InvoiceStatus.VOIDED
+        invoice.void_reason = reason
+        db.session.add(
+            VoidRequest(
+                invoice_id=invoice.id,
+                reason=reason,
+                requested_by_id=desk.id,
+                status=VoidRequestStatus.APPROVED,
+                reviewed_by_id=admin.id,
+                decision_reason="Checked against the visit record",
+                decided_at=utcnow() - timedelta(hours=hours_ago),
+            )
+        )
+        db.session.flush()
+
+    # ready_for_payment: finalized at completion, nothing paid yet.
+    encounter_bill(patients[4], 5, "General consultation", 250000, InvoiceStatus.ISSUED)
+    # partially_paid and paid.
+    _visit, part_paid = encounter_bill(
+        patients[5], 9, "General consultation and dressing", 300000, InvoiceStatus.ISSUED
+    )
+    _transaction(part_paid, PaymentMethod.CASH, 100000, utcnow() - timedelta(hours=8), desk)
+    _visit, fully_paid = encounter_bill(
+        patients[6], 26, "General consultation", 250000, InvoiceStatus.ISSUED
+    )
+    _transaction(fully_paid, PaymentMethod.CASH, 250000, utcnow() - timedelta(hours=25), desk)
+    # needs_reissue: the bill was voided after the visit and not yet replaced.
+    _visit, awaiting_reissue = encounter_bill(
+        patients[7], 30, "General consultation", 250000, InvoiceStatus.ISSUED
+    )
+    approve_void(awaiting_reissue, "Billed under the wrong department", 28)
+    # Voided and reissued: an admin replaced the voided bill (replaces_invoice_id).
+    reissued_visit, replaced = encounter_bill(
+        patients[1], 50, "General consultation", 250000, InvoiceStatus.ISSUED
+    )
+    approve_void(replaced, "Consultation entered twice on the bill", 48)
+    reissued = _invoice(
+        patients[1],
+        departments["GEN"],
+        "General consultation",
+        250000,
+        PaymentMethod.CASH,
+        utcnow() - timedelta(hours=47),
+        status=InvoiceStatus.ISSUED,
+    )
+    reissued.visit_id = reissued_visit.id
+    reissued.appointment_id = reissued_visit.appointment_id
+    reissued.replaces_invoice_id = replaced.id
+    db.session.flush()
+    record_audit(
+        "invoice.reissue",
+        "invoice",
+        reissued.id,
+        actor=admin,
+        before={"replaces_invoice_id": str(replaced.id)},
+        after={"visit_id": str(reissued_visit.id), "reason": "Seeded reissue after a void"},
+    )
+
     # Stored invoice totals must always agree with the recorded transactions;
     # derive them the same way the billing service does.
     from app.billing.service import recompute_invoice
@@ -601,6 +775,51 @@ def seed_demo_activity(admin, doctor_user, doctor, departments, services, main_p
                 reason="Duplicate invoice created during a ward transfer",
                 requested_by_id=reception.id if reception else admin.id,
                 status=VoidRequestStatus.PENDING,
+            )
+        )
+    # A partly paid invoice: half settled in cash, the balance still due.
+    partly_paid = _invoice(
+        patients[2],
+        departments["GEN"],
+        "General consultation and dressing",
+        300000,
+        PaymentMethod.CASH,
+        utcnow() - timedelta(days=1),
+        status=InvoiceStatus.ISSUED,
+    )
+    if partly_paid is not None:
+        _transaction(
+            partly_paid,
+            PaymentMethod.CASH,
+            150000,
+            utcnow() - timedelta(hours=20),
+            cashier or admin,
+        )
+        db.session.flush()
+        recompute_invoice(partly_paid)
+
+    # A voided invoice: entered in error, void approved by an admin.
+    voided_invoice = _invoice(
+        patients[-1],
+        departments["GEN"],
+        "General consultation (entered for the wrong patient)",
+        250000,
+        PaymentMethod.CASH,
+        utcnow() - timedelta(days=2),
+        status=InvoiceStatus.ISSUED,
+    )
+    if voided_invoice is not None:
+        voided_invoice.status = InvoiceStatus.VOIDED
+        voided_invoice.void_reason = "Entered for the wrong patient"
+        db.session.add(
+            VoidRequest(
+                invoice_id=voided_invoice.id,
+                reason="Entered for the wrong patient",
+                requested_by_id=reception.id if reception else admin.id,
+                status=VoidRequestStatus.APPROVED,
+                reviewed_by_id=admin.id,
+                decision_reason="Confirmed with the patient",
+                decided_at=utcnow() - timedelta(days=1),
             )
         )
     original = (
@@ -643,42 +862,7 @@ def seed_demo_activity(admin, doctor_user, doctor, departments, services, main_p
         )
     )
 
-    # Notification log and AI interactions.
-    for index, patient in enumerate(patients[:6]):
-        channel = [
-            NotificationChannel.WHATSAPP,
-            NotificationChannel.EMAIL,
-            NotificationChannel.SMS,
-        ][index % 3]
-        status = [
-            NotificationStatus.SENT,
-            NotificationStatus.DELIVERED,
-            NotificationStatus.FAILED,
-            NotificationStatus.QUEUED,
-        ][index % 4]
-        db.session.add(
-            Notification(
-                patient_id=patient.id,
-                recipient_user_id=patient.user_id,
-                channel=channel,
-                template_key=[
-                    "booking_confirmation",
-                    "invoice_receipt",
-                    "appointment_reminder_24h",
-                ][index % 3],
-                recipient_address=patient.phone
-                if channel != NotificationChannel.EMAIL
-                else patient.email,
-                status=status,
-                attempts=1 if status != NotificationStatus.QUEUED else 0,
-                sent_at=utcnow() - timedelta(hours=index + 1)
-                if status in {NotificationStatus.SENT, NotificationStatus.DELIVERED}
-                else None,
-                last_error="Simulated provider timeout"
-                if status == NotificationStatus.FAILED
-                else None,
-            )
-        )
+    # Real notifications are produced after the demo transaction commits.
 
     for index, (feature, status) in enumerate(
         [
@@ -720,3 +904,38 @@ def seed_demo_activity(admin, doctor_user, doctor, departments, services, main_p
         )
 
     db.session.commit()
+
+    from app.notifications.service import notify
+
+    for appointment in (
+        Appointment.query.filter(
+            Appointment.doctor_id == doctor.id,
+            Appointment.status.in_(
+                [AppointmentStatus.CHECKED_IN, AppointmentStatus.IN_CONSULTATION]
+            ),
+        )
+        .order_by(Appointment.created_at.desc())
+        .limit(5)
+        .all()
+    ):
+        notify(
+            "queue.checked_in",
+            appointment,
+            {
+                "entity_type": "appointment",
+                "entity_id": str(appointment.id),
+                "recipient_user_ids": [doctor_user.id],
+                "patient_id": str(appointment.patient_id),
+                "source": appointment.source.value,
+                "urgency": appointment.urgency.value,
+                "patient_name": " ".join(
+                    part
+                    for part in (
+                        appointment.patient.first_name if appointment.patient else "",
+                        appointment.patient.last_name if appointment.patient else "",
+                    )
+                    if part
+                ),
+                "patient_number": appointment.patient.patient_number if appointment.patient else "",
+            },
+        )

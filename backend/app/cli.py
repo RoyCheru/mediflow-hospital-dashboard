@@ -26,6 +26,15 @@ def register_cli(app):
         )
 
         ensure_default_templates()
+        # UAT finding: lab tests are billed under the Laboratory department.
+        # Added on existing databases too (nothing else is renamed or moved).
+        if Department.query.filter_by(code="LAB").first() is None and (
+            Department.query.filter_by(name="Laboratory").first() is None
+        ):
+            db.session.add(
+                Department(name="Laboratory", code="LAB", description="Laboratory department")
+            )
+            db.session.commit()
         if User.query.filter_by(email="admin@mediflow.test").first():
             click.echo("Seed data already present")
             return
@@ -40,6 +49,7 @@ def register_cli(app):
             department = Department(name=name, code=code, description=f"{name} department")
             db.session.add(department)
             departments[code] = department
+        departments["LAB"] = Department.query.filter_by(code="LAB").first()
         db.session.flush()
 
         services = {}
@@ -106,6 +116,41 @@ def register_cli(app):
             "Peter",
             "Kariuki",
         )
+        make_user(
+            "pharmacist@mediflow.test",
+            "0700000007",
+            "Pharmacist12345!",
+            Role.PHARMACIST,
+            "Faith",
+            "Achieng",
+        )
+        for email, phone, password, role, first, last in (
+            (
+                "labmanager@mediflow.test",
+                "0700000021",
+                "LabManager12345!",
+                Role.LAB_MANAGER,
+                "Lydia",
+                "Mutua",
+            ),
+            (
+                "senior.lab@mediflow.test",
+                "0700000022",
+                "SeniorLab12345!",
+                Role.SENIOR_LAB_TECHNOLOGIST,
+                "Brian",
+                "Kiprop",
+            ),
+            (
+                "labtech@mediflow.test",
+                "0700000023",
+                "LabTech12345!",
+                Role.LAB_TECHNICIAN,
+                "Mercy",
+                "Atieno",
+            ),
+        ):
+            make_user(email, phone, password, role, first, last)
         patient_user = make_user(
             "patient@mediflow.test",
             "0700000005",
@@ -179,13 +224,29 @@ def register_cli(app):
             services=services,
             main_patient=patient,
         )
+        from app.lab.seed import seed_lab_catalog
+        from app.pharmacy.seed import seed_pharmacy
+
+        seed_pharmacy()
+        seed_lab_catalog()
 
         click.echo("Demo users created:")
         click.echo("  admin@mediflow.test / Admin12345!")
         click.echo("  doctor@mediflow.test / Doctor12345!")
         click.echo("  reception@mediflow.test / Reception12345!")
         click.echo("  cashier@mediflow.test / Cashier12345!")
+        click.echo("  pharmacist@mediflow.test / Pharmacist12345!")
+        click.echo("  labmanager@mediflow.test / LabManager12345!")
+        click.echo("  senior.lab@mediflow.test / SeniorLab12345!")
+        click.echo("  labtech@mediflow.test / LabTech12345!")
         click.echo("  patient@mediflow.test / Patient12345!")
+
+    @app.cli.command("seed-pharmacy")
+    def seed_pharmacy_command():
+        """Add the demo pharmacy (pharmacist, drugs, stock) to an existing database."""
+        from app.pharmacy.seed import seed_pharmacy
+
+        click.echo(seed_pharmacy())
 
     @app.cli.command("create-admin")
     @click.option("--email", required=True)
@@ -218,6 +279,85 @@ def register_cli(app):
         count = dispatch_due()
         click.echo(f"Dispatched {count} notifications")
 
+    @app.cli.command("mark-no-shows")
+    @click.option(
+        "--now",
+        "now_value",
+        default=None,
+        help="ISO timestamp to run as (a controllable clock for tests); default now.",
+    )
+    def mark_no_shows_command(now_value):
+        """Run the automatic no-show job once (APT-12)."""
+        from datetime import datetime
+
+        from app.scheduling.no_show import mark_due_no_shows
+
+        now = datetime.fromisoformat(now_value) if now_value else None
+        marked = mark_due_no_shows(now=now)
+        click.echo(f"Marked {len(marked)} appointment(s) as no-show")
+        for item in marked:
+            click.echo(str(item))
+
+    @app.cli.command("pharmacy-expiry-check")
+    def pharmacy_expiry_check_command():
+        """Mark expired batches and raise expiry alerts once (PHM-6)."""
+        from app.pharmacy.service import run_expiry_check
+
+        click.echo(run_expiry_check())
+
+    @app.cli.command("pharmacy-reconcile")
+    def pharmacy_reconcile_command():
+        """Compare cached stock with the ledger and alert on mismatches (PHM-8)."""
+        from app.pharmacy.service import run_reconciliation
+
+        click.echo(run_reconciliation())
+
+    @app.cli.command("seed-lab-catalog")
+    @click.option("--file", "path", default=None, help="Seed file (default: the bundled JSON).")
+    def seed_lab_catalog_command(path):
+        """Load the routine lab test library as drafts; never overwrites lab edits."""
+        from app.lab.seed import seed_lab_catalog
+
+        report = seed_lab_catalog(path)
+        for key, items in report.items():
+            click.echo(f"{key}: {len(items)}")
+            for item in items if key == "skipped" else []:
+                click.echo(f"  {item}")
+
+    @app.cli.command("lab-import-loinc")
+    @click.argument("path", type=click.Path(exists=True, dir_okay=False))
+    @click.option("--version", default=None, help="LOINC release, e.g. 2.80 (else inferred).")
+    def lab_import_loinc_command(path, version):
+        """Import the official LOINC table (Loinc.csv) you downloaded from loinc.org."""
+        from app.lab.loinc import import_loinc
+
+        info = import_loinc(path, version)
+        click.echo(
+            f"LOINC {info['version']}: {info['rows']} rows read, {info['table_count']} in table, "
+            f"{info['excluded_copyright_rows']} with external copyright notices (excluded from "
+            "the picker and mapping)"
+        )
+
+    @app.cli.command("lab-map-loinc")
+    @click.option("--report", "report_path", default=None, help="Write the full report as JSON.")
+    def lab_map_loinc_command(report_path):
+        """Resolve seeded LOINC hints: one match = mapped, none = pending, many = ambiguous."""
+        import json
+
+        from app.lab.loinc import map_loinc
+
+        report = map_loinc()
+        for key in ("mapped", "ambiguous", "pending"):
+            click.echo(f"{key}: {len(report[key])}")
+        for item in report["ambiguous"]:
+            names = ", ".join(c["loinc"] for c in item["candidates"])
+            click.echo(f"  ambiguous {item['item']}: {names}")
+        if report.get("note"):
+            click.echo(report["note"])
+        if report_path:
+            with open(report_path, "w", encoding="utf-8") as handle:
+                json.dump(report, handle, indent=2)
+
     @app.cli.command("process-outbox")
     def process_outbox():
         from app.common.base import utcnow
@@ -239,6 +379,22 @@ def register_cli(app):
                 event.last_error = str(exc)[:500]
         db.session.commit()
         click.echo(f"Processed {len(events)} outbox events")
+
+    @app.cli.command("invoice-violations")
+    def invoice_violations_command():
+        """List invoices that break BIL-16/17 (read-only; changes nothing)."""
+        from app.billing.lifecycle import invoice_rule_violations
+
+        rows = invoice_rule_violations()
+        if not rows:
+            click.echo("No invoices violate the finalization and payment rules.")
+            return
+        for row in rows:
+            click.echo(
+                f"{row['rule']:34} {row['invoice_number'] or row['invoice_id']:20} "
+                f"{row['status']:15} paid={row['amount_paid_minor']:>9}  {row['detail']}"
+            )
+        click.echo(f"{len(rows)} violation(s).")
 
     @app.cli.command("build-export")
     @click.argument("export_id")

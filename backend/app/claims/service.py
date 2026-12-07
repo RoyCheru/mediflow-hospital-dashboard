@@ -1,9 +1,11 @@
+from app.billing.lifecycle import ensure_payable
 from app.billing.models import InvoiceAllocation, Transaction
 from app.billing.service import (
     OPEN_CLAIM_STATUSES,
     alert_admins,
     estimate_appointment_charge_minor,
     lock_invoice,
+    payment_trigger,
     rebalance_patient_share,
     recompute_invoice,
 )
@@ -429,16 +431,24 @@ def _validate_claim_amount(invoice, amount):
         )
 
 
+def _refresh_lab_clearance(claim, actor):
+    """LAB-7: a lab order covered by a verified SHA claim is exempt."""
+    from app.billing.models import Invoice
+    from app.lab.orders import notify_cleared_for_invoice, refresh_clearance_for_invoice
+
+    invoice = getattr(claim, "invoice", None) or Invoice.query.get(claim.invoice_id)
+    if invoice is None or invoice.lab_order_id is None:
+        return lambda: None
+    refresh_clearance_for_invoice(
+        invoice,
+        actor=actor,
+        trigger=payment_trigger("sha_claim", claim.id, claim.external_reference),
+    )
+    return lambda: notify_cleared_for_invoice(invoice)
+
+
 def create_claim(invoice, data, actor):
-    if invoice.status == InvoiceStatus.DRAFT:
-        raise conflict(
-            "Finalize the invoice before creating a claim",
-            {"invoice_id": str(invoice.id), "status": invoice.status.value},
-        )
-    if invoice.status == InvoiceStatus.VOIDED:
-        raise conflict("Cannot create a claim for a voided invoice")
-    if invoice.status == InvoiceStatus.PAID:
-        raise conflict("Invoice is already settled")
+    ensure_payable(invoice, "sha_claim")
 
     check = None
     if data.get("eligibility_check_id"):
@@ -465,8 +475,10 @@ def create_claim(invoice, data, actor):
             },
         )
 
-    # Eligibility checks commit, so take the lock only after them.
+    # Eligibility checks commit, so take the lock only after them, and re-check
+    # under the lock (the invoice may have been voided or paid meanwhile).
     invoice = lock_invoice(invoice)
+    ensure_payable(invoice, "sha_claim")
     _ensure_no_open_claim(invoice)
     amount = data.get("amount_minor")
     if amount is None:
@@ -557,12 +569,15 @@ def create_claim(invoice, data, actor):
         actor=actor,
         after={"amount_minor": amount, "status": claim.status.value},
     )
+    after_commit = _refresh_lab_clearance(claim, actor)
     db.session.commit()
+    after_commit()
     return claim
 
 
 def _settle_claim(claim, actor, external_reference=None):
     invoice = lock_invoice(claim.invoice_id)
+    ensure_payable(invoice, "sha_claim_settlement")
     existing = Transaction.query.filter_by(
         reference=claim.external_reference or f"CLAIM-{claim.id}"
     ).first()
@@ -585,7 +600,13 @@ def _settle_claim(claim, actor, external_reference=None):
         if allocation is not None:
             allocation.status = AllocationStatus.PAID
     db.session.flush()
-    recompute_invoice(invoice)
+    recompute_invoice(
+        invoice,
+        actor=actor,
+        trigger=payment_trigger(
+            "sha_claim_settlement", claim.id, external_reference or claim.external_reference
+        ),
+    )
 
 
 def _apply_claim_outcome(claim, actor):
@@ -688,7 +709,12 @@ def transition_claim(claim, data, actor):
         before={"status": previous.value},
         after={"status": new_status.value},
     )
+    after_commit = _refresh_lab_clearance(claim, actor)
     db.session.commit()
+    after_commit()
+    from app.notifications.emitters import claim_status_changed
+
+    claim_status_changed(claim)
     return claim
 
 
@@ -696,8 +722,7 @@ def resubmit_claim(claim, data, actor):
     if claim.status != ClaimStatus.REJECTED:
         raise conflict("Only rejected claims can be resubmitted")
     invoice = lock_invoice(claim.invoice_id)
-    if invoice.status == InvoiceStatus.VOIDED:
-        raise conflict("Cannot resubmit a claim for a voided invoice")
+    ensure_payable(invoice, "sha_claim_resubmission")
     _ensure_no_open_claim(invoice)
     amount = data.get("amount_minor") or claim.claimed_amount_minor
     _validate_claim_amount(invoice, amount)
@@ -777,8 +802,29 @@ def aging_report():
             buckets["14_days"].append((claim, age))
         else:
             buckets["current"].append((claim, age))
-    return {
-        key: {
+    all_claims = Claim.query.all()
+    by_status = {}
+    for claim in all_claims:
+        by_status[claim.status.value] = by_status.get(claim.status.value, 0) + 1
+    decided = by_status.get(ClaimStatus.APPROVED.value, 0) + by_status.get(
+        ClaimStatus.PAID.value, 0
+    )
+    rejected = by_status.get(ClaimStatus.REJECTED.value, 0)
+    total_decided = decided + rejected
+    paid_days = [
+        (as_utc(claim.paid_at) - as_utc(claim.submitted_at)).days
+        for claim in all_claims
+        if claim.paid_at and claim.submitted_at
+    ]
+    payload = {
+        "total_claims": len(all_claims),
+        "by_status": by_status,
+        "aging_buckets": {key: len(items) for key, items in buckets.items()},
+        "approval_rate": round(decided / total_decided, 4) if total_decided else None,
+        "average_days_to_payment": round(sum(paid_days) / len(paid_days), 2) if paid_days else None,
+    }
+    for key, items in buckets.items():
+        payload[key] = {
             "count": len(items),
             "claims": [
                 {
@@ -791,8 +837,7 @@ def aging_report():
                 for claim, age in items
             ],
         }
-        for key, items in buckets.items()
-    }
+    return payload
 
 
 def handle_sha_callback(payload):

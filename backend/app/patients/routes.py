@@ -31,19 +31,29 @@ def self_registration():
 
     data = RegisterPatientSchema().load(request.get_json(silent=True) or {})
     result = register_patient(data)
-    if not (current_app.config.get("TESTING") or current_app.config.get("ENV") == "development"):
-        result.pop("verification_token", None)
-    return created(service.serialize_patient(result["patient"]))
+    payload = service.serialize_patient(result["patient"])
+    if current_app.config.get("TESTING") or current_app.config.get("ENV") == "development":
+        payload["verification_token"] = result.get("verification_token")
+    return created(payload)
 
 
 @bp.post("/patients")
 @auth_required(Role.RECEPTIONIST, Role.ADMIN)
 def create_patient():
+    from app.common.idempotency import idempotent_create
+
     data = PatientCreateSchema().load(request.get_json(silent=True) or {})
-    profile, duplicates = service.register_patient(data, current_user())
-    payload = service.serialize_patient(profile)
-    payload["potential_duplicates"] = [service.serialize_patient_brief(item) for item in duplicates]
-    return created(payload)
+    user = current_user()
+
+    def produce():
+        profile, duplicates = service.register_patient(data, user)
+        payload = service.serialize_patient(profile)
+        payload["potential_duplicates"] = [
+            service.serialize_patient_brief(item) for item in duplicates
+        ]
+        return payload
+
+    return idempotent_create(f"patients.create:{user.id}", data, produce)
 
 
 @bp.get("/patients")
@@ -82,11 +92,25 @@ def list_patients():
 @bp.get("/patients/duplicates")
 @auth_required(Role.RECEPTIONIST, Role.ADMIN)
 def duplicates():
+    from datetime import date
+
+    from app.common.errors import bad_request
+
+    date_of_birth = None
+    if request.args.get("date_of_birth"):
+        try:
+            # Compare as a date: Postgres will not compare a date column with text.
+            date_of_birth = date.fromisoformat(request.args["date_of_birth"])
+        except ValueError as exc:
+            raise bad_request(
+                "Invalid date of birth",
+                {"date_of_birth": ["Use the YYYY-MM-DD format"]},
+            ) from exc
     items = service.duplicate_candidates(
-        request.args.get("first_name"),
-        request.args.get("last_name"),
-        request.args.get("date_of_birth"),
-        request.args.get("phone"),
+        (request.args.get("first_name") or "").strip() or None,
+        (request.args.get("last_name") or "").strip() or None,
+        date_of_birth,
+        (request.args.get("phone") or "").strip() or None,
     )
     return ok({"items": [service.serialize_patient_brief(item) for item in items]})
 
@@ -99,7 +123,56 @@ def my_profile():
         raise not_found("Patient profile not found")
     record_audit("patient.read_own", "patient", profile.id, actor=current_user())
     db.session.commit()
+    payload = service.serialize_patient(profile)
+    from app.patients.models import ConsentRecord
+
+    payload["consents"] = [
+        {
+            "channel": record.channel.value,
+            "granted": record.granted,
+            "created_at": record.created_at.isoformat(),
+        }
+        for record in profile.consents.order_by(ConsentRecord.created_at.desc()).all()
+    ]
+    return ok(payload)
+
+
+@bp.patch("/patients/me")
+@auth_required(Role.PATIENT)
+def update_my_profile():
+    profile = patient_profile_for_user(current_user())
+    if profile is None:
+        raise not_found("Patient profile not found")
+    data = PatientUpdateSchema().load(request.get_json(silent=True) or {})
+    data.pop("is_active", None)
+    data.pop("is_credit_patient", None)  # admin only (LAB-7)
+    profile = service.update_patient(profile, data, current_user())
     return ok(service.serialize_patient(profile))
+
+
+@bp.get("/patients/me/prescriptions")
+@auth_required(Role.PATIENT)
+def my_prescriptions():
+    from app.clinical_records.models import Prescription, Visit
+    from app.clinical_records.service import serialize_prescription
+
+    profile = patient_profile_for_user(current_user())
+    if profile is None:
+        raise not_found("Patient profile not found")
+    record_audit(
+        "prescription.read_own",
+        "patient",
+        profile.id,
+        actor=current_user(),
+    )
+    db.session.commit()
+    rows = (
+        Prescription.query.join(Visit, Prescription.visit_id == Visit.id)
+        .filter(Visit.patient_id == profile.id)
+        .order_by(Prescription.issued_at.desc())
+        .all()
+    )
+    return ok({"items": [serialize_prescription(item) for item in rows]})
 
 
 @bp.get("/patients/me/timeline")
@@ -157,6 +230,9 @@ def get_patient(patient_id):
 def update_patient(patient_id):
     profile = service.get_patient_or_404(patient_id)
     data = PatientUpdateSchema().load(request.get_json(silent=True) or {})
+    if "is_credit_patient" in data and current_user().role != Role.ADMIN:
+        # Credit status exempts lab orders from pre-payment: an admin decision.
+        raise forbidden("Only an administrator can change credit status")
     profile = service.update_patient(profile, data, current_user())
     return ok(service.serialize_patient(profile))
 

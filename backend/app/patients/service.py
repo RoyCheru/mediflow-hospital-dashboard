@@ -8,6 +8,7 @@ from app.extensions import db
 from app.patients.models import ConsentRecord, PatientProfile
 
 PATIENT_FIELDS = (
+    "is_credit_patient",
     "first_name",
     "middle_name",
     "last_name",
@@ -46,6 +47,7 @@ def serialize_patient(profile):
         "last_name": profile.last_name,
         "date_of_birth": profile.date_of_birth.isoformat() if profile.date_of_birth else None,
         "sex": _enum_value(profile.sex),
+        "is_credit_patient": bool(profile.is_credit_patient),
         "phone": profile.phone,
         "email": profile.email,
         "address": profile.address,

@@ -1,48 +1,37 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import {
-  Bar,
-  CartesianGrid,
-  ComposedChart,
-  Line,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { useQueries, useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import {
   CalendarClock,
   CalendarOff,
-  FlaskConical,
+  CheckCircle2,
+  ClipboardList,
   ListOrdered,
   Search,
-  Sparkles,
-  Timer,
-  UserRound,
+  Stethoscope,
   Users,
-  Wallet,
 } from "lucide-react";
 import { Badge, PageHeader, Panel, StatCard } from "@/components/kit";
+import { ErrorBlock, LoadingRows } from "@/components/DataState";
+import { PayerBadge } from "@/components/PayerBadge";
 import { Button } from "@/components/ui/button";
+import { clinicalKeys, getQueue, listMyVisits } from "@/lib/api/clinical";
+import { doctorKeys, getMyAvailability, getMyStats } from "@/lib/api/doctor";
+import { getAvailability, listAppointments, listPatients } from "@/lib/api/management";
+import { listMyNotifications, notificationKeys } from "@/lib/api/notifications";
+import { useAuth } from "@/lib/auth";
 import {
-  PatientRecordDialog,
-  type PatientRecordTab,
-} from "@/components/doctor/PatientRecordDialog";
-import {
-  availabilitySummary,
-  doctorPatients,
-  doctorProfile,
-  doctorQueue,
-  doctorStats,
-  newResults,
-  recentConsultations,
-  todaySchedule,
-  weeklyActivity,
-  type DoctorPatient,
-  type DoctorQueueItem,
-  type QueueStatus,
-} from "@/lib/doctor-data";
-import { ksh, titleize } from "@/lib/data";
+  appointmentTimeShort,
+  formatDate,
+  formatDateTime,
+  formatKshMinor,
+  formatTime,
+  hospitalTodayIso,
+  initials,
+  titleize,
+} from "@/lib/format";
+import { queueRefetchInterval } from "@/lib/queuePolling";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/doctor/")({
@@ -66,29 +55,6 @@ export const Route = createFileRoute("/doctor/")({
   component: DoctorDashboard,
 });
 
-type QueueFilter = "all" | "active" | "walk-ins" | "urgent";
-
-const queueFilters: { id: QueueFilter; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "active", label: "Active" },
-  { id: "walk-ins", label: "Walk-ins" },
-  { id: "urgent", label: "Urgent" },
-];
-
-const statusTone: Record<QueueStatus, "info" | "warning" | "success" | "muted"> = {
-  IN_CONSULTATION: "info",
-  CHECKED_IN: "info",
-  WAITING: "warning",
-  SCHEDULED: "muted",
-  COMPLETED: "success",
-};
-
-const severityTone: Record<string, "danger" | "warning" | "info"> = {
-  CRITICAL: "danger",
-  ABNORMAL: "warning",
-  ROUTINE: "info",
-};
-
 const tip = {
   contentStyle: {
     background: "var(--popover)",
@@ -98,80 +64,130 @@ const tip = {
   },
 };
 
-function initials(name: string) {
-  return name
-    .replace(/^Dr\.?\s+/i, "")
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase();
+/** ISO date (YYYY-MM-DD) shifted by whole days. */
+function shiftIso(iso: string, days: number): string {
+  const date = new Date(`${iso}T12:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
 }
 
+/** 0 = Monday … 6 = Sunday, matching availability rules. */
+function weekdayOf(iso: string): number {
+  return (new Date(`${iso}T12:00:00Z`).getUTCDay() + 6) % 7;
+}
+
+function weekdayLabel(iso: string): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-KE", {
+    weekday: "short",
+    timeZone: "UTC",
+  });
+}
+
+const shortTime = (value: string) => value.slice(0, 5);
+
 function DoctorDashboard() {
-  const [filter, setFilter] = useState<QueueFilter>("all");
+  const { user } = useAuth();
+  const today = hospitalTodayIso();
   const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState<{
-    patient: DoctorPatient;
-    tab: PatientRecordTab;
-  } | null>(null);
+  const weekStart = shiftIso(today, -6);
+  const weekDays = Array.from({ length: 7 }, (_, index) => shiftIso(weekStart, index));
 
-  const patientMap = useMemo(
-    () => new Map(doctorPatients.map((patient) => [patient.id, patient])),
-    [],
-  );
-
-  const openRecord = (patientId: string, tab: PatientRecordTab = "history") => {
-    const patient = patientMap.get(patientId);
-    if (patient) setSelected({ patient, tab });
-  };
-
-  const filteredQueue = doctorQueue.filter((item) => {
-    if (filter === "active") {
-      return (
-        item.status === "IN_CONSULTATION" ||
-        item.status === "CHECKED_IN" ||
-        item.status === "WAITING"
-      );
-    }
-    if (filter === "walk-ins") return item.source === "WALK_IN";
-    if (filter === "urgent") {
-      return item.urgency !== "ROUTINE" && item.status !== "COMPLETED";
-    }
-    return true;
+  const queue = useQuery({
+    queryKey: clinicalKeys.queue(today),
+    queryFn: () => getQueue(),
+    refetchInterval: queueRefetchInterval,
+    refetchIntervalInBackground: false,
+    staleTime: 10_000,
+  });
+  const completedToday = useQuery({
+    queryKey: clinicalKeys.myVisits({ completed: "true", date: today, page_size: 1 }),
+    queryFn: () => listMyVisits({ completed: "true", date: today, page_size: 1 }),
+    staleTime: 30_000,
+  });
+  const openVisits = useQuery({
+    queryKey: clinicalKeys.myVisits({ completed: "false", page_size: 1 }),
+    queryFn: () => listMyVisits({ completed: "false", page_size: 1 }),
+    staleTime: 30_000,
+  });
+  const recent = useQuery({
+    queryKey: clinicalKeys.myVisits({ page_size: 5 }),
+    queryFn: () => listMyVisits({ page_size: 5 }),
+    staleTime: 30_000,
   });
 
-  const searchResults = useMemo(() => {
-    const term = query.trim().toLowerCase();
-    const matches = term
-      ? doctorPatients.filter((patient) =>
-          `${patient.name} ${patient.number} ${patient.phone} ${patient.condition}`
-            .toLowerCase()
-            .includes(term),
-        )
-      : doctorPatients.slice(0, 4);
-    return matches.slice(0, 5);
-  }, [query]);
+  // My week: consultations per day and the week's totals.
+  const weekVisits = useQueries({
+    queries: weekDays.map((day) => ({
+      queryKey: clinicalKeys.myVisits({ date: day, page_size: 1 }),
+      queryFn: () => listMyVisits({ date: day, page_size: 1 }),
+      staleTime: 60_000,
+    })),
+  });
+  const weekChart = weekDays.map((day, index) => ({
+    day: weekdayLabel(day),
+    consultations: weekVisits[index]?.data?.meta.total ?? 0,
+  }));
+  const weekStats = useQuery({
+    queryKey: doctorKeys.stats({ start_date: weekStart, end_date: today }),
+    queryFn: () => getMyStats({ start_date: weekStart, end_date: today }),
+    staleTime: 60_000,
+  });
 
-  const counts = {
-    active: doctorQueue.filter(
-      (item) =>
-        item.status === "IN_CONSULTATION" ||
-        item.status === "CHECKED_IN" ||
-        item.status === "WAITING",
-    ).length,
-    walkIns: doctorQueue.filter((item) => item.source === "WALK_IN").length,
-    urgent: doctorQueue.filter((item) => item.urgency !== "ROUTINE" && item.status !== "COMPLETED")
-      .length,
-    scheduled: doctorQueue.filter((item) => item.status === "SCHEDULED").length,
-  };
+  // Quick patient search: the doctor's own patients, most recent first.
+  const term = query.trim();
+  const patientParams = term
+    ? { q: term, page_size: 5, sort: "name" }
+    : { page_size: 4, sort: "-created_at" };
+  const patients = useQuery({
+    queryKey: ["doctor", "patients", patientParams],
+    queryFn: () => listPatients(patientParams),
+    staleTime: 30_000,
+  });
+
+  // Schedule & availability.
+  const availability = useQuery({
+    queryKey: doctorKeys.availability,
+    queryFn: getMyAvailability,
+    staleTime: 60_000,
+  });
+  const todayRules = (availability.data?.rules ?? []).filter(
+    (rule) => rule.is_active && rule.weekday === weekdayOf(today),
+  );
+  const doctorId = availability.data?.rules.find((rule) => rule.doctor_id)?.doctor_id ?? null;
+  const slots = useQuery({
+    queryKey: ["doctor", "open-slots", doctorId, today],
+    queryFn: () => getAvailability(doctorId as string, today),
+    enabled: Boolean(doctorId),
+    staleTime: 60_000,
+  });
+  const now = Date.now();
+  const nextOpen = (slots.data?.slots ?? [])
+    .filter((slot) => slot.available && new Date(slot.start).getTime() > now)
+    .slice(0, 4);
+  const todaysAppointments = useQuery({
+    queryKey: ["doctor", "appointments", { range: "today", page_size: 5 }],
+    queryFn: () => listAppointments({ range: "today", sort: "scheduled_start", page_size: 5 }),
+    staleTime: 30_000,
+  });
+
+  // New results: lab results and scans uploaded for the doctor's patients.
+  const results = useQuery({
+    queryKey: notificationKeys.mine({ type: "attachment.uploaded", page_size: 4 }),
+    queryFn: () => listMyNotifications({ type: "attachment.uploaded", page_size: 4 }),
+    staleTime: 30_000,
+  });
+  const unreadResults = (results.data?.items ?? []).filter((item) => !item.is_read).length;
+
+  const items = queue.data?.items ?? [];
+  const waiting = items.filter((item) => item.status === "CHECKED_IN").length;
+  const inConsultation = items.filter((item) => item.status === "IN_CONSULTATION").length;
+  const count = (value: number | undefined) => (value === undefined ? "—" : String(value));
 
   return (
     <div className="space-y-6">
       <PageHeader
-        title={`Habari, ${doctorProfile.firstName} 👋`}
-        subtitle={`${doctorProfile.department} · ${doctorProfile.date} · ${doctorProfile.room}`}
+        title={`Habari, ${user?.first_name ?? "Doctor"} 👋`}
+        subtitle={formatDate(today)}
         actions={
           <>
             <Button asChild variant="outline">
@@ -190,32 +206,28 @@ function DoctorDashboard() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          tone="teal"
-          icon={Users}
-          label="Patients seen today"
-          value={String(doctorStats.patientsSeen)}
-          change={doctorStats.patientsSeenChange}
-        />
-        <StatCard
           tone="yellow"
-          icon={Timer}
-          label="Avg consultation"
-          value={doctorStats.avgConsultation}
-          change={doctorStats.avgConsultationChange}
+          icon={Users}
+          label="Waiting now"
+          value={queue.data ? String(waiting) : "—"}
         />
         <StatCard
-          tone="pink"
-          icon={Wallet}
-          label="Revenue (Oct)"
-          value={ksh(doctorStats.monthRevenue)}
-          change={doctorStats.monthRevenueChange}
+          tone="teal"
+          icon={Stethoscope}
+          label="In consultation"
+          value={queue.data ? String(inConsultation) : "—"}
         />
         <StatCard
           tone="purple"
-          icon={FlaskConical}
-          label="Pending results"
-          value={String(doctorStats.pendingResults)}
-          change={doctorStats.pendingResultsChange}
+          icon={CheckCircle2}
+          label="Completed today"
+          value={count(completedToday.data?.meta.total)}
+        />
+        <StatCard
+          tone="pink"
+          icon={ClipboardList}
+          label="Open visits"
+          value={count(openVisits.data?.meta.total)}
         />
       </div>
 
@@ -224,54 +236,63 @@ function DoctorDashboard() {
           <Panel
             title="Today's queue"
             action={
-              <div className="flex flex-wrap gap-1 rounded-xl bg-secondary p-1 text-xs font-semibold">
-                {queueFilters.map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => setFilter(item.id)}
-                    className={cn(
-                      "rounded-lg px-2.5 py-1.5 transition-colors",
-                      filter === item.id
-                        ? "bg-primary text-primary-foreground"
-                        : "text-muted-foreground hover:text-foreground",
-                    )}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
+              <Link
+                to="/doctor/queue"
+                className="text-sm font-semibold text-primary hover:underline"
+              >
+                Open queue
+              </Link>
             }
           >
-            <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-primary" /> {counts.active} active
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-warning" /> {counts.walkIns} walk-ins
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-destructive" /> {counts.urgent} urgent
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-muted-foreground" /> {counts.scheduled}{" "}
-                scheduled
-              </span>
-            </div>
-            <div className="space-y-2">
-              {filteredQueue.map((item) => (
-                <QueueRow
-                  key={item.id}
-                  item={item}
-                  patient={patientMap.get(item.patientId)}
-                  onOpen={() => openRecord(item.patientId)}
-                />
-              ))}
-              {filteredQueue.length === 0 && (
-                <p className="rounded-xl bg-secondary/60 p-6 text-center text-sm text-muted-foreground">
-                  No patients match this queue filter.
-                </p>
-              )}
-            </div>
+            {queue.isLoading ? (
+              <LoadingRows rows={3} />
+            ) : queue.error ? (
+              <ErrorBlock error={queue.error} onRetry={() => void queue.refetch()} />
+            ) : items.length === 0 ? (
+              <p className="rounded-xl bg-secondary/60 p-6 text-center text-sm text-muted-foreground">
+                No patients waiting.
+              </p>
+            ) : (
+              <ol className="space-y-2">
+                {items.slice(0, 5).map((item) => (
+                  <li
+                    key={item.id}
+                    className={cn(
+                      "flex flex-wrap items-center gap-3 rounded-xl border p-3",
+                      item.status === "IN_CONSULTATION"
+                        ? "border-primary/50 bg-primary/10"
+                        : "border-border bg-secondary/40",
+                    )}
+                  >
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary/15 text-sm font-bold text-primary">
+                      {initials(item.patient_name)}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <p className="truncate text-sm font-semibold">{item.patient_name}</p>
+                        {item.urgency !== "ROUTINE" && (
+                          <Badge tone={item.urgency === "EMERGENCY" ? "danger" : "warning"}>
+                            {titleize(item.urgency)}
+                          </Badge>
+                        )}
+                        <PayerBadge payer={item.payer} />
+                      </div>
+                      <p className="truncate text-xs text-muted-foreground">
+                        {[item.service_name, appointmentTimeShort(item)]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </p>
+                    </div>
+                    <Badge>{titleize(item.status)}</Badge>
+                  </li>
+                ))}
+                {items.length > 5 && (
+                  <li className="text-center text-xs text-muted-foreground">
+                    {`+${items.length - 5} more in the queue`}
+                  </li>
+                )}
+              </ol>
+            )}
           </Panel>
 
           <Panel
@@ -285,58 +306,55 @@ function DoctorDashboard() {
               </Link>
             }
           >
-            <div className="space-y-3">
-              {recentConsultations.map((consultation) => (
-                <div
-                  key={consultation.id}
-                  className="rounded-xl border border-border bg-secondary/40 p-3"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold">{consultation.patient}</p>
-                      <p className="text-xs text-muted-foreground">
-                        {consultation.diagnosis} · {consultation.completedAt} ·{" "}
-                        {consultation.duration}
-                      </p>
-                    </div>
-                    <Badge tone={consultation.aiApproved ? "success" : "warning"}>
-                      {consultation.aiApproved ? "AI approved" : "AI draft"}
-                    </Badge>
-                  </div>
-                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                    {consultation.summary}
-                  </p>
-                  <div className="mt-2 flex flex-wrap items-center gap-2">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => openRecord(consultation.patientId)}
+            {recent.isLoading ? (
+              <LoadingRows rows={3} />
+            ) : recent.error ? (
+              <ErrorBlock error={recent.error} onRetry={() => void recent.refetch()} />
+            ) : (recent.data?.items.length ?? 0) === 0 ? (
+              <p className="rounded-xl bg-secondary/60 p-6 text-center text-sm text-muted-foreground">
+                No consultations yet.
+              </p>
+            ) : (
+              <ul className="space-y-2">
+                {recent.data?.items.map((visit) => (
+                  <li key={visit.id}>
+                    <Link
+                      to="/doctor/consultations/$visitId"
+                      params={{ visitId: visit.id }}
+                      className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-secondary/40 p-3 hover:bg-accent/50"
                     >
-                      <UserRound /> Open record
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => openRecord(consultation.patientId, "notes")}
-                    >
-                      <Sparkles /> AI summary
-                    </Button>
-                    <span className="ml-auto text-[11px] text-muted-foreground">
-                      Follow-up {consultation.followUp}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold">{visit.patient_name}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {[visit.patient_number, formatDateTime(visit.started_at)]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </p>
+                      </div>
+                      <Badge tone={visit.completed_at ? "success" : "info"}>
+                        {visit.completed_at ? "Completed" : "In progress"}
+                      </Badge>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </Panel>
 
           <Panel
             title="My week"
-            action={<span className="text-xs text-muted-foreground">Patients seen · revenue</span>}
+            action={
+              <Link
+                to="/doctor/reports"
+                className="text-sm font-semibold text-primary hover:underline"
+              >
+                Reports
+              </Link>
+            }
           >
-            <div className="h-56">
+            <div className="h-56" aria-label="Consultations in the last 7 days">
               <ResponsiveContainer>
-                <ComposedChart data={weeklyActivity} margin={{ left: -12, right: 0, top: 6 }}>
+                <BarChart data={weekChart} margin={{ left: -12, right: 0, top: 6 }}>
                   <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
                   <XAxis
                     dataKey="day"
@@ -345,45 +363,41 @@ function DoctorDashboard() {
                     tickLine={false}
                   />
                   <YAxis
-                    yAxisId="patients"
                     tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
                     axisLine={false}
                     tickLine={false}
                     allowDecimals={false}
                   />
-                  <YAxis
-                    yAxisId="revenue"
-                    orientation="right"
-                    tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
-                    axisLine={false}
-                    tickLine={false}
-                    tickFormatter={(value) => `${value}K`}
-                  />
-                  <Tooltip
-                    {...tip}
-                    formatter={(value: number, name: string) =>
-                      name === "Revenue" ? `KSh ${value}K` : `${value} patients`
-                    }
-                  />
+                  <Tooltip {...tip} formatter={(value: number) => `${value} consultations`} />
                   <Bar
-                    yAxisId="patients"
-                    dataKey="patients"
-                    name="Patients"
+                    dataKey="consultations"
+                    name="Consultations"
                     fill="var(--chart-1)"
                     radius={[6, 6, 0, 0]}
                     barSize={20}
                   />
-                  <Line
-                    yAxisId="revenue"
-                    type="monotone"
-                    dataKey="revenue"
-                    name="Revenue"
-                    stroke="var(--chart-3)"
-                    strokeWidth={2.5}
-                    dot={{ r: 3 }}
-                  />
-                </ComposedChart>
+                </BarChart>
               </ResponsiveContainer>
+            </div>
+            <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+              <div className="rounded-xl bg-secondary/60 p-2">
+                <p className="text-xs text-muted-foreground">Patients seen</p>
+                <p className="text-sm font-semibold">{count(weekStats.data?.patients_seen)}</p>
+              </div>
+              <div className="rounded-xl bg-secondary/60 p-2">
+                <p className="text-xs text-muted-foreground">Avg. consultation</p>
+                <p className="text-sm font-semibold">
+                  {weekStats.data?.average_consultation_minutes != null
+                    ? `${Math.round(weekStats.data.average_consultation_minutes)} min`
+                    : "—"}
+                </p>
+              </div>
+              <div className="rounded-xl bg-secondary/60 p-2">
+                <p className="text-xs text-muted-foreground">Collected</p>
+                <p className="text-sm font-semibold">
+                  {weekStats.data ? formatKshMinor(weekStats.data.revenue_minor) : "—"}
+                </p>
+              </div>
             </div>
           </Panel>
         </div>
@@ -406,40 +420,51 @@ function DoctorDashboard() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Name, patient number or phone"
+                aria-label="Search my patients"
                 className="h-11 w-full rounded-xl border border-input bg-transparent pl-10 pr-3 text-sm outline-none focus:ring-2 focus:ring-ring"
               />
             </div>
             <p className="mt-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              {query.trim() ? "Search results" : "Recent patients"}
+              {term ? "Search results" : "Recent patients"}
             </p>
-            <ul className="mt-2 space-y-2">
-              {searchResults.map((patient) => (
-                <li key={patient.id}>
-                  <button
-                    onClick={() => openRecord(patient.id)}
-                    className="flex w-full items-center gap-3 rounded-xl bg-secondary/50 p-2.5 text-left transition-colors hover:bg-accent/60"
-                  >
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary/15 text-xs font-bold text-primary">
-                      {initials(patient.name)}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold">{patient.name}</span>
-                      <span className="block truncate text-xs text-muted-foreground">
-                        {patient.age}y {patient.sex.toLowerCase()} · {patient.condition}
-                      </span>
-                    </span>
-                    {patient.allergies.toLowerCase() !== "none" && (
-                      <Badge tone="danger">Allergy</Badge>
-                    )}
-                  </button>
-                </li>
-              ))}
-              {searchResults.length === 0 && (
-                <li className="rounded-xl bg-secondary/50 p-4 text-center text-sm text-muted-foreground">
-                  No patients match your search.
-                </li>
-              )}
-            </ul>
+            {patients.isLoading ? (
+              <LoadingRows rows={3} className="mt-2" />
+            ) : patients.error ? (
+              <ErrorBlock error={patients.error} onRetry={() => void patients.refetch()} />
+            ) : (
+              <ul className="mt-2 space-y-2">
+                {(patients.data?.items ?? []).map((patient) => {
+                  const name = `${patient.first_name} ${patient.last_name}`;
+                  return (
+                    <li key={patient.id}>
+                      <Link
+                        to="/doctor/patients"
+                        search={{ patient: patient.id }}
+                        className="flex w-full items-center gap-3 rounded-xl bg-secondary/50 p-2.5 text-left transition-colors hover:bg-accent/60"
+                      >
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary/15 text-xs font-bold text-primary">
+                          {initials(name)}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-semibold">{name}</span>
+                          <span className="block truncate text-xs text-muted-foreground">
+                            {[patient.patient_number, titleize(patient.sex)].join(" · ")}
+                          </span>
+                        </span>
+                        {patient.allergies && patient.allergies.toLowerCase() !== "none" && (
+                          <Badge tone="danger">Allergy</Badge>
+                        )}
+                      </Link>
+                    </li>
+                  );
+                })}
+                {(patients.data?.items.length ?? 0) === 0 && (
+                  <li className="rounded-xl bg-secondary/50 p-4 text-center text-sm text-muted-foreground">
+                    {term ? "No patients match your search." : "No patients yet."}
+                  </li>
+                )}
+              </ul>
+            )}
           </Panel>
 
           <Panel
@@ -453,156 +478,149 @@ function DoctorDashboard() {
               </Link>
             }
           >
-            <div className="grid grid-cols-2 gap-2">
-              <div className="rounded-xl bg-secondary/60 p-3">
-                <p className="text-xs text-muted-foreground">Today's shift</p>
-                <p className="mt-0.5 text-sm font-semibold">{availabilitySummary.shift}</p>
+            {availability.isLoading ? (
+              <LoadingRows rows={3} />
+            ) : availability.error ? (
+              <ErrorBlock error={availability.error} onRetry={() => void availability.refetch()} />
+            ) : (
+              <>
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="rounded-xl bg-secondary/60 p-3">
+                    <p className="text-xs text-muted-foreground">Today's shift</p>
+                    <p className="mt-0.5 text-sm font-semibold">
+                      {todayRules.length
+                        ? todayRules
+                            .map(
+                              (rule) => `${shortTime(rule.start_time)}–${shortTime(rule.end_time)}`,
+                            )
+                            .join(", ")
+                        : "Not working today"}
+                    </p>
+                  </div>
+                  <div className="rounded-xl bg-secondary/60 p-3">
+                    <p className="text-xs text-muted-foreground">Slot length</p>
+                    <p className="mt-0.5 text-sm font-semibold">
+                      {todayRules[0] ? `${todayRules[0].slot_minutes} min` : "—"}
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-3">
+                  <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                    Next open slots today
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {nextOpen.length ? (
+                      nextOpen.map((slot) => (
+                        <span
+                          key={slot.start}
+                          className="rounded-lg bg-primary/15 px-2.5 py-1 text-xs font-semibold text-primary"
+                        >
+                          {formatTime(slot.start)}
+                        </span>
+                      ))
+                    ) : (
+                      <span className="text-xs text-muted-foreground">
+                        No open slots left today.
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </>
+            )}
+            <div className="mt-4">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  My appointments today
+                </p>
+                <Link
+                  to="/doctor/appointments"
+                  search={{ range: "today" }}
+                  className="text-xs font-semibold text-primary hover:underline"
+                >
+                  See all
+                </Link>
               </div>
-              <div className="rounded-xl bg-secondary/60 p-3">
-                <p className="text-xs text-muted-foreground">Slot length</p>
-                <p className="mt-0.5 text-sm font-semibold">{availabilitySummary.slotLength}</p>
-              </div>
+              {todaysAppointments.isLoading ? (
+                <LoadingRows rows={2} className="mt-2" />
+              ) : (todaysAppointments.data?.items.length ?? 0) === 0 ? (
+                <p className="mt-2 text-xs text-muted-foreground">No appointments today.</p>
+              ) : (
+                <ul className="mt-2 space-y-2">
+                  {todaysAppointments.data?.items.map((item) => (
+                    <li key={item.id} className="flex items-center gap-2 text-sm">
+                      <span className="w-12 shrink-0 font-semibold text-primary">
+                        {appointmentTimeShort(item)}
+                      </span>
+                      <span className="min-w-0 flex-1 truncate font-medium">
+                        {item.patient_name ?? "Patient"}
+                      </span>
+                      <Badge>{titleize(item.status)}</Badge>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
-            <div className="mt-3">
-              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                Next open slots
-              </p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {availabilitySummary.nextOpen.map((slot) => (
-                  <span
-                    key={slot}
-                    className="rounded-lg bg-primary/15 px-2.5 py-1 text-xs font-semibold text-primary"
-                  >
-                    {slot}
-                  </span>
+            {(availability.data?.exceptions.length ?? 0) > 0 && (
+              <div className="mt-4 rounded-xl bg-warning/10 p-3">
+                <p className="flex items-center gap-2 text-xs font-semibold text-warning">
+                  <CalendarOff className="h-4 w-4" /> Upcoming time off and blocks
+                </p>
+                {availability.data?.exceptions.slice(0, 3).map((exception) => (
+                  <p key={exception.id} className="mt-1 text-xs text-muted-foreground">
+                    {formatDateTime(exception.start_at)} · {titleize(exception.kind)}
+                    {exception.reason ? ` · ${exception.reason}` : ""}
+                  </p>
                 ))}
               </div>
-            </div>
-            <ul className="mt-4 space-y-2">
-              {todaySchedule.slice(1, 5).map((item) => (
-                <li key={`${item.time}-${item.title}`} className="flex gap-2 text-sm">
-                  <span className="w-12 shrink-0 font-semibold text-primary">{item.time}</span>
-                  <span className="min-w-0">
-                    <span className="block truncate font-medium">{item.title}</span>
-                    <span className="block truncate text-xs text-muted-foreground">
-                      {item.detail}
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-4 rounded-xl bg-warning/10 p-3">
-              <p className="flex items-center gap-2 text-xs font-semibold text-warning">
-                <CalendarOff className="h-4 w-4" /> Upcoming exceptions
-              </p>
-              {availabilitySummary.exceptions.map((exception) => (
-                <p key={exception.date} className="mt-1 text-xs text-muted-foreground">
-                  {exception.date} · {exception.detail}
-                </p>
-              ))}
-            </div>
+            )}
           </Panel>
 
           <Panel
             title="New results"
-            action={<Badge tone="danger">{`${newResults.length} new`}</Badge>}
+            action={
+              unreadResults > 0 ? (
+                <Badge tone="danger">{`${unreadResults} new`}</Badge>
+              ) : (
+                <Link
+                  to="/doctor/notifications"
+                  className="text-sm font-semibold text-primary hover:underline"
+                >
+                  Inbox
+                </Link>
+              )
+            }
           >
-            <ul className="space-y-2">
-              {newResults.map((result) => (
-                <li key={result.id} className="rounded-xl bg-secondary/50 p-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold">{result.patient}</p>
-                      <p className="text-xs text-muted-foreground">{result.result}</p>
+            {results.isLoading ? (
+              <LoadingRows rows={2} />
+            ) : results.error ? (
+              <ErrorBlock error={results.error} onRetry={() => void results.refetch()} />
+            ) : (results.data?.items.length ?? 0) === 0 ? (
+              <p className="rounded-xl bg-secondary/50 p-4 text-center text-sm text-muted-foreground">
+                No new lab results or scans.
+              </p>
+            ) : (
+              <ul className="space-y-2">
+                {results.data?.items.map((result) => (
+                  <li key={result.id} className="rounded-xl bg-secondary/50 p-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold">
+                          {result.title ?? "New result"}
+                        </p>
+                        <p className="text-xs text-muted-foreground">{result.body}</p>
+                      </div>
+                      {!result.is_read && <Badge tone="info">New</Badge>}
                     </div>
-                    <Badge tone={severityTone[result.severity]}>{titleize(result.severity)}</Badge>
-                  </div>
-                  <div className="mt-2 flex items-center justify-between gap-2">
-                    <span className="text-[11px] text-muted-foreground">{result.received}</span>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => openRecord(result.patientId, "labs")}
-                    >
-                      Review
-                    </Button>
-                  </div>
-                </li>
-              ))}
-            </ul>
+                    <p className="mt-2 text-[11px] text-muted-foreground">
+                      {formatDateTime(result.created_at)}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
           </Panel>
         </div>
       </div>
-
-      {selected && (
-        <PatientRecordDialog
-          key={`${selected.patient.id}-${selected.tab}`}
-          patient={selected.patient}
-          initialTab={selected.tab}
-          onClose={() => setSelected(null)}
-        />
-      )}
     </div>
-  );
-}
-
-function QueueRow({
-  item,
-  patient,
-  onOpen,
-}: {
-  item: DoctorQueueItem;
-  patient: DoctorPatient | undefined;
-  onOpen: () => void;
-}) {
-  if (!patient) return null;
-  const isWalkIn = item.source === "WALK_IN";
-  const isCurrent = item.status === "IN_CONSULTATION";
-  return (
-    <button
-      onClick={onOpen}
-      className={cn(
-        "flex w-full flex-wrap items-center gap-3 rounded-xl border p-3 text-left transition-colors hover:bg-accent/50",
-        isCurrent
-          ? "border-primary/50 bg-primary/10"
-          : isWalkIn
-            ? "border-warning/40 bg-warning/5"
-            : "border-border bg-secondary/40",
-      )}
-    >
-      <div className="w-14 shrink-0 text-center">
-        <p className="text-sm font-bold">{item.time}</p>
-        <p className="text-[11px] text-muted-foreground">{item.wait}</p>
-      </div>
-      <span
-        className={cn(
-          "grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-bold",
-          isCurrent ? "bg-primary text-primary-foreground" : "bg-primary/15 text-primary",
-        )}
-      >
-        {initials(patient.name)}
-      </span>
-      <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <p className="truncate text-sm font-semibold">{patient.name}</p>
-          {isWalkIn && <Badge tone="warning">Walk-in</Badge>}
-          {item.urgency !== "ROUTINE" && (
-            <Badge tone={item.urgency === "EMERGENCY" ? "danger" : "warning"}>
-              {titleize(item.urgency)}
-            </Badge>
-          )}
-          {patient.allergies.toLowerCase() !== "none" && <Badge tone="danger">Allergy</Badge>}
-        </div>
-        <p className="truncate text-xs text-muted-foreground">
-          {item.service} · {item.room} · {patient.age}y {patient.sex.toLowerCase()}
-        </p>
-      </div>
-      <div className="flex shrink-0 flex-col items-end gap-1">
-        <Badge tone={statusTone[item.status]}>{titleize(item.status)}</Badge>
-        <span className="text-[11px] text-muted-foreground">
-          No-show {Math.round(patient.noShowScore * 100)}%
-        </span>
-      </div>
-    </button>
   );
 }

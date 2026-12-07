@@ -108,6 +108,18 @@ class PrescriptionItem(BaseModel, CreatedAtMixin):
     route = db.Column(db.String(80), nullable=True)
     instructions = db.Column(db.Text, nullable=True)
     quantity = db.Column(db.Integer, nullable=True)
+    # PHM-1: new items reference a catalog drug and keep their own copy of its
+    # identity and price at prescribing. Legacy free-text items have drug_id NULL
+    # and cannot be dispensed until mapped.
+    drug_id = db.Column(
+        db.Uuid(as_uuid=True),
+        db.ForeignKey("drugs.id", ondelete="RESTRICT", name="fk_prescription_items_drug_id"),
+        nullable=True,
+        index=True,
+    )
+    drug_strength = db.Column(db.String(60), nullable=True)
+    drug_form = db.Column(db.String(60), nullable=True)
+    unit_price_minor = db.Column(db.BigInteger, nullable=True)
 
     prescription = db.relationship("Prescription", back_populates="items")
 

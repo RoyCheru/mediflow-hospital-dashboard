@@ -26,16 +26,35 @@ export function listPatients(params?: ListParams) {
   return api.get<Paginated<PatientBrief>>("/patients", params);
 }
 
+/** Possible existing records for a new registration (name + date of birth, or phone). */
+export function findDuplicatePatients(params: {
+  first_name?: string;
+  last_name?: string;
+  date_of_birth?: string;
+  phone?: string;
+}) {
+  return api.get<{ items: PatientBrief[] }>("/patients/duplicates", params);
+}
+
+export type RegisterPatientResult = Patient & { potential_duplicates: PatientBrief[] };
+
 export function getPatient(id: string) {
   return api.get<Patient>(`/patients/${id}`);
+}
+
+export function getPatientTimeline(id: string) {
+  return api.get<{ items: import("@/types/api").TimelineEvent[] }>(`/patients/${id}/timeline`);
 }
 
 export function updatePatient(id: string, body: Record<string, unknown>) {
   return api.patch<Patient>(`/patients/${id}`, body);
 }
 
-export function createPatient(body: Record<string, unknown>) {
-  return api.post<Patient>("/patients", body);
+/** With an idempotency key, a double-submitted registration creates one patient. */
+export function createPatient(body: Record<string, unknown>, idempotencyKey?: string) {
+  return idempotencyKey
+    ? api.postIdempotent<RegisterPatientResult>("/patients", body, idempotencyKey)
+    : api.post<RegisterPatientResult>("/patients", body);
 }
 
 export function listUsers(params?: ListParams) {
@@ -74,12 +93,25 @@ export function updateService(id: string, body: Record<string, unknown>) {
   return api.patch<Service>(`/admin/services/${id}`, body);
 }
 
-export function addServicePrice(id: string, body: { amount_minor: number }) {
+export function addServicePrice(id: string, body: { amount_minor: number; reason: string }) {
   return api.post(`/admin/services/${id}/prices`, body);
 }
 
 export function listDoctors(params?: ListParams) {
   return api.get<{ items: Doctor[] }>("/doctors", params);
+}
+
+export type AvailabilitySlot = {
+  start: string;
+  end: string;
+  available: boolean;
+};
+
+export function getAvailability(doctorId: string, date: string) {
+  return api.get<{ doctor_id: string; date: string; slots: AvailabilitySlot[] }>("/availability", {
+    doctor_id: doctorId,
+    date,
+  });
 }
 
 export function updateDoctor(id: string, body: Record<string, unknown>) {
@@ -98,8 +130,10 @@ export function updateAppointment(id: string, body: Record<string, unknown>) {
   return api.patch<Appointment>(`/appointments/${id}`, body);
 }
 
-export function createAppointment(body: Record<string, unknown>) {
-  return api.post<Appointment>("/appointments", body);
+export function createAppointment(body: Record<string, unknown>, idempotencyKey?: string) {
+  return idempotencyKey
+    ? api.postIdempotent<Appointment>("/appointments", body, idempotencyKey)
+    : api.post<Appointment>("/appointments", body);
 }
 
 export type WalkInResult = Appointment & {
@@ -107,8 +141,10 @@ export type WalkInResult = Appointment & {
   potential_duplicates: PatientBrief[];
 };
 
-export function createWalkIn(body: Record<string, unknown>) {
-  return api.post<WalkInResult>("/appointments/walk-in", body);
+export function createWalkIn(body: Record<string, unknown>, idempotencyKey?: string) {
+  return idempotencyKey
+    ? api.postIdempotent<WalkInResult>("/appointments/walk-in", body, idempotencyKey)
+    : api.post<WalkInResult>("/appointments/walk-in", body);
 }
 
 export function checkInAppointment(id: string) {

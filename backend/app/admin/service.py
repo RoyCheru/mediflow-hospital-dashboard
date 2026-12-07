@@ -1,5 +1,5 @@
 from collections import defaultdict
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import date, time, timedelta, timezone
 
 from sqlalchemy import and_, func, or_
 
@@ -12,9 +12,16 @@ from app.common.base import as_utc, utcnow
 from app.common.enums import (
     AppointmentSource,
     ClaimStatus,
+    DiscountStatus,
     RefundStatus,
     TransactionStatus,
     VoidRequestStatus,
+)
+from app.common.time import (
+    hospital_day_bounds,
+    hospital_local_datetime,
+    hospital_today,
+    hospital_tz,
 )
 from app.extensions import db
 from app.patients.models import PatientProfile
@@ -24,9 +31,14 @@ from app.scheduling.service import serialize_appointment
 PAYMENT_METHODS = ("SHA", "MPESA", "CASH", "CARD", "BANK", "SELF_PAY")
 
 
+def _local_midnight(target_date):
+    """Midnight at the start of target_date in hospital time, expressed in UTC
+    like stored timestamps (as hospital_day_bounds does)."""
+    return hospital_local_datetime(target_date, time.min).astimezone(timezone.utc)
+
+
 def _day_bounds(target_date):
-    start = datetime.combine(target_date, time.min, tzinfo=timezone.utc)
-    return start, start + timedelta(days=1)
+    return hospital_day_bounds(target_date)
 
 
 def _month_start(target_date):
@@ -60,10 +72,8 @@ def _sum_successful_transactions(start, end):
 
 
 def _month_bounds(target_date):
-    current_start = datetime.combine(_month_start(target_date), time.min, tzinfo=timezone.utc)
-    next_start = datetime.combine(
-        _shift_month(_month_start(target_date), 1), time.min, tzinfo=timezone.utc
-    )
+    current_start = _local_midnight(_month_start(target_date))
+    next_start = _local_midnight(_shift_month(_month_start(target_date), 1))
     return current_start, next_start
 
 
@@ -106,8 +116,8 @@ def _payment_split(start, end):
 def _revenue_trend(today):
     current_month = _month_start(today)
     start_month = _shift_month(current_month, -5)
-    start = datetime.combine(start_month, time.min, tzinfo=timezone.utc)
-    end = datetime.combine(_shift_month(current_month, 1), time.min, tzinfo=timezone.utc)
+    start = _local_midnight(start_month)
+    end = _local_midnight(_shift_month(current_month, 1))
     months = []
     cursor = start_month
     for _ in range(6):
@@ -128,7 +138,7 @@ def _revenue_trend(today):
     department_rows = {month: {"month": month, "total_minor": 0} for month in months}
 
     for transaction in transactions:
-        paid_at = as_utc(transaction.paid_at)
+        paid_at = as_utc(transaction.paid_at).astimezone(hospital_tz())
         key = paid_at.strftime("%Y-%m")
         if key not in method_rows:
             continue
@@ -157,9 +167,7 @@ def _revenue_trend(today):
 
 def _stat_cards(today):
     month_start, next_month_start = _month_bounds(today)
-    previous_month_start = datetime.combine(
-        _shift_month(_month_start(today), -1), time.min, tzinfo=timezone.utc
-    )
+    previous_month_start = _local_midnight(_shift_month(_month_start(today), -1))
 
     total_patients = PatientProfile.query.count()
     patients_before_month = PatientProfile.query.filter(
@@ -219,32 +227,27 @@ def _stat_cards(today):
 
 
 def _today_schedule(today, limit=8):
-    start, end = _day_bounds(today)
+    """Today's schedule for the widget: any status except cancelled (APT-11)."""
+    from app.scheduling.today import apply_range
+
     effective_time = func.coalesce(
         Appointment.scheduled_start,
         Appointment.arrived_at,
         Appointment.created_at,
     )
     appointments = (
-        Appointment.query.filter(
-            or_(
-                and_(
-                    Appointment.source != AppointmentSource.WALK_IN,
-                    Appointment.scheduled_start >= start,
-                    Appointment.scheduled_start < end,
-                ),
-                and_(
-                    Appointment.source == AppointmentSource.WALK_IN,
-                    Appointment.arrived_at >= start,
-                    Appointment.arrived_at < end,
-                ),
-            )
-        )
+        apply_range(Appointment.query, "today", today=today)
         .order_by(effective_time.asc())
         .limit(limit)
         .all()
     )
     return [serialize_appointment(item) for item in appointments]
+
+
+def _today_counts(today):
+    from app.scheduling.today import today_counts
+
+    return today_counts(today=today)
 
 
 def _recent_claims(limit=5):
@@ -258,7 +261,7 @@ def _recent_audit(limit=6):
 
 
 def dashboard_summary(today=None):
-    target = today or utcnow().date()
+    target = today or hospital_today()
     month_start, next_month_start = _month_bounds(target)
     return {
         "as_of": utcnow().isoformat(),
@@ -266,6 +269,7 @@ def dashboard_summary(today=None):
         "revenue_trend": _revenue_trend(target),
         "payment_split": _payment_split(month_start, next_month_start),
         "today_schedule": _today_schedule(target),
+        "today_counts": _today_counts(target),
         "recent_claims": _recent_claims(),
         "recent_audit": _recent_audit(),
     }
@@ -274,17 +278,28 @@ def dashboard_summary(today=None):
 def pending_approvals():
     voids = VoidRequest.query.filter(VoidRequest.status == VoidRequestStatus.PENDING).all()
     refunds = Refund.query.filter(Refund.status == RefundStatus.PENDING).all()
-    from app.billing.service import serialize_refund, serialize_void_request
+    discounts = (
+        Invoice.query.filter(Invoice.discount_status == DiscountStatus.PENDING_APPROVAL)
+        .order_by(Invoice.created_at)
+        .all()
+    )
+    from app.billing.service import serialize_invoice, serialize_refund, serialize_void_request
 
     return {
         "void_requests": [serialize_void_request(item) for item in voids],
         "refunds": [serialize_refund(item) for item in refunds],
+        "discount_requests": [serialize_invoice(item) for item in discounts],
     }
 
 
 def invoice_totals():
+    from app.billing.state import payable_invoice_clause
+
     rows = (
         db.session.query(Invoice.status, func.count(Invoice.id), func.sum(Invoice.balance_minor))
+        # BIL-18: outstanding means payable by the billing-state rule (a bill
+        # finalized for a patient not yet seen is not outstanding).
+        .filter(payable_invoice_clause())
         .group_by(Invoice.status)
         .all()
     )

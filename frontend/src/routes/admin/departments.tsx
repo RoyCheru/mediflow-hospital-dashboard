@@ -71,6 +71,7 @@ function Page() {
   const [departmentForm, setDepartmentForm] = useState(blankDepartment);
   const [serviceForm, setServiceForm] = useState(blankService);
   const [price, setPrice] = useState("");
+  const [priceReason, setPriceReason] = useState("");
 
   const departmentsQuery = useQuery({
     queryKey: managementKeys.departments,
@@ -135,14 +136,18 @@ function Page() {
     mutationFn: () => {
       if (!priceTarget) throw new Error("No service selected");
       if (!price) throw new Error("Price is required");
+      // PHM-5: every price change says why; earlier invoices keep their prices.
+      if (priceReason.trim().length < 5) throw new Error("Give a reason of at least 5 characters");
       return addServicePrice(priceTarget.id, {
         amount_minor: Math.round(Number(price) * 100),
+        reason: priceReason.trim(),
       });
     },
     onSuccess: () => {
       toast.success("Price updated");
       setPriceTarget(null);
       setPrice("");
+      setPriceReason("");
       invalidate();
     },
     onError: (error: Error) => toast.error(error.message),
@@ -479,6 +484,13 @@ function Page() {
             className={inputCls}
             value={price}
             onChange={(event) => setPrice(event.target.value)}
+          />
+        </Field>
+        <Field label="Reason (required)">
+          <input
+            className={inputCls}
+            value={priceReason}
+            onChange={(event) => setPriceReason(event.target.value)}
           />
         </Field>
       </Modal>

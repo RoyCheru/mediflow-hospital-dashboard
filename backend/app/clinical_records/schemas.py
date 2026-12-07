@@ -30,13 +30,16 @@ class PrescriptionItemSchema(Schema):
     class Meta:
         unknown = EXCLUDE
 
-    drug_name = fields.String(required=True)
+    # PHM-1: new items reference a catalog drug; the name, strength, form and
+    # price are copied from the catalog. drug_name from the client is ignored.
+    drug_id = fields.UUID(required=True)
+    drug_name = fields.String(required=False, allow_none=True)
     dose = fields.String(required=True)
     frequency = fields.String(required=True)
     duration = fields.String(required=True)
     route = fields.String(required=False, allow_none=True)
     instructions = fields.String(required=False, allow_none=True)
-    quantity = fields.Integer(required=False, allow_none=True, validate=validate.Range(min=1))
+    quantity = fields.Integer(required=True, validate=validate.Range(min=1, max=10000))
 
 
 class PrescriptionCreateSchema(Schema):

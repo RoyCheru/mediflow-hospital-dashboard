@@ -11,10 +11,13 @@ import {
   CreditCard,
   FileText,
   FlaskConical,
+  ClipboardCheck,
   HandCoins,
   LayoutGrid,
   ListOrdered,
+  PackageSearch,
   Pill,
+  TriangleAlert,
   Receipt,
   ScrollText,
   Settings,
@@ -27,7 +30,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export type Role = "admin" | "doctor" | "receptionist" | "cashier" | "patient";
+export type Role =
+  "admin" | "doctor" | "receptionist" | "cashier" | "pharmacist" | "lab" | "patient";
 
 export type NavItem = {
   to: string;
@@ -53,7 +57,6 @@ export type TopBarLinks = {
 export type RoleNavigation = {
   role: Role;
   label: string;
-  user: { name: string; email: string };
   home: string;
   groups: readonly NavGroup[];
   topBar: TopBarLinks;
@@ -62,25 +65,26 @@ export type RoleNavigation = {
 const adminNavigation: RoleNavigation = {
   role: "admin",
   label: "Administrator",
-  user: { name: "Samuel Ndegwa", email: "s.ndegwa@mediflow.co.ke" },
   home: "/admin",
   groups: [
     {
       label: "General",
       items: [
         { to: "/admin", label: "Dashboard", icon: LayoutGrid },
-        { to: "/admin/appointments", label: "Appointments", icon: CalendarDays, badge: 6 },
+        { to: "/admin/appointments", label: "Appointments", icon: CalendarDays },
         { to: "/admin/patients", label: "Patients", icon: Users },
         { to: "/admin/visits", label: "Clinical Visits", icon: ClipboardList },
         { to: "/admin/staff", label: "Doctors & Staff", icon: Stethoscope },
         { to: "/admin/departments", label: "Departments & Services", icon: Building2 },
+        { to: "/admin/pharmacy", label: "Pharmacy", icon: Pill },
+        { to: "/lab", label: "Laboratory", icon: FlaskConical },
       ],
     },
     {
       label: "Finance & Compliance",
       items: [
-        { to: "/admin/billing", label: "Billing & Payments", icon: Receipt, badge: 5 },
-        { to: "/admin/claims", label: "SHA Claims", icon: ShieldCheck, badge: 4 },
+        { to: "/admin/billing", label: "Billing & Payments", icon: Receipt },
+        { to: "/admin/claims", label: "SHA Claims", icon: ShieldCheck },
         { to: "/admin/audit-log", label: "Audit Log", icon: ScrollText },
         { to: "/admin/analytics", label: "Analytics & Reports", icon: BarChart3 },
       ],
@@ -88,7 +92,7 @@ const adminNavigation: RoleNavigation = {
     {
       label: "System",
       items: [
-        { to: "/admin/notifications", label: "Notifications", icon: Bell, badge: 3 },
+        { to: "/admin/notifications", label: "Notifications", icon: Bell },
         { to: "/admin/ai", label: "AI Assistant", icon: Sparkles },
         { to: "/admin/settings", label: "Settings", icon: Settings },
       ],
@@ -107,14 +111,13 @@ const adminNavigation: RoleNavigation = {
 const doctorNavigation: RoleNavigation = {
   role: "doctor",
   label: "Doctor",
-  user: { name: "Dr. Peter Kiprono", email: "p.kiprono@mediflow.co.ke" },
   home: "/doctor",
   groups: [
     {
       label: "Clinic",
       items: [
         { to: "/doctor", label: "Dashboard", icon: LayoutGrid },
-        { to: "/doctor/queue", label: "Today's Queue", icon: ListOrdered, badge: 8 },
+        { to: "/doctor/queue", label: "Today's Queue", icon: ListOrdered },
         { to: "/doctor/appointments", label: "Appointments", icon: CalendarDays },
         { to: "/doctor/patients", label: "My Patients", icon: Users },
         { to: "/doctor/consultations", label: "Consultations", icon: ClipboardList },
@@ -149,7 +152,6 @@ const doctorNavigation: RoleNavigation = {
 const receptionistNavigation: RoleNavigation = {
   role: "receptionist",
   label: "Receptionist",
-  user: { name: "Joy Wairimu", email: "j.wairimu@mediflow.co.ke" },
   home: "/receptionist",
   groups: [
     {
@@ -158,7 +160,7 @@ const receptionistNavigation: RoleNavigation = {
         { to: "/receptionist", label: "Dashboard", icon: LayoutGrid },
         { to: "/receptionist/patients", label: "Register Patient", icon: UserPlus },
         { to: "/receptionist/appointments", label: "Appointments", icon: CalendarDays },
-        { to: "/receptionist/queue", label: "Queue & Check-in", icon: ListOrdered, badge: 5 },
+        { to: "/receptionist/queue", label: "Queue & Check-in", icon: ListOrdered },
       ],
     },
     {
@@ -189,7 +191,6 @@ const receptionistNavigation: RoleNavigation = {
 const cashierNavigation: RoleNavigation = {
   role: "cashier",
   label: "Cashier",
-  user: { name: "Grace Mutua", email: "g.mutua@mediflow.co.ke" },
   home: "/cashier",
   groups: [
     {
@@ -220,10 +221,69 @@ const cashierNavigation: RoleNavigation = {
   },
 };
 
+const pharmacistNavigation: RoleNavigation = {
+  role: "pharmacist",
+  label: "Pharmacist",
+  home: "/pharmacy",
+  groups: [
+    {
+      label: "Pharmacy",
+      items: [
+        { to: "/pharmacy", label: "Inventory", icon: PackageSearch },
+        { to: "/pharmacy/dispensing", label: "Dispensing Queue", icon: Pill },
+        { to: "/pharmacy/log", label: "Dispensing Log", icon: ScrollText },
+        { to: "/pharmacy/alerts", label: "Stock Alerts", icon: TriangleAlert },
+      ],
+    },
+    {
+      label: "System",
+      items: [{ to: "/pharmacy/notifications", label: "Notifications", icon: Bell }],
+    },
+  ],
+  topBar: {
+    claims: "/pharmacy/dispensing",
+    appointments: "/pharmacy/dispensing",
+    departments: "/pharmacy",
+    notifications: "/pharmacy/notifications",
+    billing: "/pharmacy/log",
+    settings: "/pharmacy",
+  },
+};
+
+/** LAB-1: lab roles. Only built features are listed (catalog phase). */
+const labNavigation: RoleNavigation = {
+  role: "lab",
+  label: "Laboratory",
+  home: "/lab",
+  groups: [
+    {
+      label: "Laboratory",
+      items: [
+        { to: "/lab", label: "Overview", icon: LayoutGrid },
+        { to: "/lab/worklist", label: "Worklist", icon: ClipboardList },
+        { to: "/lab/catalog", label: "Test catalog", icon: FlaskConical },
+        { to: "/lab/approvals", label: "Approvals", icon: ClipboardCheck },
+        { to: "/lab/settings", label: "Lab settings", icon: Settings },
+      ],
+    },
+    {
+      label: "System",
+      items: [{ to: "/lab/notifications", label: "Notifications", icon: Bell }],
+    },
+  ],
+  topBar: {
+    claims: "/lab/catalog",
+    appointments: "/lab/catalog",
+    departments: "/lab/catalog",
+    notifications: "/lab/notifications",
+    billing: "/lab/catalog",
+    settings: "/lab/settings",
+  },
+};
+
 const patientNavigation: RoleNavigation = {
   role: "patient",
   label: "Patient",
-  user: { name: "Amina Yusuf", email: "amina.yusuf@example.com" },
   home: "/patient",
   groups: [
     {
@@ -267,6 +327,8 @@ export const roleNavigation: Record<Role, RoleNavigation> = {
   doctor: doctorNavigation,
   receptionist: receptionistNavigation,
   cashier: cashierNavigation,
+  pharmacist: pharmacistNavigation,
+  lab: labNavigation,
   patient: patientNavigation,
 };
 
@@ -275,5 +337,7 @@ export const roleHome: Record<Role, string> = {
   doctor: doctorNavigation.home,
   receptionist: receptionistNavigation.home,
   cashier: cashierNavigation.home,
+  pharmacist: pharmacistNavigation.home,
+  lab: labNavigation.home,
   patient: patientNavigation.home,
 };

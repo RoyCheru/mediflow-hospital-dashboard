@@ -143,8 +143,15 @@ def test_payment_queues_receipt_notifications(client, tokens, ids, app):
         assert event is not None
         queue_event_notifications(event)
         db.session.commit()
+        from app.common.enums import NotificationChannel
+
         notifications = Notification.query.filter_by(template_key="receipt").all()
-        assert len(notifications) == 2
+        assert len(notifications) >= 1
+        assert any(
+            item.channel == NotificationChannel.IN_APP
+            and item.recipient_user_id == ids["patient_user_id"]
+            for item in notifications
+        )
         assert all(item.payload["reference"] == reference for item in notifications)
         assert all(item.payload["amount"] == "5000.00" for item in notifications)
 

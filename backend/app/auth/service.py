@@ -93,10 +93,16 @@ def authenticate(identifier, password, ip_address=None, user_agent=None):
         raise unauthorized("Account is temporarily locked")
     if not verify_password(user.password_hash, password):
         user.failed_login_attempts = (user.failed_login_attempts or 0) + 1
+        locked = False
         if user.failed_login_attempts >= current_app.config["LOGIN_MAX_ATTEMPTS"]:
             user.locked_until = now + timedelta(minutes=current_app.config["LOGIN_LOCKOUT_MINUTES"])
             user.failed_login_attempts = 0
+            locked = True
         db.session.commit()
+        if locked:
+            from app.notifications.emitters import security_event
+
+            security_event("Account temporarily locked after repeated failed logins", user.id)
         raise unauthorized("Invalid credentials")
     if user.status != UserStatus.ACTIVE:
         raise unauthorized("Account is not active")
@@ -282,6 +288,10 @@ def create_staff(data, actor):
         Role.RECEPTIONIST,
         Role.CASHIER,
         Role.ADMIN,
+        Role.PHARMACIST,
+        Role.LAB_TECHNICIAN,
+        Role.SENIOR_LAB_TECHNOLOGIST,
+        Role.LAB_MANAGER,
     }:
         raise unprocessable("Role is not a staff role")
     email = (data.get("email") or "").lower() or None
@@ -334,6 +344,49 @@ def create_staff(data, actor):
         user.id,
         actor=actor,
         after={"role": role.value, "status": user.status.value},
+    )
+    db.session.commit()
+    return user
+
+
+def update_self_profile(user, data):
+    email = (data.get("email") or "").lower() or None
+    phone = data.get("phone")
+    if email and User.query.filter(User.id != user.id, User.email == email).first():
+        raise conflict("An account with this email already exists")
+    if phone and User.query.filter(User.id != user.id, User.phone == phone).first():
+        raise conflict("An account with this phone already exists")
+    before = {
+        "first_name": user.first_name,
+        "last_name": user.last_name,
+        "phone": user.phone,
+        "email": user.email,
+    }
+    if "first_name" in data:
+        user.first_name = data["first_name"]
+    if "last_name" in data:
+        user.last_name = data["last_name"]
+    if "phone" in data:
+        user.phone = phone
+    if "email" in data:
+        if email != user.email:
+            user.email_verified_at = None
+        user.email = email
+    if user.role == Role.PATIENT:
+        from app.patients.models import PatientProfile
+
+        profile = PatientProfile.query.filter_by(user_id=user.id).first()
+        if profile is not None:
+            for field in ("first_name", "last_name", "phone", "email"):
+                if field in data:
+                    setattr(profile, field, data[field])
+    record_audit(
+        "auth.profile_update",
+        "user",
+        user.id,
+        actor=user,
+        before=before,
+        after={"first_name": user.first_name, "last_name": user.last_name, "phone": user.phone},
     )
     db.session.commit()
     return user

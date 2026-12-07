@@ -69,16 +69,33 @@ class LocalObjectStorage(ObjectStorage):
 
 
 class S3ObjectStorage(ObjectStorage):
+    """S3 or MinIO. With a stored configuration (ADM-7) it uses that endpoint,
+    bucket and encrypted keys; otherwise the environment (ambient AWS
+    credentials and STORAGE_BUCKET). Objects stay private; reads go through
+    short-lived presigned URLs."""
+
+    def __init__(self, config=None):
+        self.config = config
+
     def _client(self):
         try:
             import boto3
         except ImportError as exc:  # pragma: no cover
             raise ProviderUnavailable("boto3 is required for S3 storage") from exc
+        if self.config is not None:
+            from app.integrations.storage_settings import client_for
+
+            return client_for(self.config)
         return boto3.client("s3")
+
+    def _bucket(self):
+        if self.config is not None:
+            return self.config.bucket
+        return current_app.config["STORAGE_BUCKET"]
 
     def put(self, key, data, content_type):
         self._client().put_object(
-            Bucket=current_app.config["STORAGE_BUCKET"],
+            Bucket=self._bucket(),
             Key=key,
             Body=data,
             ContentType=content_type,
@@ -86,22 +103,28 @@ class S3ObjectStorage(ObjectStorage):
         return {"key": key, "size": len(data), "content_type": content_type}
 
     def get(self, key):
-        response = self._client().get_object(Bucket=current_app.config["STORAGE_BUCKET"], Key=key)
+        response = self._client().get_object(Bucket=self._bucket(), Key=key)
         return response["Body"].read()
 
     def delete(self, key):
-        self._client().delete_object(Bucket=current_app.config["STORAGE_BUCKET"], Key=key)
+        self._client().delete_object(Bucket=self._bucket(), Key=key)
 
     def signed_url(self, key, expires_seconds=None):
         expires_seconds = expires_seconds or current_app.config["STORAGE_SIGNED_URL_TTL_SECONDS"]
         return self._client().generate_presigned_url(
             "get_object",
-            Params={"Bucket": current_app.config["STORAGE_BUCKET"], "Key": key},
+            Params={"Bucket": self._bucket(), "Key": key},
             ExpiresIn=expires_seconds,
         )
 
 
 def get_object_storage() -> ObjectStorage:
+    """The MinIO settings when enabled and configured, else the environment."""
+    from app.integrations.storage_settings import get_config, serialize
+
+    config = get_config()
+    if config is not None and config.enabled and serialize(config)["configured"]:
+        return S3ObjectStorage(config)
     if current_app.config.get("STORAGE_BACKEND") == "s3":
         return S3ObjectStorage()
     return LocalObjectStorage()

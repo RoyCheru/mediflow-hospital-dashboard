@@ -1,4 +1,4 @@
-from marshmallow import EXCLUDE, Schema, fields, validate
+from marshmallow import EXCLUDE, Schema, ValidationError, fields, validate
 
 from app.common.enums import (
     AppointmentStatus,
@@ -48,12 +48,19 @@ class ServiceUpdateSchema(Schema):
     is_active = fields.Boolean(required=False)
 
 
+def _reason_text(value):
+    if len((value or "").strip()) < 5:
+        raise ValidationError("Give a reason of at least 5 characters")
+
+
 class ServicePriceSchema(Schema):
     class Meta:
         unknown = EXCLUDE
 
     amount_minor = fields.Integer(required=True, validate=validate.Range(min=0))
     effective_from = fields.DateTime(required=False, allow_none=True)
+    # PHM-5: every price change says why.
+    reason = fields.String(required=True, validate=_reason_text)
 
 
 class DoctorUpdateSchema(Schema):

@@ -7,6 +7,7 @@ from app.common.base import utcnow
 from app.common.decorators import auth_required, current_user
 from app.common.enums import AppointmentSource, AppointmentStatus, Role
 from app.common.errors import bad_request, forbidden, not_found
+from app.common.idempotency import idempotent_create
 from app.common.pagination import paginated
 from app.common.permissions import patient_profile_for_user
 from app.common.responses import created, ok
@@ -199,6 +200,17 @@ def create_exception():
     )
 
 
+@bp.delete("/doctors/me/exceptions/<uuid:exception_id>")
+@auth_required(Role.DOCTOR)
+def delete_my_exception(exception_id):
+    doctor = _doctor_for_user(current_user())
+    item = AvailabilityException.query.filter_by(id=exception_id, doctor_id=doctor.id).first()
+    if item is None:
+        raise not_found("Availability exception not found")
+    service.delete_exception(item, actor=current_user())
+    return ok({"deleted": True})
+
+
 @bp.get("/availability")
 @auth_required()
 def get_availability():
@@ -223,8 +235,15 @@ def create_appointment():
     data = AppointmentCreateSchema().load(request.get_json(silent=True) or {})
     patient_id = _patient_id_from_request(user, data)
     source = AppointmentSource.ONLINE if user.role == Role.PATIENT else AppointmentSource.RECEPTION
-    appointment = service.create_appointment(data, user, patient_id, source=source)
-    return created(service.serialize_appointment(appointment))
+
+    def produce():
+        appointment = service.create_appointment(data, user, patient_id, source=source)
+        from app.notifications.emitters import appointment_event
+
+        appointment_event("appointment.booked", appointment)
+        return service.serialize_appointment(appointment)
+
+    return idempotent_create(f"appointments.create:{user.id}", data, produce)
 
 
 @bp.post("/appointments/walk-in")
@@ -233,19 +252,28 @@ def create_walk_in():
     from app.patients.service import serialize_patient_brief
 
     data = WalkInSchema().load(request.get_json(silent=True) or {})
-    appointment, position, duplicates = service.create_walk_in_appointment(data, current_user())
+    user = current_user()
 
     from app.claims.service import (
         ensure_check_in_eligibility,
         payer_summaries_for_appointments,
     )
 
-    ensure_check_in_eligibility(appointment, current_user())
-    payer = payer_summaries_for_appointments([appointment]).get(str(appointment.id))
-    payload = service.serialize_appointment(appointment, payer=payer)
-    payload["queue_position"] = position
-    payload["potential_duplicates"] = [serialize_patient_brief(item) for item in duplicates]
-    return created(payload)
+    def produce():
+        appointment, position, duplicates = service.create_walk_in_appointment(data, user)
+        ensure_check_in_eligibility(appointment, user)
+        from app.notifications.emitters import queue_checked_in, urgent
+
+        queue_checked_in(appointment)
+        if appointment.urgency.value != "ROUTINE":
+            urgent(appointment)
+        payer = payer_summaries_for_appointments([appointment]).get(str(appointment.id))
+        payload = service.serialize_appointment(appointment, payer=payer)
+        payload["queue_position"] = position
+        payload["potential_duplicates"] = [serialize_patient_brief(item) for item in duplicates]
+        return payload
+
+    return idempotent_create(f"appointments.walk_in:{user.id}", data, produce)
 
 
 @bp.get("/appointments")
@@ -273,25 +301,32 @@ def list_appointments():
 
         query = query.filter(Appointment.department_id == UUID(request.args["department_id"]))
     if request.args.get("date"):
-        target = date.fromisoformat(request.args["date"])
-        from datetime import datetime, time, timezone
+        from app.common.time import hospital_day_bounds
 
-        start = datetime.combine(target, time.min, tzinfo=timezone.utc)
-        end = start.replace(hour=23, minute=59, second=59)
+        try:
+            target = date.fromisoformat(request.args["date"])
+        except ValueError as exc:
+            raise bad_request("Invalid date") from exc
+        # The hospital business day, not the UTC day (matches the queue).
+        start, end = hospital_day_bounds(target)
         query = query.filter(
             or_(
                 and_(
                     Appointment.source != AppointmentSource.WALK_IN,
                     Appointment.scheduled_start >= start,
-                    Appointment.scheduled_start <= end,
+                    Appointment.scheduled_start < end,
                 ),
                 and_(
                     Appointment.source == AppointmentSource.WALK_IN,
                     Appointment.arrived_at >= start,
-                    Appointment.arrived_at <= end,
+                    Appointment.arrived_at < end,
                 ),
             )
         )
+    from app.scheduling.today import apply_range, parse_range, range_meta
+
+    range_name = parse_range(request.args.get("range"))
+    query = apply_range(query, range_name, status_filtered=bool(request.args.get("status")))
     if request.args.get("q"):
         from app.patients.models import PatientProfile
 
@@ -330,7 +365,10 @@ def list_appointments():
     }
     column = sort_map.get(sort_field, effective_time)
     query = query.order_by(column.desc() if descending else column.asc())
-    return ok(paginated(query, service.serialize_appointment))
+    result = paginated(query, service.serialize_appointment)
+    if range_name is not None:
+        result.update(range_meta(range_name))
+    return ok(result)
 
 
 @bp.get("/appointments/<uuid:appointment_id>")
@@ -346,7 +384,13 @@ def get_appointment(appointment_id):
             raise forbidden()
     if user.role == Role.DOCTOR and appointment.doctor_id != _doctor_for_user(user).id:
         raise forbidden()
-    return ok(service.serialize_appointment(appointment))
+    visit_links = service.visit_links_for_appointments([appointment])
+    payer = None
+    if user.role != Role.PATIENT:
+        from app.claims.service import payer_summaries_for_appointments
+
+        payer = payer_summaries_for_appointments([appointment]).get(str(appointment.id))
+    return ok(service.serialize_appointment(appointment, payer=payer, visit_links=visit_links))
 
 
 @bp.patch("/appointments/<uuid:appointment_id>")
@@ -363,6 +407,10 @@ def update_appointment(appointment_id):
     if "status" in data and data["status"] != appointment.status:
         service.transition(appointment, data["status"], current_user())
     db.session.commit()
+    from app.notifications.emitters import urgent
+
+    if appointment.urgency.value != "ROUTINE":
+        urgent(appointment)
     return ok(service.serialize_appointment(appointment))
 
 
@@ -383,6 +431,11 @@ def check_in(appointment_id):
     ensure_draft_invoice_for_appointment(appointment, current_user())
     ensure_check_in_eligibility(appointment, current_user())
     payer = payer_summaries_for_appointments([appointment]).get(str(appointment.id))
+    from app.notifications.emitters import queue_checked_in, urgent
+
+    queue_checked_in(appointment)
+    if appointment.urgency.value != "ROUTINE":
+        urgent(appointment)
     return ok(service.serialize_appointment(appointment, payer=payer))
 
 
@@ -414,6 +467,9 @@ def cancel_appointment(appointment_id):
             raise forbidden()
     data = CancelSchema().load(request.get_json(silent=True) or {})
     appointment = service.cancel(appointment, user, data.get("reason"), user.role)
+    from app.notifications.emitters import appointment_event
+
+    appointment_event("appointment.cancelled", appointment)
     return ok(service.serialize_appointment(appointment))
 
 
@@ -430,6 +486,9 @@ def reschedule_appointment(appointment_id):
             raise forbidden()
     data = RescheduleSchema().load(request.get_json(silent=True) or {})
     replacement = service.reschedule(appointment, data["scheduled_start"], user, data.get("reason"))
+    from app.notifications.emitters import appointment_event
+
+    appointment_event("appointment.rescheduled", replacement)
     return created(service.serialize_appointment(replacement))
 
 
@@ -440,19 +499,69 @@ def get_queue():
     doctor_id = request.args.get("doctor_id")
     if user.role == Role.DOCTOR:
         doctor_id = str(_doctor_for_user(user).id)
-    target_date = (
-        date.fromisoformat(request.args["date"]) if request.args.get("date") else date.today()
-    )
+    target_date = None
+    if request.args.get("date"):
+        try:
+            target_date = date.fromisoformat(request.args["date"])
+        except ValueError as exc:
+            raise bad_request("Invalid date") from exc
+    # No date means today in hospital time (the service default), not the server's date.
     items = service.queue(doctor_id=doctor_id, target_date=target_date)
 
     from app.claims.service import payer_summaries_for_appointments
 
     payers = payer_summaries_for_appointments(items)
+    visit_links = service.visit_links_for_appointments(items)
     return ok(
         {
             "items": [
-                service.serialize_appointment(item, payer=payers.get(str(item.id)))
+                service.serialize_appointment(
+                    item, payer=payers.get(str(item.id)), visit_links=visit_links
+                )
                 for item in items
             ]
         }
     )
+
+
+@bp.post("/appointments/<uuid:appointment_id>/no-show-override")
+@auth_required(Role.RECEPTIONIST, Role.ADMIN)
+def override_no_show(appointment_id):
+    from app.scheduling.no_show import override_no_show as override
+
+    payload = request.get_json(silent=True) or {}
+    appointment = override(appointment_id, payload, current_user())
+    from app.claims.service import payer_summaries_for_appointments
+
+    payer = payer_summaries_for_appointments([appointment]).get(str(appointment.id))
+    return ok(service.serialize_appointment(appointment, payer=payer))
+
+
+@bp.get("/appointments/<uuid:appointment_id>/status-history")
+@auth_required(Role.RECEPTIONIST, Role.ADMIN, Role.DOCTOR)
+def appointment_status_history(appointment_id):
+    from app.scheduling.no_show import serialize_status_history, status_history
+
+    appointment = Appointment.query.get(appointment_id)
+    if appointment is None:
+        raise not_found("Appointment not found")
+    user = current_user()
+    if user.role == Role.DOCTOR and appointment.doctor_id != _doctor_for_user(user).id:
+        raise forbidden()
+    return ok({"items": [serialize_status_history(row) for row in status_history(appointment.id)]})
+
+
+@bp.get("/admin/appointment-settings")
+@auth_required(Role.ADMIN)
+def get_appointment_settings():
+    from app.scheduling.settings import get_appointment_settings as read
+
+    return ok(read())
+
+
+@bp.patch("/admin/appointment-settings")
+@auth_required(Role.ADMIN)
+def update_appointment_settings():
+    from app.scheduling.settings import update_appointment_settings as update
+
+    return ok(update(request.get_json(silent=True), current_user()))

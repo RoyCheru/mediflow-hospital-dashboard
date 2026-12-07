@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { Clock, RefreshCw, Users } from "lucide-react";
 import { Badge, Panel, inputCls } from "@/components/kit";
 import { EmptyBlock, ErrorBlock, LoadingRows } from "@/components/DataState";
@@ -104,11 +105,27 @@ export function LiveQueuePanel() {
       ) : queue.error ? (
         <ErrorBlock error={queue.error} onRetry={() => void queue.refetch()} />
       ) : (data?.doctors.length ?? 0) === 0 ? (
-        <EmptyBlock
-          title="Queue is clear"
-          message="No checked-in or in-consultation appointments for today."
-          icon={<Users className="h-5 w-5" />}
-        />
+        (data?.today_counts.total ?? 0) > 0 ? (
+          // The queue holds only checked-in patients; say who is still expected today.
+          <EmptyBlock
+            title="No patients checked in"
+            message={`${data?.today_counts.total} appointment${data?.today_counts.total === 1 ? "" : "s"} scheduled today.`}
+            icon={<Users className="h-5 w-5" />}
+            action={
+              <Button asChild size="sm" variant="outline">
+                <Link to="/admin/appointments" search={{ tab: "all", range: "today" }}>
+                  View today's schedule
+                </Link>
+              </Button>
+            }
+          />
+        ) : (
+          <EmptyBlock
+            title="Queue is clear"
+            message="No checked-in or in-consultation appointments for today."
+            icon={<Users className="h-5 w-5" />}
+          />
+        )
       ) : (
         <div className="space-y-4">
           {data?.doctors.map((group) => (

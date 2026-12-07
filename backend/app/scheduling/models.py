@@ -1,5 +1,8 @@
 from uuid import uuid4
 
+from sqlalchemy import event
+
+from app.common.append_only import make_append_only
 from app.common.base import BaseModel, TimestampMixin, utcnow
 from app.common.enums import (
     AppointmentSource,
@@ -55,7 +58,17 @@ class Service(BaseModel, TimestampMixin):
 
 class ServicePrice(BaseModel, TimestampMixin):
     __tablename__ = "service_prices"
-    __table_args__ = (db.Index("ix_service_prices_effective", "service_id", "effective_from"),)
+    __table_args__ = (
+        db.Index("ix_service_prices_effective", "service_id", "effective_from"),
+        # PHM-5: exactly one current price per service.
+        db.Index(
+            "uq_service_prices_current",
+            "service_id",
+            unique=True,
+            postgresql_where=db.text("effective_to IS NULL"),
+            sqlite_where=db.text("effective_to IS NULL"),
+        ),
+    )
 
     service_id = db.Column(
         db.Uuid(as_uuid=True),
@@ -67,6 +80,13 @@ class ServicePrice(BaseModel, TimestampMixin):
     currency = db.Column(db.String(3), nullable=False, default="KES")
     effective_from = db.Column(db.DateTime(timezone=True), nullable=False, default=utcnow)
     effective_to = db.Column(db.DateTime(timezone=True), nullable=True)
+    # Required for new changes (PHM-5); NULL on rows created before it.
+    reason = db.Column(db.Text, nullable=True)
+    changed_by_id = db.Column(
+        db.Uuid(as_uuid=True),
+        db.ForeignKey("users.id", name="fk_service_prices_changed_by_id"),
+        nullable=True,
+    )
 
     service = db.relationship("Service", back_populates="prices")
 
@@ -259,6 +279,14 @@ class Appointment(BaseModel, TimestampMixin):
     cancelled_at = db.Column(db.DateTime(timezone=True), nullable=True)
     cancellation_reason = db.Column(db.Text, nullable=True)
     notes = db.Column(db.Text, nullable=True)
+    # Set when staff override an automatic no-show (APT-13): the job never
+    # re-marks an appointment someone has overridden.
+    no_show_overridden_at = db.Column(db.DateTime(timezone=True), nullable=True)
+    no_show_overridden_by_id = db.Column(
+        db.Uuid(as_uuid=True),
+        db.ForeignKey("users.id", name="fk_appointments_no_show_overridden_by_id"),
+        nullable=True,
+    )
 
     patient = db.relationship("PatientProfile", lazy="joined")
     doctor = db.relationship("DoctorProfile", lazy="joined")
@@ -268,3 +296,59 @@ class Appointment(BaseModel, TimestampMixin):
     def __init__(self, **kwargs):
         kwargs.setdefault("id", uuid4())
         super().__init__(**kwargs)
+
+
+class AppointmentStatusHistory(BaseModel):
+    """One row per status change, append-only (APT-12, APT-13, AUD-4).
+
+    actor_type is "system" (the no-show job; no actor user, no reason) or
+    "user" (a staff member).
+    """
+
+    __tablename__ = "appointment_status_history"
+    __table_args__ = (
+        db.Index("ix_appointment_status_history_appointment", "appointment_id", "created_at"),
+        db.CheckConstraint(
+            "actor_type IN ('system', 'user')",
+            name="ck_appointment_status_history_actor_type",
+        ),
+        db.CheckConstraint(
+            "actor_type <> 'user' OR actor_user_id IS NOT NULL",
+            name="ck_appointment_status_history_user_actor",
+        ),
+    )
+
+    appointment_id = db.Column(
+        db.Uuid(as_uuid=True),
+        db.ForeignKey("appointments.id", name="fk_appointment_status_history_appointment_id"),
+        nullable=False,
+    )
+    from_status = db.Column(db.String(32), nullable=True)
+    to_status = db.Column(db.String(32), nullable=False)
+    actor_user_id = db.Column(
+        db.Uuid(as_uuid=True),
+        db.ForeignKey("users.id", name="fk_appointment_status_history_actor_user_id"),
+        nullable=True,
+    )
+    actor_type = db.Column(db.String(16), nullable=False)
+    reason = db.Column(db.Text, nullable=True)
+    created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utcnow)
+
+    actor = db.relationship("User", lazy="joined")
+
+    def __init__(self, **kwargs):
+        kwargs.setdefault("id", uuid4())
+        super().__init__(**kwargs)
+
+
+@event.listens_for(AppointmentStatusHistory, "before_update")
+def _prevent_history_update(mapper, connection, target):
+    raise ValueError("appointment_status_history is append-only: UPDATE refused")
+
+
+@event.listens_for(AppointmentStatusHistory, "before_delete")
+def _prevent_history_delete(mapper, connection, target):
+    raise ValueError("appointment_status_history is append-only: DELETE refused")
+
+
+make_append_only(AppointmentStatusHistory.__table__)

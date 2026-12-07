@@ -1,17 +1,23 @@
 from datetime import date, timedelta
 
 from flask import Blueprint, Response, request
-from sqlalchemy import or_
+from sqlalchemy import String, cast, or_
 
 from app.billing import service
-from app.billing.models import CashReconciliation, Invoice, Refund, Transaction, VoidRequest
+from app.billing.models import (
+    CashReconciliation,
+    Invoice,
+    PaymentIntent,
+    Refund,
+    Transaction,
+    VoidRequest,
+)
 from app.billing.schemas import (
     AllocationSchema,
     CashPaymentSchema,
     CashReconciliationSchema,
     DecisionSchema,
     DiscountRequestSchema,
-    InvoiceCreateSchema,
     InvoiceLineSchema,
     PaymentIntentSchema,
     ReconciliationResolveSchema,
@@ -20,7 +26,15 @@ from app.billing.schemas import (
 )
 from app.clinical_records.service import get_visit_or_404
 from app.common.decorators import auth_required, current_user
-from app.common.enums import PaymentMethod, RefundStatus, Role, TransactionStatus, VoidRequestStatus
+from app.common.enums import (
+    DiscountStatus,
+    InvoiceStatus,
+    PaymentMethod,
+    RefundStatus,
+    Role,
+    TransactionStatus,
+    VoidRequestStatus,
+)
 from app.common.errors import forbidden, not_found, unauthorized
 from app.common.idempotency import begin, complete
 from app.common.pagination import paginated
@@ -36,36 +50,97 @@ bp = Blueprint("billing", __name__)
 BILLING = (Role.RECEPTIONIST, Role.CASHIER, Role.ADMIN)
 
 
+def _encounter_for_invoice(invoice):
+    """The visit and appointment an encounter bill belongs to (either may be None)."""
+    from app.clinical_records.models import Visit
+    from app.scheduling.models import Appointment
+
+    visit = Visit.query.get(invoice.visit_id) if invoice.visit_id else None
+    if visit is None and invoice.appointment_id:
+        visit = Visit.query.filter_by(appointment_id=invoice.appointment_id).first()
+    appointment_id = invoice.appointment_id or (visit.appointment_id if visit else None)
+    appointment = Appointment.query.get(appointment_id) if appointment_id else None
+    return visit, appointment
+
+
+def _assert_doctor_owns(user, visit=None, appointment=None):
+    """Doctors may only work on the bill of their own encounter."""
+    from app.scheduling.models import DoctorProfile
+
+    if user.role != Role.DOCTOR:
+        return
+    doctor = DoctorProfile.query.filter_by(user_id=user.id).first()
+    owner = visit.doctor_id if visit is not None else getattr(appointment, "doctor_id", None)
+    if doctor is None or owner is None or owner != doctor.id:
+        raise forbidden("This bill belongs to another doctor's encounter")
+
+
+NOT_FINALIZABLE = (
+    "Invoices are finalized only by completing the visit (an admin can "
+    "force-complete a stuck visit with a reason)"
+)
+
+
 @bp.post("/visits/<uuid:visit_id>/invoices")
-@auth_required(*BILLING)
+@auth_required()
 def create_invoice(visit_id):
-    from app.scheduling.models import DoctorProfile  # noqa: F401
+    """Deprecated: creating/finalizing an invoice directly is not allowed (BIL-17)."""
+    raise forbidden(NOT_FINALIZABLE)
 
+
+@bp.get("/visits/<uuid:visit_id>/invoice")
+@auth_required(Role.DOCTOR, *BILLING)
+def get_visit_invoice(visit_id):
+    """The encounter bill (draft or finalized) for a visit, for the consulting room."""
     visit = get_visit_or_404(visit_id)
-    data = InvoiceCreateSchema().load(request.get_json(silent=True) or {})
-    invoice = service.create_invoice(visit, data, current_user())
-    return created(service.serialize_invoice(invoice))
-
-
-@bp.post("/visits/<uuid:visit_id>/invoices/finalize")
-@auth_required(*BILLING)
-def finalize_visit_invoice(visit_id):
-    visit = get_visit_or_404(visit_id)
-    data = InvoiceCreateSchema().load(request.get_json(silent=True) or {})
-    invoice = service.finalize_visit_invoice(visit, data, current_user())
-    return created(service.serialize_invoice(invoice))
-
-
-@bp.post("/invoices/<uuid:invoice_id>/finalize")
-@auth_required(*BILLING)
-def finalize_invoice(invoice_id):
-    invoice = service.get_invoice_or_404(invoice_id)
-    invoice = service.finalize_invoice(invoice, current_user())
+    _assert_doctor_owns(current_user(), visit=visit)
+    invoice = service.find_invoice_for_visit(visit)
+    if invoice is None:
+        raise not_found("This encounter has no bill yet")
     return ok(service.serialize_invoice(invoice))
 
 
+@bp.get("/visits/<uuid:visit_id>/billing-state")
+@auth_required(Role.DOCTOR, *BILLING)
+def get_visit_billing_state(visit_id):
+    """The visit's billing state (BIL-18), the same rule every billing screen uses."""
+    from app.billing.state import invoices_of_visit, visit_billing_state
+
+    visit = get_visit_or_404(visit_id)
+    _assert_doctor_owns(current_user(), visit=visit)
+    invoices = invoices_of_visit(visit)
+    data = visit_billing_state(visit, invoices).as_dict()
+    data["invoices"] = [
+        {
+            "id": str(item.id),
+            "invoice_number": item.invoice_number,
+            "status": item.status.value,
+            "replaces_invoice_id": (
+                str(item.replaces_invoice_id) if item.replaces_invoice_id else None
+            ),
+            "void_reason": item.void_reason,
+        }
+        for item in invoices
+    ]
+    return ok(data)
+
+
+@bp.post("/visits/<uuid:visit_id>/invoices/finalize")
+@auth_required()
+def finalize_visit_invoice(visit_id):
+    """Removed: no role finalizes an invoice directly (BIL-17)."""
+    raise forbidden(NOT_FINALIZABLE)
+
+
+@bp.post("/invoices/<uuid:invoice_id>/finalize")
+@auth_required()
+def finalize_invoice(invoice_id):
+    """Removed: no role finalizes an invoice directly (BIL-17)."""
+    raise forbidden(NOT_FINALIZABLE)
+
+
 @bp.post("/invoices/<uuid:invoice_id>/lines")
-@auth_required(*BILLING)
+@auth_required(Role.DOCTOR, *BILLING)
 def add_invoice_line(invoice_id):
     invoice = service.get_invoice_or_404(invoice_id)
     data = InvoiceLineSchema().load(request.get_json(silent=True) or {})
@@ -74,7 +149,7 @@ def add_invoice_line(invoice_id):
 
 
 @bp.delete("/invoices/<uuid:invoice_id>/lines/<uuid:line_id>")
-@auth_required(*BILLING)
+@auth_required(Role.DOCTOR, *BILLING)
 def remove_invoice_line(invoice_id, line_id):
     invoice = service.get_invoice_or_404(invoice_id)
     invoice = service.remove_invoice_line(invoice, line_id, current_user())
@@ -129,13 +204,42 @@ def list_invoices():
             raise not_found("Patient profile not found")
         query = query.filter_by(patient_id=profile.id)
     if request.args.get("status"):
-        query = query.filter(Invoice.status == request.args["status"])
+        # One status or several, comma separated (e.g. ISSUED,PARTIALLY_PAID for
+        # "awaiting payment").
+        try:
+            statuses = [
+                InvoiceStatus(item.strip())
+                for item in request.args["status"].split(",")
+                if item.strip()
+            ]
+        except ValueError as exc:
+            from app.common.errors import bad_request
+
+            raise bad_request(
+                "Invalid status",
+                {"status": [", ".join(item.value for item in InvoiceStatus)]},
+            ) from exc
+        query = query.filter(Invoice.status.in_(statuses))
+    if request.args.get("payable") in {"true", "false"}:
+        # BIL-18: "awaiting payment" is the billing state, not the stored status.
+        from app.billing.state import payable_invoice_clause
+
+        clause = payable_invoice_clause()
+        query = query.filter(clause if request.args["payable"] == "true" else ~clause)
     if request.args.get("patient_id") and user.role != Role.PATIENT:
         from uuid import UUID
 
         query = query.filter_by(patient_id=UUID(request.args["patient_id"]))
     if request.args.get("method"):
         query = query.filter(Invoice.primary_method == PaymentMethod(request.args["method"]))
+    if request.args.get("discount_status"):
+        try:
+            discount_status = DiscountStatus(request.args["discount_status"])
+        except ValueError as exc:
+            from app.common.errors import bad_request
+
+            raise bad_request("Invalid discount_status") from exc
+        query = query.filter(Invoice.discount_status == discount_status)
     if request.args.get("department_id"):
         from uuid import UUID
 
@@ -145,9 +249,19 @@ def list_invoices():
     if request.args.get("date_to"):
         query = query.filter(Invoice.created_at <= _date_bound("date_to", end_of_day=True))
     if request.args.get("q"):
-        like = f"%{request.args['q'].strip()}%"
+        term = request.args["q"].strip()
+        like = f"%{term}%"
+        encounter = []
+        if len(term) >= 6 and all(char in "0123456789abcdefABCDEF-" for char in term):
+            # An encounter reference: the start (or all) of a visit or appointment id.
+            prefix = f"{term.lower()}%"
+            encounter = [
+                cast(Invoice.visit_id, String).ilike(prefix),
+                cast(Invoice.appointment_id, String).ilike(prefix),
+            ]
         query = query.filter(
             or_(
+                *encounter,
                 Invoice.invoice_number.ilike(like),
                 Invoice.patient.has(
                     or_(
@@ -236,9 +350,13 @@ def record_payment(invoice_id):
 
 
 @bp.post("/invoices/<uuid:invoice_id>/payment-intents")
-@auth_required(*BILLING)
+@auth_required(Role.PATIENT, *BILLING)
 def create_payment_intent(invoice_id):
     invoice = service.get_invoice_or_404(invoice_id)
+    if current_user().role == Role.PATIENT:
+        profile = patient_profile_for_user(current_user())
+        if profile is None or invoice.patient_id != profile.id:
+            raise forbidden()
     data = PaymentIntentSchema().load(request.get_json(silent=True) or {})
     key = request.headers.get("Idempotency-Key")
     record = None
@@ -258,7 +376,7 @@ def create_payment_intent(invoice_id):
 def mpesa_callback():
     payload = request.get_json(silent=True) or {}
     gateway = get_mpesa_gateway()
-    if not gateway.verify_callback(dict(request.headers), payload):
+    if not gateway.verify_callback(dict(request.headers), payload, dict(request.args)):
         raise unauthorized("Invalid callback signature")
     return ok(service.handle_mpesa_callback(payload))
 
@@ -269,8 +387,18 @@ def create_void_request(invoice_id):
     data = VoidRequestSchema().load(request.get_json(silent=True) or {})
     data["invoice_id"] = invoice_id
     data.pop("transaction_id", None)
+    key = request.headers.get("Idempotency-Key")
+    record = None
+    if key:
+        record, cached = begin(f"void.request:{invoice_id}", key, data)
+        if cached is not None:
+            return ok(cached["body"], cached["code"])
     item = service.create_void_request(data, current_user())
-    return created(service.serialize_void_request(item))
+    payload = service.serialize_void_request(item)
+    if record is not None:
+        complete(record, 201, payload)
+        db.session.commit()
+    return created(payload)
 
 
 @bp.post("/void-requests/<uuid:request_id>/decision")
@@ -287,8 +415,18 @@ def create_refund_request(transaction_id):
     payload = request.get_json(silent=True) or {}
     payload["transaction_id"] = transaction_id
     data = RefundRequestSchema().load(payload)
+    key = request.headers.get("Idempotency-Key")
+    record = None
+    if key:
+        record, cached = begin(f"refund.request:{transaction_id}", key, data)
+        if cached is not None:
+            return ok(cached["body"], cached["code"])
     refund = service.create_refund_request(data, current_user())
-    return created(service.serialize_refund(refund))
+    response = service.serialize_refund(refund)
+    if record is not None:
+        complete(record, 201, response)
+        db.session.commit()
+    return created(response)
 
 
 @bp.post("/refunds/<uuid:refund_id>/decision")
@@ -309,6 +447,17 @@ def reconciliation():
             "transactions": [service.serialize_transaction(item) for item in transactions],
         }
     )
+
+
+@bp.post("/billing/payment-intents/<uuid:intent_id>/resolve")
+@auth_required(*BILLING)
+def resolve_payment_intent(intent_id):
+    intent = PaymentIntent.query.get(intent_id)
+    if intent is None:
+        raise not_found("Payment intent not found")
+    data = ReconciliationResolveSchema().load(request.get_json(silent=True) or {})
+    intent = service.resolve_payment_intent(intent, data, current_user())
+    return ok(service.serialize_intent(intent))
 
 
 @bp.post("/billing/transactions/<uuid:transaction_id>/resolve")
@@ -414,8 +563,8 @@ def invoice_pdf(invoice_id):
     content = get_document_renderer().invoice(invoice)
     return Response(
         content,
-        mimetype="text/html",
-        headers={"Content-Disposition": f'inline; filename="{invoice.invoice_number}.html"'},
+        mimetype="application/pdf",
+        headers={"Content-Disposition": f'inline; filename="{invoice.invoice_number}.pdf"'},
     )
 
 
@@ -433,6 +582,6 @@ def transaction_receipt(transaction_id):
     content = get_document_renderer().receipt(transaction)
     return Response(
         content,
-        mimetype="text/html",
-        headers={"Content-Disposition": f'inline; filename="receipt-{transaction.id}.html"'},
+        mimetype="application/pdf",
+        headers={"Content-Disposition": f'inline; filename="receipt-{transaction.id}.pdf"'},
     )

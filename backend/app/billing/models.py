@@ -30,6 +30,41 @@ class Invoice(BaseModel, TimestampMixin):
             sqlite_where=db.text("status = 'DRAFT'"),
             postgresql_where=db.text("status = 'DRAFT'"),
         ),
+        # BIL-18: a visit (and its appointment) has at most one active invoice;
+        # a voided one may be replaced by a reissue.
+        db.Index(
+            "uq_invoices_active_visit",
+            "visit_id",
+            unique=True,
+            sqlite_where=db.text("status <> 'VOIDED' AND visit_id IS NOT NULL"),
+            postgresql_where=db.text("status <> 'VOIDED' AND visit_id IS NOT NULL"),
+        ),
+        db.Index(
+            "uq_invoices_active_appointment",
+            "appointment_id",
+            unique=True,
+            sqlite_where=db.text("status <> 'VOIDED' AND appointment_id IS NOT NULL"),
+            postgresql_where=db.text("status <> 'VOIDED' AND appointment_id IS NOT NULL"),
+        ),
+        db.UniqueConstraint("replaces_invoice_id", name="uq_invoices_replaces_invoice_id"),
+        # LAB-6: a lab order has at most one active (non-voided) invoice.
+        db.Index(
+            "uq_invoices_active_lab_order",
+            "lab_order_id",
+            unique=True,
+            sqlite_where=db.text("status <> 'VOIDED' AND lab_order_id IS NOT NULL"),
+            postgresql_where=db.text("status <> 'VOIDED' AND lab_order_id IS NOT NULL"),
+        ),
+        # BIL-17: the official number exists exactly when the invoice was finalized.
+        # Drafts have none; voided drafts (patient never seen) may have none.
+        db.CheckConstraint(
+            "status IN ('DRAFT', 'VOIDED') OR invoice_number IS NOT NULL",
+            name="ck_invoices_number_when_final",
+        ),
+        db.CheckConstraint(
+            "status <> 'DRAFT' OR invoice_number IS NULL",
+            name="ck_invoices_draft_has_no_number",
+        ),
     )
 
     # Drafts carry no number; the number is reserved only when the invoice is
@@ -52,6 +87,18 @@ class Invoice(BaseModel, TimestampMixin):
         db.ForeignKey("visits.id"),
         nullable=True,
         index=True,
+    )
+    # The voided invoice this one replaces (admin "Reissue invoice", BIL-18).
+    replaces_invoice_id = db.Column(
+        db.Uuid(as_uuid=True),
+        db.ForeignKey("invoices.id", name="fk_invoices_replaces_invoice_id"),
+        nullable=True,
+    )
+    # LAB-6, BIL-17: a lab order's own invoice (never the consultation invoice).
+    lab_order_id = db.Column(
+        db.Uuid(as_uuid=True),
+        db.ForeignKey("lab_orders.id", name="fk_invoices_lab_order_id", ondelete="RESTRICT"),
+        nullable=True,
     )
     department_id = db.Column(db.Uuid(as_uuid=True), db.ForeignKey("departments.id"), nullable=True)
     issued_by_id = db.Column(db.Uuid(as_uuid=True), db.ForeignKey("users.id"), nullable=True)
@@ -114,6 +161,22 @@ class InvoiceLine(BaseModel, CreatedAtMixin):
     quantity = db.Column(db.Integer, nullable=False, default=1)
     unit_price_minor = db.Column(db.BigInteger, nullable=False)
     line_total_minor = db.Column(db.BigInteger, nullable=False)
+    # PHM-5: a drug line keeps the price at prescribing; finalization re-prices
+    # only service lines, so these never change after they are written.
+    drug_id = db.Column(
+        db.Uuid(as_uuid=True),
+        db.ForeignKey("drugs.id", ondelete="RESTRICT", name="fk_invoice_lines_drug_id"),
+        nullable=True,
+    )
+    prescription_item_id = db.Column(
+        db.Uuid(as_uuid=True),
+        db.ForeignKey(
+            "prescription_items.id",
+            ondelete="RESTRICT",
+            name="fk_invoice_lines_prescription_item_id",
+        ),
+        nullable=True,
+    )
 
     invoice = db.relationship("Invoice", back_populates="lines")
 

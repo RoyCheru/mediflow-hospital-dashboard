@@ -92,6 +92,7 @@ def serialize_admin_appointment(appointment, payer=None):
         "started_at": _iso(_aware(appointment.started_at)),
         "completed_at": _iso(_aware(appointment.completed_at)),
         "created_at": _iso(_aware(appointment.created_at)),
+        "no_show_overridden_at": _iso(_aware(appointment.no_show_overridden_at)),
     }
     if payer is not None:
         data["payer"] = payer
@@ -155,10 +156,13 @@ def admin_appointments(
     department_id=None,
     q=None,
     sort="-slot",
+    range_name=None,
 ):
     from app.common.pagination import pagination_args
     from app.patients.models import PatientProfile
+    from app.scheduling.today import apply_range, parse_range, range_meta
 
+    range_name = parse_range(range_name)
     page, page_size = pagination_args()
     if date_from and date_to and date_from > date_to:
         raise bad_request("date_from must be before or equal to date_to")
@@ -168,6 +172,8 @@ def admin_appointments(
         query = query.filter(clause)
     if status:
         query = query.filter(Appointment.status == _parse_enum(status, AppointmentStatus, "status"))
+    # Today's schedule hides cancelled rows unless a status is asked for.
+    query = apply_range(query, range_name, status_filtered=bool(status))
     if source:
         query = query.filter(Appointment.source == _parse_enum(source, AppointmentSource, "source"))
     if doctor_id:
@@ -229,7 +235,18 @@ def admin_appointments(
         "data": [
             serialize_admin_appointment(item, payer=payers.get(str(item.id))) for item in items
         ],
-        "meta": {"page": page, "page_size": page_size, "total": total, "pages": pages},
+        "meta": {
+            "page": page,
+            "page_size": page_size,
+            "total": total,
+            "pages": pages,
+            # Only when a range was asked for, so existing callers see no change.
+            **(
+                {**range_meta(range_name), "timezone": hospital_timezone_name()}
+                if range_name
+                else {}
+            ),
+        },
     }
 
 
@@ -351,12 +368,18 @@ def admin_queue(doctor_id=None, department_id=None):
             bucket["counts"]["in_consultation"] += 1
 
     doctors = [grouped[key] for key in order]
+    from app.scheduling.today import today_counts
+
     return {
         "date": target_date.isoformat(),
         "timezone": hospital_timezone_name(),
         "generated_at": now.isoformat(),
         "waiting_threshold_minutes": threshold,
         "total_waiting": sum(item["counts"]["waiting"] for item in doctors),
+        # Today's schedule per status, so an empty queue can say who is still expected.
+        "today_counts": today_counts(
+            doctor_id=doctor_id, department_id=department_id, today=target_date
+        ),
         "doctors": doctors,
     }
 

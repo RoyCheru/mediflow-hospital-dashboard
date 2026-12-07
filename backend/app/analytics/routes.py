@@ -8,22 +8,22 @@ from app.common.decorators import auth_required, current_user
 from app.common.enums import ReportFormat, Role
 from app.common.errors import not_found
 from app.common.responses import created, ok
+from app.common.time import hospital_today, query_date
 from app.scheduling.models import DoctorProfile
 
 bp = Blueprint("analytics", __name__)
 
 
 def _date(name, default=None):
-    value = request.args.get(name)
-    return date.fromisoformat(value) if value else default
+    return query_date(name, default)
 
 
 def _start():
-    return _date("start_date") or date.today().replace(day=1)
+    return _date("start_date") or hospital_today().replace(day=1)
 
 
 def _end():
-    return _date("end_date") or date.today()
+    return _date("end_date") or hospital_today()
 
 
 @bp.get("/reports/revenue")
@@ -80,15 +80,32 @@ def create_export():
         from app.common.errors import bad_request
 
         raise bad_request("report_key is required")
-    report_format = ReportFormat(payload.get("format", "CSV"))
-    export = service.create_export(
-        report_key, payload.get("parameters") or {}, report_format, current_user()
-    )
+    try:
+        report_format = ReportFormat(payload.get("format", "CSV"))
+    except ValueError as exc:
+        from app.common.errors import bad_request
+
+        raise bad_request(
+            "Unsupported export format",
+            {"format": [f"Use one of: {', '.join(item.value for item in ReportFormat)}"]},
+        ) from exc
+    parameters = payload.get("parameters") or {}
+    for name in ("start_date", "end_date", "business_date"):
+        if parameters.get(name):
+            try:
+                date.fromisoformat(str(parameters[name])[:10])
+            except ValueError as exc:
+                from app.common.errors import bad_request
+
+                raise bad_request("Invalid date", {name: ["Use the YYYY-MM-DD format"]}) from exc
+    export = service.create_export(report_key, parameters, report_format, current_user())
+    export = service.process_export(export)
     return created(
         {
             "id": str(export.id),
             "status": export.status.value,
             "report_key": export.report_key,
+            "error_message": export.error_message,
         }
     )
 
@@ -147,7 +164,7 @@ def download_export(export_id):
     content = get_object_storage().get(export.storage_key)
     return Response(
         content,
-        mimetype="text/csv" if export.report_format == ReportFormat.CSV else "text/html",
+        mimetype="text/csv" if export.report_format == ReportFormat.CSV else "application/pdf",
         headers={
             "Content-Disposition": (
                 f'attachment; filename="{export.report_key}-{export.id}'

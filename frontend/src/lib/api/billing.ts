@@ -1,4 +1,4 @@
-import { api } from "@/lib/api/client";
+import { api, apiBlob } from "@/lib/api/client";
 import type {
   CashReconciliation,
   CashSummary,
@@ -9,6 +9,7 @@ import type {
   PaymentIntent,
   ReadyToBillVisit,
   Refund,
+  VisitBillingState,
   Transaction,
   VoidRequest,
 } from "@/types/api";
@@ -25,7 +26,19 @@ export const billingKeys = {
   cashSummary: (params?: ListParams) => ["admin", "billing", "cash-summary", params] as const,
   reconciliationQueue: ["admin", "billing", "reconciliation-queue"] as const,
   readyToBill: (params?: ListParams) => ["admin", "billing", "ready-to-bill", params] as const,
+  visitState: (visitId: string) => ["admin", "billing", "visit-state", visitId] as const,
+  discounts: (params?: ListParams) => ["admin", "billing", "discounts", params] as const,
 };
+
+/** BIL-18: the visit's billing state, the same rule every billing screen uses. */
+export function getVisitBillingState(visitId: string) {
+  return api.get<VisitBillingState>(`/visits/${visitId}/billing-state`);
+}
+
+/** Admin only: replace a completed visit's voided bill with a new invoice. */
+export function reissueVisitInvoice(visitId: string, reason: string) {
+  return api.post<Invoice>(`/admin/visits/${visitId}/reissue-invoice`, { reason });
+}
 
 export function listReadyToBill(params?: ListParams) {
   return api.get<Paginated<ReadyToBillVisit>>("/billing/ready-to-bill", params);
@@ -39,31 +52,6 @@ export type InvoiceItemInput = {
 };
 
 /** Deprecated compatibility path; the desk finalizes the encounter draft. */
-export function createInvoice(
-  visitId: string,
-  body: {
-    items?: InvoiceItemInput[];
-    discount_minor?: number;
-    discount_reason?: string;
-  } = {},
-) {
-  return api.post<Invoice>(`/visits/${visitId}/invoices`, body);
-}
-
-export function finalizeVisitInvoice(
-  visitId: string,
-  body: {
-    items?: InvoiceItemInput[];
-    discount_minor?: number;
-    discount_reason?: string;
-  } = {},
-) {
-  return api.post<Invoice>(`/visits/${visitId}/invoices/finalize`, body);
-}
-
-export function finalizeInvoice(invoiceId: string) {
-  return api.post<Invoice>(`/invoices/${invoiceId}/finalize`);
-}
 
 export function addInvoiceLine(invoiceId: string, body: InvoiceItemInput) {
   return api.post<Invoice>(`/invoices/${invoiceId}/lines`, body);
@@ -84,7 +72,10 @@ export function requestDiscount(invoiceId: string, body: { amount_minor: number;
   return api.post<Invoice>(`/invoices/${invoiceId}/discount`, body);
 }
 
-export function decideDiscount(invoiceId: string, body: { approve: boolean; reason?: string }) {
+export function decideDiscount(
+  invoiceId: string,
+  body: { approve: boolean; reason?: string | undefined },
+) {
   return api.post<Invoice>(`/invoices/${invoiceId}/discount/decision`, body);
 }
 
@@ -92,15 +83,30 @@ export function listInvoices(params?: ListParams) {
   return api.get<Paginated<Invoice>>("/invoices", params);
 }
 
+export function listDiscountRequests(params?: ListParams) {
+  return api.get<Paginated<Invoice>>("/invoices", {
+    ...params,
+    discount_status: "PENDING_APPROVAL",
+  });
+}
+
 export function getInvoice(id: string) {
   return api.get<Invoice>(`/invoices/${id}`);
+}
+
+export function downloadInvoicePdf(id: string) {
+  return apiBlob(`/invoices/${id}/pdf`);
 }
 
 export function createPaymentIntent(
   invoiceId: string,
   body: { amount_minor: number; phone: string; account_reference?: string },
+  idempotencyKey?: string,
 ) {
-  return api.post<PaymentIntent>(`/invoices/${invoiceId}/payment-intents`, body);
+  const path = `/invoices/${invoiceId}/payment-intents`;
+  return idempotencyKey
+    ? api.postIdempotent<PaymentIntent>(path, body, idempotencyKey)
+    : api.post<PaymentIntent>(path, body);
 }
 
 export function recordPayment(
@@ -160,4 +166,43 @@ export function createCashReconciliation(body: {
   notes?: string | undefined;
 }) {
   return api.post<CashReconciliation>("/billing/cash-reconciliations", body);
+}
+
+/** Settle a parked (UNCONFIRMED) payment. The API refuses SUCCESS when it would overpay. */
+export function resolveTransaction(
+  transactionId: string,
+  body: { resolution: "SUCCESS" | "FAILED"; notes?: string | undefined },
+) {
+  return api.post<Transaction>(`/billing/transactions/${transactionId}/resolve`, body);
+}
+
+/** Ask an admin to refund part or all of a successful payment. */
+export function requestRefund(
+  transactionId: string,
+  body: { amount_minor: number; reason: string },
+  idempotencyKey?: string,
+) {
+  const path = `/transactions/${transactionId}/refund-requests`;
+  return idempotencyKey
+    ? api.postIdempotent<Refund>(path, body, idempotencyKey)
+    : api.post<Refund>(path, body);
+}
+
+/** Ask an admin to void an invoice (refused while money or open claims remain). */
+export function requestVoid(invoiceId: string, body: { reason: string }, idempotencyKey?: string) {
+  const path = `/invoices/${invoiceId}/void-requests`;
+  return idempotencyKey
+    ? api.postIdempotent<VoidRequest>(path, body, idempotencyKey)
+    : api.post<VoidRequest>(path, body);
+}
+
+export function resolvePaymentIntent(
+  intentId: string,
+  body: { resolution: "SUCCESS" | "FAILED"; notes?: string | undefined },
+) {
+  return api.post<PaymentIntent>(`/billing/payment-intents/${intentId}/resolve`, body);
+}
+
+export function downloadReceipt(transactionId: string) {
+  return apiBlob(`/transactions/${transactionId}/receipt`);
 }

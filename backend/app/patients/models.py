@@ -46,6 +46,8 @@ class PatientProfile(BaseModel, TimestampMixin):
     current_medications = db.Column(EncryptedText, nullable=True)
     blood_group = db.Column(db.String(8), nullable=True)
     is_active = db.Column(db.Boolean, nullable=False, default=True)
+    # LAB-7: credit (account) patients are exempt from paying before collection.
+    is_credit_patient = db.Column(db.Boolean, nullable=False, default=False)
 
     consents = db.relationship(
         "ConsentRecord",

@@ -1,10 +1,10 @@
 import uuid
 from datetime import timezone
 
-from flask import current_app
-from sqlalchemy import func, or_
+from sqlalchemy import func
 from sqlalchemy.orm import lazyload
 
+from app.billing.lifecycle import ensure_payable, payable_problem, set_invoice_status
 from app.billing.models import (
     CashReconciliation,
     Invoice,
@@ -15,6 +15,7 @@ from app.billing.models import (
     Transaction,
     VoidRequest,
 )
+from app.billing.state import invoice_billing_state
 from app.common.audit import record_audit
 from app.common.base import utcnow
 from app.common.enums import (
@@ -31,6 +32,7 @@ from app.common.enums import (
     VoidRequestStatus,
 )
 from app.common.errors import ApiError, bad_request, conflict, not_found
+from app.common.locking import lock_row
 from app.common.outbox import enqueue_event
 from app.common.sequences import next_sequence_value
 from app.common.time import hospital_day_bounds
@@ -79,6 +81,9 @@ def serialize_invoice(invoice):
         "patient_number": getattr(patient, "patient_number", None),
         "appointment_id": str(invoice.appointment_id) if invoice.appointment_id else None,
         "visit_id": str(invoice.visit_id) if invoice.visit_id else None,
+        # LAB-6: a lab order's own invoice (labelled "Lab order" in billing views).
+        "lab_order_id": str(invoice.lab_order_id) if invoice.lab_order_id else None,
+        "invoice_kind": "lab_order" if invoice.lab_order_id else "encounter",
         "doctor_name": _person_name(doctor_user),
         "department_id": str(invoice.department_id) if invoice.department_id else None,
         "department_name": getattr(department, "name", None),
@@ -119,7 +124,27 @@ def serialize_invoice(invoice):
             }
             for allocation in invoice.allocations
         ],
+        "void_reason": invoice.void_reason,
+        "replaces_invoice_id": (
+            str(invoice.replaces_invoice_id) if invoice.replaces_invoice_id else None
+        ),
+        "replaced_by_invoice_id": _replaced_by(invoice),
+        # BIL-18: the single billing state; screens render these, never the status.
+        **_billing_fields(invoice_billing_state(invoice)),
     }
+
+
+def _billing_fields(state):
+    data = state.as_dict()
+    data.pop("visit_id")
+    return data
+
+
+def _replaced_by(invoice):
+    if invoice.status != InvoiceStatus.VOIDED:
+        return None
+    replacement = Invoice.query.filter_by(replaces_invoice_id=invoice.id).first()
+    return str(replacement.id) if replacement is not None else None
 
 
 def serialize_transaction(transaction):
@@ -248,56 +273,37 @@ def get_invoice_or_404(invoice_id):
 
 
 def ready_to_bill_query():
-    """Completed visits with no finalized invoice, newest first.
+    """Unbilled visits (BIL-18): completed visits with no active invoice, i.e.
+    billing state ``needs_reissue`` (voided bill, or none created by a failure).
 
-    A draft does not remove the visit from the work-list: the desk opens the
-    draft and finalizes it. A finalized (or partially paid, paid or refunded)
-    invoice does, until it is voided.
+    A visit with an active invoice, linked by ``visit_id`` or through its
+    appointment, never appears; visits awaiting completion do not either.
     """
-    from app.clinical_records.models import Visit
+    from app.billing.state import needs_reissue_visits_query
 
-    finalized = db.session.query(Invoice.visit_id).filter(
-        Invoice.visit_id.isnot(None),
-        Invoice.status.notin_([InvoiceStatus.VOIDED, InvoiceStatus.DRAFT]),
-    )
-    return Visit.query.filter(Visit.completed_at.isnot(None), ~Visit.id.in_(finalized)).order_by(
-        Visit.completed_at.desc()
-    )
-
-
-def _draft_for_visit(visit):
-    clauses = [Invoice.visit_id == visit.id]
-    if visit.appointment_id:
-        clauses.append(Invoice.appointment_id == visit.appointment_id)
-    return (
-        Invoice.query.filter(Invoice.status == InvoiceStatus.DRAFT, or_(*clauses))
-        .order_by(Invoice.created_at.desc())
-        .first()
-    )
+    return needs_reissue_visits_query()
 
 
 def serialize_ready_to_bill(visit):
-    """Work-list row: who to bill and the charge the encounter bill carries."""
+    """Unbilled-visit row: who was seen, the voided bill (if any) and the state."""
+    from app.billing.state import invoices_of_visit, visit_billing_state
+
     patient = visit.patient
     doctor_user = getattr(visit.doctor, "user", None) if visit.doctor else None
-    draft = _draft_for_visit(visit)
+    invoices = invoices_of_visit(visit)
+    state = visit_billing_state(visit, invoices)
+    voided = next((item for item in invoices if item.status == InvoiceStatus.VOIDED), None)
     try:
         default_line = _default_consultation_line(visit)
     except ApiError:
-        default_line = None  # unpriced service: the cashier must enter items manually
-
-    if draft is not None and draft.lines:
-        if len(draft.lines) == 1:
-            line = draft.lines[0]
-            expected_line = {
-                "description": line.description,
-                "unit_price_minor": line.line_total_minor,
-            }
-        else:
-            expected_line = {
-                "description": f"{len(draft.lines)} lines",
-                "unit_price_minor": draft.total_minor,
-            }
+        default_line = None  # unpriced service
+    # The charge a reissue would carry: the voided bill's total, else the
+    # consultation at today's price.
+    if voided is not None:
+        expected_line = {
+            "description": ", ".join(line.description for line in voided.lines) or "Voided bill",
+            "unit_price_minor": voided.total_minor,
+        }
     elif default_line is not None:
         expected_line = {
             "description": default_line["description"],
@@ -319,9 +325,25 @@ def serialize_ready_to_bill(visit):
         "doctor_name": _person_name(doctor_user),
         "department_name": getattr(visit.department, "name", None),
         "expected_line": expected_line,
-        "draft_invoice_id": str(draft.id) if draft is not None else None,
-        "draft_total_minor": draft.total_minor if draft is not None else None,
-        "draft_line_count": len(draft.lines) if draft is not None else 0,
+        "voided_invoice": _voided_summary(voided),
+        **state.as_dict(),
+    }
+
+
+def _voided_summary(invoice):
+    if invoice is None:
+        return None
+    decision = (
+        VoidRequest.query.filter_by(invoice_id=invoice.id, status=VoidRequestStatus.APPROVED)
+        .order_by(VoidRequest.decided_at.desc())
+        .first()
+    )
+    return {
+        "id": str(invoice.id),
+        "invoice_number": invoice.invoice_number,
+        "total_minor": invoice.total_minor,
+        "void_reason": invoice.void_reason,
+        "voided_at": _iso(_aware(decision.decided_at)) if decision is not None else None,
     }
 
 
@@ -410,10 +432,48 @@ def _invoice_line_from_spec(spec):
     )
 
 
+MAX_LINE_QUANTITY = 100
+
+
+def _priced_line_spec(spec):
+    """Validate a line someone asked to bill; the price list sets the price.
+
+    Lines must name an active service with a current price. A caller-supplied
+    unit price or free-text description is refused, so nobody at the desk or in
+    the consulting room can bill an amount the price list does not hold.
+    """
+    from app.scheduling.models import Service
+    from app.scheduling.service import current_price
+
+    if spec.get("unit_price_minor") is not None or spec.get("description"):
+        raise bad_request(
+            "Prices come from the service price list",
+            {"service_id": ["Choose a service; its configured price is used"]},
+        )
+    if not spec.get("service_id"):
+        raise bad_request("A service is required", {"service_id": ["Required"]})
+    service = Service.query.get(spec["service_id"])
+    if service is None:
+        raise not_found("Service not found")
+    if not service.is_active:
+        raise bad_request(f"{service.name} is not active", {"service_id": ["Inactive service"]})
+    price = current_price(service.id)
+    if price is None:
+        raise bad_request(
+            f"{service.name} has no price configured",
+            {"service_id": ["Ask an administrator to set its price"]},
+        )
+    quantity = int(spec.get("quantity") or 1)
+    if not 1 <= quantity <= MAX_LINE_QUANTITY:
+        raise bad_request("Invalid quantity", {"quantity": [f"Use 1 to {MAX_LINE_QUANTITY}"]})
+    return {"service_id": service.id, "quantity": quantity, "unit_price_minor": price.amount_minor}
+
+
 def _replace_invoice_lines(invoice, specs):
+    priced = [_priced_line_spec(spec) for spec in specs]
     invoice.lines.clear()
     db.session.flush()
-    for spec in specs:
+    for spec in priced:
         invoice.lines.append(_invoice_line_from_spec(spec))
     db.session.flush()
 
@@ -445,6 +505,27 @@ def _find_active_invoice_for_appointment(appointment_id):
     )
 
 
+def void_open_draft(appointment, actor, reason):
+    """Void the open draft of an appointment that will not be seen (cancelled or
+    no-show). Kept, never deleted; it can no longer be finalized or paid."""
+    draft = Invoice.query.filter_by(
+        appointment_id=appointment.id, status=InvoiceStatus.DRAFT
+    ).first()
+    if draft is None:
+        return None
+    set_invoice_status(draft, InvoiceStatus.VOIDED)
+    draft.void_reason = reason
+    db.session.flush()
+    record_audit(
+        "invoice.draft_void",
+        "invoice",
+        draft.id,
+        actor=actor,
+        after={"reason": reason, "appointment_id": str(appointment.id)},
+    )
+    return draft
+
+
 def ensure_draft_invoice_for_appointment(appointment, actor=None, commit=True):
     """Return the encounter bill for an appointment, creating it once.
 
@@ -455,9 +536,7 @@ def ensure_draft_invoice_for_appointment(appointment, actor=None, commit=True):
     from app.scheduling.models import Appointment as AppointmentModel
     from app.scheduling.models import DoctorProfile
 
-    db.session.execute(
-        db.select(AppointmentModel).where(AppointmentModel.id == appointment.id).with_for_update()
-    )
+    lock_row(AppointmentModel, appointment.id)
     existing = _find_active_invoice_for_appointment(appointment.id)
     visit = Visit.query.filter_by(appointment_id=appointment.id).first()
     if existing is not None:
@@ -503,8 +582,31 @@ def ensure_draft_invoice_for_appointment(appointment, actor=None, commit=True):
     return invoice
 
 
-def finalize_invoice(invoice, actor):
-    """Assign the number, lock the lines and post the final totals."""
+def _snapshot_line_prices(invoice):
+    """Price every service line at the price list in force at finalization.
+
+    After this the lines carry their own prices, so later price-list changes
+    never alter a finalized invoice. A line whose service has no current price
+    (the doctor-fee fallback for the consultation) keeps its amount.
+    """
+    from app.scheduling.service import current_price
+
+    for line in invoice.lines:
+        if not line.service_id:
+            continue
+        price = current_price(line.service_id)
+        if price is not None and int(price.amount_minor) != int(line.unit_price_minor):
+            line.unit_price_minor = int(price.amount_minor)
+            line.line_total_minor = int(line.quantity) * int(price.amount_minor)
+
+
+def finalize_invoice(invoice, actor, commit=True):
+    """Assign the number, snapshot prices, lock the lines and post the totals.
+
+    Internal: only visit completion (complete_encounter) calls it (BIL-17). A bill
+    with no billable lines finalizes at zero and, with nothing to collect, is
+    settled at once by recompute_invoice.
+    """
     invoice = lock_invoice(invoice)
     if invoice.status != InvoiceStatus.DRAFT:
         raise conflict(
@@ -515,11 +617,7 @@ def finalize_invoice(invoice, actor):
                 "status": invoice.status.value,
             },
         )
-    if not invoice.lines:
-        raise bad_request(
-            "Invoice requires at least one line item",
-            {"items": ["Add a line before finalizing"]},
-        )
+    _snapshot_line_prices(invoice)
     subtotal = sum(int(line.line_total_minor) for line in invoice.lines)
     if invoice.discount_minor > subtotal:
         raise conflict(
@@ -533,9 +631,13 @@ def finalize_invoice(invoice, actor):
     invoice.finalized_at = utcnow()
     invoice.issued_at = invoice.issued_at or invoice.finalized_at
     invoice.invoice_number = next_sequence_value("invoice_number", prefix="INV-{year}-", width=6)
-    invoice.status = InvoiceStatus.ISSUED
+    set_invoice_status(invoice, InvoiceStatus.ISSUED)
     db.session.flush()
-    recompute_invoice(invoice)
+    recompute_invoice(
+        invoice,
+        actor=actor,
+        trigger=payment_trigger("invoice_finalized", invoice.id, invoice.invoice_number),
+    )
     if any(item.status != AllocationStatus.VOIDED for item in invoice.allocations):
         rebalance_patient_share(invoice)
     enqueue_event(
@@ -560,40 +662,44 @@ def finalize_invoice(invoice, actor):
             "finalized_at": _iso(_aware(invoice.finalized_at)),
         },
     )
-    db.session.commit()
+    if commit:
+        db.session.commit()
+        if invoice.visit_id is not None:
+            from app.clinical_records.models import Visit
+            from app.notifications.emitters import invoice_issued
+
+            visit = Visit.query.get(invoice.visit_id)
+            if visit is not None:
+                invoice_issued(invoice, visit)
     return invoice
 
 
-def _find_invoice_for_visit(visit):
-    clauses = [Invoice.visit_id == visit.id]
-    if visit.appointment_id:
-        clauses.append(Invoice.appointment_id == visit.appointment_id)
-    return (
-        Invoice.query.filter(Invoice.status != InvoiceStatus.VOIDED, or_(*clauses))
-        .order_by(Invoice.created_at.desc())
-        .first()
-    )
+def find_invoice_for_visit(visit):
+    """The visit's active invoice (by visit_id or its appointment), or None."""
+    from app.billing.state import active_invoice_of_visit
+
+    return active_invoice_of_visit(visit)
 
 
-def finalize_visit_invoice(visit, data, actor):
-    """Finalize a visit's encounter bill, creating the draft when missing."""
-    if visit.completed_at is None:
-        raise conflict(
-            "Complete the visit before invoicing it",
-            {"visit_id": str(visit.id)},
-        )
-    invoice = _find_invoice_for_visit(visit)
+def finalize_encounter_invoice(visit, actor):
+    """Finalize the visit's encounter bill as part of completing the visit.
+
+    Runs inside the completion transaction (no commit). Idempotent: a bill that
+    is already finalized is returned unchanged, so completing twice never
+    re-numbers or duplicates it. A visit without a draft (legacy) gets one first.
+    """
+    invoice = find_invoice_for_visit(visit)
     if invoice is not None and invoice.status != InvoiceStatus.DRAFT:
-        raise conflict(
-            "An invoice already exists for this visit",
-            {"invoice_id": str(invoice.id), "invoice_number": invoice.invoice_number},
-        )
+        if invoice.visit_id is None:
+            invoice.visit_id = visit.id  # BIL-18: never leave it linked by appointment only
+            db.session.flush()
+        return invoice
 
     if invoice is None:
         if visit.appointment_id:
             from app.scheduling.models import Appointment
 
-            appointment = Appointment.query.get(visit.appointment_id)
+            appointment = db.session.get(Appointment, visit.appointment_id)
             invoice = ensure_draft_invoice_for_appointment(appointment, actor, commit=False)
         else:
             invoice = Invoice(
@@ -618,41 +724,170 @@ def finalize_visit_invoice(visit, data, actor):
 
     if invoice.visit_id is None:
         invoice.visit_id = visit.id
-    if data.get("due_at") and invoice.due_at is None:
-        invoice.due_at = data["due_at"]
-
-    line_specs = data.get("items") or []
-    if line_specs:
-        _replace_invoice_lines(invoice, line_specs)
-    elif not invoice.lines:
+    if not invoice.lines:
         line = _default_consultation_line(visit)
         if line is not None:
             invoice.lines.append(_invoice_line_from_spec(line))
     _recalculate_draft_totals(invoice)
+    return finalize_invoice(invoice, actor, commit=False)
 
-    discount = int(data.get("discount_minor") or 0)
-    discount_reason = (data.get("discount_reason") or "").strip()
-    if discount > invoice.subtotal_minor:
-        raise bad_request("Discount cannot exceed subtotal")
-    if discount and not discount_reason:
+
+REISSUE_MIN_REASON = 10
+
+
+def reissue_visit_invoice(visit, actor, reason):
+    """Admin-only replacement of a completed visit's voided bill (BIL-18).
+
+    Requires a completed visit with no active invoice (state needs_reissue) and a
+    reason. In one transaction: a new invoice for the same visit and appointment,
+    linked to the voided one by ``replaces_invoice_id``, carrying the voided
+    bill's services and quantities (or the consultation when there was no bill),
+    finalized through the normal path, so it gets the next official number and
+    today's prices (discounts are not carried over). Audited as invoice.reissue.
+    """
+    from sqlalchemy.exc import IntegrityError
+
+    from app.billing.state import NEEDS_REISSUE, invoices_of_visit, visit_billing_state
+    from app.clinical_records.models import Visit
+    from app.scheduling.models import Appointment as AppointmentModel
+
+    reason = (reason or "").strip()
+    if len(reason) < REISSUE_MIN_REASON:
         raise bad_request(
-            "A discount requires a reason",
-            {"discount_reason": ["Required when discount_minor is set"]},
+            "A reason is required to reissue an invoice",
+            {"reason": [f"At least {REISSUE_MIN_REASON} characters"]},
         )
-    if discount:
-        _record_discount_request(invoice, discount, discount_reason, actor)
+    # Serialize concurrent reissues of the same encounter.
+    lock_row(Visit, visit.id)
+    if visit.appointment_id:
+        lock_row(AppointmentModel, visit.appointment_id)
+    invoices = invoices_of_visit(visit)
+    state = visit_billing_state(visit, invoices)
+    if visit.completed_at is None:
+        raise conflict(
+            "This visit is not completed: force-complete it instead of reissuing",
+            {"code": "VISIT_NOT_COMPLETED", "visit_id": str(visit.id)},
+        )
+    if state.billing_state != NEEDS_REISSUE:
+        raise conflict(
+            "This visit already has an active invoice; only a voided bill is reissued",
+            {
+                "code": "ACTIVE_INVOICE_EXISTS",
+                "visit_id": str(visit.id),
+                "active_invoice_id": str(state.active_invoice_id),
+                "billing_state": state.billing_state,
+            },
+        )
+    voided = next((item for item in invoices if item.status == InvoiceStatus.VOIDED), None)
 
-    return finalize_invoice(invoice, actor)
+    invoice = Invoice(
+        patient_id=visit.patient_id,
+        visit_id=visit.id,
+        appointment_id=visit.appointment_id,
+        department_id=visit.department_id,
+        issued_by_id=actor.id,
+        status=InvoiceStatus.DRAFT,
+        replaces_invoice_id=voided.id if voided is not None else None,
+        primary_method=voided.primary_method if voided is not None else None,
+    )
+    source_lines = list(voided.lines) if voided is not None else []
+    for line in source_lines:
+        invoice.lines.append(
+            InvoiceLine(
+                service_id=line.service_id,
+                description=line.description,
+                service_code=line.service_code,
+                quantity=line.quantity,
+                unit_price_minor=line.unit_price_minor,
+                line_total_minor=line.line_total_minor,
+            )
+        )
+    if not source_lines:
+        line = _default_consultation_line(visit)
+        if line is not None:
+            invoice.lines.append(_invoice_line_from_spec(line))
+    try:
+        db.session.add(invoice)
+        db.session.flush()
+    except IntegrityError as error:  # a concurrent reissue won (uq_invoices_active_*)
+        db.session.rollback()
+        raise conflict(
+            "This visit already has an active invoice",
+            {"code": "ACTIVE_INVOICE_EXISTS", "visit_id": str(visit.id)},
+        ) from error
+    _recalculate_draft_totals(invoice)
+    invoice = finalize_invoice(invoice, actor, commit=False)
+    record_audit(
+        "invoice.reissue",
+        "invoice",
+        invoice.id,
+        actor=actor,
+        before={
+            "replaces_invoice_id": str(voided.id) if voided is not None else None,
+            "replaces_invoice_number": voided.invoice_number if voided is not None else None,
+            "void_reason": voided.void_reason if voided is not None else None,
+        },
+        after={
+            "visit_id": str(visit.id),
+            "invoice_number": invoice.invoice_number,
+            "total_minor": invoice.total_minor,
+            "reason": reason,
+            "lines": "copied from the voided invoice, priced at reissue"
+            if source_lines
+            else "consultation at the current price (no previous bill)",
+        },
+    )
+    if voided is not None:
+        record_audit(
+            "invoice.replaced",
+            "invoice",
+            voided.id,
+            actor=actor,
+            after={"replaced_by_invoice_id": str(invoice.id), "reason": reason},
+        )
+    db.session.commit()
+    from app.notifications.emitters import invoice_reissued
+
+    invoice_reissued(invoice, visit)
+    return invoice
+
+
+def assert_can_edit_lines(invoice, actor):
+    """Only the doctor of the encounter edits its bill, and only while it is a draft.
+
+    Billing roles see drafts read-only; a finalized invoice is immutable and is
+    corrected only through void or refund with admin approval (BIL-17).
+    """
+    from app.billing.lifecycle import encounter_of
+    from app.common.enums import Role
+    from app.common.errors import forbidden
+    from app.scheduling.models import DoctorProfile
+
+    # Role and ownership first (403), then state (409).
+    if actor is None or actor.role != Role.DOCTOR:
+        raise forbidden("Only the doctor of the encounter adds or removes services")
+    visit, appointment = encounter_of(invoice)
+    doctor = DoctorProfile.query.filter_by(user_id=actor.id).first()
+    owner = visit.doctor_id if visit is not None else getattr(appointment, "doctor_id", None)
+    if doctor is None or owner is None or owner != doctor.id:
+        raise forbidden("This bill belongs to another doctor's encounter")
+    if invoice.status != InvoiceStatus.DRAFT:
+        raise conflict(
+            "A finalized invoice cannot be edited; use a void or refund",
+            {"invoice_id": str(invoice.id), "status": invoice.status.value},
+        )
+    return appointment
 
 
 def add_invoice_line(invoice, data, actor):
     invoice = lock_invoice(invoice)
+    assert_can_edit_lines(invoice, actor)
     if invoice.status != InvoiceStatus.DRAFT:
         raise conflict(
             "Only draft invoices can be edited",
             {"invoice_id": str(invoice.id), "status": invoice.status.value},
         )
-    line = _invoice_line_from_spec(data)
+    line = _invoice_line_from_spec(_priced_line_spec(data))
     invoice.lines.append(line)
     db.session.flush()
     _recalculate_draft_totals(invoice)
@@ -668,7 +903,18 @@ def add_invoice_line(invoice, data, actor):
 
 
 def remove_invoice_line(invoice, line_id, actor):
+    from app.common.errors import forbidden
+
     invoice = lock_invoice(invoice)
+    appointment = assert_can_edit_lines(invoice, actor)
+    target = next((item for item in invoice.lines if item.id == line_id), None)
+    if (
+        target is not None
+        and appointment is not None
+        and appointment.service_id
+        and target.service_id == appointment.service_id
+    ):
+        raise forbidden("The booked consultation stays on the bill")
     if invoice.status != InvoiceStatus.DRAFT:
         raise conflict(
             "Only draft invoices can be edited",
@@ -693,37 +939,14 @@ def remove_invoice_line(invoice, line_id, actor):
     return invoice
 
 
-def create_invoice(visit, data, actor):
-    """Compatibility wrapper for the pre-D create-invoice endpoint.
-
-    Deprecated: the desk should finalize the encounter draft. This keeps old
-    callers working by ensuring a draft exists and then finalizing it.
-    """
-    invoice = finalize_visit_invoice(visit, data, actor)
-    record_audit(
-        "invoice.create",
-        "invoice",
-        invoice.id,
-        actor=actor,
-        after={
-            "invoice_number": invoice.invoice_number,
-            "total_minor": invoice.total_minor,
-        },
-    )
-    db.session.commit()
-    return invoice
-
-
-def discount_needs_approval(subtotal_minor, amount_minor):
-    """Above 10% of the subtotal or above KES 1,000 (configurable) needs an admin."""
-    percent = current_app.config.get("DISCOUNT_APPROVAL_PERCENT", 10)
-    limit = current_app.config.get("DISCOUNT_APPROVAL_MINOR", 100000)
-    return amount_minor > limit or amount_minor * 100 > subtotal_minor * percent
-
-
 def _ensure_discount_allowed(invoice, amount):
     from app.claims.models import Claim  # local: claims imports billing
 
+    if invoice.status == InvoiceStatus.DRAFT:
+        raise conflict(
+            "A discount can be requested once the visit is completed and the invoice finalized",
+            {"invoice_id": str(invoice.id), "status": invoice.status.value},
+        )
     if invoice.status in {InvoiceStatus.VOIDED, InvoiceStatus.REFUNDED}:
         raise conflict("Cannot discount a voided or refunded invoice")
     if amount < 0 or amount > invoice.subtotal_minor:
@@ -743,17 +966,21 @@ def _ensure_discount_allowed(invoice, amount):
         )
 
 
-def _apply_discount(invoice, amount):
+def _apply_discount(invoice, amount, actor=None):
     invoice.discount_minor = amount
     invoice.total_minor = invoice.subtotal_minor - amount
     db.session.flush()
-    recompute_invoice(invoice)
+    recompute_invoice(
+        invoice,
+        actor=actor,
+        trigger=payment_trigger("discount", invoice.id, invoice.invoice_number),
+    )
     if any(item.status != AllocationStatus.VOIDED for item in invoice.allocations):
         rebalance_patient_share(invoice)
 
 
 def _record_discount_request(invoice, amount, reason, actor):
-    """Apply a discount within the threshold, or park it for admin approval."""
+    """Park a discount on a finalized invoice for approval by a different admin."""
     _ensure_discount_allowed(invoice, amount)
     before = {"discount_minor": invoice.discount_minor, "total_minor": invoice.total_minor}
     invoice.discount_reason = reason
@@ -761,21 +988,18 @@ def _record_discount_request(invoice, amount, reason, actor):
     invoice.discount_requested_by_id = actor.id if actor else None
     invoice.discount_decided_by_id = None
     invoice.discount_decided_at = None
-    if discount_needs_approval(invoice.subtotal_minor, amount):
-        invoice.discount_status = DiscountStatus.PENDING_APPROVAL
-        alert_admins(
-            "discount_approval_alert",
-            {
-                "invoice_number": invoice.invoice_number,
-                "amount": f"{amount / 100:.2f}",
-                "reason": reason,
-            },
-        )
-        action = "invoice.discount_request"
-    else:
-        invoice.discount_status = DiscountStatus.APPLIED
-        _apply_discount(invoice, amount)
-        action = "invoice.discount_apply"
+    # A finalized invoice is immutable (BIL-17): any discount on it is an
+    # adjustment that waits for a second admin's approval, whatever its size.
+    invoice.discount_status = DiscountStatus.PENDING_APPROVAL
+    alert_admins(
+        "discount_approval_alert",
+        {
+            "invoice_number": invoice.invoice_number,
+            "amount": f"{amount / 100:.2f}",
+            "reason": reason,
+        },
+    )
+    action = "invoice.discount_request"
     record_audit(
         action,
         "invoice",
@@ -814,7 +1038,7 @@ def decide_discount(invoice, data, actor):
     if data["approve"]:
         # Money or a claim may have arrived since the request; re-check.
         _ensure_discount_allowed(invoice, amount)
-        _apply_discount(invoice, amount)
+        _apply_discount(invoice, amount, actor)
         invoice.discount_status = DiscountStatus.APPLIED
     else:
         invoice.discount_status = DiscountStatus.REJECTED
@@ -927,8 +1151,7 @@ def apply_patient_money(invoice, transaction=None):
 
 def add_allocation(invoice, data, actor):
     invoice = lock_invoice(invoice)
-    if invoice.status in {InvoiceStatus.VOIDED, InvoiceStatus.REFUNDED}:
-        raise conflict("Cannot allocate a voided or refunded invoice")
+    ensure_payable(invoice, "payer_allocation")
     allocated = sum(
         item.amount_minor for item in invoice.allocations if item.status != AllocationStatus.VOIDED
     )
@@ -960,13 +1183,7 @@ def record_payment(invoice, data, actor):
     if method == PaymentMethod.MPESA:
         raise bad_request("Use the M-Pesa payment-intent workflow")
     invoice = lock_invoice(invoice)
-    if invoice.status == InvoiceStatus.DRAFT:
-        raise conflict(
-            "Finalize the invoice before taking payment",
-            {"invoice_id": str(invoice.id), "status": invoice.status.value},
-        )
-    if invoice.status in {InvoiceStatus.VOIDED, InvoiceStatus.REFUNDED}:
-        raise conflict("Invoice cannot receive payment in its current state")
+    ensure_payable(invoice, f"{method.value.lower()}_payment")
     if invoice.balance_minor <= 0:
         raise conflict("Invoice is already settled")
     amount = int(data["amount_minor"])
@@ -999,7 +1216,11 @@ def record_payment(invoice, data, actor):
     )
     db.session.add(transaction)
     db.session.flush()
-    recompute_invoice(invoice)
+    recompute_invoice(
+        invoice,
+        actor=actor,
+        trigger=payment_trigger("payment", transaction.id, transaction.reference),
+    )
     apply_patient_money(invoice, transaction)
     enqueue_event(
         "payment.received",
@@ -1022,10 +1243,22 @@ def record_payment(invoice, data, actor):
         after={"amount_minor": amount, "method": method.value},
     )
     db.session.commit()
+    from app.notifications.emitters import payment_received
+
+    payment_received(invoice, transaction, actor=actor)
     return transaction
 
 
-def recompute_invoice(invoice):
+def payment_trigger(kind, record_id, reference=None):
+    """What caused an invoice recompute, for the audit trail of anything it
+    changes downstream (for example a lab order's clearance, UAT K-2)."""
+    return {"type": kind, "id": str(record_id) if record_id else None, "reference": reference}
+
+
+def recompute_invoice(invoice, actor=None, trigger=None):
+    """``actor`` and ``trigger`` (see ``payment_trigger``) are passed on to the
+    lab clearance it may cause; no actor means an automatic trigger (system).
+    """
     paid = (
         db.session.query(func.coalesce(func.sum(Transaction.amount_minor), 0))
         .filter(
@@ -1050,24 +1283,28 @@ def recompute_invoice(invoice):
         return invoice
     if invoice.status == InvoiceStatus.VOIDED:
         return invoice
+    if invoice.status == InvoiceStatus.REFUNDED:
+        return invoice
     if invoice.total_minor == 0 and net == 0:
-        invoice.status = InvoiceStatus.PAID  # fully discounted: nothing to collect
+        target = InvoiceStatus.PAID  # nothing to collect (zero amount or fully discounted)
     elif net <= 0:
-        invoice.status = InvoiceStatus.REFUNDED if refunded > 0 else InvoiceStatus.ISSUED
+        target = InvoiceStatus.REFUNDED if refunded > 0 else InvoiceStatus.ISSUED
     elif net >= invoice.total_minor:
-        invoice.status = InvoiceStatus.PAID
+        target = InvoiceStatus.PAID
     else:
-        invoice.status = InvoiceStatus.PARTIALLY_PAID
+        target = InvoiceStatus.PARTIALLY_PAID
+    set_invoice_status(invoice, target)
+    if invoice.lab_order_id is not None:
+        # LAB-7: a lab order clears in the same transaction as the payment.
+        from app.lab.orders import refresh_clearance_for_invoice
+
+        refresh_clearance_for_invoice(invoice, actor=actor, trigger=trigger)
     return invoice
 
 
 def create_payment_intent(invoice, data, actor, idempotency_key=None):
     invoice = lock_invoice(invoice)
-    if invoice.status == InvoiceStatus.DRAFT:
-        raise conflict(
-            "Finalize the invoice before taking payment",
-            {"invoice_id": str(invoice.id), "status": invoice.status.value},
-        )
+    ensure_payable(invoice, "mpesa_stk_push")
     if invoice.balance_minor <= 0:
         raise conflict("Invoice is already settled")
     amount = int(data["amount_minor"])
@@ -1131,8 +1368,10 @@ def _callback_problem(intent, invoice, amount):
     """Why a successful M-Pesa callback cannot be applied automatically, if at all."""
     if invoice is None:
         return "invoice not found"
-    if invoice.status in {InvoiceStatus.VOIDED, InvoiceStatus.REFUNDED}:
-        return f"invoice is {invoice.status.value.lower()}"
+    # The shared guard: draft, voided, refunded, or the visit is not completed.
+    not_payable = payable_problem(invoice)
+    if not_payable:
+        return not_payable[0].lower() + not_payable[1:]
     if amount != int(intent.amount_minor):
         return f"amount {amount} does not match requested {intent.amount_minor}"
     if amount > invoice.balance_minor:
@@ -1182,19 +1421,14 @@ def handle_mpesa_callback(payload):
             db.session.add(transaction)
         if problem:
             intent.status = PaymentIntentStatus.UNCONFIRMED
-            alert_admins(
-                "mpesa_failed_alert",
-                {
-                    "checkout_id": checkout_id or "",
-                    "invoice_id": str(intent.invoice_id),
-                    "status": f"{intent.status.value} ({problem})",
-                },
-            )
         else:
             intent.status = PaymentIntentStatus.SUCCESS
             invoice.primary_method = PaymentMethod.MPESA
             db.session.flush()
-            recompute_invoice(invoice)
+            # Automatic: the provider's callback, recorded as the system.
+            recompute_invoice(
+                invoice, trigger=payment_trigger("mpesa_callback", transaction.id, receipt)
+            )
             apply_patient_money(invoice, transaction)
             enqueue_event(
                 "payment.received",
@@ -1210,24 +1444,8 @@ def handle_mpesa_callback(payload):
             )
     elif result_code in {1032, 1037, 2001}:
         intent.status = PaymentIntentStatus.UNCONFIRMED
-        alert_admins(
-            "mpesa_failed_alert",
-            {
-                "checkout_id": checkout_id or "",
-                "invoice_id": str(intent.invoice_id),
-                "status": intent.status.value,
-            },
-        )
     else:
         intent.status = PaymentIntentStatus.FAILED
-        alert_admins(
-            "mpesa_failed_alert",
-            {
-                "checkout_id": checkout_id or "",
-                "invoice_id": str(intent.invoice_id),
-                "status": intent.status.value,
-            },
-        )
     record_audit(
         "payment.callback",
         "payment_intent",
@@ -1235,6 +1453,15 @@ def handle_mpesa_callback(payload):
         after={"status": intent.status.value, "result_code": result_code},
     )
     db.session.commit()
+    from app.notifications.emitters import mpesa_attention, payment_received
+
+    invoice = Invoice.query.get(intent.invoice_id)
+    if intent.status == PaymentIntentStatus.SUCCESS and invoice is not None:
+        transaction = Transaction.query.filter_by(payment_intent_id=intent.id).first()
+        if transaction is not None:
+            payment_received(invoice, transaction)
+    elif intent.status in {PaymentIntentStatus.UNCONFIRMED, PaymentIntentStatus.FAILED}:
+        mpesa_attention(intent, intent.status.value)
     return {"ResultCode": 0, "ResultDesc": "Accepted"}
 
 
@@ -1300,6 +1527,9 @@ def create_void_request(data, actor):
         after={"reason": item.reason},
     )
     db.session.commit()
+    from app.notifications.emitters import void_requested
+
+    void_requested(item)
     return item
 
 
@@ -1322,7 +1552,7 @@ def decide_void(request_id, data, actor):
     item.decided_at = utcnow()
     if data["approve"]:
         if invoice is not None:
-            invoice.status = InvoiceStatus.VOIDED
+            set_invoice_status(invoice, InvoiceStatus.VOIDED)
             invoice.void_reason = item.reason
             for allocation in invoice.allocations:
                 allocation.status = AllocationStatus.VOIDED
@@ -1331,7 +1561,11 @@ def decide_void(request_id, data, actor):
             if transaction is not None:
                 invoice = lock_invoice(transaction.invoice_id)
                 transaction.status = TransactionStatus.REVERSED
-                recompute_invoice(invoice)
+                recompute_invoice(
+                    invoice,
+                    actor=actor,
+                    trigger=payment_trigger("payment_reversal", transaction.id, item.reason),
+                )
                 apply_patient_money(invoice)
     record_audit(
         "void.decision",
@@ -1341,6 +1575,9 @@ def decide_void(request_id, data, actor):
         after={"status": item.status.value, "reason": item.decision_reason},
     )
     db.session.commit()
+    from app.notifications.emitters import void_decided
+
+    void_decided(item)
     return item
 
 
@@ -1394,7 +1631,7 @@ def decide_refund(refund_id, data, actor):
     if data["approve"]:
         invoice = lock_invoice(refund.invoice_id)
         db.session.flush()
-        recompute_invoice(invoice)
+        recompute_invoice(invoice, actor=actor, trigger=payment_trigger("refund", refund.id))
         apply_patient_money(invoice)
     record_audit(
         "refund.decision",
@@ -1417,13 +1654,138 @@ def reconciliation_queue():
     return intents, transactions
 
 
-def resolve_transaction(transaction, data, actor):
-    invoice = lock_invoice(transaction.invoice_id)
+def resolve_payment_intent(intent, data, actor):
+    invoice = lock_invoice(intent.invoice_id)
+    if intent.status not in {
+        PaymentIntentStatus.PENDING,
+        PaymentIntentStatus.UNCONFIRMED,
+    }:
+        raise conflict(
+            "Only pending or unconfirmed payment intents can be resolved",
+            {"payment_intent_id": str(intent.id), "status": intent.status.value},
+        )
+    transaction = Transaction.query.filter_by(payment_intent_id=intent.id).first()
     if data["resolution"] == "SUCCESS":
+        ensure_payable(
+            invoice,
+            "reconcile_payment_intent",
+            "Return the money to the payer and resolve it as failed",
+        )
+        if int(intent.amount_minor) > int(invoice.balance_minor):
+            raise conflict(
+                "Payment exceeds the outstanding balance",
+                {
+                    "amount_minor": int(intent.amount_minor),
+                    "balance_minor": int(invoice.balance_minor),
+                },
+            )
+        reference = (
+            transaction.reference
+            if transaction is not None
+            else (f"MANUAL-{intent.id.hex[:12].upper()}")
+        )
+        if transaction is None:
+            transaction = Transaction(
+                invoice_id=intent.invoice_id,
+                payment_intent_id=intent.id,
+                method=PaymentMethod.MPESA,
+                amount_minor=intent.amount_minor,
+                status=TransactionStatus.SUCCESS,
+                reference=reference,
+                provider_reference=intent.checkout_request_id,
+                paid_at=utcnow(),
+                notes="Manually confirmed from the reconciliation queue",
+            )
+            db.session.add(transaction)
+        else:
+            transaction.status = TransactionStatus.SUCCESS
+            transaction.notes = "Manually accepted at reconciliation"
+        intent.status = PaymentIntentStatus.SUCCESS
+        invoice.primary_method = PaymentMethod.MPESA
+        db.session.flush()
+        recompute_invoice(
+            invoice,
+            actor=actor,
+            trigger=payment_trigger("payment", transaction.id, transaction.reference),
+        )
+        apply_patient_money(invoice, transaction)
+        enqueue_event(
+            "payment.received",
+            "payment_intent",
+            intent.id,
+            {
+                "payment_intent_id": str(intent.id),
+                "invoice_id": str(intent.invoice_id),
+                "patient_id": str(invoice.patient_id),
+                "amount_minor": int(intent.amount_minor),
+                "reference": reference,
+            },
+        )
+    else:
+        intent.status = PaymentIntentStatus.FAILED
+        if transaction is not None and transaction.status == TransactionStatus.UNCONFIRMED:
+            transaction.status = TransactionStatus.FAILED
+            transaction.notes = "Marked failed at reconciliation"
+    record_audit(
+        "payment.intent_resolve",
+        "payment_intent",
+        intent.id,
+        actor=actor,
+        after={
+            "resolution": data["resolution"],
+            "status": intent.status.value,
+            "notes": data.get("notes"),
+        },
+    )
+    db.session.commit()
+    from app.notifications.emitters import mpesa_attention, payment_received
+
+    if intent.status == PaymentIntentStatus.SUCCESS:
+        transaction = Transaction.query.filter_by(payment_intent_id=intent.id).first()
+        if transaction is not None:
+            payment_received(invoice, transaction, actor=actor)
+    else:
+        mpesa_attention(intent, intent.status.value, data.get("notes"))
+    return intent
+
+
+def resolve_transaction(transaction, data, actor):
+    """Settle a parked (UNCONFIRMED) payment from the reconciliation queue.
+
+    Accepting it (SUCCESS) is only allowed when it could have been applied in the
+    first place: the invoice is payable and the amount fits the outstanding
+    balance. Otherwise the money must be returned to the payer and the
+    transaction resolved as FAILED, so a click cannot overpay or pay a voided bill.
+    """
+    invoice = lock_invoice(transaction.invoice_id)
+    if transaction.status != TransactionStatus.UNCONFIRMED:
+        raise conflict(
+            "Only unconfirmed payments can be resolved",
+            {"transaction_id": str(transaction.id), "status": transaction.status.value},
+        )
+    if data["resolution"] == "SUCCESS":
+        ensure_payable(
+            invoice,
+            "reconcile_transaction",
+            "Return the money to the payer and resolve it as failed",
+        )
+        if int(transaction.amount_minor) > int(invoice.balance_minor):
+            raise conflict(
+                "Payment exceeds the outstanding balance; return the money to the payer "
+                "and resolve it as failed",
+                {
+                    "amount_minor": int(transaction.amount_minor),
+                    "balance_minor": int(invoice.balance_minor),
+                },
+            )
         transaction.status = TransactionStatus.SUCCESS
     else:
         transaction.status = TransactionStatus.FAILED
-    recompute_invoice(invoice)
+    recompute_invoice(
+        invoice,
+        actor=actor,
+        trigger=payment_trigger("payment", transaction.id, transaction.reference),
+    )
     apply_patient_money(
         invoice, transaction if transaction.status == TransactionStatus.SUCCESS else None
     )
@@ -1442,8 +1804,14 @@ def resolve_transaction(transaction, data, actor):
 
 
 def cash_expected_for(business_date):
+    """Net cash expected in the drawer for a hospital business day.
+
+    Successful cash payments increase the expected amount; completed refunds
+    of cash transactions decrease it. Refunds are counted on the day they were
+    approved, not the day the original payment was taken.
+    """
     start, end = hospital_day_bounds(business_date)
-    total = (
+    received = (
         db.session.query(func.coalesce(func.sum(Transaction.amount_minor), 0))
         .filter(
             Transaction.method == PaymentMethod.CASH,
@@ -1453,7 +1821,18 @@ def cash_expected_for(business_date):
         )
         .scalar()
     )
-    return int(total)
+    refunded = (
+        db.session.query(func.coalesce(func.sum(Refund.amount_minor), 0))
+        .join(Transaction, Refund.original_transaction_id == Transaction.id)
+        .filter(
+            Refund.status == RefundStatus.COMPLETED,
+            Transaction.method == PaymentMethod.CASH,
+            Refund.decided_at >= start,
+            Refund.decided_at < end,
+        )
+        .scalar()
+    )
+    return int(received) - int(refunded)
 
 
 def cash_reconciliation(data, actor):
@@ -1480,33 +1859,39 @@ def cash_reconciliation(data, actor):
         actor=actor,
         after={"expected": expected, "counted": counted, "variance": variance},
     )
-    if variance != 0:
-        alert_admins(
-            "cash_variance_alert",
-            {
-                "business_date": business_date.isoformat(),
-                "variance": f"{variance / 100:.2f}",
-            },
-        )
     db.session.commit()
+    if variance != 0:
+        from app.notifications.emitters import cash_variance
+
+        cash_variance(item)
     return item
 
 
 def alert_admins(template_key, payload):
-    """Queue an in-app notification for every active admin."""
-
+    """Create a modern in-app alert for every active admin."""
     from app.auth.models import User
-    from app.common.enums import NotificationChannel, Role, UserStatus
-    from app.notifications.models import Notification
+    from app.common.enums import NotificationChannel, NotificationStatus, Role, UserStatus
+    from app.notifications.models import Notification, NotificationTemplate
+    from app.notifications.service import render_text
 
+    template = NotificationTemplate.query.filter_by(
+        key=template_key, channel=NotificationChannel.IN_APP, is_active=True
+    ).first()
+    title = render_text(template.subject or template.name, payload) if template else template_key
+    body = render_text(template.body, payload) if template else template_key
     admins = User.query.filter_by(role=Role.ADMIN, status=UserStatus.ACTIVE).all()
     for admin in admins:
         db.session.add(
             Notification(
                 recipient_user_id=admin.id,
+                event_type=template_key,
+                title=title,
+                body=body,
                 channel=NotificationChannel.IN_APP,
                 template_key=template_key,
                 payload=payload,
+                status=NotificationStatus.SENT,
+                sent_at=utcnow(),
             )
         )
 

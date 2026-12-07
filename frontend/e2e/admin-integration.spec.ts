@@ -229,11 +229,16 @@ test("live queue API only returns today's rows in hospital time", async ({ reque
   }
 });
 
-test("dashboard schedule links to the live queue tab", async ({ page, request }) => {
+test("dashboard schedule links to today's appointments, not the live queue", async ({
+  page,
+  request,
+}) => {
+  // APT-11: the queue holds only checked-in patients; the widget opens Today.
   await loginViaApi(page, request, "admin@mediflow.test", "Admin12345!");
-  await page.locator('a[href="/admin/appointments?tab=queue"]').first().click();
-  await expect(page).toHaveURL(/\/admin\/appointments\?tab=queue$/);
-  await expect(page.getByRole("heading", { name: "Live Queue" })).toBeVisible();
+  await page.getByRole("link", { name: "See all", exact: true }).click();
+  await expect(page).toHaveURL(/\/admin\/appointments\?.*range=today/);
+  await expect(page.getByRole("button", { name: "Today", pressed: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /All Appointments · Today/ })).toBeVisible();
 });
 
 test("admin edits existing working hours and the update is audit-logged", async ({
@@ -262,4 +267,32 @@ test("admin edits existing working hours and the update is audit-logged", async 
       .getByText(/Availability\.Rule Update/i)
       .first(),
   ).toBeVisible();
+});
+
+test("admin creates a new-patient walk-in from appointments", async ({ page, request }) => {
+  test.setTimeout(180_000);
+  await loginViaApi(page, request, "admin@mediflow.test", "Admin12345!");
+  await page.goto("/admin/appointments");
+  await expect(page.getByRole("heading", { name: "Appointments", exact: true })).toBeVisible({
+    timeout: 90_000,
+  });
+
+  await page
+    .getByRole("button", { name: /Book \/ walk-in/ })
+    .first()
+    .click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Type").selectOption("walk-in");
+  await dialog.getByLabel("Patient source").selectOption("new");
+  await dialog.getByLabel("First name").fill("Admin");
+  await dialog.getByLabel("Last name").fill("Walkin");
+  await dialog.getByLabel("Date of birth").fill("1990-01-01");
+  await dialog.getByLabel("Sex").selectOption("FEMALE");
+  await dialog.getByLabel("Phone").fill(`07${Date.now().toString().slice(-8)}`);
+  await dialog.getByLabel("Doctor").selectOption({ index: 1 });
+  await dialog.getByLabel("Consultation service").selectOption({ index: 1 });
+  await dialog.getByRole("button", { name: "Add to queue" }).click();
+
+  await expect(page.getByText(/Walk-in added to queue/)).toBeVisible();
+  await expect(page.getByText(/unexpected error/i)).toHaveCount(0);
 });

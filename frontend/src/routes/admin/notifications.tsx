@@ -4,7 +4,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell, Mail, RefreshCw, Send, Smartphone } from "lucide-react";
 import {
   Badge,
-  DetailRow,
   EmptyState,
   Field,
   FilterSelect,
@@ -23,10 +22,10 @@ import {
 import { ErrorBlock, LoadingRows } from "@/components/DataState";
 import { Button } from "@/components/ui/button";
 import {
-  listNotifications,
+  listDeliveries,
   listTemplates,
   notificationKeys,
-  retryNotification,
+  retryDelivery,
   updateTemplate,
 } from "@/lib/api/notifications";
 import { formatDateTime, titleize } from "@/lib/format";
@@ -35,23 +34,11 @@ import { toast } from "sonner";
 import type { NotificationTemplate } from "@/types/api";
 
 export const Route = createFileRoute("/admin/notifications")({
-  head: () => ({
-    meta: [
-      { title: "Notifications — MediFlow" },
-      { name: "description", content: "Patient communication delivery log and templates." },
-      { property: "og:title", content: "Notifications — MediFlow" },
-      {
-        property: "og:description",
-        content: "Patient communication delivery log and templates.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
+  head: () => ({ meta: [{ title: "Notifications — MediFlow" }] }),
   component: Page,
 });
 
-const channels = ["WHATSAPP", "EMAIL", "SMS", "IN_APP"];
+const channels = ["WHATSAPP", "EMAIL", "SMS"];
 const statuses = ["QUEUED", "SENDING", "SENT", "DELIVERED", "FAILED", "CANCELLED"];
 
 function Page() {
@@ -69,9 +56,9 @@ function Page() {
     channel: channel === "All" ? undefined : channel,
     status: status === "All" ? undefined : status,
   };
-  const notificationsQuery = useQuery({
-    queryKey: notificationKeys.list(params),
-    queryFn: () => listNotifications(params),
+  const deliveriesQuery = useQuery({
+    queryKey: notificationKeys.deliveries(params),
+    queryFn: () => listDeliveries(params),
     staleTime: 20_000,
   });
   const templatesQuery = useQuery({
@@ -79,16 +66,14 @@ function Page() {
     queryFn: listTemplates,
     staleTime: 120_000,
   });
-
   const retryMutation = useMutation({
-    mutationFn: (id: string) => retryNotification(id),
+    mutationFn: retryDelivery,
     onSuccess: () => {
-      toast.success("Notification queued for retry");
+      toast.success("Delivery queued for retry");
       void queryClient.invalidateQueries({ queryKey: ["admin", "notifications"] });
     },
     onError: (error: Error) => toast.error(error.message),
   });
-
   const templateMutation = useMutation({
     mutationFn: () => {
       if (!template) throw new Error("No template selected");
@@ -110,8 +95,7 @@ function Page() {
     fn();
     setPage(1);
   };
-
-  const rows = notificationsQuery.data?.items ?? [];
+  const rows = deliveriesQuery.data?.items ?? [];
   const failed = rows.filter((item) => item.status === "FAILED").length;
   const queued = rows.filter((item) => item.status === "QUEUED").length;
   const sent = rows.filter((item) => ["SENT", "DELIVERED"].includes(item.status)).length;
@@ -120,15 +104,14 @@ function Page() {
     <div>
       <PageHeader
         title="Notifications"
-        subtitle="Delivery log, provider errors and editable templates."
+        subtitle="External delivery log, retries and editable notification templates."
       />
-
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           tone="teal"
           icon={Bell}
-          label="Notifications"
-          value={String(notificationsQuery.data?.meta.total ?? 0)}
+          label="Deliveries"
+          value={String(deliveriesQuery.data?.meta.total ?? 0)}
           change={null}
         />
         <StatCard
@@ -153,7 +136,6 @@ function Page() {
           change={null}
         />
       </div>
-
       <div className="mb-6 flex flex-wrap gap-2">
         {(["log", "templates"] as const).map((value) => (
           <button
@@ -188,7 +170,6 @@ function Page() {
               options={statuses}
             />
           </div>
-
           <div className={cn(tableWrap, "mt-4")}>
             <table className="w-full">
               <thead>
@@ -204,23 +185,23 @@ function Page() {
                 </tr>
               </thead>
               <tbody>
-                {notificationsQuery.isLoading ? (
+                {deliveriesQuery.isLoading ? (
                   <tr>
                     <td colSpan={8} className="p-0">
                       <LoadingRows rows={5} className="p-3" />
                     </td>
                   </tr>
-                ) : notificationsQuery.error ? (
+                ) : deliveriesQuery.error ? (
                   <tr>
                     <td colSpan={8} className="p-3">
                       <ErrorBlock
-                        error={notificationsQuery.error}
-                        onRetry={() => void notificationsQuery.refetch()}
+                        error={deliveriesQuery.error}
+                        onRetry={() => void deliveriesQuery.refetch()}
                       />
                     </td>
                   </tr>
                 ) : rows.length === 0 ? (
-                  <EmptyState cols={8} message="No notifications match these filters." />
+                  <EmptyState cols={8} message="No deliveries match these filters." />
                 ) : (
                   rows.map((item) => (
                     <tr key={item.id} className={tbodyRow}>
@@ -249,7 +230,9 @@ function Page() {
                           size="sm"
                           variant="outline"
                           onClick={() => retryMutation.mutate(item.id)}
-                          disabled={retryMutation.isPending}
+                          disabled={
+                            retryMutation.isPending || !["FAILED", "QUEUED"].includes(item.status)
+                          }
                         >
                           <RefreshCw /> Retry
                         </Button>
@@ -260,11 +243,10 @@ function Page() {
               </tbody>
             </table>
           </div>
-
           <div className="mt-4 flex items-center justify-between gap-3 text-sm text-muted-foreground">
             <span>
-              Page {page} of {Math.max(notificationsQuery.data?.meta.pages ?? 1, 1)} ·{" "}
-              {notificationsQuery.data?.meta.total ?? 0} notifications
+              Page {page} of {Math.max(deliveriesQuery.data?.meta.pages ?? 1, 1)} ·{" "}
+              {deliveriesQuery.data?.meta.total ?? 0} deliveries
             </span>
             <div className="flex gap-2">
               <Button
@@ -279,7 +261,7 @@ function Page() {
                 size="sm"
                 variant="outline"
                 onClick={() => setPage((value) => value + 1)}
-                disabled={page >= (notificationsQuery.data?.meta.pages ?? 1)}
+                disabled={page >= (deliveriesQuery.data?.meta.pages ?? 1)}
               >
                 Next
               </Button>
@@ -365,7 +347,6 @@ function Page() {
         }
       >
         <div className="space-y-3">
-          <DetailRow label="Template name" value={template?.name ?? "—"} />
           <Field label="Subject">
             <input
               className={inputCls}

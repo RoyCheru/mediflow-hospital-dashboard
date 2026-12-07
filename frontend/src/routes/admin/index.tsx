@@ -43,7 +43,13 @@ import { dashboardKeys, getDashboardSummary } from "@/lib/api/dashboard";
 import { managementKeys, listPatients, listUsers } from "@/lib/api/management";
 import { appointmentTimeShort, formatDateTime, formatKshMinor, titleize } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import type { DashboardRevenueMonth, Paginated, PatientBrief, StaffUser } from "@/types/api";
+import type {
+  DashboardRevenueMonth,
+  Paginated,
+  PatientBrief,
+  StaffUser,
+  TodayCounts,
+} from "@/types/api";
 
 export const Route = createFileRoute("/admin/")({
   head: () => ({
@@ -268,7 +274,7 @@ function Dashboard() {
           />
         </div>
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-1 xl:content-start">
-          <ScheduleCard schedule={data.today_schedule} />
+          <ScheduleCard schedule={data.today_schedule} counts={data.today_counts} />
           <div className="space-y-6">
             <ClaimsPreview claims={data.recent_claims} />
             <AuditPreview audit={data.recent_audit} />
@@ -597,8 +603,22 @@ function PeopleTable({
   );
 }
 
+const TODAY_COUNT_LABELS: [
+  keyof Omit<TodayCounts, "total">,
+  string,
+  "warning" | "info" | "success" | "danger",
+][] = [
+  ["SCHEDULED", "scheduled", "warning"],
+  ["CHECKED_IN", "checked in", "info"],
+  ["IN_CONSULTATION", "in consultation", "info"],
+  ["COMPLETED", "completed", "success"],
+  ["NO_SHOW", "no-show", "danger"],
+];
+
+/** Today's schedule (APT-11): every appointment today, not only the live queue. */
 function ScheduleCard({
   schedule,
+  counts,
 }: {
   schedule: {
     id: string;
@@ -611,6 +631,7 @@ function ScheduleCard({
     service_name: string | null;
     status: string;
   }[];
+  counts: TodayCounts | undefined;
 }) {
   return (
     <Panel
@@ -618,13 +639,20 @@ function ScheduleCard({
       action={
         <Link
           to="/admin/appointments"
-          search={{ tab: "queue" }}
+          search={{ tab: "all", range: "today" }}
           className="text-sm font-semibold text-primary hover:underline"
         >
-          View
+          See all
         </Link>
       }
     >
+      {counts && (
+        <div className="mb-3 flex flex-wrap gap-1.5" aria-label="Today by status">
+          {TODAY_COUNT_LABELS.map(([key, label, tone]) => (
+            <Badge key={key} tone={tone}>{`${counts[key]} ${label}`}</Badge>
+          ))}
+        </div>
+      )}
       {schedule.length === 0 ? (
         <EmptyBlock
           title="No appointments today"
@@ -633,22 +661,28 @@ function ScheduleCard({
       ) : (
         <ul className="space-y-3">
           {schedule.slice(0, 6).map((item) => (
-            <li key={item.id} className="flex gap-3 rounded-xl bg-secondary/60 p-3">
-              <div className="w-14 shrink-0 text-center">
-                <p className="text-xs font-semibold">{appointmentTimeShort(item)}</p>
-                <Badge tone={item.source === "WALK_IN" ? "warning" : "muted"}>
-                  {item.source === "WALK_IN" ? "Walk-in" : titleize(item.status)}
-                </Badge>
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold">{item.patient_name ?? "Patient"}</p>
-                <p className="truncate text-xs text-muted-foreground">
-                  {item.service_name ?? "Consultation"} · {item.doctor_name ?? "Doctor"}
-                </p>
-              </div>
-              <span className="self-center text-[11px] text-muted-foreground">
-                {item.department_name ?? "—"}
-              </span>
+            <li key={item.id}>
+              <Link
+                to="/admin/appointments"
+                search={{ tab: "all", range: "today" }}
+                className="flex gap-3 rounded-xl bg-secondary/60 p-3 hover:bg-secondary"
+              >
+                <div className="w-14 shrink-0 text-center">
+                  <p className="text-xs font-semibold">{appointmentTimeShort(item)}</p>
+                  <Badge tone={item.source === "WALK_IN" ? "warning" : "muted"}>
+                    {item.source === "WALK_IN" ? "Walk-in" : titleize(item.status)}
+                  </Badge>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold">{item.patient_name ?? "Patient"}</p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {item.service_name ?? "Consultation"} · {item.doctor_name ?? "Doctor"}
+                  </p>
+                </div>
+                <span className="self-center text-[11px] text-muted-foreground">
+                  {item.department_name ?? "—"}
+                </span>
+              </Link>
             </li>
           ))}
         </ul>

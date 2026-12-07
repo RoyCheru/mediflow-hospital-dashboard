@@ -1,11 +1,11 @@
 import csv
 import io
-from datetime import datetime, time, timezone
 
 from sqlalchemy import String, cast, or_
 
 from app.audit.models import AuditLog
 from app.common.audit import record_audit
+from app.common.time import hospital_day_bounds
 from app.extensions import db
 
 
@@ -14,7 +14,10 @@ def serialize_audit(item):
     return {
         "id": str(item.id),
         "actor_user_id": str(item.actor_user_id) if item.actor_user_id else None,
-        "actor_name": actor.full_name if actor is not None else None,
+        # Automatic changes (no user) are recorded with the role SYSTEM.
+        "actor_name": actor.full_name
+        if actor is not None
+        else ("System" if item.actor_role == "SYSTEM" else None),
         "actor_role": item.actor_role,
         "action": item.action,
         "entity_type": item.entity_type,
@@ -75,13 +78,9 @@ def filtered_query(
 
         query = query.filter(AuditLog.entity_id == UUID(entity_id))
     if start_date:
-        query = query.filter(
-            AuditLog.created_at >= datetime.combine(start_date, time.min, tzinfo=timezone.utc)
-        )
+        query = query.filter(AuditLog.created_at >= hospital_day_bounds(start_date)[0])
     if end_date:
-        query = query.filter(
-            AuditLog.created_at <= datetime.combine(end_date, time.max, tzinfo=timezone.utc)
-        )
+        query = query.filter(AuditLog.created_at < hospital_day_bounds(end_date)[1])
     descending = sort.startswith("-")
     field = sort.lstrip("-")
     columns = {
