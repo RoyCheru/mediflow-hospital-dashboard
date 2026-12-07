@@ -133,7 +133,7 @@ function TestPage() {
         }
       />
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <StatusBadges item={data} />
+        <StatusBadges item={data} explain />
         {!editable && (
           <span className="text-xs text-muted-foreground">Read-only for your role</span>
         )}
@@ -182,7 +182,8 @@ function TestPage() {
           <PreviewPanel test={data} />
           <BillingLinkCard
             key={data.billing_service?.id ?? "none"}
-            testId={data.id}
+            kind="test"
+            id={data.id}
             current={data.billing_service}
             canEdit={user?.role === "ADMIN"}
           />

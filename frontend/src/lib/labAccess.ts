@@ -15,6 +15,11 @@ export const canEditLabSettings = (role: Role | undefined) => role === "LAB_MANA
 /** LAB-1: the admin may change only the self-verification setting. */
 export const canEditSelfVerifySetting = (role: Role | undefined) =>
   role === "LAB_MANAGER" || role === "ADMIN";
+/** UAT POT-1: who is shown the "Needs price" badge (only the admin links a price). */
+export const canSeePricing = (role: Role | undefined) => role === "LAB_MANAGER" || role === "ADMIN";
+/** Why a test or panel is not offered to doctors. */
+export const needsPriceMessage = (kind: "test" | "panel") =>
+  `An administrator must link this ${kind} to a priced service`;
 /** Add units to the managed unit list (reference data). */
 export const canManageUnits = (role: Role | undefined) =>
   role === "LAB_MANAGER" || role === "ADMIN";

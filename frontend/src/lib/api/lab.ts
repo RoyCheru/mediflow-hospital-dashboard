@@ -198,8 +198,9 @@ export const listIncoming = (filter?: string) =>
 export const listProcessing = (filter?: string) =>
   api.get<{ items: ProcessingRow[] }>("/lab/worklist/processing", filter ? { filter } : undefined);
 
-export const linkTestBilling = (testId: string, serviceId: string | null) =>
-  api.put<{ id: string; billing_service: Service | null }>(`/lab/tests/${testId}/billing`, {
+/** Admin only: the priced service billing a test or a panel (a panel has its own price). */
+export const linkBilling = (kind: "test" | "panel", id: string, serviceId: string | null) =>
+  api.put<{ id: string; billing_service: Service | null }>(`/lab/${kind}s/${id}/billing`, {
     service_id: serviceId,
   });
 

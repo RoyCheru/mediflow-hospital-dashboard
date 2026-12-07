@@ -4,6 +4,8 @@ import {
   canEditCatalog,
   canEditLabSettings,
   canManageUnits,
+  canSeePricing,
+  needsPriceMessage,
   canViewLabSettings,
 } from "./labAccess";
 
@@ -37,5 +39,24 @@ describe("canManageUnits", () => {
     ] as const) {
       expect(canManageUnits(role)).toBe(false);
     }
+  });
+});
+
+describe("canSeePricing", () => {
+  it("shows the Needs price badge to the lab manager and the admin only", () => {
+    expect(canSeePricing("LAB_MANAGER")).toBe(true);
+    expect(canSeePricing("ADMIN")).toBe(true);
+    for (const role of ["SENIOR_LAB_TECHNOLOGIST", "LAB_TECHNICIAN", "DOCTOR"] as const) {
+      expect(canSeePricing(role)).toBe(false);
+    }
+  });
+
+  it("says who can price a test or a panel", () => {
+    expect(needsPriceMessage("test")).toBe(
+      "An administrator must link this test to a priced service",
+    );
+    expect(needsPriceMessage("panel")).toBe(
+      "An administrator must link this panel to a priced service",
+    );
   });
 });

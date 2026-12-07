@@ -43,6 +43,7 @@ const STATUS_OPTIONS = [
   ["pending_approval", "Awaiting approval"],
   ["approved", "Approved"],
   ["range_required", "Range required"],
+  ["needs_price", "Needs price"],
   ["inactive", "Inactive"],
 ] as const;
 

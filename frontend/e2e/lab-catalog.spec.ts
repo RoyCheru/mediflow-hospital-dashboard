@@ -187,13 +187,41 @@ test("lab manager builds, previews, approves and revises a test; others are read
     403,
   );
 
-  // 10. A doctor can search the approved items; no ranges or formulas.
-  const found = await api<{ items: { code: string; parameters?: unknown }[] }>(
+  // 10. Approved but unpriced items are not offered to doctors (UAT POT-1).
+  const search = () =>
+    api<{ items: { code: string; parameters?: unknown }[] }>(
+      request,
+      doctor,
+      "get",
+      `/lab/search?q=${suffix}`,
+    );
+  expect((await search()).body.items).toEqual([]);
+  // Once the admin links priced services, a doctor finds them; no ranges or formulas.
+  const departmentList = await api<{ items: { id: string }[] }>(
     request,
-    doctor,
+    admin,
     "get",
-    `/lab/search?q=${suffix}`,
+    "/departments",
   );
+  for (const [kind, id, svc] of [
+    ["tests", testId, `SVCT${suffix}`],
+    ["panels", panel.body.id, `SVCP${suffix}`],
+  ] as const) {
+    const service = await api<{ id: string }>(request, admin, "post", "/admin/services", {
+      department_id: departmentList.body.items[0]!.id,
+      name: `Lab ${svc}`,
+      code: svc,
+      amount_minor: 30000,
+    });
+    expect(
+      (
+        await api(request, admin, "put", `/lab/${kind}/${id}/billing`, {
+          service_id: service.body.id,
+        })
+      ).status,
+    ).toBe(200);
+  }
+  const found = await search();
   expect(found.body.items.map((item) => item.code).sort()).toEqual([code, `PNL${suffix}`].sort());
   expect(found.body.items.every((item) => item.parameters === undefined)).toBe(true);
 

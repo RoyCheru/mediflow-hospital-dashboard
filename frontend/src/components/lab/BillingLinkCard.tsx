@@ -4,22 +4,26 @@ import { toast } from "sonner";
 import { Field, Panel, inputCls } from "@/components/kit";
 import { Button } from "@/components/ui/button";
 import { errorMessage } from "@/lib/api/client";
-import { labKeys, linkTestBilling } from "@/lib/api/lab";
+import { labKeys, linkBilling } from "@/lib/api/lab";
 import { listServices } from "@/lib/api/management";
 import { formatKshMinor } from "@/lib/format";
 import type { Service } from "@/types/api";
 
 /**
- * LAB-6: which priced service bills this test. Prices are effective-dated in
- * Services and prices; the price in force at signing is frozen on the order's
- * invoice. Admin only; not part of the versioned catalog snapshot.
+ * LAB-6: which priced service bills this test or panel (a panel is billed as
+ * one line at its own price). Prices are effective-dated in Services and
+ * prices; the price in force at signing is frozen on the order's invoice.
+ * Admin only; not part of the versioned catalog snapshot. Without a price the
+ * item is not orderable (UAT POT-1).
  */
 export function BillingLinkCard({
-  testId,
+  kind,
+  id,
   current,
   canEdit,
 }: {
-  testId: string;
+  kind: "test" | "panel";
+  id: string;
   current: Service | null | undefined;
   canEdit: boolean;
 }) {
@@ -31,10 +35,10 @@ export function BillingLinkCard({
   });
   const [choice, setChoice] = useState(current?.id ?? "");
   const save = useMutation({
-    mutationFn: () => linkTestBilling(testId, choice || null),
+    mutationFn: () => linkBilling(kind, id, choice || null),
     onSuccess: () => {
       toast.success("Billing service saved");
-      void queryClient.invalidateQueries({ queryKey: labKeys.test(testId) });
+      void queryClient.invalidateQueries({ queryKey: labKeys.all });
     },
     onError: (failure: unknown) => toast.error(errorMessage(failure)),
   });
@@ -47,7 +51,7 @@ export function BillingLinkCard({
                 ? "no current price"
                 : formatKshMinor(current.current_price_minor)
             }`
-          : "No priced service linked: doctors cannot sign orders for this test."}
+          : `No priced service linked: doctors cannot order this ${kind}. An administrator must link this ${kind} to a priced service.`}
       </p>
       {canEdit && (
         <form

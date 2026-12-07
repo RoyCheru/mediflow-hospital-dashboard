@@ -107,7 +107,10 @@ type CatalogBase = {
   workflow_status: WorkflowStatus;
   current_version_number: number | null;
   has_approved_version: boolean;
+  /** Approved, active and linked to a priced service (UAT POT-1). */
   orderable: boolean;
+  priced: boolean;
+  needs_price: boolean;
   seeded: boolean;
   seed_untouched: boolean;
   source_note: string | null;
@@ -151,7 +154,11 @@ export type LabTestDetail = LabTestSummary & {
   validation: Validation;
 };
 
-export type LabPanelDetail = LabPanelSummary & { rules: LabRule[]; validation: Validation };
+export type LabPanelDetail = LabPanelSummary & {
+  rules: LabRule[];
+  validation: Validation;
+  billing_service?: import("@/types/api").Service | null;
+};
 
 export type LabReferenceData = {
   departments: { id: string; code: string; name: string; is_active: boolean }[];

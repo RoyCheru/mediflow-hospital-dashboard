@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Badge, Field, PageHeader, Panel, inputCls } from "@/components/kit";
 import { ErrorBlock, LoadingRows } from "@/components/DataState";
 import { Button } from "@/components/ui/button";
+import { BillingLinkCard } from "@/components/lab/BillingLinkCard";
 import { StatusBadges } from "@/components/lab/StatusBadges";
 import { ValidationBox } from "@/components/lab/TestEditor";
 import { VersionsView } from "@/components/lab/VersionsView";
@@ -104,7 +105,7 @@ function PanelPage() {
         }
       />
       <div className="mb-3 flex items-center gap-2">
-        <StatusBadges item={data} />
+        <StatusBadges item={data} explain />
         <Link to="/lab/catalog" className="ml-auto text-sm text-primary hover:underline">
           Back to catalog
         </Link>
@@ -202,6 +203,13 @@ function PanelPage() {
         <Panel title="Versions">
           <VersionsView kind="panel" id={data.id} />
         </Panel>
+        <BillingLinkCard
+          key={data.billing_service?.id ?? "none"}
+          kind="panel"
+          id={data.id}
+          current={data.billing_service}
+          canEdit={user?.role === "ADMIN"}
+        />
       </div>
     </div>
   );
