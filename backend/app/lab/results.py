@@ -20,6 +20,7 @@ time (``run_critical_escalations``).
 
 import ast
 import hashlib
+import json
 import os
 import re
 from datetime import timedelta
@@ -1488,6 +1489,61 @@ def _row_view(parameter, row, item):
     }
 
 
+def _computed_state(item, rows):
+    """What a recompute can change: calculated values, flags, ranges, interpretation."""
+    state = {
+        code: json.dumps(
+            [
+                row.value_numeric,
+                row.calculation,
+                row.flag,
+                row.range_applied,
+                row.interpretation_system,
+            ],
+            sort_keys=True,
+            default=str,
+        )
+        for code, row in rows.items()
+    }
+    state[""] = item.interpretation_system or ""
+    return state
+
+
+def _refresh_from_patient(item, actor):
+    """UAT round 2: while entry is open, recompute calculated fields, ranges and
+    flags from the current patient record (and the order's pregnancy status) when
+    the worksheet opens, so a corrected sex or date of birth is picked up without
+    a save. "Not performed" choices are left as they are. Submitted and released
+    results are never recomputed here."""
+    if item.status != ItemStatus.IN_PROCESSING or not _results(item):
+        return
+    _lock_order(item.order)
+    db.session.refresh(item)
+    if item.status != ItemStatus.IN_PROCESSING:
+        db.session.rollback()
+        return
+    rows = _results(item)
+    before = _computed_state(item, rows)
+    rows = _recompute(item, actor)
+    after = _computed_state(item, rows)
+    changed = sorted(code for code in after if before.get(code) != after[code] and code)
+    if not changed and before.get("") == after.get(""):
+        db.session.rollback()
+        return
+    record_audit(
+        "lab.results_recomputed",
+        "lab_order_item",
+        item.id,
+        actor=actor,
+        before={code: json.loads(before[code]) for code in changed if code in before},
+        after={
+            "reason": "Patient record changed",
+            "results": {code: json.loads(after[code]) for code in changed},
+        },
+    )
+    db.session.commit()
+
+
 def worksheet(item, user):
     """Everything the entry and verification screens show (lab roles; admin audit view)."""
     from app.lab.service import get_settings
@@ -1496,6 +1552,7 @@ def worksheet(item, user):
     if user.role == Role.ADMIN and item.status != ItemStatus.VERIFIED:
         record_audit("lab.results_audit_view", "lab_order_item", item.id, actor=user)
         db.session.commit()
+    _refresh_from_patient(item, user)
     snapshot = _version_snapshot(item)
     rows = _results(item)
     order = item.order

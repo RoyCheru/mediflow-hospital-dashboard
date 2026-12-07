@@ -591,6 +591,68 @@ def test_correcting_the_patient_sex_resolves_awaiting_inputs(client, lab):
     _post(client, t["technician"], f"/lab/items/{item}/submit")
 
 
+def _worksheet(client, token, item_id):
+    return _ok(*_call(client, token, "get", f"/lab/items/{item_id}/worksheet"))
+
+
+def _recomputed(item_id):
+    return AuditLog.query.filter_by(
+        action="lab.results_recomputed", entity_id=uuid.UUID(item_id)
+    ).all()
+
+
+def test_opening_the_worksheet_picks_up_a_corrected_patient_record(client, lab):
+    """UAT round 2: no save needed after the patient record is corrected."""
+    from app.common.enums import Sex
+
+    t = lab["tokens"]
+    lab["tests"]["egfr"] = _egfr_test(client, t["lab_manager"], lab["ids"])
+    _set_patient(lab, Sex.UNKNOWN, _years_ago(30))
+    _, item = _in_processing(client, lab, "egfr")
+    _save(client, t["technician"], item, [{"code": "creat", "value": 88.4}])
+    assert _rows(_worksheet(client, t["technician"], item))["egfr"]["value"] is None
+
+    _set_patient(lab, Sex.FEMALE, _years_ago(30))
+    egfr = _rows(_worksheet(client, t["technician"], item))["egfr"]
+    assert egfr["value"] == 77.7 and egfr["calculation"]["status"] == "ok"
+    stored = LabResult.query.filter_by(item_id=uuid.UUID(item), parameter_code="egfr").one()
+    assert stored.value_numeric == 77.7
+    entries = _recomputed(item)
+    assert len(entries) == 1 and "egfr" in entries[0].after["results"]
+    # Opening it again changes nothing and logs nothing more.
+    _worksheet(client, t["technician"], item)
+    assert len(_recomputed(item)) == 1
+    _post(client, t["technician"], f"/lab/items/{item}/submit")
+
+    # A corrected date of birth is picked up the same way (age 30 -> 40).
+    _set_patient(lab, Sex.MALE, _years_ago(30))
+    _, second = _in_processing(client, lab, "egfr")
+    _save(client, t["technician"], second, [{"code": "creat", "value": 88.4}])
+    _set_patient(lab, Sex.MALE, _years_ago(40))
+    assert _rows(_worksheet(client, t["technician"], second))["egfr"]["value"] == 97.6
+
+
+def test_opening_the_worksheet_keeps_not_performed_and_submitted_results(client, lab):
+    from app.common.enums import Sex
+
+    t = lab["tokens"]
+    lab["tests"]["egfr"] = _egfr_test(client, t["lab_manager"], lab["ids"])
+    _set_patient(lab, Sex.UNKNOWN, _years_ago(30))
+    _, item = _in_processing(client, lab, "egfr")
+    _save(client, t["technician"], item, [{"code": "creat", "value": 88.4}])
+    _save(client, t["technician"], item, [{"code": "egfr", "not_performed_reason": "Sex unknown"}])
+    _set_patient(lab, Sex.FEMALE, _years_ago(30))
+    egfr = _rows(_worksheet(client, t["technician"], item))["egfr"]
+    assert egfr["not_performed_reason"] == "Sex unknown" and egfr["value"] is None
+
+    # Submitted results are not recomputed when the worksheet opens.
+    _post(client, t["technician"], f"/lab/items/{item}/submit")
+    _set_patient(lab, Sex.MALE, _years_ago(40))
+    sheet = _worksheet(client, t["senior"], item)
+    assert _rows(sheet)["egfr"]["not_performed_reason"] == "Sex unknown"
+    assert _recomputed(item) == []
+
+
 def test_alternative_units_convert_only_through_approved_factors(client, lab):
     t = lab["tokens"]
     _, item = _in_processing(client, lab)
