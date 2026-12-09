@@ -5,6 +5,10 @@ import { expect, test, type APIRequestContext, type Page } from "@playwright/tes
  * (flagged while typing) and submits; a senior technologist records who was
  * told and verifies and releases it; the ordering doctor sees the persistent
  * critical banner and the released result, and acknowledges it.
+ *
+ * Doctor dashboard: the "Lab results" widget, open in its own tab, shows the
+ * result once released without a reload (and nothing before), and the encounter
+ * bill lists the lab invoice separately from its own total.
  */
 
 const API_URL = "http://localhost:5001/api/v1";
@@ -56,6 +60,7 @@ async function labUser(request: APIRequestContext, admin: Session, role: string,
 }
 
 test("critical result: entered, communicated, released and acknowledged", async ({
+  browser,
   page,
   request,
 }) => {
@@ -145,8 +150,14 @@ test("critical result: entered, communicated, released and acknowledged", async 
     priority: "stat",
     items: [{ kind: "test", id: labTest.id }],
   });
+  const encounter = await api<{ total_minor: number }>(
+    request,
+    doctor,
+    "get",
+    `/visits/${visit.id}/invoice`,
+  );
   const order = await api<{
-    invoice: { id: string; total_minor: number };
+    invoice: { id: string; invoice_number: string; total_minor: number };
     specimens: { id: string }[];
   }>(request, doctor, "post", `/lab/orders/${draft.id}/sign`);
   await api(request, cashier, "post", `/invoices/${order.invoice.id}/transactions`, {
@@ -165,6 +176,23 @@ test("critical result: entered, communicated, released and acknowledged", async 
   await expect(orders).toContainText(testName, { timeout: 90_000 });
   await expect(orders).toContainText("In lab");
   await expect(page.getByRole("table", { name: `Results for ${testName}` })).toHaveCount(0);
+  // The encounter bill lists the lab invoice separately; its own total leaves it out.
+  const labInvoices = page.getByRole("region", { name: "Lab invoices" });
+  await expect(labInvoices).toContainText(order.invoice.invoice_number);
+  await expect(page.getByText("Encounter bill total", { exact: true })).toBeVisible();
+  const billTotal = (await page.getByLabel("Bill total").textContent()) ?? "";
+  expect(Math.round(Number(billTotal.replace(/[^\d.]/g, "")) * 100)).toBe(encounter.total_minor);
+
+  // The doctor's dashboard stays open in its own tab: nothing for this patient yet.
+  const dashboard = await browser.newPage({ baseURL: new URL(page.url()).origin });
+  await signIn(dashboard, doctor);
+  await dashboard.goto("/doctor");
+  const widget = dashboard.getByRole("list", { name: "Released lab results" });
+  const row = dashboard.getByRole("link", { name: new RegExp(`Lab results for .*${patientName}`) });
+  await expect(
+    dashboard.getByText(/No released lab results yet|Released lab results/).first(),
+  ).toBeVisible({ timeout: 90_000 });
+  await expect(row).toHaveCount(0);
 
   // 1. The technician enters a critical value; the flag shows while typing.
   await signIn(page, technician);
@@ -204,6 +232,15 @@ test("critical result: entered, communicated, released and acknowledged", async 
   await release.click();
   await expect(page.getByText(/verified and released/i).first()).toBeVisible({ timeout: 30_000 });
 
+  // The open dashboard picks the release up without a reload (poll or notification).
+  await dashboard.bringToFront();
+  await expect(row).toBeVisible({ timeout: 90_000 });
+  await expect(widget).toContainText(testName);
+  await expect(row).toContainText("1 critical");
+  await expect(row).toContainText("Critical, unacknowledged");
+  await expect(row).toHaveAttribute("href", new RegExp(`/doctor/consultations/${visit.id}#`));
+  await page.bringToFront();
+
   // 3. The doctor: persistent banner, the released result, then acknowledgment.
   await signIn(page, doctor);
   // The banner is in the doctor layout, so it shows on every doctor page.
@@ -225,6 +262,10 @@ test("critical result: entered, communicated, released and acknowledged", async 
     timeout: 30_000,
   });
   await expect(banner.filter({ hasText: patientName })).toHaveCount(0);
+  // The dashboard marker clears too, still without a reload.
+  await dashboard.bringToFront();
+  await expect(row).not.toContainText("Critical, unacknowledged", { timeout: 90_000 });
+  await dashboard.close();
 
   // The external message to the doctor carries no test name and no value.
   const notes = await api<{ items: { event_type: string; body: string }[] }>(

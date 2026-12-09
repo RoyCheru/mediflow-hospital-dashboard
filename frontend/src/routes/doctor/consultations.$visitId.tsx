@@ -628,13 +628,17 @@ function AttachmentsPanel({ visitId }: { visitId: string }) {
   }
 
   return (
-    <Panel title="Labs and scans">
+    <Panel title="External reports and scans">
+      <p className="mb-3 text-xs text-muted-foreground">
+        For reports from outside laboratories and imaging centres. Results from our own laboratory
+        appear under Lab orders.
+      </p>
       {attachments.isLoading ? (
         <LoadingRows rows={2} />
       ) : attachments.error ? (
         <ErrorBlock error={attachments.error} onRetry={() => void attachments.refetch()} />
       ) : (attachments.data?.items.length ?? 0) === 0 ? (
-        <p className="mb-3 text-sm text-muted-foreground">No attachments yet.</p>
+        <p className="mb-3 text-sm text-muted-foreground">No external reports or scans yet.</p>
       ) : (
         <ul className="mb-3 space-y-2">
           {attachments.data?.items.map((attachment) => (
@@ -678,14 +682,14 @@ function AttachmentsPanel({ visitId }: { visitId: string }) {
               value={type}
               onChange={(event) => setType(event.target.value)}
             >
-              <option value="LAB_REPORT">Lab report</option>
+              <option value="LAB_REPORT">Outside lab report</option>
               <option value="SCAN">Scan</option>
               <option value="OTHER">Other</option>
             </select>
           </Field>
         </div>
         <Button type="submit" variant="outline" disabled={!file || upload.isPending}>
-          <Upload /> {upload.isPending ? "Uploading…" : "Upload attachment"}
+          <Upload /> {upload.isPending ? "Uploading…" : "Upload external report"}
         </Button>
       </form>
     </Panel>

@@ -432,6 +432,21 @@ export type OrderableItem = {
 
 export type PregnancyStatus = "yes" | "no" | "unknown";
 
+/** The doctor dashboard's "Lab results": released results of the doctor's own orders. */
+export type RecentLabResult = {
+  order_id: string;
+  order_reference: string;
+  visit_id: string;
+  patient_id: string;
+  patient_name: string;
+  patient_number: string | null;
+  tests: string[];
+  /** Counts per flag group: critical, abnormal, normal (absent when zero). */
+  flags: Partial<Record<"critical" | "abnormal" | "normal", number>>;
+  released_at: string;
+  unacknowledged_critical: boolean;
+};
+
 // --- Phase 3: results, verification, release (LAB-10..14) -------------------------------
 
 export type ResultState = "pending" | "in_lab" | "awaiting_verification" | "released" | "cancelled";

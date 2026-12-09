@@ -15,6 +15,7 @@ import {
 import { Badge, PageHeader, Panel, StatCard } from "@/components/kit";
 import { ErrorBlock, LoadingRows } from "@/components/DataState";
 import { PayerBadge } from "@/components/PayerBadge";
+import { LabResultsWidget } from "@/components/doctor/LabResultsWidget";
 import { Button } from "@/components/ui/button";
 import { clinicalKeys, getQueue, listMyVisits } from "@/lib/api/clinical";
 import { doctorKeys, getMyAvailability, getMyStats } from "@/lib/api/doctor";
@@ -170,7 +171,8 @@ function DoctorDashboard() {
     staleTime: 30_000,
   });
 
-  // New results: lab results and scans uploaded for the doctor's patients.
+  // External reports and scans uploaded for the doctor's patients (not lab results:
+  // released lab results are in the Lab results widget).
   const results = useQuery({
     queryKey: notificationKeys.mine({ type: "attachment.uploaded", page_size: 4 }),
     queryFn: () => listMyNotifications({ type: "attachment.uploaded", page_size: 4 }),
@@ -575,8 +577,10 @@ function DoctorDashboard() {
             )}
           </Panel>
 
+          <LabResultsWidget />
+
           <Panel
-            title="New results"
+            title="External reports and scans"
             action={
               unreadResults > 0 ? (
                 <Badge tone="danger">{`${unreadResults} new`}</Badge>
@@ -596,7 +600,7 @@ function DoctorDashboard() {
               <ErrorBlock error={results.error} onRetry={() => void results.refetch()} />
             ) : (results.data?.items.length ?? 0) === 0 ? (
               <p className="rounded-xl bg-secondary/50 p-4 text-center text-sm text-muted-foreground">
-                No new lab results or scans.
+                No new external reports or scans.
               </p>
             ) : (
               <ul className="space-y-2">
@@ -605,7 +609,7 @@ function DoctorDashboard() {
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-semibold">
-                          {result.title ?? "New result"}
+                          {result.title ?? "New upload"}
                         </p>
                         <p className="text-xs text-muted-foreground">{result.body}</p>
                       </div>

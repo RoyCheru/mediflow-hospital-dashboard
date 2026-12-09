@@ -24,6 +24,7 @@ import type {
   OrderableItem,
   PregnancyStatus,
   ProcessingRow,
+  RecentLabResult,
   SpecimenLabel,
   WorklistSummary,
   CompletedRow,
@@ -50,6 +51,7 @@ export const labKeys = {
   loincStatus: ["lab", "loinc-status"] as const,
   loincSearch: (q: string) => ["lab", "loinc", q] as const,
   orders: (params?: ListParams) => ["lab", "orders", params] as const,
+  recentResults: ["lab", "results", "recent"] as const,
   orderContext: (visitId: string) => ["lab", "order-context", visitId] as const,
   order: (id: string) => ["lab", "order", id] as const,
   orderable: (q: string) => ["lab", "orderable", q] as const,
@@ -161,6 +163,9 @@ export type LabItemRef = { kind: "test" | "panel"; id: string };
 
 export const searchOrderable = (q: string) =>
   api.get<{ items: OrderableItem[] }>("/lab/search", { q });
+/** Doctor only: released results of their own orders, newest first. */
+export const listRecentLabResults = () =>
+  api.get<{ items: RecentLabResult[] }>("/lab/results/recent");
 export const listLabOrders = (params: { visit_id?: string; patient_id?: string }) =>
   api.get<{ items: LabOrder[] }>("/lab/orders", params);
 export const getLabOrder = (id: string) => api.get<LabOrder>(`/lab/orders/${id}`);
