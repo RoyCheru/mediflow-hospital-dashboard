@@ -1295,6 +1295,88 @@ def serialize_alert(alert, user):
     }
 
 
+FLAG_GROUPS = (
+    ("critical", {"critical_low", "critical_high"}),
+    ("abnormal", {"high", "low", "abnormal"}),
+    ("normal", {"normal"}),
+)
+
+
+def _flag_summary(snapshots):
+    """Counts per flag group, critical first; unclassified results are not counted."""
+    summary = {}
+    for group, flags in FLAG_GROUPS:
+        count = sum(1 for snapshot in snapshots if snapshot.get("flag") in flags)
+        if count:
+            summary[group] = count
+    return summary
+
+
+def recent_released(user, limit=8):
+    """The doctor dashboard's "Lab results": released results of the doctor's own
+    orders, one row per order, newest release first. Released values only (the
+    release snapshots, as on the consultation page); never anything unreleased."""
+    from app.lab.orders import doctor_for
+
+    doctor = doctor_for(user)
+    if doctor is None:
+        return []
+    items = (
+        LabOrderItem.query.join(LabOrder, LabOrderItem.order_id == LabOrder.id)
+        .filter(
+            LabOrder.ordering_doctor_id == doctor.id,
+            LabOrderItem.status == ItemStatus.VERIFIED,
+            LabOrderItem.released_at.isnot(None),
+        )
+        .order_by(LabOrderItem.released_at.desc())
+        .limit(200)
+        .all()
+    )
+    by_order = {}
+    for item in items:
+        if item.order_id not in by_order and len(by_order) >= limit:
+            continue
+        by_order.setdefault(item.order_id, []).append(item)
+    alerts = {
+        alert.item_id: alert
+        for alert in LabCriticalAlert.query.filter(
+            LabCriticalAlert.item_id.in_([item.id for item in items] or [None])
+        )
+    }
+    rows = []
+    for order_items in by_order.values():
+        order = order_items[0].order
+        patient = order.patient
+        show = can_see_sensitive(order, user)
+        snapshots = [
+            snapshot
+            for item in order_items
+            if show or not item.is_sensitive
+            for snapshot in released_results(item)
+        ]
+        rows.append(
+            {
+                "order_id": str(order.id),
+                "order_reference": str(order.id)[:8].upper(),
+                "visit_id": str(order.visit_id),
+                "patient_id": str(order.patient_id),
+                "patient_name": f"{patient.first_name} {patient.last_name}".strip(),
+                "patient_number": patient.patient_number,
+                "tests": [
+                    RESTRICTED_NAME if item.is_sensitive and not show else item.name
+                    for item in order_items
+                ],
+                "flags": _flag_summary(snapshots),
+                "released_at": _iso(max(as_utc(item.released_at) for item in order_items)),
+                "unacknowledged_critical": any(
+                    item.id in alerts and alerts[item.id].acknowledged_at is None
+                    for item in order_items
+                ),
+            }
+        )
+    return rows
+
+
 def list_alerts(user, include_acknowledged=False):
     query = LabCriticalAlert.query
     if not include_acknowledged:

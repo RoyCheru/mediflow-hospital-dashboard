@@ -1,18 +1,25 @@
-"""Doctor dashboard: lab invoices stay off the encounter bill.
+"""Doctor dashboard: lab invoices stay off the encounter bill, and the "Lab results"
+widget's feed shows released results only, to the ordering doctor only.
 
 LAB-6 and BIL-17: a lab test or panel is billed on its lab order's own invoice,
 so the encounter bill's add-service endpoint refuses it and the service picker
-(``GET /services?exclude_lab=true``) leaves it out.
+(``GET /services?exclude_lab=true``) leaves it out. LAB-12 and LAB-13: the feed
+behind ``GET /lab/results/recent`` holds released results only, with a flag
+summary and the unacknowledged-critical marker.
 """
 
 import uuid
 
 import pytest
 
+from app.common.enums import Role
 from app.extensions import db
+from app.lab.result_models import LabCriticalAlert
+from app.scheduling.models import DoctorProfile
 from tests import test_lab_results
+from tests.conftest import login, make_user
 from tests.helpers import priced_service
-from tests.test_lab_results import _call, _in_processing, _post
+from tests.test_lab_results import _call, _complete, _in_processing, _post, _release
 
 # The lab fixture (users, reference data, approved tests, a visit) of the results tests.
 lab = test_lab_results.lab
@@ -63,6 +70,21 @@ def panel(client, lab, ids):
     return str(service.id)
 
 
+def _other_doctor(client, ids):
+    other = make_user("doc5@test.local", "0700000051", "Doctor12345!", Role.DOCTOR, "O", "D")
+    db.session.add(
+        DoctorProfile(
+            user_id=other.id,
+            department_id=ids["department_id"],
+            specialty="GP",
+            license_number="LIC-5",
+            consultation_fee_minor=1000,
+        )
+    )
+    db.session.commit()
+    return login(client, "doc5@test.local", "Doctor12345!")
+
+
 # --- 1. lab tests are not encounter-bill services -------------------------------------------
 
 
@@ -108,3 +130,64 @@ def test_lab_invoices_stay_out_of_the_encounter_total(client, lab):
     invoices = [o["invoice"] for o in listed["items"] if o["invoice"]]
     assert [i["id"] for i in invoices] == [order["invoice"]["id"]]
     assert invoices[0]["id"] != before["id"] and invoices[0]["total_minor"] == 60000
+
+
+# --- 2. the "Lab results" widget feed ----------------------------------------------------
+
+
+def _feed(client, token):
+    response, data = _call(client, token, "get", "/lab/results/recent")
+    assert response.status_code == 200, data
+    return data["items"]
+
+
+def test_feed_shows_released_results_to_the_ordering_doctor_only(client, lab, ids):
+    t = lab["tokens"]
+    order, item = _in_processing(client, lab)
+    _complete(client, t["technician"], item, k=4.2)
+    assert _feed(client, t["doctor"]) == []  # entered, not submitted
+    _post(client, t["technician"], f"/lab/items/{item}/submit")
+    assert _feed(client, t["doctor"]) == []  # awaiting verification
+    _post(client, t["senior"], f"/lab/items/{item}/verify")
+
+    [row] = _feed(client, t["doctor"])
+    assert row["order_id"] == order["id"] and row["visit_id"] == lab["visit"]["id"]
+    assert row["tests"] == ["Chemistry CHEM1"]
+    assert row["patient_name"] and row["released_at"]
+    assert row["flags"].get("critical") is None and row["unacknowledged_critical"] is False
+    assert sum(row["flags"].values()) >= 1
+
+    # Another doctor sees nothing; other roles cannot read the feed.
+    assert _feed(client, _other_doctor(client, ids)) == []
+    for role in ("technician", "senior", "lab_manager", "admin", "cashier", "reception", "patient"):
+        assert _call(client, t[role], "get", "/lab/results/recent")[0].status_code == 403, role
+
+
+def test_feed_orders_newest_first_and_marks_unacknowledged_criticals(client, lab):
+    t = lab["tokens"]
+    first, item1 = _in_processing(client, lab)
+    _release(client, lab, item1)
+    second, item2 = _in_processing(client, lab, "hiv")
+    _complete(client, t["technician"], item2, k=2.1)
+    _post(client, t["technician"], f"/lab/items/{item2}/submit")
+    record = {
+        "notified_name": "Dr Dan",
+        "notified_role": "Ordering doctor",
+        "method": "phone",
+        "read_back_confirmed": True,
+    }
+    _post(client, t["technician"], f"/lab/items/{item2}/communications", record, status=201)
+    _post(client, t["senior"], f"/lab/items/{item2}/verify")
+
+    rows = _feed(client, t["doctor"])
+    assert [row["order_id"] for row in rows] == [second["id"], first["id"]]
+    critical = rows[0]
+    # The sensitive test is named for its ordering doctor, as on the consultation page.
+    assert critical["tests"] == ["Chemistry HIVX"]
+    assert critical["flags"]["critical"] == 1
+    assert list(critical["flags"])[0] == "critical"
+    assert critical["unacknowledged_critical"] is True
+
+    alert = LabCriticalAlert.query.one()
+    _post(client, t["doctor"], f"/lab/critical-alerts/{alert.id}/acknowledge")
+    assert _feed(client, t["doctor"])[0]["unacknowledged_critical"] is False

@@ -126,6 +126,13 @@ def record_communication(item_id):
     return created(results.serialize_communication(record))
 
 
+@bp.get("/lab/results/recent")
+@auth_required(*P.RESULT_FEED)
+def recent_results():
+    """The doctor dashboard's "Lab results" widget (own orders, released only)."""
+    return ok({"items": results.recent_released(current_user())})
+
+
 @bp.get("/lab/critical-alerts")
 @auth_required(*P.RESULT_VIEW)
 def list_critical_alerts():

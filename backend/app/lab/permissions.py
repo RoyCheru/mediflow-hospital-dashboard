@@ -77,3 +77,6 @@ RESULT_VIEW = (Role.DOCTOR, *RESULT_VIEW_UNRELEASED)
 # Acknowledge a critical result: the ordering doctor, or the admin on their
 # behalf (logged as such).
 CRITICAL_ACK = (Role.DOCTOR, Role.ADMIN)
+# The doctor dashboard's "Lab results" widget: released results of the doctor's
+# own orders only (the same data as their consultation pages).
+RESULT_FEED = (Role.DOCTOR,)
