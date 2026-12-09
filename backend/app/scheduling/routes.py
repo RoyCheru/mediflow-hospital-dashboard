@@ -91,6 +91,14 @@ def list_services():
     query = Service.query
     if department_id:
         query = query.filter_by(department_id=department_id)
+    if request.args.get("exclude_lab") in ("1", "true"):
+        # The encounter bill's picker: lab tests and panels are ordered from the
+        # Lab orders section and billed on their own invoice (LAB-6).
+        from app.lab.service import lab_service_ids
+
+        lab_ids = lab_service_ids()
+        if lab_ids:
+            query = query.filter(Service.id.notin_(lab_ids))
     return ok(
         {"items": [service.serialize_service(item) for item in query.order_by(Service.name).all()]}
     )

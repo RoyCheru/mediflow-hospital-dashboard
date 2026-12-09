@@ -255,6 +255,18 @@ def badges(test):
     return {"range_required": range_required, "loinc_pending": loinc_pending}
 
 
+def lab_service_ids():
+    """Services that bill a lab catalog test or panel. They are billed on the lab
+    order's own invoice (LAB-6), never as encounter-bill lines."""
+    from app.lab.models import LabPanel, LabTest
+
+    ids = set()
+    for model in (LabTest, LabPanel):
+        rows = db.session.query(model.service_id).filter(model.service_id.isnot(None)).distinct()
+        ids.update(service_id for (service_id,) in rows)
+    return ids
+
+
 def priced_service_ids():
     """Active services with a price in force now (one query, for lists)."""
     from app.scheduling.models import Service, ServicePrice

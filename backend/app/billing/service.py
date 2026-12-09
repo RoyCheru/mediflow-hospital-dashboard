@@ -887,7 +887,17 @@ def add_invoice_line(invoice, data, actor):
             "Only draft invoices can be edited",
             {"invoice_id": str(invoice.id), "status": invoice.status.value},
         )
-    line = _invoice_line_from_spec(_priced_line_spec(data))
+    spec = _priced_line_spec(data)
+    if invoice.lab_order_id is None:
+        from app.lab.service import lab_service_ids
+
+        if spec["service_id"] in lab_service_ids():
+            # LAB-6: a lab test or panel is billed on its lab order's own invoice.
+            raise conflict(
+                "Order lab tests from the Lab orders section",
+                {"code": "LAB_SERVICE_NOT_ON_ENCOUNTER", "service_id": str(spec["service_id"])},
+            )
+    line = _invoice_line_from_spec(spec)
     invoice.lines.append(line)
     db.session.flush()
     _recalculate_draft_totals(invoice)
