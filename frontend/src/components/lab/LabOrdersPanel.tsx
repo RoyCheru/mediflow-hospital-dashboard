@@ -79,7 +79,11 @@ export function LabOrdersPanel({ visitId }: { visitId: string }) {
       ) : (
         <ul className="space-y-3" aria-label="Lab orders">
           {orders.data?.items.map((order) => (
-            <li key={order.id} className="rounded-xl border border-border p-3">
+            <li
+              key={order.id}
+              id={`lab-order-${order.id}`}
+              className="scroll-mt-20 rounded-xl border border-border p-3"
+            >
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold">Order {order.reference}</span>
                 <PriorityBadge priority={order.priority} />

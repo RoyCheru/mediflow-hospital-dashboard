@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { addInvoiceLine, removeInvoiceLine } from "@/lib/api/billing";
 import { ApiError } from "@/lib/api/client";
 import { clinicalKeys, completeVisit, getVisitInvoice } from "@/lib/api/clinical";
+import { labKeys, listLabOrders } from "@/lib/api/lab";
 import { listServices, managementKeys } from "@/lib/api/management";
 import { formatKshMinor, invoiceStatusLabel } from "@/lib/format";
 import type { Invoice } from "@/types/api";
@@ -17,6 +18,10 @@ import { invalidateBillingViews } from "@/lib/billingQueries";
  * The encounter bill in the consulting room. The doctor orders services from the
  * price list (the API prices them and recalculates the total) and submits the
  * bill once the visit is completed. Prices cannot be typed in.
+ *
+ * Lab tests and panels are not encounter services: they are ordered from the Lab
+ * orders section and billed on each lab order's own invoice (LAB-6, BIL-17). Those
+ * invoices are listed here read-only and are not part of the encounter total.
  */
 export function EncounterBillPanel({
   visitId,
@@ -37,10 +42,19 @@ export function EncounterBillPanel({
     retry: (count, error) => !(error instanceof ApiError && error.status === 404) && count < 2,
   });
   const services = useQuery({
-    queryKey: managementKeys.services({}),
-    queryFn: () => listServices({}),
+    queryKey: managementKeys.services({ exclude_lab: true }),
+    queryFn: () => listServices({ exclude_lab: true }),
     staleTime: 300_000,
   });
+  // Same query (and cache) as the Lab orders panel on this page.
+  const labOrders = useQuery({
+    queryKey: labKeys.orders({ visit_id: visitId }),
+    queryFn: () => listLabOrders({ visit_id: visitId }),
+    refetchInterval: 30_000,
+  });
+  const labInvoices = (labOrders.data?.items ?? []).flatMap((order) =>
+    order.invoice ? [{ order, invoice: order.invoice }] : [],
+  );
   const orderable = (services.data?.items ?? []).filter(
     (service) => service.is_active && service.current_price_minor !== null,
   );
@@ -162,7 +176,7 @@ export function EncounterBillPanel({
           </li>
         )}
         <li className="flex justify-between p-3 text-sm font-semibold">
-          <span>Total</span>
+          <span>Encounter bill total</span>
           <span aria-label="Bill total">{formatKshMinor(invoice.total_minor)}</span>
         </li>
       </ul>
@@ -183,7 +197,7 @@ export function EncounterBillPanel({
                 value={serviceId}
                 onChange={(event) => setServiceId(event.target.value)}
               >
-                <option value="">Lab test, imaging, procedure…</option>
+                <option value="">Imaging, procedure, supplies…</option>
                 {orderable.map((service) => (
                   <option key={service.id} value={service.id}>
                     {service.name} · {formatKshMinor(service.current_price_minor)}
@@ -207,7 +221,8 @@ export function EncounterBillPanel({
           </form>
           <p className="mt-2 text-xs text-muted-foreground">
             Prices come from the price list; the total is recalculated on the server. The bill is
-            finalized for payment when you complete the visit.
+            finalized for payment when you complete the visit. Order lab tests from the Lab orders
+            section: they are billed on their own invoices.
           </p>
           {completed && (
             <Button
@@ -224,6 +239,33 @@ export function EncounterBillPanel({
           <Receipt className="h-4 w-4" />
           Finalized for payment. Corrections go through a void or refund.
         </p>
+      )}
+
+      {labInvoices.length > 0 && (
+        <section className="mt-5" aria-label="Lab invoices">
+          <h3 className="text-sm font-semibold">Lab invoices</h3>
+          <p className="text-xs text-muted-foreground">
+            Billed separately, one per lab order; not included in the encounter bill total.
+          </p>
+          <ul className="mt-2 divide-y divide-border rounded-xl border border-border">
+            {labInvoices.map(({ order, invoice: labInvoice }) => (
+              <li
+                key={labInvoice.id}
+                aria-label={`Lab invoice ${labInvoice.invoice_number ?? order.reference}`}
+                className="flex items-center gap-3 p-3 text-sm"
+              >
+                <a
+                  href={`#lab-order-${order.id}`}
+                  className="min-w-0 flex-1 truncate font-semibold text-primary hover:underline"
+                >
+                  {labInvoice.invoice_number ?? "Draft"} · order {order.reference}
+                </a>
+                <Badge>{invoiceStatusLabel(labInvoice.status)}</Badge>
+                <span className="font-semibold">{formatKshMinor(labInvoice.total_minor)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </Panel>
   );

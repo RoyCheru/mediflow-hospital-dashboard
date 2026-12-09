@@ -84,15 +84,15 @@ test("patient journey: register, walk-in, consult, bill, pay, reconcile", async 
   await expect(billLines.getByRole("listitem", { name: /General consultation/ })).toBeVisible();
   const totalBefore = kes(await doctor.getByLabel("Bill total").textContent());
   const order = doctor.getByRole("form", { name: "Order a service" });
-  const cbc = (
+  const xray = (
     await order
       .getByLabel("Order service")
-      .locator("option", { hasText: "Complete blood count" })
+      .locator("option", { hasText: "Chest X-ray" })
       .textContent()
   )?.trim();
-  await order.getByLabel("Order service").selectOption({ label: cbc ?? "" });
+  await order.getByLabel("Order service").selectOption({ label: xray ?? "" });
   await order.getByRole("button", { name: "Add to bill" }).click();
-  await expect(billLines.getByRole("listitem", { name: /Complete blood count/ })).toBeVisible();
+  await expect(billLines.getByRole("listitem", { name: /Chest X-ray/ })).toBeVisible();
   await expect
     .poll(async () => kes(await doctor.getByLabel("Bill total").textContent()))
     .toBeGreaterThan(totalBefore);
@@ -117,7 +117,7 @@ test("patient journey: register, walk-in, consult, bill, pay, reconcile", async 
   await invoiceRow.getByRole("button", { name: "Open" }).click();
 
   const checkout = cashier.getByRole("dialog", { name: /^INV-/ });
-  await expect(checkout.getByText(/Complete blood count/)).toBeVisible();
+  await expect(checkout.getByText(/Chest X-ray/)).toBeVisible();
   await checkout.getByRole("button", { name: "Collect payment" }).click();
   const amount = Number(await checkout.getByLabel("Amount (KES)").inputValue());
   expect(amount).toBe(billTotal);
