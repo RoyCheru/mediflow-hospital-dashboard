@@ -109,6 +109,12 @@ export function TopBarActions({
     if (entityType === "claim") return links.claims;
     if (entityType === "invoice" || entityType === "payment_intent") return links.billing;
     if (entityType === "appointment") return links.appointments;
+    if (entityType === "lab_report") {
+      if (user?.role === "PATIENT") return "/patient/results";
+      if (user?.role === "DOCTOR") return "/doctor";
+      return "/lab/worklist";
+    }
+    if (entityType === "lab_order") return "/lab/worklist";
     return links.notifications;
   }
 

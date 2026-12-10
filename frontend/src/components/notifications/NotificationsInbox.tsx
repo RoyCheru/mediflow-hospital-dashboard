@@ -33,6 +33,8 @@ const EVENT_TYPES = [
   "appointment.booked",
   "attachment.uploaded",
   "security.event",
+  "lab.report_shared",
+  "lab.report_amended",
 ];
 
 function targetFor(role: Role, entityType: string | null): string {
@@ -57,6 +59,12 @@ function targetFor(role: Role, entityType: string | null): string {
   if (entityType === "drug") return role === "ADMIN" ? "/admin/pharmacy" : "/pharmacy/alerts";
   if (entityType === "cash_reconciliation")
     return role === "ADMIN" ? "/admin/billing" : "/cashier/reconciliation";
+  if (entityType === "lab_report") {
+    if (role === "PATIENT") return "/patient/results";
+    if (role === "DOCTOR") return "/doctor";
+    return "/lab/worklist";
+  }
+  if (entityType === "lab_order") return "/lab/worklist";
   if (role === "ADMIN") return "/admin/notifications";
   if (role === "DOCTOR") return "/doctor/notifications";
   if (role === "CASHIER") return "/cashier/notifications";
