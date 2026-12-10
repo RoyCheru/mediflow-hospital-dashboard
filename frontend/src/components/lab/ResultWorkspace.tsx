@@ -288,7 +288,7 @@ function Loaded({
             )}
           <VerifyHint sheet={sheet} />
         </div>
-        {sheet.item.status === "verified" && (
+        {!sheet.amendment && sheet.item.status === "verified" && (
           <p className="mt-2 text-sm text-muted-foreground">
             Released {formatDateTime(sheet.item.released_at)} · verified by {sheet.item.verified_by}
             {sheet.item.self_verified ? " (self-verified, audit-logged)" : ""}. Released results are
