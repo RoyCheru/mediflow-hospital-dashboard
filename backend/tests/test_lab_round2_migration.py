@@ -50,4 +50,4 @@ def test_round_2_migrations_round_trip(tmp_path):
     _assert_new_columns(engine, True)
     with engine.connect() as connection:
         head = connection.execute(sa.text("SELECT version_num FROM alembic_version")).scalar()
-    assert head == "0016_lab_pregnancy_status"
+    assert head == "0018_lab_report_notifications"
