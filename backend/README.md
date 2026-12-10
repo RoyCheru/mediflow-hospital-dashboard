@@ -368,4 +368,4 @@ notification templates, analytics reports, and AI allowlisting/approval.
   re-encryption job.
 - Provider timeouts/retries are handled by the adapter layer and Celery jobs;
   production adapters should add circuit breakers and metrics.
-- PDF and document generation are intentionally minimal and dependency-free.
+- Invoice, receipt and referral PDFs use the minimal dependency-free renderer. Official laboratory reports use Reportlab and Pillow (A4 layout and letterhead logo).
