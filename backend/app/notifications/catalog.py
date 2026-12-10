@@ -212,6 +212,17 @@ DEFAULT_TEMPLATES = [
         "acknowledged by {doctor_name} after {minutes} minutes.",
     ),
     (
+        "lab_report_shared",
+        "Lab report ready",
+        "A lab report is ready for {patient_name} (order {order_reference}). "
+        "Open your results to view it.",
+    ),
+    (
+        "lab_report_amended",
+        "Lab report amended",
+        "A lab report for {patient_name} (order {order_reference}) was amended.",
+    ),
+    (
         "lab_results_returned",
         "Lab results returned",
         "{actor_name} returned results for order {order_reference} ({accession_id}) for "
@@ -474,6 +485,24 @@ DEFAULT_RULES = [
         "recipient_roles": [Role.LAB_TECHNICIAN.value, Role.SENIOR_LAB_TECHNOLOGIST.value],
         "channels": [IN_APP],
         "template_key": "lab_results_returned",
+        "severity": "WARNING",
+        "quiet_hours_exempt": True,
+    },
+    {
+        "event_type": "lab.report_shared",
+        "name": "Lab report shared with patient",
+        "recipient_roles": [Role.PATIENT.value],
+        "channels": [IN_APP, WHATSAPP, EMAIL],
+        "template_key": "lab_report_shared",
+        "severity": "INFO",
+        "quiet_hours_exempt": False,
+    },
+    {
+        "event_type": "lab.report_amended",
+        "name": "Lab report amended",
+        "recipient_roles": [Role.DOCTOR.value],
+        "channels": [IN_APP],
+        "template_key": "lab_report_amended",
         "severity": "WARNING",
         "quiet_hours_exempt": True,
     },

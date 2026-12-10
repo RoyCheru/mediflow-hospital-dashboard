@@ -49,6 +49,7 @@ from app.lab.orders import (
     get_order_for,
     refresh_order_status,
 )
+from app.lab.report_models import AMENDMENT_REASONS, AmendmentStatus, LabResultAmendment
 from app.lab.result_models import (
     CommunicationMethod,
     Flag,
@@ -132,8 +133,23 @@ def _parameters(snapshot):
     )
 
 
-def _results(item):
-    return {row.parameter_code: row for row in LabResult.query.filter_by(item_id=item.id).all()}
+def _results(item, version=None):
+    """Current rows for the item, or the requested result version.
+
+    Phase 4 keeps every released version. Without an explicit version the
+    highest version is the current one; an amendment draft is therefore the
+    editable version while its parent item remains released.
+    """
+    query = LabResult.query.filter_by(item_id=item.id)
+    if version is not None:
+        query = query.filter_by(version_number=version)
+    rows = query.order_by(LabResult.version_number).all()
+    if not rows:
+        return {}
+    if version is None:
+        latest = max((row.version_number or 1) for row in rows)
+        rows = [row for row in rows if (row.version_number or 1) == latest]
+    return {row.parameter_code: row for row in rows}
 
 
 def _specimen(item):
@@ -228,12 +244,12 @@ def _rule_targets(rule, codes):
     return {name[5:] if name.startswith("flag_") else name for name in names} & codes
 
 
-def _recompute(item, actor=None):
+def _recompute(item, actor=None, rows=None, version=None, amendment=None):
     """Calculated fields, flags, ranges and system interpretation for every row."""
     snapshot = _version_snapshot(item)
     parameters = _parameters(snapshot)
     ctx = _patient_context(item)
-    rows = _results(item)
+    rows = rows if rows is not None else _results(item, version=version)
     # ``pregnant`` comes from the order's pregnancy status: unknown stays None,
     # so a formula reading it waits for input instead of assuming "no".
     context = engine.context_variables(
@@ -263,7 +279,9 @@ def _recompute(item, actor=None):
         code = parameter["code"]
         if code not in outcomes:
             continue
-        row = rows.get(code) or _new_row(item, parameter, snapshot)
+        row = rows.get(code) or _new_row(
+            item, parameter, snapshot, version=version, amendment=amendment
+        )
         rows[code] = row
         outcome = outcomes[code]
         formula = parameter["formula"]
@@ -365,7 +383,7 @@ def _range_view(range_):
     }
 
 
-def _new_row(item, parameter, snapshot):
+def _new_row(item, parameter, snapshot, version=None, amendment=None):
     row = LabResult(
         item_id=item.id,
         order_id=item.order_id,
@@ -381,6 +399,8 @@ def _new_row(item, parameter, snapshot):
         unit=parameter.get("unit"),
         status=ResultStatus.ENTERED,
         flag=Flag.NONE,
+        version_number=version or 1,
+        amendment_id=amendment.id if amendment is not None else None,
     )
     db.session.add(row)
     return row
@@ -389,7 +409,19 @@ def _new_row(item, parameter, snapshot):
 # --- entry (LAB-10, LAB-11) -------------------------------------------------------------
 
 
-def _require_entry_open(item):
+def _require_entry_open(item, amendment=None):
+    if amendment is not None:
+        if amendment.status != AmendmentStatus.DRAFT:
+            raise conflict(
+                "Only a draft amendment accepts changes",
+                {"code": "LAB_AMENDMENT_LOCKED", "status": amendment.status},
+            )
+        if item.status not in (ItemStatus.VERIFIED, ItemStatus.AMENDED):
+            raise conflict(
+                "Only a released result can be amended",
+                {"code": "LAB_RESULTS_NOT_RELEASED", "status": item.status},
+            )
+        return
     if item.status != ItemStatus.IN_PROCESSING:
         raise conflict(
             "Results can be entered only while the sample is in processing"
@@ -514,23 +546,27 @@ def _entry_snapshot(row):
         "entered_unit": row.entered_unit,
         "not_performed_reason": row.not_performed_reason,
         "flag": row.flag,
+        "version_number": row.version_number or 1,
         "interpretation_text": row.interpretation_text,
         "technician_comment": row.technician_comment,
     }
 
 
-def save_results(item, data, actor):
+def save_results(item, data, actor, amendment=None):
     """Autosave of draft values. Validates everything before changing anything."""
     entries = data.get("results") or []
     if not isinstance(entries, list):
         raise unprocessable("Invalid results", {"results": ["A list of parameter entries"]})
     _lock_order(item.order)
     db.session.refresh(item)
-    _require_entry_open(item)
+    if amendment is not None:
+        db.session.refresh(amendment)
+    _require_entry_open(item, amendment)
     snapshot = _version_snapshot(item)
     parameters = {p["code"]: p for p in _parameters(snapshot)}
     now = utcnow()
-    existing = _results(item)
+    version = amendment.to_version if amendment is not None else None
+    existing = _results(item, version=version)
     seen, plan = set(), []
     for entry in entries:
         if not isinstance(entry, dict) or entry.get("code") not in parameters:
@@ -587,7 +623,9 @@ def save_results(item, data, actor):
     rows = existing
     for change in plan:
         parameter = change["parameter"]
-        row = rows.get(change["code"]) or _new_row(item, parameter, snapshot)
+        row = rows.get(change["code"]) or _new_row(
+            item, parameter, snapshot, version=version, amendment=amendment
+        )
         rows[change["code"]] = row
         before = _entry_snapshot(row)
         fields = change["fields"]
@@ -662,7 +700,7 @@ def save_results(item, data, actor):
     if "interpretation_text" in data:
         item.interpretation_text = _text(data.get("interpretation_text"))
     db.session.flush()
-    _recompute(item, actor)
+    _recompute(item, actor, rows=rows, version=version, amendment=amendment)
     db.session.flush()
     for change in plan:
         row = change["row"]
@@ -686,12 +724,16 @@ def save_results(item, data, actor):
     }
     if item_after != item_before:
         record_audit(
-            "lab.item_draft_saved",
+            "lab.amendment_draft_saved" if amendment else "lab.item_draft_saved",
             "lab_order_item",
             item.id,
             actor=actor,
             before=item_before,
-            after={**item_after, "interpretation_system": item.interpretation_system},
+            after={
+                **item_after,
+                "interpretation_system": item.interpretation_system,
+                **({"amendment_id": str(amendment.id)} if amendment else {}),
+            },
         )
     db.session.commit()
     return item
@@ -724,12 +766,8 @@ def _differential_state(snapshot, rows):
     }
 
 
-def submit_item(item, actor):
-    _lock_order(item.order)
-    db.session.refresh(item)
-    _require_entry_open(item)
+def _validate_for_submission(item, rows):
     snapshot = _version_snapshot(item)
-    rows = _recompute(item, actor)
     missing = [
         p["code"]
         for p in _parameters(snapshot)
@@ -744,26 +782,22 @@ def submit_item(item, actor):
             "Every parameter needs a value or a reason it was not performed",
             {"code": "LAB_RESULTS_INCOMPLETE", "missing": missing},
         )
-    # B-6: a calculated result waiting for an input (an unknown patient sex or
-    # age, or a missing parameter) is never submitted. Resolve the input, or
-    # mark the calculated parameter not performed with a reason.
-    # Round 2: the same for a range that waits for the pregnancy status.
     awaiting = {}
     for p in _parameters(snapshot):
         row = rows.get(p["code"])
         if row is None or row.not_performed_reason:
             continue
-        missing = []
+        absent = []
         calculation = row.calculation or {}
         if p["result_type"] == "calculated" and calculation.get("status") == "awaiting_inputs":
-            missing += calculation.get("missing") or []
+            absent += calculation.get("missing") or []
         applied = row.range_applied or {}
         if applied.get("status") == "awaiting_inputs":
-            missing += applied.get("missing") or []
-        if missing or (
+            absent += applied.get("missing") or []
+        if absent or (
             p["result_type"] == "calculated" and calculation.get("status") == "awaiting_inputs"
         ):
-            awaiting[p["code"]] = list(dict.fromkeys(missing))
+            awaiting[p["code"]] = list(dict.fromkeys(absent))
     if awaiting:
         labels = sorted({label for names in awaiting.values() for label in names})
         raise conflict(
@@ -787,6 +821,15 @@ def submit_item(item, actor):
             f"{differential['expected']:g} (± {differential['tolerance']:g})",
             {"code": "LAB_DIFFERENTIAL_TOTAL", **differential},
         )
+    return differential
+
+
+def submit_item(item, actor):
+    _lock_order(item.order)
+    db.session.refresh(item)
+    _require_entry_open(item)
+    rows = _recompute(item, actor)
+    differential = _validate_for_submission(item, rows)
     now = utcnow()
     _set_item_status(item, ItemStatus.RESULTS_ENTERED, actor=actor, when=now)
     item.submitted_by_id = actor.id
@@ -805,6 +848,290 @@ def submit_item(item, actor):
     )
     db.session.commit()
     return item
+
+
+# --- phase 4: amendments (LAB-16) --------------------------------------------------------
+
+
+def get_amendment_or_404(amendment_id):
+    item = db.session.get(LabResultAmendment, _uuid(amendment_id))
+    if item is None:
+        raise not_found("Lab amendment not found")
+    return item
+
+
+def get_amendment_for(amendment_id, user):
+    amendment = get_amendment_or_404(amendment_id)
+    get_order_for(amendment.item.order_id, user)
+    return amendment
+
+
+def _clone_result(row, amendment, now):
+    return LabResult(
+        item_id=row.item_id,
+        order_id=row.order_id,
+        specimen_id=row.specimen_id,
+        patient_id=row.patient_id,
+        test_id=row.test_id,
+        catalog_version_id=row.catalog_version_id,
+        parameter_id=row.parameter_id,
+        parameter_code=row.parameter_code,
+        parameter_name=row.parameter_name,
+        result_type=row.result_type,
+        display_order=row.display_order,
+        value_numeric=row.value_numeric,
+        value_text=row.value_text,
+        unit=row.unit,
+        entered_value=row.entered_value,
+        entered_unit=row.entered_unit,
+        not_performed_reason=row.not_performed_reason,
+        flag=row.flag,
+        range_applied=row.range_applied,
+        calculation=row.calculation,
+        interpretation_system=row.interpretation_system,
+        interpretation_text=row.interpretation_text,
+        technician_comment=row.technician_comment,
+        delta_failed=False,
+        delta_previous=row.delta_previous,
+        status=ResultStatus.ENTERED,
+        version_number=amendment.to_version,
+        amendment_id=amendment.id,
+    )
+
+
+def start_amendment(item, data, actor):
+    from app.common.enums import Role
+
+    if actor.role != Role.SENIOR_LAB_TECHNOLOGIST:
+        raise forbidden("Only a senior lab technologist can start an amendment")
+    reason_code = data.get("reason_code")
+    if reason_code not in AMENDMENT_REASONS:
+        raise unprocessable(
+            "Choose a reason for the amendment", {"reason_code": list(AMENDMENT_REASONS)}
+        )
+    reason = _reason(data, "reason", 10)
+    _lock_order(item.order)
+    db.session.refresh(item)
+    if item.status not in (ItemStatus.VERIFIED, ItemStatus.AMENDED):
+        raise conflict(
+            "Only a released result can be amended",
+            {"code": "LAB_RESULTS_NOT_RELEASED", "status": item.status},
+        )
+    active = (
+        LabResultAmendment.query.filter(
+            LabResultAmendment.item_id == item.id,
+            LabResultAmendment.status.in_([AmendmentStatus.DRAFT, AmendmentStatus.SUBMITTED]),
+        )
+        .order_by(LabResultAmendment.created_at.desc())
+        .first()
+    )
+    if active is not None:
+        raise conflict(
+            "This result already has an amendment in progress",
+            {"code": "LAB_AMENDMENT_EXISTS", "amendment_id": str(active.id)},
+        )
+    current_rows = {
+        row.parameter_code: row
+        for row in LabResult.query.filter_by(item_id=item.id, status=ResultStatus.RELEASED).all()
+        if row.version_number
+        == max(
+            candidate.version_number
+            for candidate in LabResult.query.filter_by(
+                item_id=item.id,
+                status=ResultStatus.RELEASED,
+                parameter_code=row.parameter_code,
+            ).all()
+        )
+    }
+    if not current_rows:
+        raise conflict("The result has not been released", {"code": "LAB_RESULTS_NOT_RELEASED"})
+    from_version = max(row.version_number or 1 for row in current_rows.values())
+    amendment = LabResultAmendment(
+        item_id=item.id,
+        from_version=from_version,
+        to_version=from_version + 1,
+        reason_code=reason_code,
+        reason=reason,
+        status=AmendmentStatus.DRAFT,
+        started_by_id=actor.id,
+        started_at=utcnow(),
+    )
+    db.session.add(amendment)
+    db.session.flush()
+    for row in current_rows.values():
+        db.session.add(_clone_result(row, amendment, amendment.started_at))
+    record_audit(
+        "lab.amendment_started",
+        "lab_result_amendment",
+        amendment.id,
+        actor=actor,
+        after={
+            "item_id": str(item.id),
+            "from_version": amendment.from_version,
+            "to_version": amendment.to_version,
+            "reason_code": reason_code,
+            "reason": reason,
+        },
+    )
+    db.session.commit()
+    return amendment
+
+
+def amendment_worksheet(amendment, user):
+    if amendment.status == AmendmentStatus.CANCELLED:
+        raise conflict("This amendment was cancelled", {"code": "LAB_AMENDMENT_CANCELLED"})
+    sheet = worksheet(amendment.item, user, amendment=amendment)
+    sheet["amendment"] = serialize_amendment(amendment)
+    sheet["can_enter"] = user.role in P.RESULT_ENTER and amendment.status == AmendmentStatus.DRAFT
+    performers = _performers(amendment.item, _results(amendment.item, amendment.to_version))
+    sheet["can_verify"] = (
+        user.role in P.RESULT_VERIFY
+        and amendment.status == AmendmentStatus.SUBMITTED
+        and user.id not in performers
+        and user.id != amendment.started_by_id
+        and user.id != amendment.submitted_by_id
+    )
+    return sheet
+
+
+def save_amendment(amendment, data, actor):
+    _lock_order(amendment.item.order)
+    db.session.refresh(amendment)
+    if amendment.status != AmendmentStatus.DRAFT:
+        raise conflict(
+            "This amendment is not open for entry",
+            {"code": "LAB_AMENDMENT_LOCKED", "status": amendment.status},
+        )
+    save_results(amendment.item, data, actor, amendment=amendment)
+    return amendment
+
+
+def submit_amendment(amendment, actor):
+    _lock_order(amendment.item.order)
+    db.session.refresh(amendment)
+    if amendment.status != AmendmentStatus.DRAFT:
+        raise conflict(
+            "Only a draft amendment can be submitted",
+            {"code": "LAB_AMENDMENT_LOCKED", "status": amendment.status},
+        )
+    rows = _recompute(
+        amendment.item,
+        actor,
+        rows=_results(amendment.item, amendment.to_version),
+        version=amendment.to_version,
+        amendment=amendment,
+    )
+    differential = _validate_for_submission(amendment.item, rows)
+    amendment.status = AmendmentStatus.SUBMITTED
+    amendment.submitted_by_id = actor.id
+    amendment.submitted_at = utcnow()
+    record_audit(
+        "lab.amendment_submitted",
+        "lab_result_amendment",
+        amendment.id,
+        actor=actor,
+        after={
+            "to_version": amendment.to_version,
+            "results": {code: _entry_snapshot(row) for code, row in rows.items()},
+            "differential": differential,
+        },
+    )
+    db.session.commit()
+    return amendment
+
+
+def cancel_amendment(amendment, data, actor):
+    reason = _reason(data, "reason", 5)
+    _lock_order(amendment.item.order)
+    db.session.refresh(amendment)
+    if amendment.status not in (AmendmentStatus.DRAFT, AmendmentStatus.SUBMITTED):
+        raise conflict(
+            "Only an open amendment can be cancelled",
+            {"code": "LAB_AMENDMENT_LOCKED", "status": amendment.status},
+        )
+    LabResult.query.filter_by(
+        item_id=amendment.item_id,
+        version_number=amendment.to_version,
+        status=ResultStatus.ENTERED,
+    ).delete(synchronize_session=False)
+    amendment.status = AmendmentStatus.CANCELLED
+    amendment.cancelled_by_id = actor.id
+    amendment.cancelled_at = utcnow()
+    amendment.cancel_reason = reason
+    record_audit(
+        "lab.amendment_cancelled",
+        "lab_result_amendment",
+        amendment.id,
+        actor=actor,
+        after={"reason": reason},
+    )
+    db.session.commit()
+    return amendment
+
+
+def serialize_amendment(amendment):
+    item = amendment.item
+    return {
+        "id": str(amendment.id),
+        "item_id": str(amendment.item_id),
+        "test_name": item.name if item else None,
+        "patient_name": (
+            f"{item.order.patient.first_name} {item.order.patient.last_name}".strip()
+            if item and item.order and item.order.patient
+            else None
+        ),
+        "from_version": amendment.from_version,
+        "to_version": amendment.to_version,
+        "reason_code": amendment.reason_code,
+        "reason_label": AMENDMENT_REASONS.get(amendment.reason_code),
+        "reason": amendment.reason,
+        "status": amendment.status,
+        "started_by": _user_name(amendment.started_by_id),
+        "started_at": _iso(amendment.started_at),
+        "submitted_by": _user_name(amendment.submitted_by_id),
+        "submitted_at": _iso(amendment.submitted_at),
+        "verified_by": _user_name(amendment.verified_by_id),
+        "verified_at": _iso(amendment.verified_at),
+        "cancelled_by": _user_name(amendment.cancelled_by_id),
+        "cancelled_at": _iso(amendment.cancelled_at),
+        "cancel_reason": amendment.cancel_reason,
+    }
+
+
+def result_versions(item, user):
+    _require_sensitive_access(item, user)
+    rows = (
+        LabResult.query.filter_by(item_id=item.id, status=ResultStatus.RELEASED)
+        .order_by(LabResult.version_number.desc(), LabResult.parameter_code)
+        .all()
+    )
+    amendments = {
+        amendment.to_version: amendment
+        for amendment in LabResultAmendment.query.filter_by(item_id=item.id).all()
+    }
+    grouped = {}
+    for row in rows:
+        grouped.setdefault(row.version_number, []).append(row)
+    versions = []
+    for number in sorted(grouped, reverse=True):
+        amendment = amendments.get(number)
+        versions.append(
+            {
+                "version_number": number,
+                "amendment": serialize_amendment(amendment) if amendment else None,
+                "released_at": _iso(max(row.released_at for row in grouped[number])),
+                "verified_by": _user_name(grouped[number][0].verified_by_id),
+                "self_verified": grouped[number][0].self_verified,
+                "results": [
+                    row.snapshot
+                    for row in sorted(
+                        grouped[number], key=lambda row: (row.display_order, row.parameter_code)
+                    )
+                    if row.snapshot
+                ],
+            }
+        )
+    return versions
 
 
 # --- verification and release (LAB-1, LAB-12, LAB-13, LAB-14) -------------------------
@@ -828,15 +1155,53 @@ def item_flags(item, rows=None):
     }
 
 
-def _communications(item):
-    return (
-        LabCriticalCommunication.query.filter_by(item_id=item.id)
-        .order_by(LabCriticalCommunication.created_at)
-        .all()
-    )
+def _communications(item, amendment_id=None):
+    query = LabCriticalCommunication.query.filter_by(item_id=item.id)
+    if amendment_id is None:
+        query = query.filter(LabCriticalCommunication.amendment_id.is_(None))
+    else:
+        query = query.filter(LabCriticalCommunication.amendment_id == amendment_id)
+    return query.order_by(LabCriticalCommunication.created_at).all()
 
 
-def _check_verifiable(item, actor, settings):
+def _amendment_performers(amendment, rows):
+    people = {row.performed_by_id for row in rows.values() if row.performed_by_id}
+    people.add(amendment.started_by_id)
+    if amendment.submitted_by_id:
+        people.add(amendment.submitted_by_id)
+    return people
+
+
+def _check_verifiable(item, actor, settings, amendment=None):
+    if amendment is not None:
+        if amendment.status != AmendmentStatus.SUBMITTED:
+            raise conflict(
+                "Only a submitted amendment can be verified",
+                {
+                    "code": "LAB_AMENDMENT_LOCKED",
+                    "from": amendment.status,
+                    "to": AmendmentStatus.VERIFIED,
+                },
+            )
+        rows = _results(item, amendment.to_version)
+        performers = _amendment_performers(amendment, rows)
+        if actor.id in performers:
+            raise _error(
+                403,
+                "LAB_SELF_VERIFICATION",
+                "An amended result must be verified by a different user from the one who "
+                "entered the amendment",
+            )
+        if item_flags(item, rows)["critical"] and not _communications(item, amendment.id):
+            raise conflict(
+                "Record who was told about the amended critical result before release",
+                {
+                    "code": "LAB_CRITICAL_NOT_COMMUNICATED",
+                    "item_id": str(item.id),
+                    "amendment_id": str(amendment.id),
+                },
+            )
+        return rows, False
     if item.status != ItemStatus.RESULTS_ENTERED:
         raise conflict(
             "Only submitted results can be verified",
@@ -874,10 +1239,21 @@ def _display(row, parameter):
     return row.value_text
 
 
-def _release_snapshot(item, row, parameter, ctx, version, when, actor, self_verified):
+def _release_snapshot(
+    item, row, parameter, ctx, version, when, actor, self_verified, amendment=None
+):
     applied = row.range_applied or {}
     range_ = applied.get("range") or {}
     return {
+        "version_number": row.version_number,
+        "amendment": {
+            "id": str(amendment.id),
+            "reason_code": amendment.reason_code,
+            "reason": amendment.reason,
+            "from_version": amendment.from_version,
+        }
+        if amendment is not None
+        else None,
         "parameter": {
             "code": row.parameter_code,
             "name": row.parameter_name,
@@ -953,7 +1329,7 @@ def _release_snapshot(item, row, parameter, ctx, version, when, actor, self_veri
     }
 
 
-def _release(item, rows, actor, self_verified, when):
+def _release(item, rows, actor, self_verified, when, amendment=None):
     version = db.session.get(LabCatalogVersion, item.catalog_version_id)
     parameters = {p["code"]: p for p in _parameters(_version_snapshot(item))}
     ctx = _patient_context(item)
@@ -970,7 +1346,11 @@ def _release(item, rows, actor, self_verified, when):
         item.id,
         actor=actor,
         before={"status": before},
-        after={"status": ResultStatus.VERIFIED, "self_verified": self_verified},
+        after={
+            "status": ResultStatus.VERIFIED,
+            "self_verified": self_verified,
+            **({"amendment_id": str(amendment.id)} if amendment else {}),
+        },
     )
     if self_verified:
         record_audit(
@@ -982,24 +1362,36 @@ def _release(item, rows, actor, self_verified, when):
         )
     for code, row in rows.items():
         row.snapshot = _release_snapshot(
-            item, row, parameters.get(code), ctx, version, when, actor, self_verified
+            item,
+            row,
+            parameters.get(code),
+            ctx,
+            version,
+            when,
+            actor,
+            self_verified,
+            amendment=amendment,
         )
         row.status = ResultStatus.RELEASED
         row.released_at = when
-    _set_item_status(item, ItemStatus.VERIFIED, actor=actor, when=when)
+    target_status = ItemStatus.AMENDED if amendment else ItemStatus.VERIFIED
+    if item.status != target_status:
+        _set_item_status(item, target_status, actor=actor, when=when)
     item.verified_by_id = actor.id
     item.self_verified = self_verified
     item.released_at = when
     db.session.flush()
     record_audit(
-        "lab.results_released",
-        "lab_order_item",
-        item.id,
+        "lab.amendment_verified" if amendment else "lab.results_released",
+        "lab_result_amendment" if amendment else "lab_order_item",
+        amendment.id if amendment else item.id,
         actor=actor,
-        before={"status": ResultStatus.VERIFIED},
+        before={"status": AmendmentStatus.SUBMITTED if amendment else ResultStatus.VERIFIED},
         after={
-            "status": ResultStatus.RELEASED,
+            "status": AmendmentStatus.VERIFIED if amendment else ResultStatus.RELEASED,
+            "item_id": str(item.id),
             "released_at": _iso(when),
+            "version_number": rows[next(iter(rows))].version_number if rows else None,
             "results": {code: row.snapshot for code, row in rows.items()},
         },
     )
@@ -1011,6 +1403,7 @@ def _release(item, rows, actor, self_verified, when):
             patient_id=order.patient_id,
             doctor_user_id=order.doctor.user_id if order.doctor is not None else None,
             released_at=when,
+            amendment_id=amendment.id if amendment else None,
         )
         db.session.add(alert)
         db.session.flush()
@@ -1051,13 +1444,42 @@ def verify_items(items, actor, require_unflagged=False):
         alert = _release(item, rows, actor, self_verified, now)
         if alert is not None:
             alerts.append(alert)
-    for order in {item.order for item in items}:
+    orders = {item.order for item in items}
+    for order in orders:
         refresh_order_status(order)
+    from app.lab import reports
+
+    for order in orders:
+        reports.generate_for_order(order, actor)
     db.session.commit()
     _notify_released(items)
     for alert in alerts:
         _notify_critical(alert)
     return items
+
+
+def verify_amendment(amendment, actor):
+    """Verify and release an amendment; the actor must not have entered it."""
+    from app.lab import reports
+    from app.lab.service import get_settings
+
+    _lock_order(amendment.item.order)
+    db.session.refresh(amendment)
+    settings = get_settings()
+    rows, self_verified = _check_verifiable(amendment.item, actor, settings, amendment=amendment)
+    now = utcnow()
+    _release(amendment.item, rows, actor, self_verified, now, amendment=amendment)
+    amendment.status = AmendmentStatus.VERIFIED
+    amendment.verified_by_id = actor.id
+    amendment.verified_at = now
+    refresh_order_status(amendment.item.order)
+    report = reports.generate_for_order(amendment.item.order, actor, amendment=amendment)
+    db.session.commit()
+    try:
+        reports.notify_amended(amendment.item.order, report)
+    except Exception:  # noqa: BLE001 - a notification must not undo a release
+        db.session.rollback()
+    return amendment
 
 
 def return_item(item, data, actor):
@@ -1110,7 +1532,7 @@ def return_item(item, data, actor):
 # --- critical values (LAB-13) -------------------------------------------------------------
 
 
-def record_communication(item, data, actor):
+def record_communication(item, data, actor, amendment=None):
     from datetime import datetime
 
     name = _reason(data, "notified_name", 2)
@@ -1132,16 +1554,29 @@ def record_communication(item, data, actor):
         if when > utcnow() + timedelta(minutes=1):
             raise unprocessable("Invalid time", {"notified_at": ["Not in the future"]})
     _lock_order(item.order)
-    if item.status not in (
-        ItemStatus.IN_PROCESSING,
-        ItemStatus.RESULTS_ENTERED,
-        ItemStatus.VERIFIED,
-    ):
-        raise conflict("There is no result to communicate yet", {"code": "LAB_NO_RESULTS"})
-    if not item_flags(item)["critical"]:
+    if amendment is not None:
+        db.session.refresh(amendment)
+        if amendment.status not in (AmendmentStatus.DRAFT, AmendmentStatus.SUBMITTED):
+            raise conflict(
+                "This amendment is not open for a communication record",
+                {"code": "LAB_AMENDMENT_LOCKED", "status": amendment.status},
+            )
+        if item.status not in (ItemStatus.VERIFIED, ItemStatus.AMENDED):
+            raise conflict("There is no result to communicate yet", {"code": "LAB_NO_RESULTS"})
+        rows = _results(item, amendment.to_version)
+    else:
+        if item.status not in (
+            ItemStatus.IN_PROCESSING,
+            ItemStatus.RESULTS_ENTERED,
+            ItemStatus.VERIFIED,
+        ):
+            raise conflict("There is no result to communicate yet", {"code": "LAB_NO_RESULTS"})
+        rows = None
+    if not item_flags(item, rows)["critical"]:
         raise conflict("This test has no critical result", {"code": "LAB_NOT_CRITICAL"})
     record = LabCriticalCommunication(
         item_id=item.id,
+        amendment_id=amendment.id if amendment else None,
         notified_name=name[:160],
         notified_role=role[:80],
         notified_at=when,
@@ -1157,7 +1592,10 @@ def record_communication(item, data, actor):
         "lab_order_item",
         item.id,
         actor=actor,
-        after=serialize_communication(record),
+        after={
+            **serialize_communication(record),
+            **({"amendment_id": str(amendment.id)} if amendment else {}),
+        },
     )
     db.session.commit()
     return record
@@ -1173,6 +1611,7 @@ def serialize_communication(record):
         "read_back_confirmed": record.read_back_confirmed,
         "recorded_by": _user_name(record.recorded_by_id),
         "note": record.note,
+        "amendment_id": str(record.amendment_id) if record.amendment_id else None,
         "created_at": _iso(record.created_at),
     }
 
@@ -1325,7 +1764,7 @@ def recent_released(user, limit=8):
         LabOrderItem.query.join(LabOrder, LabOrderItem.order_id == LabOrder.id)
         .filter(
             LabOrder.ordering_doctor_id == doctor.id,
-            LabOrderItem.status == ItemStatus.VERIFIED,
+            LabOrderItem.status.in_([ItemStatus.VERIFIED, ItemStatus.AMENDED]),
             LabOrderItem.released_at.isnot(None),
         )
         .order_by(LabOrderItem.released_at.desc())
@@ -1340,8 +1779,9 @@ def recent_released(user, limit=8):
     alerts = {
         alert.item_id: alert
         for alert in LabCriticalAlert.query.filter(
-            LabCriticalAlert.item_id.in_([item.id for item in items] or [None])
-        )
+            LabCriticalAlert.item_id.in_([item.id for item in items] or [None]),
+            LabCriticalAlert.acknowledged_at.is_(None),
+        ).order_by(LabCriticalAlert.created_at)
     }
     rows = []
     for order_items in by_order.values():
@@ -1586,6 +2026,8 @@ def _row_view(parameter, row, item):
     return {
         **view,
         "result_id": str(row.id),
+        "version_number": row.version_number or 1,
+        "amendment_id": str(row.amendment_id) if row.amendment_id else None,
         "status": row.status,
         "value": row.value_numeric if row.value_numeric is not None else row.value_text,
         "display_value": _display(row, parameter),
@@ -1670,24 +2112,28 @@ def _refresh_from_patient(item, actor):
     db.session.commit()
 
 
-def worksheet(item, user):
+def worksheet(item, user, amendment=None):
     """Everything the entry and verification screens show (lab roles; admin audit view)."""
     from app.lab.service import get_settings
 
     _require_sensitive_access(item, user)
-    if user.role == Role.ADMIN and item.status != ItemStatus.VERIFIED:
+    if user.role == Role.ADMIN and (item.status != ItemStatus.VERIFIED or amendment):
         record_audit("lab.results_audit_view", "lab_order_item", item.id, actor=user)
         db.session.commit()
-    _refresh_from_patient(item, user)
+    if amendment is None:
+        _refresh_from_patient(item, user)
     snapshot = _version_snapshot(item)
-    rows = _results(item)
+    rows = _results(item, amendment.to_version) if amendment is not None else _results(item)
     order = item.order
     patient = order.patient
     ctx = _patient_context(item)
     specimen = _specimen(item)
     settings = get_settings()
     flags = item_flags(item, rows)
-    performers = _performers(item, rows)
+    performers = (
+        _amendment_performers(amendment, rows) if amendment is not None else _performers(item, rows)
+    )
+    amendment_id = amendment.id if amendment is not None else None
     return {
         "item": {
             "id": str(item.id),
@@ -1741,8 +2187,8 @@ def worksheet(item, user):
         "rows": [_row_view(p, rows.get(p["code"]), item) for p in _parameters(snapshot)],
         "differential": _differential_state(snapshot, rows),
         "flags": flags,
-        "communications": [serialize_communication(c) for c in _communications(item)],
-        "communication_required": flags["critical"] and not _communications(item),
+        "communications": [serialize_communication(c) for c in _communications(item, amendment_id)],
+        "communication_required": flags["critical"] and not _communications(item, amendment_id),
         "attachments": [
             serialize_attachment(a)
             for a in LabResultAttachment.query.filter_by(item_id=item.id)
@@ -1753,19 +2199,55 @@ def worksheet(item, user):
             "require_separate_verifier": settings["require_separate_verifier"],
             "you_performed": user.id in performers,
         },
-        "can_enter": user.role in P.RESULT_ENTER and item.status == ItemStatus.IN_PROCESSING,
-        "can_verify": user.role in P.RESULT_VERIFY
-        and item.status == ItemStatus.RESULTS_ENTERED
-        and not (user.id in performers and settings["require_separate_verifier"]),
+        "can_enter": (
+            user.role in P.RESULT_ENTER
+            and (
+                (amendment is not None and amendment.status == AmendmentStatus.DRAFT)
+                or (amendment is None and item.status == ItemStatus.IN_PROCESSING)
+            )
+        ),
+        "can_verify": (
+            user.role in P.RESULT_VERIFY
+            and (
+                (
+                    amendment is not None
+                    and amendment.status == AmendmentStatus.SUBMITTED
+                    and user.id not in performers
+                    and user.id != amendment.started_by_id
+                    and user.id != amendment.submitted_by_id
+                )
+                or (
+                    amendment is None
+                    and item.status == ItemStatus.RESULTS_ENTERED
+                    and not (user.id in performers and settings["require_separate_verifier"])
+                )
+            )
+        ),
         "can_communicate": user.role in P.CRITICAL_COMMUNICATE and flags["critical"],
+        **({"amendment": serialize_amendment(amendment)} if amendment is not None else {}),
     }
+
+
+def _current_released_rows(item):
+    """The newest released version of each parameter (drafts are ignored)."""
+    rows = (
+        LabResult.query.filter_by(item_id=item.id, status=ResultStatus.RELEASED)
+        .order_by(LabResult.version_number)
+        .all()
+    )
+    latest = {}
+    for row in rows:
+        current = latest.get(row.parameter_code)
+        if current is None or (row.version_number or 1) >= (current.version_number or 1):
+            latest[row.parameter_code] = row
+    return latest
 
 
 def released_results(item):
     """What clinicians see: the release snapshots only (printed parameters)."""
-    if item.status != ItemStatus.VERIFIED:
+    if item.status not in (ItemStatus.VERIFIED, ItemStatus.AMENDED):
         return []
-    rows = LabResult.query.filter_by(item_id=item.id, status=ResultStatus.RELEASED).all()
+    rows = _current_released_rows(item).values()
     shown = [
         row.snapshot
         for row in rows
@@ -1779,6 +2261,8 @@ def released_results(item):
 def result_state(item):
     if item.status == ItemStatus.CANCELLED:
         return "cancelled"
+    if item.status == ItemStatus.AMENDED:
+        return "amended"
     if item.status == ItemStatus.VERIFIED:
         return "released"
     if item.status == ItemStatus.RESULTS_ENTERED:
@@ -1792,8 +2276,10 @@ def clinician_view(item, show_sensitive):
     """Extra fields for the order serializer: state, released results, critical alert."""
     hidden = item.is_sensitive and not show_sensitive
     alert = (
-        LabCriticalAlert.query.filter_by(item_id=item.id).first()
-        if item.status == ItemStatus.VERIFIED
+        LabCriticalAlert.query.filter_by(item_id=item.id)
+        .order_by(LabCriticalAlert.created_at.desc())
+        .first()
+        if item.status in (ItemStatus.VERIFIED, ItemStatus.AMENDED)
         else None
     )
     return {
@@ -1855,6 +2341,32 @@ def verification_queue(user, filter_=None):
                 else None,
             }
         )
+    amendments = (
+        LabResultAmendment.query.filter(LabResultAmendment.status == AmendmentStatus.SUBMITTED)
+        .order_by(LabResultAmendment.submitted_at)
+        .limit(500)
+        .all()
+    )
+    for amendment in amendments:
+        item = amendment.item
+        if filter_ == "stat" and item.order.priority != "stat":
+            continue
+        amendment_rows = _results(item, amendment.to_version)
+        flags = item_flags(item, amendment_rows)
+        rows.append(
+            {
+                **_row_base(item, user),
+                "amendment_id": str(amendment.id),
+                "amendment_version": amendment.to_version,
+                "amendment_reason": amendment.reason,
+                "technician": _user_name(amendment.submitted_by_id),
+                "submitted_at": _iso(amendment.submitted_at),
+                "flags": flags,
+                "communication_recorded": bool(_communications(item, amendment.id))
+                if flags["critical"]
+                else None,
+            }
+        )
     rows.sort(
         key=lambda row: (
             not row["flags"]["critical"],
@@ -1869,30 +2381,46 @@ def verification_queue(user, filter_=None):
 
 
 def completed(user):
+    from app.lab import reports
+
     items = (
-        LabOrderItem.query.filter(LabOrderItem.status == ItemStatus.VERIFIED)
+        LabOrderItem.query.filter(
+            LabOrderItem.status.in_([ItemStatus.VERIFIED, ItemStatus.AMENDED])
+        )
         .order_by(LabOrderItem.released_at.desc())
         .limit(200)
         .all()
     )
     rows = []
     for item in items:
-        alert = LabCriticalAlert.query.filter_by(item_id=item.id).first()
+        alert = (
+            LabCriticalAlert.query.filter_by(item_id=item.id)
+            .order_by(LabCriticalAlert.created_at.desc())
+            .first()
+        )
+        report = reports.latest_report(item.order_id)
         rows.append(
             {
                 **_row_base(item, user),
                 "released_at": _iso(item.released_at),
                 "verified_by": _user_name(item.verified_by_id),
                 "self_verified": item.self_verified,
+                "amended": item.status == ItemStatus.AMENDED,
                 "critical": alert is not None,
                 "acknowledged_at": _iso(alert.acknowledged_at) if alert else None,
+                "report": reports.serialize_report(report) if report else None,
+                "share": reports.serialize_share(reports.share_for_order(item.order)),
             }
         )
     return rows
 
 
 def pending_verification_count():
-    return LabOrderItem.query.filter(LabOrderItem.status == ItemStatus.RESULTS_ENTERED).count()
+    submitted = LabOrderItem.query.filter(LabOrderItem.status == ItemStatus.RESULTS_ENTERED).count()
+    amendments = LabResultAmendment.query.filter(
+        LabResultAmendment.status == AmendmentStatus.SUBMITTED
+    ).count()
+    return submitted + amendments
 
 
 def open_alert_count():

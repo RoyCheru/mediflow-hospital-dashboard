@@ -80,3 +80,16 @@ CRITICAL_ACK = (Role.DOCTOR, Role.ADMIN)
 # The doctor dashboard's "Lab results" widget: released results of the doctor's
 # own orders only (the same data as their consultation pages).
 RESULT_FEED = (Role.DOCTOR,)
+
+# --- Phase 4: official reports, sharing and amendments (LAB-15 to LAB-17) -----------
+# Report metadata/PDF. Doctors: own orders only (checked in reports.py). The
+# admin may read metadata but not a report containing a restricted test.
+REPORT_VIEW = (Role.DOCTOR, *CATALOG_VIEW)
+# Share/unshare: the ordering doctor, or an admin on their behalf with a reason
+# (sensitive reports are doctor-only).
+REPORT_SHARE = (Role.DOCTOR, Role.ADMIN)
+# Amendments: only a senior technologist starts one; entry is the usual lab
+# entry set and verification is the senior set, always by a different user.
+AMENDMENT_START = (Role.SENIOR_LAB_TECHNOLOGIST,)
+AMENDMENT_ENTER = RESULT_ENTER
+AMENDMENT_VERIFY = RESULT_VERIFY

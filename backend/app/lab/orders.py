@@ -53,7 +53,9 @@ ITEM_TRANSITIONS = {
     ItemStatus.SAMPLE_RECEIVED: {ItemStatus.IN_PROCESSING, ItemStatus.CLEARED_FOR_LAB},
     ItemStatus.IN_PROCESSING: {ItemStatus.CLEARED_FOR_LAB, ItemStatus.RESULTS_ENTERED},
     ItemStatus.RESULTS_ENTERED: {ItemStatus.IN_PROCESSING, ItemStatus.VERIFIED},
-    ItemStatus.VERIFIED: set(),
+    # Phase 4: a verified result may receive an amendment version.
+    ItemStatus.VERIFIED: {ItemStatus.AMENDED},
+    ItemStatus.AMENDED: set(),
     ItemStatus.CANCELLED: set(),
 }
 SPECIMEN_TRANSITIONS = {
@@ -1203,10 +1205,13 @@ def _lock_reason(order):
 
 
 def serialize_order(order, user):
+    from app.lab import reports
+
     show = can_see_sensitive(order, user)
     patient = order.patient
     doctor_user = order.doctor.user if order.doctor is not None else None
     invoice = order_invoice(order) if order.status != OrderStatus.DRAFT else None
+    latest_report = reports.latest_report(order.id)
     return {
         "id": str(order.id),
         "reference": str(order.id)[:8].upper(),
@@ -1249,6 +1254,8 @@ def serialize_order(order, user):
         else None,
         "items": [serialize_item(item, show) for item in order.items],
         "specimens": [serialize_specimen(item, show) for item in order.specimens],
+        "report": reports.serialize_report(latest_report) if latest_report else None,
+        "share": reports.serialize_share(reports.share_for_order(order)),
     }
 
 
@@ -1296,7 +1303,13 @@ def worklist_summary():
         .filter(
             LabOrder.priority == "stat",
             # Still in the lab: a released (verified) order no longer counts.
-            LabOrder.status.in_([s for s in ItemStatus.PROGRESS if s != ItemStatus.VERIFIED]),
+            LabOrder.status.in_(
+                [
+                    s
+                    for s in ItemStatus.PROGRESS
+                    if s not in (ItemStatus.VERIFIED, ItemStatus.AMENDED)
+                ]
+            ),
         )
         .count()
     )
@@ -1339,7 +1352,7 @@ def processing_specimens(user, filter_=None):
     if filter_ == "stat":
         specimens = [item for item in specimens if item.order.priority == "stat"]
     rows = []
-    done = (ItemStatus.RESULTS_ENTERED, ItemStatus.VERIFIED)
+    done = (ItemStatus.RESULTS_ENTERED, ItemStatus.VERIFIED, ItemStatus.AMENDED)
     for specimen in specimens:
         order = specimen.order
         patient = order.patient

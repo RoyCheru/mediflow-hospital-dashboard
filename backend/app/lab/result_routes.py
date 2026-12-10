@@ -13,6 +13,7 @@ from app.common.errors import unprocessable
 from app.common.responses import created, ok
 from app.lab import orders, results
 from app.lab import permissions as P
+from app.lab.report_models import AMENDMENT_REASONS
 from app.lab.routes import _body, bp
 
 
@@ -74,6 +75,101 @@ def get_attachment(attachment_id):
             "Cache-Control": "no-store",
         },
     )
+
+
+# --- phase 4: amendments ----------------------------------------------------------------
+
+
+@bp.get("/lab/amendment-reasons")
+@auth_required(*P.WORKLIST_VIEW)
+def amendment_reasons():
+    return ok(
+        {"items": [{"code": key, "label": value} for key, value in AMENDMENT_REASONS.items()]}
+    )
+
+
+@bp.get("/lab/items/<uuid:item_id>/amendments")
+@auth_required(*P.RESULT_VIEW)
+def list_amendments(item_id):
+    item = _lab_item(item_id)
+    from app.lab.report_models import LabResultAmendment
+
+    rows = (
+        LabResultAmendment.query.filter_by(item_id=item.id)
+        .order_by(LabResultAmendment.created_at.desc())
+        .all()
+    )
+    return ok({"items": [results.serialize_amendment(item) for item in rows]})
+
+
+@bp.post("/lab/items/<uuid:item_id>/amendments")
+@auth_required(*P.AMENDMENT_START)
+def start_amendment(item_id):
+    item = _lab_item(item_id)
+    amendment = results.start_amendment(item, _body(), current_user())
+    return created(results.serialize_amendment(amendment))
+
+
+@bp.get("/lab/items/<uuid:item_id>/result-versions")
+@auth_required(*P.RESULT_VIEW)
+def result_versions(item_id):
+    item = _lab_item(item_id)
+    return ok({"items": results.result_versions(item, current_user())})
+
+
+@bp.get("/lab/amendments/<uuid:amendment_id>/worksheet")
+@auth_required(*P.RESULT_VIEW_UNRELEASED)
+def amendment_worksheet(amendment_id):
+    amendment = results.get_amendment_for(amendment_id, current_user())
+    results._require_sensitive_access(amendment.item, current_user())
+    return ok(results.amendment_worksheet(amendment, current_user()))
+
+
+@bp.put("/lab/amendments/<uuid:amendment_id>/results")
+@auth_required(*P.AMENDMENT_ENTER)
+def save_amendment(amendment_id):
+    amendment = results.get_amendment_for(amendment_id, current_user())
+    results._require_sensitive_access(amendment.item, current_user())
+    amendment = results.save_amendment(amendment, _body(), current_user())
+    return ok(results.amendment_worksheet(amendment, current_user()))
+
+
+@bp.post("/lab/amendments/<uuid:amendment_id>/submit")
+@auth_required(*P.AMENDMENT_ENTER)
+def submit_amendment(amendment_id):
+    amendment = results.get_amendment_for(amendment_id, current_user())
+    results._require_sensitive_access(amendment.item, current_user())
+    amendment = results.submit_amendment(amendment, current_user())
+    return ok(results.amendment_worksheet(amendment, current_user()))
+
+
+@bp.post("/lab/amendments/<uuid:amendment_id>/verify")
+@auth_required(*P.AMENDMENT_VERIFY)
+def verify_amendment(amendment_id):
+    amendment = results.get_amendment_for(amendment_id, current_user())
+    results._require_sensitive_access(amendment.item, current_user())
+    amendment = results.verify_amendment(amendment, current_user())
+    return ok(results.amendment_worksheet(amendment, current_user()))
+
+
+@bp.post("/lab/amendments/<uuid:amendment_id>/cancel")
+@auth_required(*P.AMENDMENT_START)
+def cancel_amendment(amendment_id):
+    amendment = results.get_amendment_for(amendment_id, current_user())
+    results._require_sensitive_access(amendment.item, current_user())
+    amendment = results.cancel_amendment(amendment, _body(), current_user())
+    return ok(results.serialize_amendment(amendment))
+
+
+@bp.post("/lab/amendments/<uuid:amendment_id>/communications")
+@auth_required(*P.CRITICAL_COMMUNICATE)
+def amendment_communication(amendment_id):
+    amendment = results.get_amendment_for(amendment_id, current_user())
+    results._require_sensitive_access(amendment.item, current_user())
+    record = results.record_communication(
+        amendment.item, _body(), current_user(), amendment=amendment
+    )
+    return created(results.serialize_communication(record))
 
 
 # --- verification and release ----------------------------------------------------------

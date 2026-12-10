@@ -347,4 +347,4 @@ def calibration_active(calibration_id, action):
 
 
 # Register the phase 2 and phase 3 routes on bp.
-from app.lab import order_routes, result_routes  # noqa: E402,F401
+from app.lab import order_routes, report_routes, result_routes  # noqa: E402,F401
