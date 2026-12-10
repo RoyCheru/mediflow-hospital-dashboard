@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Badge, Panel } from "@/components/kit";
+import { Badge, Field, Modal, Panel, inputCls, textareaCls } from "@/components/kit";
 import { EmptyBlock, ErrorBlock, LoadingRows } from "@/components/DataState";
 import { Button } from "@/components/ui/button";
 import { PriorityBadge } from "@/components/lab/orderUi";
@@ -10,15 +10,21 @@ import { elapsedSince } from "@/lib/elapsed";
 import { errorMessage } from "@/lib/api/client";
 import {
   bulkVerify,
+  downloadOrderReport,
   labKeys,
+  listAmendmentReasons,
   listCompleted,
   listCriticalAlerts,
+  listResultVersions,
   listVerification,
+  shareLabReport,
+  startAmendment,
 } from "@/lib/api/lab";
 import { useAuth } from "@/lib/auth";
 import { canVerifyResults } from "@/lib/labAccess";
+import type { Role } from "@/types/api";
 import { formatDateTime } from "@/lib/format";
-import type { ItemFlags, VerificationRow } from "@/types/lab";
+import type { CompletedRow, ItemFlags, VerificationRow } from "@/types/lab";
 
 /** LAB-12, LAB-13, LAB-18 tabs 3 and 4 and the Critical Alerts view. */
 
@@ -117,8 +123,11 @@ export function VerificationTab({ filter }: { filter?: string | undefined }) {
                     )}
                     <td className="p-2">
                       <span className="font-medium">{row.test_name}</span>
-                      <div className="mt-1">
+                      <div className="mt-1 flex flex-wrap gap-1">
                         <PriorityBadge priority={row.priority} />
+                        {row.amendment_id && (
+                          <Badge tone="warning">{`Amendment v${row.amendment_version ?? "—"}`}</Badge>
+                        )}
                       </div>
                     </td>
                     <td className="p-2">
@@ -141,8 +150,14 @@ export function VerificationTab({ filter }: { filter?: string | undefined }) {
                     <td className="p-2 whitespace-nowrap">{elapsedSince(row.submitted_at)}</td>
                     <td className="p-2">
                       <Link
-                        to="/lab/results/$itemId"
-                        params={{ itemId: row.item_id }}
+                        to={
+                          row.amendment_id ? "/lab/amendments/$amendmentId" : "/lab/results/$itemId"
+                        }
+                        params={
+                          row.amendment_id
+                            ? { amendmentId: row.amendment_id }
+                            : { itemId: row.item_id }
+                        }
                         className="text-sm font-semibold text-primary underline"
                       >
                         Open
@@ -160,14 +175,18 @@ export function VerificationTab({ filter }: { filter?: string | undefined }) {
 }
 
 export function CompletedTab() {
+  const { user } = useAuth();
   const list = useQuery({
     queryKey: labKeys.completed,
     queryFn: listCompleted,
     refetchInterval: 60_000,
   });
+  const [amending, setAmending] = useState<CompletedRow | null>(null);
+  const [history, setHistory] = useState<CompletedRow | null>(null);
+  const [sharing, setSharing] = useState<CompletedRow | null>(null);
   if (list.isLoading) return <LoadingRows rows={4} />;
   if (list.error) return <ErrorBlock error={list.error} onRetry={() => void list.refetch()} />;
-  const rows = list.data?.items ?? [];
+  const rows: CompletedRow[] = list.data?.items ?? [];
   return (
     <Panel>
       {rows.length === 0 ? (
@@ -183,6 +202,7 @@ export function CompletedTab() {
                 <th className="p-2">Released</th>
                 <th className="p-2">Verified by</th>
                 <th className="p-2">Report</th>
+                <th className="p-2">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -196,6 +216,11 @@ export function CompletedTab() {
                     >
                       {row.test_name}
                     </Link>
+                    {row.amended && (
+                      <div className="mt-1">
+                        <Badge tone="warning">Amended</Badge>
+                      </div>
+                    )}
                     {row.critical && (
                       <div className="mt-1">
                         <Badge tone={row.acknowledged_at ? "muted" : "danger"}>
@@ -217,17 +242,43 @@ export function CompletedTab() {
                     )}
                   </td>
                   <td className="p-2">
-                    <div className="flex gap-1">
-                      <Button size="sm" variant="outline" disabled title="Coming in the next phase">
-                        PDF
+                    {row.report ? (
+                      <>
+                        <span className="font-mono text-xs">{row.report.reference}</span>
+                        <span className="block text-xs text-muted-foreground">
+                          v{row.report.version_number}
+                          {row.report.amended ? " · amended" : ""}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="text-xs text-muted-foreground">Generated on download</span>
+                    )}
+                    {row.share && (
+                      <span className="block text-xs text-success">Shared with patient</span>
+                    )}
+                  </td>
+                  <td className="p-2">
+                    <div className="flex flex-wrap gap-1">
+                      <ReportActions
+                        row={row}
+                        canDownload={!(user?.role === "ADMIN" && row.report?.has_sensitive)}
+                      />
+                      {canAmend(user?.role) && (
+                        <Button size="sm" variant="outline" onClick={() => setAmending(row)}>
+                          Amend
+                        </Button>
+                      )}
+                      <Button size="sm" variant="ghost" onClick={() => setHistory(row)}>
+                        History
                       </Button>
-                      <Button size="sm" variant="ghost" disabled title="Coming in the next phase">
-                        Print
-                      </Button>
+                      {(user?.role === "ADMIN" || user?.role === "DOCTOR") &&
+                        row.report &&
+                        !row.report.has_sensitive && (
+                          <Button size="sm" variant="ghost" onClick={() => setSharing(row)}>
+                            Share
+                          </Button>
+                        )}
                     </div>
-                    <span className="text-[11px] text-muted-foreground">
-                      Coming in the next phase
-                    </span>
                   </td>
                 </tr>
               ))}
@@ -235,7 +286,287 @@ export function CompletedTab() {
           </table>
         </div>
       )}
+      {amending && (
+        <AmendmentDialog
+          row={amending}
+          onClose={() => setAmending(null)}
+          onDone={() => {
+            setAmending(null);
+            void list.refetch();
+          }}
+        />
+      )}
+      {history && <VersionHistoryDialog row={history} onClose={() => setHistory(null)} />}
+      {sharing && (
+        <AdminShareDialog
+          row={sharing}
+          onClose={() => setSharing(null)}
+          onDone={() => {
+            setSharing(null);
+            void list.refetch();
+          }}
+        />
+      )}
     </Panel>
+  );
+}
+
+const canAmend = (role: Role | undefined) => role === "SENIOR_LAB_TECHNOLOGIST";
+
+function ReportActions({ row, canDownload }: { row: CompletedRow; canDownload: boolean }) {
+  async function download() {
+    try {
+      const blob = await downloadOrderReport(row.order_id);
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `${row.report?.reference ?? `lab-report-${row.order_reference}`}.pdf`;
+      anchor.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (failure) {
+      toast.error(errorMessage(failure));
+    }
+  }
+  async function print() {
+    try {
+      const blob = await downloadOrderReport(row.order_id);
+      const url = URL.createObjectURL(blob);
+      const win = window.open(url);
+      win?.addEventListener("load", () => win.print(), { once: true });
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (failure) {
+      toast.error(errorMessage(failure));
+    }
+  }
+  return (
+    <>
+      <Button
+        size="sm"
+        variant="outline"
+        onClick={() => void download()}
+        disabled={!canDownload}
+        title={canDownload ? undefined : "Restricted report: laboratory and ordering doctor only"}
+      >
+        PDF
+      </Button>
+      <Button
+        size="sm"
+        variant="ghost"
+        onClick={() => void print()}
+        disabled={!canDownload}
+        title={canDownload ? undefined : "Restricted report: laboratory and ordering doctor only"}
+      >
+        Print
+      </Button>
+    </>
+  );
+}
+
+function AmendmentDialog({
+  row,
+  onClose,
+  onDone,
+}: {
+  row: CompletedRow;
+  onClose: () => void;
+  onDone: () => void;
+}) {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const reasons = useQuery({
+    queryKey: labKeys.amendmentReasons,
+    queryFn: listAmendmentReasons,
+  });
+  const [code, setCode] = useState("");
+  const [reason, setReason] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const run = useMutation({
+    mutationFn: () => startAmendment(row.item_id, { reason_code: code, reason: reason.trim() }),
+    onSuccess: (amendment) => {
+      toast.success("Amendment started");
+      void queryClient.invalidateQueries({ queryKey: labKeys.all });
+      onDone();
+      void navigate({
+        to: "/lab/amendments/$amendmentId",
+        params: { amendmentId: amendment.id },
+      });
+    },
+    onError: (failure: unknown) => setError(errorMessage(failure)),
+  });
+  const ready = Boolean(code) && reason.trim().length >= 10;
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      title={`Amend ${row.test_name}`}
+      subtitle="The original released version is kept. A different senior technologist must verify the amendment."
+      footer={
+        <>
+          <Button variant="outline" onClick={onClose}>
+            Back
+          </Button>
+          <Button disabled={!ready || run.isPending} onClick={() => run.mutate()}>
+            {run.isPending ? "Starting…" : "Start amendment"}
+          </Button>
+        </>
+      }
+    >
+      <Field label="Reason code">
+        <select
+          className={inputCls}
+          value={code}
+          onChange={(event) => setCode(event.target.value)}
+          aria-label="Amendment reason code"
+        >
+          <option value="">Choose…</option>
+          {reasons.data?.items.map((item) => (
+            <option key={item.code} value={item.code}>
+              {item.label}
+            </option>
+          ))}
+        </select>
+      </Field>
+      <Field label="Reason (required)">
+        <textarea
+          className={textareaCls}
+          rows={3}
+          value={reason}
+          onChange={(event) => setReason(event.target.value)}
+          aria-label="Amendment reason"
+        />
+      </Field>
+      <p className="mt-1 text-xs text-muted-foreground">At least 10 characters.</p>
+      {error && (
+        <p role="alert" className="mt-2 text-sm text-destructive">
+          {error}
+        </p>
+      )}
+    </Modal>
+  );
+}
+
+function VersionHistoryDialog({ row, onClose }: { row: CompletedRow; onClose: () => void }) {
+  const versions = useQuery({
+    queryKey: labKeys.resultVersions(row.item_id),
+    queryFn: () => listResultVersions(row.item_id),
+  });
+  return (
+    <Modal open wide onClose={onClose} title={`Version history — ${row.test_name}`}>
+      {versions.isLoading ? (
+        <LoadingRows rows={3} />
+      ) : versions.error ? (
+        <ErrorBlock error={versions.error} onRetry={() => void versions.refetch()} />
+      ) : (
+        <div className="space-y-3">
+          {versions.data?.items.map((version) => (
+            <div key={version.version_number} className="rounded-xl border border-border p-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge tone={version.version_number > 1 ? "warning" : "success"}>
+                  {`Version ${version.version_number}`}
+                </Badge>
+                <span className="text-xs text-muted-foreground">
+                  Released {formatDateTime(version.released_at)} · verified by{" "}
+                  {version.verified_by ?? "—"}
+                  {version.self_verified ? " · self-verified" : ""}
+                </span>
+              </div>
+              {version.amendment && (
+                <p className="mt-1 text-xs">
+                  Amendment: {version.amendment.reason_label} — {version.amendment.reason}
+                </p>
+              )}
+              <ul className="mt-2 space-y-0.5 text-xs">
+                {version.results.map((result) => (
+                  <li key={result.parameter.code}>
+                    {result.parameter.name}: {result.display_value ?? "—"} {result.unit ?? ""}{" "}
+                    <span className="text-muted-foreground">({result.flag})</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+    </Modal>
+  );
+}
+
+function AdminShareDialog({
+  row,
+  onClose,
+  onDone,
+}: {
+  row: CompletedRow;
+  onClose: () => void;
+  onDone: () => void;
+}) {
+  const [reason, setReason] = useState("");
+  const [comment, setComment] = useState("");
+  const [criticalConfirmed, setCriticalConfirmed] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const run = useMutation({
+    mutationFn: () =>
+      shareLabReport(row.order_id, {
+        comment: comment.trim() || null,
+        reason: reason.trim(),
+        critical_contact_confirmed: criticalConfirmed,
+      }),
+    onSuccess: () => {
+      toast.success("Report shared with the patient");
+      onDone();
+    },
+    onError: (failure: unknown) => setError(errorMessage(failure)),
+  });
+  const ready = reason.trim().length >= 10 && (!row.critical || criticalConfirmed);
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      title={`Share ${row.test_name} on the doctor's behalf`}
+      subtitle="Admin sharing is audited. Restricted reports must be shared by the ordering doctor."
+      footer={
+        <>
+          <Button variant="outline" onClick={onClose}>
+            Back
+          </Button>
+          <Button disabled={!ready || run.isPending} onClick={() => run.mutate()}>
+            Share with patient
+          </Button>
+        </>
+      }
+    >
+      <Field label="Reason (required)">
+        <textarea
+          className={textareaCls}
+          rows={2}
+          value={reason}
+          onChange={(event) => setReason(event.target.value)}
+        />
+      </Field>
+      <Field label="Comment for the patient (optional)">
+        <textarea
+          className={textareaCls}
+          rows={2}
+          value={comment}
+          onChange={(event) => setComment(event.target.value)}
+        />
+      </Field>
+      {row.critical && (
+        <label className="mt-3 flex items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            checked={criticalConfirmed}
+            onChange={(event) => setCriticalConfirmed(event.target.checked)}
+          />
+          I have contacted the patient about the critical result
+        </label>
+      )}
+      {error && (
+        <p role="alert" className="mt-2 text-sm text-destructive">
+          {error}
+        </p>
+      )}
+    </Modal>
   );
 }
 

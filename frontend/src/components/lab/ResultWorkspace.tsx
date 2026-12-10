@@ -9,19 +9,24 @@ import { LabStatusBadge, PriorityBadge } from "@/components/lab/orderUi";
 import { ApiError, errorMessage } from "@/lib/api/client";
 import {
   downloadResultAttachment,
+  getAmendmentWorksheet,
   getWorksheet,
   labKeys,
+  recordAmendmentCommunication,
   recordCommunication,
   returnToTechnician,
+  saveAmendment,
   saveResults,
+  submitAmendment,
   submitResults,
   uploadResultAttachment,
+  verifyAmendment,
   verifyItem,
 } from "@/lib/api/lab";
 import { useAuth } from "@/lib/auth";
 import { FLAG_LABEL, isCritical, provisionalFlag } from "@/lib/labFlags";
 import { canVerifyResults } from "@/lib/labAccess";
-import { formatDateTime } from "@/lib/format";
+import { formatDateTime, titleize } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type {
   CriticalCommunication,
@@ -38,23 +43,41 @@ import type {
  * flags, ranges, calculated fields and interpretation from the item's pinned
  * catalog version and enforces every safeguard.
  */
-export function ResultWorkspace({ itemId }: { itemId: string }) {
+export function ResultWorkspace({
+  itemId,
+  amendmentId,
+}: {
+  itemId?: string;
+  amendmentId?: string;
+}) {
   const queryClient = useQueryClient();
+  const key = amendmentId
+    ? labKeys.amendmentWorksheet(amendmentId)
+    : labKeys.worksheet(itemId as string);
   const sheet = useQuery({
-    queryKey: labKeys.worksheet(itemId),
-    queryFn: () => getWorksheet(itemId),
+    queryKey: key,
+    queryFn: () =>
+      amendmentId ? getAmendmentWorksheet(amendmentId) : getWorksheet(itemId as string),
   });
   const setSheet = (data: Worksheet) => {
-    queryClient.setQueryData(labKeys.worksheet(itemId), data);
+    queryClient.setQueryData(key, data);
     void queryClient.invalidateQueries({ queryKey: labKeys.worklist });
   };
   if (sheet.isLoading) return <LoadingRows rows={6} />;
   if (sheet.error || !sheet.data)
     return <ErrorBlock error={sheet.error} onRetry={() => void sheet.refetch()} />;
-  return <Loaded sheet={sheet.data} onChange={setSheet} />;
+  return <Loaded sheet={sheet.data} onChange={setSheet} amendmentId={amendmentId} />;
 }
 
-function Loaded({ sheet, onChange }: { sheet: Worksheet; onChange: (data: Worksheet) => void }) {
+function Loaded({
+  sheet,
+  onChange,
+  amendmentId,
+}: {
+  sheet: Worksheet;
+  onChange: (data: Worksheet) => void;
+  amendmentId: string | undefined;
+}) {
   const { user } = useAuth();
   const [implausible, setImplausible] = useState<{ entry: ResultEntry; message: string } | null>(
     null,
@@ -65,7 +88,8 @@ function Loaded({ sheet, onChange }: { sheet: Worksheet; onChange: (data: Worksh
   const editable = sheet.can_enter;
 
   const save = useMutation({
-    mutationFn: (body: Parameters<typeof saveResults>[1]) => saveResults(sheet.item.id, body),
+    mutationFn: (body: Parameters<typeof saveResults>[1]) =>
+      amendmentId ? saveAmendment(amendmentId, body) : saveResults(sheet.item.id, body),
     onSuccess: onChange,
     onError: (failure: unknown, body) => {
       if (failure instanceof ApiError && failure.code === "LAB_IMPLAUSIBLE" && body.results?.[0]) {
@@ -76,7 +100,7 @@ function Loaded({ sheet, onChange }: { sheet: Worksheet; onChange: (data: Worksh
     },
   });
   const submit = useMutation({
-    mutationFn: () => submitResults(sheet.item.id),
+    mutationFn: () => (amendmentId ? submitAmendment(amendmentId) : submitResults(sheet.item.id)),
     onSuccess: (data) => {
       toast.success("Submitted for verification; entry is now locked");
       onChange(data);
@@ -84,7 +108,7 @@ function Loaded({ sheet, onChange }: { sheet: Worksheet; onChange: (data: Worksh
     onError: (failure: unknown) => toast.error(errorMessage(failure)),
   });
   const verify = useMutation({
-    mutationFn: () => verifyItem(sheet.item.id),
+    mutationFn: () => (amendmentId ? verifyAmendment(amendmentId) : verifyItem(sheet.item.id)),
     onSuccess: (data) => {
       toast.success("Verified and released to the ordering doctor");
       onChange(data);
@@ -120,9 +144,22 @@ function Loaded({ sheet, onChange }: { sheet: Worksheet; onChange: (data: Worksh
       <Panel>
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="text-lg font-semibold">{sheet.item.name}</h2>
-          <LabStatusBadge status={sheet.item.status} />
+          <LabStatusBadge
+            status={
+              sheet.amendment
+                ? sheet.amendment.status === "verified"
+                  ? "amended"
+                  : "verified"
+                : sheet.item.status
+            }
+          />
           <PriorityBadge priority={sheet.order.priority} />
           {sheet.item.is_sensitive && <Badge tone="warning">Sensitive</Badge>}
+          {sheet.amendment && (
+            <Badge tone={sheet.amendment.status === "verified" ? "success" : "warning"}>
+              {`Amendment v${sheet.amendment.to_version} · ${titleize(sheet.amendment.status)}`}
+            </Badge>
+          )}
           {sheet.item.self_verified && <Badge tone="warning">Self-verified</Badge>}
           <span className="ml-auto text-xs text-muted-foreground">
             Catalog v{sheet.item.version_number} · Order {sheet.order.reference}
@@ -211,7 +248,7 @@ function Loaded({ sheet, onChange }: { sheet: Worksheet; onChange: (data: Worksh
       <AttachmentsPanel sheet={sheet} />
 
       {(flags.critical || sheet.communications.length > 0) && (
-        <CriticalPanel sheet={sheet} onRecorded={onChange} />
+        <CriticalPanel sheet={sheet} onRecorded={onChange} amendmentId={amendmentId} />
       )}
 
       <Panel>
@@ -231,26 +268,31 @@ function Loaded({ sheet, onChange }: { sheet: Worksheet; onChange: (data: Worksh
               Submit for verification
             </Button>
           )}
-          {sheet.item.status === "results_entered" && canVerifyResults(user?.role) && (
-            <>
-              <Button
-                disabled={!sheet.can_verify || sheet.communication_required || verify.isPending}
-                onClick={() => verify.mutate()}
-              >
-                Verify and release
-              </Button>
-              <Button variant="outline" onClick={() => setReturning(true)}>
-                Return to technician
-              </Button>
-            </>
-          )}
+          {(sheet.amendment
+            ? sheet.amendment.status === "submitted"
+            : sheet.item.status === "results_entered") &&
+            canVerifyResults(user?.role) && (
+              <>
+                <Button
+                  disabled={!sheet.can_verify || sheet.communication_required || verify.isPending}
+                  onClick={() => verify.mutate()}
+                >
+                  {sheet.amendment ? "Verify amendment and issue report" : "Verify and release"}
+                </Button>
+                {!sheet.amendment && (
+                  <Button variant="outline" onClick={() => setReturning(true)}>
+                    Return to technician
+                  </Button>
+                )}
+              </>
+            )}
           <VerifyHint sheet={sheet} />
         </div>
         {sheet.item.status === "verified" && (
           <p className="mt-2 text-sm text-muted-foreground">
             Released {formatDateTime(sheet.item.released_at)} · verified by {sheet.item.verified_by}
             {sheet.item.self_verified ? " (self-verified, audit-logged)" : ""}. Released results are
-            locked; amendments arrive in the next phase.
+            locked. Use Amend in Completed and Reports to create a new version.
           </p>
         )}
       </Panel>
@@ -273,15 +315,20 @@ function Loaded({ sheet, onChange }: { sheet: Worksheet; onChange: (data: Worksh
           minimum={5}
           confirm="Save"
           run={(reason) =>
-            saveResults(sheet.item.id, {
-              results: [{ code: notPerformed.code, not_performed_reason: reason }],
-            }).then(onChange)
+            (amendmentId
+              ? saveAmendment(amendmentId, {
+                  results: [{ code: notPerformed.code, not_performed_reason: reason }],
+                })
+              : saveResults(sheet.item.id, {
+                  results: [{ code: notPerformed.code, not_performed_reason: reason }],
+                })
+            ).then(onChange)
           }
           onClose={() => setNotPerformed(null)}
           onDone={() => setNotPerformed(null)}
         />
       )}
-      {returning && (
+      {!amendmentId && returning && (
         <ReasonDialog
           title={`Return ${sheet.item.name} to the technician`}
           label="Reason"
@@ -298,6 +345,15 @@ function Loaded({ sheet, onChange }: { sheet: Worksheet; onChange: (data: Worksh
 }
 
 function VerifyHint({ sheet }: { sheet: Worksheet }) {
+  if (sheet.amendment) {
+    if (sheet.amendment.status !== "submitted") return null;
+    return (
+      <p className="rounded-lg bg-warning/10 p-2 text-xs text-warning">
+        This amendment must be verified by a different senior lab technologist from the one who
+        entered it.
+      </p>
+    );
+  }
   if (sheet.item.status !== "results_entered") return null;
   const notes: string[] = [];
   if (sheet.separation.you_performed && sheet.separation.require_separate_verifier)
@@ -749,9 +805,11 @@ const METHODS: { value: CriticalCommunication["method"]; label: string }[] = [
 function CriticalPanel({
   sheet,
   onRecorded,
+  amendmentId,
 }: {
   sheet: Worksheet;
   onRecorded: (data: Worksheet) => void;
+  amendmentId: string | undefined;
 }) {
   const [name, setName] = useState(sheet.order.ordering_doctor ?? "");
   const [role, setRole] = useState("Ordering doctor");
@@ -759,7 +817,7 @@ function CriticalPanel({
   const [readBack, setReadBack] = useState<"" | "yes" | "no">("");
   const record = useMutation({
     mutationFn: () =>
-      recordCommunication(sheet.item.id, {
+      (amendmentId ? recordAmendmentCommunication : recordCommunication)(sheet.item.id, {
         notified_name: name.trim(),
         notified_role: role.trim(),
         method,
@@ -767,7 +825,9 @@ function CriticalPanel({
       }),
     onSuccess: async () => {
       toast.success("Communication recorded");
-      onRecorded(await getWorksheet(sheet.item.id));
+      onRecorded(
+        amendmentId ? await getAmendmentWorksheet(amendmentId) : await getWorksheet(sheet.item.id),
+      );
       setReadBack("");
     },
     onError: (failure: unknown) => toast.error(errorMessage(failure)),

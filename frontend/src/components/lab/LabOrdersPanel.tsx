@@ -11,6 +11,7 @@ import {
   PriorityBadge,
   ResultStateBadge,
 } from "@/components/lab/orderUi";
+import { LabReportReviewDialog } from "@/components/lab/LabReportReviewDialog";
 import { ReleasedResults } from "@/components/lab/ReleasedResults";
 import { elapsedSince } from "@/lib/elapsed";
 import { errorMessage } from "@/lib/api/client";
@@ -58,6 +59,7 @@ export function LabOrdersPanel({ visitId }: { visitId: string }) {
     | null
   >(null);
   const [pregnancyFor, setPregnancyFor] = useState<LabOrder | null>(null);
+  const [reviewFor, setReviewFor] = useState<LabOrder | null>(null);
   const refresh = () => void queryClient.invalidateQueries({ queryKey: labKeys.all });
 
   return (
@@ -159,6 +161,13 @@ export function LabOrdersPanel({ visitId }: { visitId: string }) {
                 ))}
               </ul>
               <div className="mt-2 flex flex-wrap gap-2">
+                {order.items.some((item) =>
+                  ["released", "amended"].includes(item.result_state),
+                ) && (
+                  <Button size="sm" variant="outline" onClick={() => setReviewFor(order)}>
+                    Review & share
+                  </Button>
+                )}
                 {order.clearance === "not_cleared" && order.status !== "cancelled" && (
                   <Button
                     size="sm"
@@ -190,6 +199,13 @@ export function LabOrdersPanel({ visitId }: { visitId: string }) {
             setOrdering(false);
             refresh();
           }}
+        />
+      )}
+      {reviewFor && (
+        <LabReportReviewDialog
+          order={reviewFor}
+          onClose={() => setReviewFor(null)}
+          onChanged={refresh}
         />
       )}
       {pregnancyFor && (

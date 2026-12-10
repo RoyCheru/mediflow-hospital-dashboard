@@ -82,6 +82,7 @@ const RESULT_STATE: Record<
   in_lab: ["In lab", "info"],
   awaiting_verification: ["Awaiting verification", "warning"],
   released: ["Results released", "success"],
+  amended: ["Amended report", "warning"],
   cancelled: ["Cancelled", "danger"],
 };
 
