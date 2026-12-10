@@ -57,7 +57,12 @@ def _uuid_init(self, **kwargs):
 class LabResult(BaseModel, TimestampMixin):
     __tablename__ = "lab_results"
     __table_args__ = (
-        db.UniqueConstraint("item_id", "parameter_code", name="uq_lab_results_item_parameter"),
+        db.UniqueConstraint(
+            "item_id",
+            "parameter_code",
+            "version_number",
+            name="uq_lab_results_item_parameter_version",
+        ),
         db.CheckConstraint(f"status IN ({_in(ResultStatus.ALL)})", name="ck_lab_results_status"),
         db.CheckConstraint(f"flag IN ({_in(Flag.ALL)})", name="ck_lab_results_flag"),
         db.CheckConstraint(
@@ -90,6 +95,14 @@ class LabResult(BaseModel, TimestampMixin):
     )
     parameter_id = db.Column(db.Uuid(as_uuid=True), nullable=True)
     parameter_code = db.Column(db.String(40), nullable=False)
+    # Phase 4: a released result may be amended into a new immutable version.
+    version_number = db.Column(db.Integer, nullable=False, default=1)
+    amendment_id = db.Column(
+        db.Uuid(as_uuid=True),
+        db.ForeignKey("lab_result_amendments.id", **RESTRICT),
+        nullable=True,
+        index=True,
+    )
     parameter_name = db.Column(db.String(160), nullable=False)
     result_type = db.Column(db.String(24), nullable=False)
     display_order = db.Column(db.Integer, nullable=False, default=0)
@@ -184,6 +197,12 @@ class LabCriticalCommunication(BaseModel, TimestampMixin):
     notified_at = db.Column(db.DateTime(timezone=True), nullable=False)
     method = db.Column(db.String(20), nullable=False)
     read_back_confirmed = db.Column(db.Boolean, nullable=False)
+    amendment_id = db.Column(
+        db.Uuid(as_uuid=True),
+        db.ForeignKey("lab_result_amendments.id", **RESTRICT),
+        nullable=True,
+        index=True,
+    )
     recorded_by_id = db.Column(
         db.Uuid(as_uuid=True), db.ForeignKey("users.id", **RESTRICT), nullable=False
     )
@@ -196,7 +215,11 @@ class LabCriticalAlert(BaseModel, TimestampMixin):
     """A released critical result awaiting the ordering doctor's acknowledgment."""
 
     __tablename__ = "lab_critical_alerts"
-    __table_args__ = (db.UniqueConstraint("item_id", name="uq_lab_critical_alerts_item"),)
+    __table_args__ = (
+        db.UniqueConstraint(
+            "item_id", "amendment_id", name="uq_lab_critical_alerts_item_amendment"
+        ),
+    )
 
     item_id = db.Column(
         db.Uuid(as_uuid=True), db.ForeignKey("lab_order_items.id", **RESTRICT), nullable=False
@@ -209,6 +232,12 @@ class LabCriticalAlert(BaseModel, TimestampMixin):
     )
     doctor_user_id = db.Column(
         db.Uuid(as_uuid=True), db.ForeignKey("users.id", **RESTRICT), nullable=True
+    )
+    amendment_id = db.Column(
+        db.Uuid(as_uuid=True),
+        db.ForeignKey("lab_result_amendments.id", **RESTRICT),
+        nullable=True,
+        index=True,
     )
     released_at = db.Column(db.DateTime(timezone=True), nullable=False)
     acknowledged_at = db.Column(db.DateTime(timezone=True), nullable=True, index=True)
