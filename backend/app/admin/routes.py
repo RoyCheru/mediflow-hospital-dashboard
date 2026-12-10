@@ -89,6 +89,40 @@ def list_ai_interactions():
     return ok(paginated(query, serialize_interaction))
 
 
+@bp.get("/admin/hospital-profile")
+@auth_required(Role.ADMIN)
+def get_hospital_profile():
+    from app.admin import hospital_settings
+
+    return ok(hospital_settings.serialize())
+
+
+@bp.patch("/admin/hospital-profile")
+@auth_required(Role.ADMIN)
+def update_hospital_profile():
+    from app.admin import hospital_settings
+    from app.common.decorators import current_user
+
+    return ok(
+        hospital_settings.serialize(
+            hospital_settings.update(request.get_json(silent=True) or {}, current_user())
+        )
+    )
+
+
+@bp.post("/admin/hospital-profile/logo")
+@auth_required(Role.ADMIN)
+def upload_hospital_logo():
+    from app.admin import hospital_settings
+    from app.common.decorators import current_user
+
+    return ok(
+        hospital_settings.serialize(
+            hospital_settings.save_logo(request.files.get("file"), current_user())
+        )
+    )
+
+
 @bp.get("/admin/dashboard/summary")
 @auth_required(Role.ADMIN)
 def dashboard_summary():
