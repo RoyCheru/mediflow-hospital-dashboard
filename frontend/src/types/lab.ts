@@ -342,6 +342,37 @@ export type LabSpecimen = {
   tests: string[];
 };
 
+export type LabReport = {
+  id: string;
+  order_id: string;
+  patient_id: string;
+  version_number: number;
+  reference: string;
+  verification_code: string;
+  kind: "original" | "amended";
+  amended: boolean;
+  supersedes: string | null;
+  released_at: string;
+  generated_at: string | null;
+  page_count: number;
+  sha256: string;
+  byte_size: number;
+  has_sensitive: boolean;
+};
+
+export type LabReportShare = {
+  id: string;
+  report_id: string;
+  shared_at: string;
+  shared_by: string | null;
+  on_behalf: boolean;
+  reason: string | null;
+  comment: string | null;
+  sensitive_item_ids: string[];
+  critical_confirmed: boolean;
+  auto_amendment: boolean;
+};
+
 export type LabOrder = {
   id: string;
   reference: string;
@@ -381,6 +412,8 @@ export type LabOrder = {
   } | null;
   items: LabOrderItem[];
   specimens: LabSpecimen[];
+  report: LabReport | null;
+  share: LabReportShare | null;
 };
 
 export type ProcessingRow = LabSpecimen & {
@@ -449,7 +482,8 @@ export type RecentLabResult = {
 
 // --- Phase 3: results, verification, release (LAB-10..14) -------------------------------
 
-export type ResultState = "pending" | "in_lab" | "awaiting_verification" | "released" | "cancelled";
+export type ResultState =
+  "pending" | "in_lab" | "awaiting_verification" | "released" | "amended" | "cancelled";
 export type ResultFlag =
   "normal" | "low" | "high" | "critical_low" | "critical_high" | "abnormal" | "none";
 
@@ -501,6 +535,13 @@ export type ReleasedResult = {
   verified_by: { id: string; name: string | null } | null;
   released_at: string;
   self_verified: boolean;
+  version_number?: number;
+  amendment?: {
+    id: string;
+    reason_code: string;
+    reason: string;
+    from_version: number;
+  } | null;
 };
 
 export type WorksheetRow = {
@@ -642,6 +683,7 @@ export type Worksheet = {
   can_enter: boolean;
   can_verify: boolean;
   can_communicate: boolean;
+  amendment?: LabAmendment;
 };
 
 export type ResultEntry = {
@@ -673,14 +715,53 @@ export type VerificationRow = QueueBase & {
   submitted_at: string | null;
   flags: ItemFlags;
   communication_recorded: boolean | null;
+  amendment_id?: string | null;
+  amendment_version?: number;
+  amendment_reason?: string;
 };
 
 export type CompletedRow = QueueBase & {
   released_at: string;
   verified_by: string | null;
   self_verified: boolean;
+  amended: boolean;
   critical: boolean;
   acknowledged_at: string | null;
+  report: LabReport | null;
+  share: LabReportShare | null;
+};
+
+export type AmendmentReason = { code: string; label: string };
+
+export type LabAmendment = {
+  id: string;
+  item_id: string;
+  test_name: string | null;
+  patient_name: string | null;
+  from_version: number;
+  to_version: number;
+  reason_code: string;
+  reason_label: string | null;
+  reason: string;
+  status: "draft" | "submitted" | "verified" | "cancelled";
+  started_by: string | null;
+  started_at: string | null;
+  submitted_by: string | null;
+  submitted_at: string | null;
+  verified_by: string | null;
+  verified_at: string | null;
+  cancelled_by: string | null;
+  cancelled_at: string | null;
+  cancel_reason: string | null;
+};
+
+export type ResultVersion = {
+  version_number: number;
+  amendment: LabAmendment | null;
+  released_at: string;
+  verified_by: string | null;
+  self_verified: boolean;
+  results: ReleasedResult[];
 };
 
 export type CriticalAlert = {
@@ -699,4 +780,22 @@ export type CriticalAlert = {
   acknowledged_at: string | null;
   acknowledged_by: string | null;
   acknowledged_on_behalf: boolean;
+};
+
+export type PatientLabReport = {
+  report_id: string;
+  order_id: string;
+  order_reference: string;
+  version_number: number;
+  report_reference: string;
+  kind: "original" | "amended";
+  amended: boolean;
+  current: boolean;
+  superseded: boolean;
+  tests: string[];
+  doctor: string | null;
+  comment: string | null;
+  released_at: string;
+  generated_at: string | null;
+  download_path: string;
 };

@@ -87,6 +87,7 @@ import { Route as ReceptionistQueueRouteImport } from './routes/receptionist/que
 import { Route as ReceptionistSettingsRouteImport } from './routes/receptionist/settings'
 import { Route as DoctorConsultationsIndexRouteImport } from './routes/doctor/consultations.index'
 import { Route as DoctorConsultationsVisitIdRouteImport } from './routes/doctor/consultations.$visitId'
+import { Route as LabAmendmentsAmendmentIdRouteImport } from './routes/lab/amendments.$amendmentId'
 import { Route as LabPanelsPanelIdRouteImport } from './routes/lab/panels.$panelId'
 import { Route as LabResultsItemIdRouteImport } from './routes/lab/results.$itemId'
 import { Route as LabTestsTestIdRouteImport } from './routes/lab/tests.$testId'
@@ -485,6 +486,12 @@ const DoctorConsultationsVisitIdRoute =
     path: '/consultations/$visitId',
     getParentRoute: () => DoctorRouteRoute,
   } as any)
+const LabAmendmentsAmendmentIdRoute =
+  LabAmendmentsAmendmentIdRouteImport.update({
+    id: '/amendments/$amendmentId',
+    path: '/amendments/$amendmentId',
+    getParentRoute: () => LabRouteRoute,
+  } as any)
 const LabPanelsPanelIdRoute = LabPanelsPanelIdRouteImport.update({
   id: '/panels/$panelId',
   path: '/panels/$panelId',
@@ -579,6 +586,7 @@ export interface FileRoutesByFullPath {
   '/pharmacy/': typeof PharmacyIndexRoute
   '/receptionist/': typeof ReceptionistIndexRoute
   '/doctor/consultations/$visitId': typeof DoctorConsultationsVisitIdRoute
+  '/lab/amendments/$amendmentId': typeof LabAmendmentsAmendmentIdRoute
   '/lab/panels/$panelId': typeof LabPanelsPanelIdRoute
   '/lab/results/$itemId': typeof LabResultsItemIdRoute
   '/lab/tests/$testId': typeof LabTestsTestIdRoute
@@ -654,6 +662,7 @@ export interface FileRoutesByTo {
   '/pharmacy': typeof PharmacyIndexRoute
   '/receptionist': typeof ReceptionistIndexRoute
   '/doctor/consultations/$visitId': typeof DoctorConsultationsVisitIdRoute
+  '/lab/amendments/$amendmentId': typeof LabAmendmentsAmendmentIdRoute
   '/lab/panels/$panelId': typeof LabPanelsPanelIdRoute
   '/lab/results/$itemId': typeof LabResultsItemIdRoute
   '/lab/tests/$testId': typeof LabTestsTestIdRoute
@@ -738,6 +747,7 @@ export interface FileRoutesById {
   '/pharmacy/': typeof PharmacyIndexRoute
   '/receptionist/': typeof ReceptionistIndexRoute
   '/doctor/consultations/$visitId': typeof DoctorConsultationsVisitIdRoute
+  '/lab/amendments/$amendmentId': typeof LabAmendmentsAmendmentIdRoute
   '/lab/panels/$panelId': typeof LabPanelsPanelIdRoute
   '/lab/results/$itemId': typeof LabResultsItemIdRoute
   '/lab/tests/$testId': typeof LabTestsTestIdRoute
@@ -823,6 +833,7 @@ export interface FileRouteTypes {
     | '/pharmacy/'
     | '/receptionist/'
     | '/doctor/consultations/$visitId'
+    | '/lab/amendments/$amendmentId'
     | '/lab/panels/$panelId'
     | '/lab/results/$itemId'
     | '/lab/tests/$testId'
@@ -898,6 +909,7 @@ export interface FileRouteTypes {
     | '/pharmacy'
     | '/receptionist'
     | '/doctor/consultations/$visitId'
+    | '/lab/amendments/$amendmentId'
     | '/lab/panels/$panelId'
     | '/lab/results/$itemId'
     | '/lab/tests/$testId'
@@ -981,6 +993,7 @@ export interface FileRouteTypes {
     | '/pharmacy/'
     | '/receptionist/'
     | '/doctor/consultations/$visitId'
+    | '/lab/amendments/$amendmentId'
     | '/lab/panels/$panelId'
     | '/lab/results/$itemId'
     | '/lab/tests/$testId'
@@ -1549,6 +1562,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DoctorConsultationsVisitIdRouteImport
       parentRoute: typeof DoctorRouteRoute
     }
+    '/lab/amendments/$amendmentId': {
+      id: '/lab/amendments/$amendmentId'
+      path: '/amendments/$amendmentId'
+      fullPath: '/lab/amendments/$amendmentId'
+      preLoaderRoute: typeof LabAmendmentsAmendmentIdRouteImport
+      parentRoute: typeof LabRouteRoute
+    }
     '/lab/panels/$panelId': {
       id: '/lab/panels/$panelId'
       path: '/panels/$panelId'
@@ -1696,6 +1716,7 @@ interface LabRouteRouteChildren {
   LabSettingsRoute: typeof LabSettingsRoute
   LabWorklistRoute: typeof LabWorklistRoute
   LabIndexRoute: typeof LabIndexRoute
+  LabAmendmentsAmendmentIdRoute: typeof LabAmendmentsAmendmentIdRoute
   LabPanelsPanelIdRoute: typeof LabPanelsPanelIdRoute
   LabResultsItemIdRoute: typeof LabResultsItemIdRoute
   LabTestsTestIdRoute: typeof LabTestsTestIdRoute
@@ -1708,6 +1729,7 @@ const LabRouteRouteChildren: LabRouteRouteChildren = {
   LabSettingsRoute: LabSettingsRoute,
   LabWorklistRoute: LabWorklistRoute,
   LabIndexRoute: LabIndexRoute,
+  LabAmendmentsAmendmentIdRoute: LabAmendmentsAmendmentIdRoute,
   LabPanelsPanelIdRoute: LabPanelsPanelIdRoute,
   LabResultsItemIdRoute: LabResultsItemIdRoute,
   LabTestsTestIdRoute: LabTestsTestIdRoute,

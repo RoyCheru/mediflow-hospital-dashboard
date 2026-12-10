@@ -30,8 +30,14 @@ import type {
   CompletedRow,
   CriticalAlert,
   CriticalCommunication,
+  AmendmentReason,
+  LabAmendment,
+  LabReport,
+  LabReportShare,
+  PatientLabReport,
   ResultAttachment,
   ResultEntry,
+  ResultVersion,
   VerificationRow,
   Worksheet,
 } from "@/types/lab";
@@ -64,6 +70,12 @@ export const labKeys = {
   verification: (filter?: string) => ["lab", "worklist", "verification", filter ?? ""] as const,
   completed: ["lab", "worklist", "completed"] as const,
   criticalAlerts: ["lab", "critical-alerts"] as const,
+  reports: (orderId: string) => ["lab", "order", orderId, "reports"] as const,
+  amendments: (itemId: string) => ["lab", "item", itemId, "amendments"] as const,
+  amendmentWorksheet: (amendmentId: string) =>
+    ["lab", "amendment", amendmentId, "worksheet"] as const,
+  amendmentReasons: ["lab", "amendment-reasons"] as const,
+  resultVersions: (itemId: string) => ["lab", "item", itemId, "versions"] as const,
 };
 
 type Page<T> = {
@@ -267,3 +279,73 @@ export const listCompleted = () => api.get<{ items: CompletedRow[] }>("/lab/work
 export const listCriticalAlerts = () => api.get<{ items: CriticalAlert[] }>("/lab/critical-alerts");
 export const acknowledgeCritical = (id: string, note?: string) =>
   api.post<CriticalAlert>(`/lab/critical-alerts/${id}/acknowledge`, note ? { note } : {});
+
+// --- Phase 4: official reports, sharing and amendments -----------------------------------
+
+export const listOrderReports = (orderId: string) =>
+  api.get<{ items: LabReport[] }>(`/lab/orders/${orderId}/reports`);
+export const getLatestOrderReport = (orderId: string) =>
+  api.get<LabReport>(`/lab/orders/${orderId}/report`);
+export const getLabReport = (reportId: string) => api.get<LabReport>(`/lab/reports/${reportId}`);
+export const downloadLabReport = (reportId: string) => apiBlob(`/lab/reports/${reportId}/pdf`);
+export const downloadOrderReport = (orderId: string) =>
+  apiBlob(`/lab/orders/${orderId}/report/pdf`);
+export const verifyLabReportCode = (code: string) =>
+  api.get<{ valid: boolean; report_id?: string; released_at?: string }>(
+    `/lab/reports/verify/${encodeURIComponent(code)}`,
+  );
+
+export const shareLabReport = (
+  orderId: string,
+  body: {
+    comment?: string | null;
+    sensitive_item_ids?: string[];
+    critical_contact_confirmed?: boolean;
+    reason?: string;
+  },
+) => api.post<LabReportShare>(`/lab/orders/${orderId}/share`, body);
+export const unshareLabReport = (orderId: string, reason: string) =>
+  api.post<{ revoked: number }>(`/lab/orders/${orderId}/unshare`, { reason });
+export const resendLabReportNotice = (orderId: string) =>
+  api.post<LabReportShare>(`/lab/orders/${orderId}/report/resend`);
+
+export const listAmendmentReasons = () =>
+  api.get<{ items: AmendmentReason[] }>("/lab/amendment-reasons");
+export const listAmendments = (itemId: string) =>
+  api.get<{ items: LabAmendment[] }>(`/lab/items/${itemId}/amendments`);
+export const startAmendment = (itemId: string, body: { reason_code: string; reason: string }) =>
+  api.post<LabAmendment>(`/lab/items/${itemId}/amendments`, body);
+export const getAmendmentWorksheet = (amendmentId: string) =>
+  api.get<Worksheet>(`/lab/amendments/${amendmentId}/worksheet`);
+export const saveAmendment = (
+  amendmentId: string,
+  body: {
+    results?: ResultEntry[];
+    technician_comment?: string | null;
+    interpretation_text?: string | null;
+  },
+) => api.put<Worksheet>(`/lab/amendments/${amendmentId}/results`, body);
+export const submitAmendment = (amendmentId: string) =>
+  api.post<Worksheet>(`/lab/amendments/${amendmentId}/submit`);
+export const verifyAmendment = (amendmentId: string) =>
+  api.post<Worksheet>(`/lab/amendments/${amendmentId}/verify`);
+export const cancelAmendment = (amendmentId: string, reason: string) =>
+  api.post<LabAmendment>(`/lab/amendments/${amendmentId}/cancel`, { reason });
+export const recordAmendmentCommunication = (
+  amendmentId: string,
+  body: {
+    notified_name: string;
+    notified_role: string;
+    method: CriticalCommunication["method"];
+    read_back_confirmed: boolean;
+    notified_at?: string;
+    note?: string;
+  },
+) => api.post<CriticalCommunication>(`/lab/amendments/${amendmentId}/communications`, body);
+export const listResultVersions = (itemId: string) =>
+  api.get<{ items: ResultVersion[] }>(`/lab/items/${itemId}/result-versions`);
+
+export const listMyLabReports = () =>
+  api.get<{ items: PatientLabReport[] }>("/patients/me/lab-reports");
+export const downloadMyLabReport = (reportId: string) =>
+  apiBlob(`/patients/me/lab-reports/${reportId}/pdf`);

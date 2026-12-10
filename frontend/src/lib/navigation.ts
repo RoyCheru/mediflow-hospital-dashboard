@@ -300,7 +300,7 @@ const patientNavigation: RoleNavigation = {
       items: [
         { to: "/patient/records", label: "Medical Records", icon: BookOpen },
         { to: "/patient/prescriptions", label: "Prescriptions", icon: Pill },
-        { to: "/patient/results", label: "Test Results", icon: FlaskConical },
+        { to: "/patient/results", label: "Lab results", icon: FlaskConical },
       ],
     },
     {
