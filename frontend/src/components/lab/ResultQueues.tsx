@@ -108,8 +108,14 @@ export function VerificationTab({ filter }: { filter?: string | undefined }) {
                         <input
                           type="checkbox"
                           aria-label={`Select ${row.test_name} for ${row.patient_name}`}
-                          disabled={flagged(row.flags)}
-                          title={flagged(row.flags) ? "Flagged: open it to verify" : undefined}
+                          disabled={flagged(row.flags) || Boolean(row.amendment_id)}
+                          title={
+                            row.amendment_id
+                              ? "Open the amendment to verify it"
+                              : flagged(row.flags)
+                                ? "Flagged: open it to verify"
+                                : undefined
+                          }
                           checked={selected.includes(row.item_id)}
                           onChange={(event) =>
                             setSelected((current) =>
