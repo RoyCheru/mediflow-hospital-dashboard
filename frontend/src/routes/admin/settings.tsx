@@ -6,6 +6,7 @@ import {
   Bell,
   CalendarClock,
   Cloud,
+  Building2,
   Pill,
   LogOut,
   Server,
@@ -33,6 +34,7 @@ import { NotificationSettingsSection } from "@/components/notifications/Notifica
 import { AppointmentRulesSection } from "@/components/admin/AppointmentRulesSection";
 import { DrugPricesSection } from "@/components/admin/DrugPricesSection";
 import { StorageSettingsCard } from "@/components/admin/StorageSettingsCard";
+import { HospitalProfileCard } from "@/components/admin/HospitalProfileCard";
 import { useAuth } from "@/lib/auth";
 import { titleize } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -57,7 +59,13 @@ function Page() {
   const { user, logout } = useAuth();
   const queryClient = useQueryClient();
   const [tab, setTab] = useState<
-    "profile" | "users" | "notifications" | "appointments" | "drug-prices" | "integrations"
+    | "profile"
+    | "users"
+    | "notifications"
+    | "appointments"
+    | "drug-prices"
+    | "integrations"
+    | "hospital"
   >("profile");
 
   const usersQuery = useQuery({
@@ -93,6 +101,7 @@ function Page() {
             "appointments",
             "drug-prices",
             "integrations",
+            "hospital",
           ] as const
         ).map((value) => (
           <button
@@ -115,6 +124,8 @@ function Page() {
               <CalendarClock className="h-4 w-4" />
             ) : value === "drug-prices" ? (
               <Pill className="h-4 w-4" />
+            ) : value === "hospital" ? (
+              <Building2 className="h-4 w-4" />
             ) : (
               <Cloud className="h-4 w-4" />
             )}
@@ -128,7 +139,9 @@ function Page() {
                     ? "Appointment rules"
                     : value === "drug-prices"
                       ? "Drug prices"
-                      : "Integrations"}
+                      : value === "hospital"
+                        ? "Hospital profile"
+                        : "Integrations"}
           </button>
         ))}
       </div>
@@ -192,6 +205,8 @@ function Page() {
         <AppointmentRulesSection />
       ) : tab === "drug-prices" ? (
         <DrugPricesSection />
+      ) : tab === "hospital" ? (
+        <HospitalProfileCard />
       ) : tab === "integrations" ? (
         <StorageSettingsCard />
       ) : (
