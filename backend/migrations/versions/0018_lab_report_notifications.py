@@ -15,7 +15,7 @@ from alembic import op
 from app.notifications.catalog import DEFAULT_RULES, DEFAULT_TEMPLATES
 
 revision = "0018_lab_report_notifications"
-down_revision = "0017_lab_reports_sharing_amendments"
+down_revision = "0017_lab_reports"
 branch_labels = None
 depends_on = None
 
