@@ -369,3 +369,5 @@ notification templates, analytics reports, and AI allowlisting/approval.
 - Provider timeouts/retries are handled by the adapter layer and Celery jobs;
   production adapters should add circuit breakers and metrics.
 - Invoice, receipt and referral PDFs use the minimal dependency-free renderer. Official laboratory reports use Reportlab and Pillow (A4 layout and letterhead logo).
+
+- `flask backfill-observations [--dry-run]` builds trend observations from released results and recorded visit vitals.
