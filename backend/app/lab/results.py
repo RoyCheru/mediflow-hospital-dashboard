@@ -1374,6 +1374,9 @@ def _release(item, rows, actor, self_verified, when, amendment=None):
         )
         row.status = ResultStatus.RELEASED
         row.released_at = when
+    from app.trends.service import capture_lab_release
+
+    capture_lab_release(item, rows, actor, amendment=amendment is not None)
     target_status = ItemStatus.AMENDED if amendment else ItemStatus.VERIFIED
     if item.status != target_status:
         _set_item_status(item, target_status, actor=actor, when=when)

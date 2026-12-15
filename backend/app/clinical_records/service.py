@@ -189,6 +189,18 @@ def create_visit(appointment, data, doctor_user):
         actor=doctor_user,
         after={"patient_id": str(visit.patient_id)},
     )
+    from app.trends.service import capture_vitals, record_event
+
+    capture_vitals(visit, doctor_user)
+    record_event(
+        visit.patient_id,
+        "visit",
+        "Visit recorded"
+        + (f": {visit.presenting_complaint}" if visit.presenting_complaint else ""),
+        visit.started_at,
+        visit.id,
+        doctor_user,
+    )
     db.session.commit()
     return visit
 
@@ -236,6 +248,9 @@ def update_visit(visit, data, doctor_user):
                 "invoice_status": invoice.status.value if invoice else None,
             },
         )
+    from app.trends.service import capture_vitals
+
+    capture_vitals(visit, doctor_user)
     db.session.commit()
     return visit
 
@@ -410,6 +425,16 @@ def create_prescription(visit, data, doctor_user):
             "prescription_id": str(prescription.id),
             "patient_id": str(visit.patient_id),
         },
+    )
+    from app.trends.service import record_event
+
+    record_event(
+        visit.patient_id,
+        "medication_start",
+        "Prescription started: " + ", ".join(item.drug_name for item in prescription.items),
+        prescription.issued_at,
+        visit.id,
+        doctor_user,
     )
     record_audit(
         "prescription.create",

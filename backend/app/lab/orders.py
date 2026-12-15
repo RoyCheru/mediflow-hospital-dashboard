@@ -406,9 +406,15 @@ def order_context(visit_id, actor):
 
     visit, _ = _visit_for_doctor(visit_id, actor)
     patient = db.session.get(PatientProfile, visit.patient_id)
+    from app.trends.service import active_pregnancy
+
+    pregnancy = active_pregnancy(patient.id)
     return {
         "pregnancy_applicable": pregnancy_applicable(patient),
         "pregnancy_age_band": list(engine.PREGNANCY_AGE_BAND),
+        # A current pregnancy suggests "yes", but the doctor still chooses it
+        # explicitly on the order form (never applied silently).
+        "pregnancy_suggested_status": "yes" if pregnancy is not None else None,
     }
 
 

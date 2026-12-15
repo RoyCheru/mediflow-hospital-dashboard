@@ -15,6 +15,7 @@ from app.notifications.routes import bp as notifications_bp
 from app.patients.routes import bp as patients_bp
 from app.pharmacy.routes import bp as pharmacy_bp
 from app.scheduling.routes import bp as scheduling_bp
+from app.trends.routes import bp as trends_bp
 
 api_v1 = Blueprint("api_v1", __name__)
 
@@ -30,6 +31,7 @@ for blueprint in (
     admin_staff_bp,
     patients_bp,
     scheduling_bp,
+    trends_bp,
     clinical_bp,
     billing_bp,
     claims_bp,

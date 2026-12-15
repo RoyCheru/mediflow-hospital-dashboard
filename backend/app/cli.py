@@ -407,3 +407,15 @@ def register_cli(app):
             raise click.ClickException("Export not found")
         build_export(export)
         click.echo(f"Export {export.id} is {export.status.value}")
+
+    @app.cli.command("backfill-observations")
+    @click.option("--dry-run", is_flag=True, help="Report what would be created, change nothing.")
+    def backfill_observations_command(dry_run):
+        """Build trend observations from released results and recorded vitals."""
+        from app.trends.service import backfill_observations
+
+        report = backfill_observations(dry_run=dry_run)
+        click.echo(
+            "Lab observations: {lab_observations}; vital observations: "
+            "{vital_observations}; dry run: {dry_run}".format(**report)
+        )
