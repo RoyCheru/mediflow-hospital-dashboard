@@ -259,16 +259,14 @@ export function HealthTrendsPanel({ patientId }: { patientId: string }) {
           </div>
         </div>
 
-        {panels.length === 0 ? (
+        {measurements.length === 0 ? (
           <EmptyBlock
-            title="No approved monitoring panel"
-            message="Add an active condition with an approved panel. Panels ship as drafts and must be approved by the clinical reviewer."
-            icon={<Activity className="h-5 w-5" />}
-          />
-        ) : measurements.length === 0 ? (
-          <EmptyBlock
-            title="No measurements"
-            message="No final observations match this selection."
+            title={panels.length === 0 ? "No approved monitoring panel" : "No measurements"}
+            message={
+              panels.length === 0
+                ? "Add an active condition with an approved panel, or enter an external result. Panels ship as drafts and must be approved by the clinical reviewer."
+                : "No final observations match this selection."
+            }
             icon={<Activity className="h-5 w-5" />}
           />
         ) : view === "table" ? (
