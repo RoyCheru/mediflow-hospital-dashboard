@@ -225,7 +225,9 @@ measurements, sorted by days overdue, excluding sensitive observations.
 ## Final delivery notes
 
 1. Migrations: SQLite fresh round trip and dev PostgreSQL upgrade to
-   `0019_patient_trends (head)`.
+   `0019_patient_trends (head)`. `flask backfill-observations --dry-run` on the
+   dev database reported 7 lab observations and 52 vital observations with no
+   changes (2026-12-15).
 2. Tests: targeted phase 5/3/4 suites and frontend build/typecheck/lint; full
    backend suite run documented in the PR.
 3. No mock data: panels are draft-only source-note configs with no targets,
