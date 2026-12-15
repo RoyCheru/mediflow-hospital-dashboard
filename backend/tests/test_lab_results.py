@@ -784,7 +784,11 @@ def test_signing_needs_a_deliberate_pregnancy_status_only_when_it_matters(client
     context = _ok(
         *_call(client, t["doctor"], "get", f"/lab/order-context?visit_id={preg['visit']['id']}")
     )
-    assert context == {"pregnancy_applicable": True, "pregnancy_age_band": [12, 55]}
+    assert context == {
+        "pregnancy_applicable": True,
+        "pregnancy_age_band": [12, 55],
+        "pregnancy_suggested_status": None,
+    }
     found = _ok(*_call(client, t["doctor"], "get", "/lab/search?q=PREG1"))["items"]
     assert [i["pregnancy_sensitive"] for i in found] == [True]
     chem = _ok(*_call(client, t["doctor"], "get", "/lab/search?q=CHEM1"))["items"]
@@ -1196,6 +1200,10 @@ def test_attachment_type_size_and_content_checks(client, lab):
 
 
 def _enable_external_channels():
+    from app.notifications.service import set_setting
+
+    set_setting("quiet_hours_start", "00:00")
+    set_setting("quiet_hours_end", "00:00")
     for channel in ("WHATSAPP", "SMS", "EMAIL"):
         config = ChannelConfig.query.filter_by(channel=channel).first()
         if config is None:
