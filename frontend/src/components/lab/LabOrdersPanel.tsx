@@ -280,6 +280,11 @@ function OrderDialog({
     missing: pregnancyMissing,
   } = pregnancyForm(context.data?.pregnancy_applicable ?? false, selected, pregnancy);
   useEffect(() => {
+    if (context.data?.pregnancy_suggested_status === "yes" && pregnancy === "") {
+      setPregnancy("yes");
+    }
+  }, [context.data?.pregnancy_suggested_status, pregnancy]);
+  useEffect(() => {
     const timer = setTimeout(() => setDebounced(query.trim()), 250);
     return () => clearTimeout(timer);
   }, [query]);
@@ -408,6 +413,11 @@ function OrderDialog({
           <legend className="font-semibold">
             Pregnancy status{pregnancyRequired ? " (required)" : ""}
           </legend>
+          {context.data?.pregnancy_suggested_status === "yes" && (
+            <p className="mt-1 text-xs text-muted-foreground">
+              An active pregnancy record suggests “Pregnant”; confirm or change it before signing.
+            </p>
+          )}
           <div className="mt-1 flex flex-wrap gap-4">
             {(["yes", "no", "unknown"] as const).map((value) => (
               <label key={value} className="flex items-center gap-1">

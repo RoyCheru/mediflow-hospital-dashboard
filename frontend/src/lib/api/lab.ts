@@ -190,10 +190,11 @@ export const createLabOrder = (body: {
 }) => api.post<LabOrder>("/lab/orders", body);
 /** Whether the order form asks for a pregnancy status (the visit's patient). */
 export const getLabOrderContext = (visitId: string) =>
-  api.get<{ pregnancy_applicable: boolean; pregnancy_age_band: [number, number] }>(
-    "/lab/order-context",
-    { visit_id: visitId },
-  );
+  api.get<{
+    pregnancy_applicable: boolean;
+    pregnancy_age_band: [number, number];
+    pregnancy_suggested_status: PregnancyStatus | null;
+  }>("/lab/order-context", { visit_id: visitId });
 /** After signing: the ordering doctor changes it with a reason (audited). */
 export const changePregnancyStatus = (id: string, status: PregnancyStatus, reason: string) =>
   api.post<LabOrder>(`/lab/orders/${id}/pregnancy-status`, { pregnancy_status: status, reason });
