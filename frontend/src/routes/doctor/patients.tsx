@@ -18,6 +18,7 @@ import {
 import { EmptyBlock, ErrorBlock, LoadingRows } from "@/components/DataState";
 import { ListPagination } from "@/components/billing/ListPagination";
 import { getPatient, getPatientTimeline, listPatients } from "@/lib/api/management";
+import { HealthTrendsPanel } from "@/components/doctor/HealthTrendsPanel";
 import { formatDate, formatDateTime, titleize } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -34,6 +35,7 @@ function DoctorPatientsPage() {
   const [page, setPage] = useState(1);
   const { patient: linkedPatient } = Route.useSearch();
   const [selectedId, setSelectedId] = useState<string | null>(linkedPatient ?? null);
+  const [recordTab, setRecordTab] = useState<"record" | "trends">("record");
   const params = { q: q.trim() || undefined, page, page_size: 15, sort: "name" };
   const patients = useQuery({
     queryKey: ["doctor", "patients", params],
@@ -159,11 +161,34 @@ function DoctorPatientsPage() {
           </button>
         }
       >
+        <div
+          className="mb-4 flex flex-wrap gap-2"
+          role="tablist"
+          aria-label="Patient record sections"
+        >
+          {(["record", "trends"] as const).map((value) => (
+            <button
+              key={value}
+              type="button"
+              role="tab"
+              aria-selected={recordTab === value}
+              onClick={() => setRecordTab(value)}
+              className={cn(
+                "rounded-xl px-3 py-1.5 text-sm font-semibold",
+                recordTab === value
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-secondary text-muted-foreground",
+              )}
+            >
+              {value === "record" ? "Record" : "Health trends"}
+            </button>
+          ))}
+        </div>
         {detail.isLoading ? (
           <LoadingRows rows={4} />
         ) : detail.error ? (
           <ErrorBlock error={detail.error} onRetry={() => void detail.refetch()} />
-        ) : detail.data ? (
+        ) : detail.data && recordTab === "record" ? (
           <div className="space-y-4">
             {detail.data.allergies && (
               <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
@@ -218,6 +243,8 @@ function DoctorPatientsPage() {
               )}
             </div>
           </div>
+        ) : detail.data ? (
+          <HealthTrendsPanel patientId={detail.data.id} />
         ) : null}
       </Modal>
     </div>
