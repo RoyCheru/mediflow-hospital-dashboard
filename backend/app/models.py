@@ -81,6 +81,15 @@ from app.scheduling.models import (
     Service,
     ServicePrice,
 )
+from app.trends.models import (
+    ClinicalEvent,
+    MonitoringPanel,
+    MonitoringPanelItem,
+    Observation,
+    PatientCondition,
+    PatientTarget,
+    PregnancyRecord,
+)
 
 __all__ = [
     "AIInteraction",
@@ -123,6 +132,13 @@ __all__ = [
     "User",
     "VerificationToken",
     "Visit",
+    "ClinicalEvent",
+    "MonitoringPanel",
+    "MonitoringPanelItem",
+    "Observation",
+    "PatientCondition",
+    "PatientTarget",
+    "PregnancyRecord",
     "VoidRequest",
     "StorageConfig",
     "DispensingRecord",
