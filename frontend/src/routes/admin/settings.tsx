@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  Activity,
   BadgeCheck,
   Bell,
   CalendarClock,
@@ -35,6 +36,7 @@ import { AppointmentRulesSection } from "@/components/admin/AppointmentRulesSect
 import { DrugPricesSection } from "@/components/admin/DrugPricesSection";
 import { StorageSettingsCard } from "@/components/admin/StorageSettingsCard";
 import { HospitalProfileCard } from "@/components/admin/HospitalProfileCard";
+import { MonitoringPanelsSection } from "@/components/admin/MonitoringPanelsSection";
 import { useAuth } from "@/lib/auth";
 import { titleize } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -66,6 +68,7 @@ function Page() {
     | "drug-prices"
     | "integrations"
     | "hospital"
+    | "monitoring"
   >("profile");
 
   const usersQuery = useQuery({
@@ -102,6 +105,7 @@ function Page() {
             "drug-prices",
             "integrations",
             "hospital",
+            "monitoring",
           ] as const
         ).map((value) => (
           <button
@@ -126,6 +130,8 @@ function Page() {
               <Pill className="h-4 w-4" />
             ) : value === "hospital" ? (
               <Building2 className="h-4 w-4" />
+            ) : value === "monitoring" ? (
+              <Activity className="h-4 w-4" />
             ) : (
               <Cloud className="h-4 w-4" />
             )}
@@ -141,7 +147,9 @@ function Page() {
                       ? "Drug prices"
                       : value === "hospital"
                         ? "Hospital profile"
-                        : "Integrations"}
+                        : value === "monitoring"
+                          ? "Monitoring panels"
+                          : "Integrations"}
           </button>
         ))}
       </div>
@@ -207,6 +215,8 @@ function Page() {
         <DrugPricesSection />
       ) : tab === "hospital" ? (
         <HospitalProfileCard />
+      ) : tab === "monitoring" ? (
+        <MonitoringPanelsSection />
       ) : tab === "integrations" ? (
         <StorageSettingsCard />
       ) : (
