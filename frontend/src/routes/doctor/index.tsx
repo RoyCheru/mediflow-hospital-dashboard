@@ -16,6 +16,7 @@ import { Badge, PageHeader, Panel, StatCard } from "@/components/kit";
 import { ErrorBlock, LoadingRows } from "@/components/DataState";
 import { PayerBadge } from "@/components/PayerBadge";
 import { LabResultsWidget } from "@/components/doctor/LabResultsWidget";
+import { MonitoringDueWidget } from "@/components/doctor/MonitoringDueWidget";
 import { Button } from "@/components/ui/button";
 import { clinicalKeys, getQueue, listMyVisits } from "@/lib/api/clinical";
 import { doctorKeys, getMyAvailability, getMyStats } from "@/lib/api/doctor";
@@ -578,6 +579,7 @@ function DoctorDashboard() {
           </Panel>
 
           <LabResultsWidget />
+          <MonitoringDueWidget />
 
           <Panel
             title="External reports and scans"
