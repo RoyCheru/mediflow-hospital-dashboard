@@ -51,6 +51,8 @@ import { Route as DoctorIndexRouteImport } from './routes/doctor/index'
 import { Route as DoctorAiRouteImport } from './routes/doctor/ai'
 import { Route as DoctorAppointmentsRouteImport } from './routes/doctor/appointments'
 import { Route as DoctorAvailabilityRouteImport } from './routes/doctor/availability'
+import { Route as DoctorAwaitingReviewRouteImport } from './routes/doctor/awaiting-review'
+import { Route as DoctorDelegationsRouteImport } from './routes/doctor/delegations'
 import { Route as DoctorMonitoringPanelsRouteImport } from './routes/doctor/monitoring-panels'
 import { Route as DoctorNotificationsRouteImport } from './routes/doctor/notifications'
 import { Route as DoctorPatientsRouteImport } from './routes/doctor/patients'
@@ -303,6 +305,16 @@ const DoctorAvailabilityRoute = DoctorAvailabilityRouteImport.update({
   path: '/availability',
   getParentRoute: () => DoctorRouteRoute,
 } as any)
+const DoctorAwaitingReviewRoute = DoctorAwaitingReviewRouteImport.update({
+  id: '/awaiting-review',
+  path: '/awaiting-review',
+  getParentRoute: () => DoctorRouteRoute,
+} as any)
+const DoctorDelegationsRoute = DoctorDelegationsRouteImport.update({
+  id: '/delegations',
+  path: '/delegations',
+  getParentRoute: () => DoctorRouteRoute,
+} as any)
 const DoctorMonitoringPanelsRoute = DoctorMonitoringPanelsRouteImport.update({
   id: '/monitoring-panels',
   path: '/monitoring-panels',
@@ -553,6 +565,8 @@ export interface FileRoutesByFullPath {
   '/doctor/ai': typeof DoctorAiRoute
   '/doctor/appointments': typeof DoctorAppointmentsRoute
   '/doctor/availability': typeof DoctorAvailabilityRoute
+  '/doctor/awaiting-review': typeof DoctorAwaitingReviewRoute
+  '/doctor/delegations': typeof DoctorDelegationsRoute
   '/doctor/monitoring-panels': typeof DoctorMonitoringPanelsRoute
   '/doctor/notifications': typeof DoctorNotificationsRoute
   '/doctor/patients': typeof DoctorPatientsRoute
@@ -630,6 +644,8 @@ export interface FileRoutesByTo {
   '/doctor/ai': typeof DoctorAiRoute
   '/doctor/appointments': typeof DoctorAppointmentsRoute
   '/doctor/availability': typeof DoctorAvailabilityRoute
+  '/doctor/awaiting-review': typeof DoctorAwaitingReviewRoute
+  '/doctor/delegations': typeof DoctorDelegationsRoute
   '/doctor/monitoring-panels': typeof DoctorMonitoringPanelsRoute
   '/doctor/notifications': typeof DoctorNotificationsRoute
   '/doctor/patients': typeof DoctorPatientsRoute
@@ -716,6 +732,8 @@ export interface FileRoutesById {
   '/doctor/ai': typeof DoctorAiRoute
   '/doctor/appointments': typeof DoctorAppointmentsRoute
   '/doctor/availability': typeof DoctorAvailabilityRoute
+  '/doctor/awaiting-review': typeof DoctorAwaitingReviewRoute
+  '/doctor/delegations': typeof DoctorDelegationsRoute
   '/doctor/monitoring-panels': typeof DoctorMonitoringPanelsRoute
   '/doctor/notifications': typeof DoctorNotificationsRoute
   '/doctor/patients': typeof DoctorPatientsRoute
@@ -803,6 +821,8 @@ export interface FileRouteTypes {
     | '/doctor/ai'
     | '/doctor/appointments'
     | '/doctor/availability'
+    | '/doctor/awaiting-review'
+    | '/doctor/delegations'
     | '/doctor/monitoring-panels'
     | '/doctor/notifications'
     | '/doctor/patients'
@@ -880,6 +900,8 @@ export interface FileRouteTypes {
     | '/doctor/ai'
     | '/doctor/appointments'
     | '/doctor/availability'
+    | '/doctor/awaiting-review'
+    | '/doctor/delegations'
     | '/doctor/monitoring-panels'
     | '/doctor/notifications'
     | '/doctor/patients'
@@ -965,6 +987,8 @@ export interface FileRouteTypes {
     | '/doctor/ai'
     | '/doctor/appointments'
     | '/doctor/availability'
+    | '/doctor/awaiting-review'
+    | '/doctor/delegations'
     | '/doctor/monitoring-panels'
     | '/doctor/notifications'
     | '/doctor/patients'
@@ -1320,6 +1344,20 @@ declare module '@tanstack/react-router' {
       path: '/availability'
       fullPath: '/doctor/availability'
       preLoaderRoute: typeof DoctorAvailabilityRouteImport
+      parentRoute: typeof DoctorRouteRoute
+    }
+    '/doctor/awaiting-review': {
+      id: '/doctor/awaiting-review'
+      path: '/awaiting-review'
+      fullPath: '/doctor/awaiting-review'
+      preLoaderRoute: typeof DoctorAwaitingReviewRouteImport
+      parentRoute: typeof DoctorRouteRoute
+    }
+    '/doctor/delegations': {
+      id: '/doctor/delegations'
+      path: '/delegations'
+      fullPath: '/doctor/delegations'
+      preLoaderRoute: typeof DoctorDelegationsRouteImport
       parentRoute: typeof DoctorRouteRoute
     }
     '/doctor/monitoring-panels': {
@@ -1700,6 +1738,8 @@ interface DoctorRouteRouteChildren {
   DoctorAiRoute: typeof DoctorAiRoute
   DoctorAppointmentsRoute: typeof DoctorAppointmentsRoute
   DoctorAvailabilityRoute: typeof DoctorAvailabilityRoute
+  DoctorAwaitingReviewRoute: typeof DoctorAwaitingReviewRoute
+  DoctorDelegationsRoute: typeof DoctorDelegationsRoute
   DoctorMonitoringPanelsRoute: typeof DoctorMonitoringPanelsRoute
   DoctorNotificationsRoute: typeof DoctorNotificationsRoute
   DoctorPatientsRoute: typeof DoctorPatientsRoute
@@ -1715,6 +1755,8 @@ const DoctorRouteRouteChildren: DoctorRouteRouteChildren = {
   DoctorAiRoute: DoctorAiRoute,
   DoctorAppointmentsRoute: DoctorAppointmentsRoute,
   DoctorAvailabilityRoute: DoctorAvailabilityRoute,
+  DoctorAwaitingReviewRoute: DoctorAwaitingReviewRoute,
+  DoctorDelegationsRoute: DoctorDelegationsRoute,
   DoctorMonitoringPanelsRoute: DoctorMonitoringPanelsRoute,
   DoctorNotificationsRoute: DoctorNotificationsRoute,
   DoctorPatientsRoute: DoctorPatientsRoute,

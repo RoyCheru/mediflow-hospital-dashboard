@@ -6,6 +6,7 @@ import { Badge, Field, Modal, Panel, inputCls, textareaCls } from "@/components/
 import { EmptyBlock, ErrorBlock, LoadingRows } from "@/components/DataState";
 import { Button } from "@/components/ui/button";
 import { PriorityBadge } from "@/components/lab/orderUi";
+import { AcknowledgeDialog } from "@/components/lab/ReleasedResults";
 import { elapsedSince } from "@/lib/elapsed";
 import { errorMessage } from "@/lib/api/client";
 import {
@@ -14,7 +15,9 @@ import {
   labKeys,
   listAmendmentReasons,
   listCompleted,
+  listAdminClosures,
   listCriticalAlerts,
+  listOverdueReview,
   listResultVersions,
   listVerification,
   shareLabReport,
@@ -24,7 +27,13 @@ import { useAuth } from "@/lib/auth";
 import { canVerifyResults } from "@/lib/labAccess";
 import type { Role } from "@/types/api";
 import { formatDateTime } from "@/lib/format";
-import type { CompletedRow, ItemFlags, VerificationRow } from "@/types/lab";
+import {
+  alertDeliverySummary,
+  deliveryStateLabel,
+  deliveryStateTone,
+  reviewAgeLabel,
+} from "@/lib/labDelegation";
+import type { CompletedRow, CriticalAlert, ItemFlags, VerificationRow } from "@/types/lab";
 
 /** LAB-12, LAB-13, LAB-18 tabs 3 and 4 and the Critical Alerts view. */
 
@@ -577,52 +586,258 @@ function AdminShareDialog({
 }
 
 export function CriticalAlertsView() {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const [filter, setFilter] = useState<"open" | "not_reached" | "admin_closures">("open");
+  const [acknowledging, setAcknowledging] = useState<string | null>(null);
+  const canReviewClosures = user?.role === "ADMIN" || user?.role === "LAB_MANAGER";
   const list = useQuery({
-    queryKey: labKeys.criticalAlerts,
-    queryFn: listCriticalAlerts,
+    queryKey: [...labKeys.criticalAlerts, filter],
+    queryFn: () =>
+      filter === "admin_closures"
+        ? listAdminClosures()
+        : listCriticalAlerts(filter === "not_reached" ? { filter: "not_reached" } : undefined),
     refetchInterval: 30_000,
   });
   if (list.isLoading) return <LoadingRows rows={3} />;
   if (list.error) return <ErrorBlock error={list.error} onRetry={() => void list.refetch()} />;
-  const rows = list.data?.items ?? [];
+  const rows: CriticalAlert[] = list.data?.items ?? [];
+  const title =
+    filter === "admin_closures"
+      ? "Admin closures on the doctor's behalf"
+      : filter === "not_reached"
+        ? "Critical alerts not reached"
+        : "Critical alerts awaiting acknowledgment";
   return (
-    <Panel title="Critical alerts awaiting the doctor's acknowledgment">
+    <Panel
+      title={title}
+      action={
+        <div className="flex flex-wrap gap-1" role="group" aria-label="Critical alert filters">
+          <Button
+            size="sm"
+            variant={filter === "open" ? "default" : "outline"}
+            onClick={() => setFilter("open")}
+          >
+            Open
+          </Button>
+          <Button
+            size="sm"
+            variant={filter === "not_reached" ? "default" : "outline"}
+            onClick={() => setFilter("not_reached")}
+          >
+            Not reached
+          </Button>
+          {canReviewClosures && (
+            <Button
+              size="sm"
+              variant={filter === "admin_closures" ? "default" : "outline"}
+              onClick={() => setFilter("admin_closures")}
+            >
+              Admin closures
+            </Button>
+          )}
+        </div>
+      }
+    >
       {rows.length === 0 ? (
         <EmptyBlock
-          title="No open critical alerts"
-          message="Every critical result is acknowledged."
+          title={
+            filter === "admin_closures"
+              ? "No admin closures"
+              : filter === "not_reached"
+                ? "No unreached alerts"
+                : "No open critical alerts"
+          }
+          message={
+            filter === "admin_closures"
+              ? "Critical alerts closed by an administrator on the doctor's behalf appear here for review."
+              : "Critical results awaiting acknowledgment appear here with their escalation state."
+          }
         />
       ) : (
         <ul className="space-y-2" aria-label="Critical alerts">
-          {rows.map((row) => (
-            <li
-              key={row.id}
-              className="flex flex-wrap items-center gap-2 rounded-xl border border-destructive/40 p-3 text-sm"
-            >
-              <Badge tone="danger">Critical</Badge>
-              <span className="font-semibold">{row.patient_name}</span>
-              <span className="text-xs text-muted-foreground">
-                {row.patient_number} · {row.test_name} · order {row.order_reference} ·{" "}
-                {row.ordering_doctor ?? "no doctor"}
-              </span>
-              <span className="ml-auto text-xs">
-                Released {elapsedSince(row.released_at)} ago
-                {row.escalated_at && (
-                  <span className="ml-2 font-semibold text-destructive">
-                    Escalated {formatDateTime(row.escalated_at)}
+          {rows.map((row) => {
+            const canAcknowledge =
+              filter !== "admin_closures" &&
+              !row.acknowledged_at &&
+              (user?.role === "DOCTOR" || user?.role === "ADMIN");
+            return (
+              <li key={row.id} className="rounded-xl border border-destructive/40 p-3 text-sm">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge tone="danger">Critical</Badge>
+                  <span className="font-semibold">{row.patient_name}</span>
+                  <span className="text-xs text-muted-foreground">
+                    {row.patient_number} · {row.test_name} · order {row.order_reference} ·{" "}
+                    {row.ordering_doctor ?? "no doctor"}
                   </span>
+                  {row.is_covering && row.covering_for && (
+                    <Badge tone="info">{`Covering for ${row.covering_for}`}</Badge>
+                  )}
+                  {row.delivery_state === "not_reached" && <Badge tone="danger">Not reached</Badge>}
+                  {row.acknowledged_on_behalf && row.acknowledged_by_id && (
+                    <Badge tone="warning">Recorded on behalf</Badge>
+                  )}
+                </div>
+                <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                  <span className="rounded-lg bg-secondary/60 px-2 py-1 font-medium">
+                    Level {row.current_level}
+                  </span>
+                  {row.current_recipient && (
+                    <span className="rounded-lg bg-secondary/60 px-2 py-1">
+                      Recipient: {row.current_recipient}
+                    </span>
+                  )}
+                  <Badge tone={deliveryStateTone(row.delivery_state)}>
+                    {deliveryStateLabel(row.delivery_state)}
+                  </Badge>
+                  <span className="text-muted-foreground">
+                    Released {elapsedSince(row.released_at)} ago
+                    {row.last_notified_at
+                      ? ` · last notified ${formatDateTime(row.last_notified_at)}`
+                      : ""}
+                  </span>
+                  {row.escalated_at && (
+                    <span className="font-semibold text-destructive">
+                      Escalated {formatDateTime(row.escalated_at)}
+                    </span>
+                  )}
+                </div>
+                {row.acknowledged_at && (
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    Acknowledged {formatDateTime(row.acknowledged_at)} by{" "}
+                    {row.acknowledged_by ?? "—"}
+                    {row.acknowledged_on_behalf_of_name
+                      ? ` on behalf of ${row.acknowledged_on_behalf_of_name}`
+                      : ""}
+                    {row.action_taken ? ` · Action: ${row.action_taken}` : ""}
+                    {row.acknowledgment_note && row.acknowledgment_note !== row.action_taken
+                      ? ` · Note: ${row.acknowledgment_note}`
+                      : ""}
+                  </p>
                 )}
-              </span>
-              <Link
-                to="/lab/results/$itemId"
-                params={{ itemId: row.item_id }}
-                className="text-sm font-semibold text-primary underline"
-              >
-                Open
-              </Link>
-            </li>
-          ))}
+                {row.previous_alert_id && row.previous_alert_id !== row.id && (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    This alert is linked to a previous critical alert for an amended result.
+                  </p>
+                )}
+                {row.escalation_history.length > 0 && (
+                  <details className="mt-2 text-xs">
+                    <summary className="cursor-pointer font-medium">
+                      Escalation history ({row.escalation_history.length})
+                    </summary>
+                    <ul className="mt-1 space-y-1 text-muted-foreground">
+                      {row.escalation_history.map((entry) => (
+                        <li key={entry.id}>
+                          Level {entry.level} ·{" "}
+                          {entry.recipient_name ?? entry.recipient_rule ?? "—"} ·{" "}
+                          {entry.channels.join(", ") || "—"} · {entry.outcome}
+                          {entry.error ? ` (${entry.error})` : ""} ·{" "}
+                          {formatDateTime(entry.notified_at)}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] text-muted-foreground">
+                    {alertDeliverySummary(row)}
+                  </span>
+                  <Link
+                    to="/lab/results/$itemId"
+                    params={{ itemId: row.item_id }}
+                    className="text-sm font-semibold text-primary underline"
+                  >
+                    Open
+                  </Link>
+                  {canAcknowledge && (
+                    <Button size="sm" onClick={() => setAcknowledging(row.id)}>
+                      Acknowledge
+                    </Button>
+                  )}
+                  {user?.role === "ADMIN" && filter === "open" && (
+                    <Button size="sm" variant="outline" onClick={() => setAcknowledging(row.id)}>
+                      Close on doctor&apos;s behalf
+                    </Button>
+                  )}
+                </div>
+              </li>
+            );
+          })}
         </ul>
+      )}
+      {acknowledging && (
+        <AcknowledgeDialog
+          alertId={acknowledging}
+          onClose={() => setAcknowledging(null)}
+          onDone={() => {
+            setAcknowledging(null);
+            void queryClient.invalidateQueries({ queryKey: labKeys.all });
+          }}
+        />
+      )}
+    </Panel>
+  );
+}
+
+export function OverdueReviewView() {
+  const list = useQuery({
+    queryKey: labKeys.overdueReview,
+    queryFn: listOverdueReview,
+    refetchInterval: 60_000,
+  });
+  if (list.isLoading) return <LoadingRows rows={3} />;
+  if (list.error) return <ErrorBlock error={list.error} onRetry={() => void list.refetch()} />;
+  const rows = list.data?.items ?? [];
+  const threshold = list.data?.overdue_threshold_minutes ?? null;
+  return (
+    <Panel title="Overdue unreviewed ordinary results">
+      {threshold == null ? (
+        <EmptyBlock
+          title="No overdue threshold configured"
+          message="Set an unreviewed-overdue threshold in Lab settings to list ordinary results awaiting clinician review past it."
+        />
+      ) : rows.length === 0 ? (
+        <EmptyBlock
+          title="No overdue unreviewed results"
+          message={`No released ordinary result has waited over ${threshold} minutes without review.`}
+        />
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm" aria-label="Overdue unreviewed results">
+            <thead>
+              <tr className="text-left text-xs text-muted-foreground">
+                <th className="p-2">Patient</th>
+                <th className="p-2">Order</th>
+                <th className="p-2">Tests</th>
+                <th className="p-2">Ordering doctor</th>
+                <th className="p-2">Released</th>
+                <th className="p-2">Waiting</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.order_id} className="border-t border-border align-top">
+                  <td className="p-2">
+                    <span className="font-medium">{row.patient_name}</span>
+                    <span className="block text-xs text-muted-foreground">
+                      {row.patient_number}
+                    </span>
+                  </td>
+                  <td className="p-2 font-mono text-xs">{row.order_reference}</td>
+                  <td className="p-2">{row.tests.join(", ")}</td>
+                  <td className="p-2">{row.ordering_doctor ?? "—"}</td>
+                  <td className="p-2 whitespace-nowrap">{formatDateTime(row.released_at)}</td>
+                  <td className="p-2 whitespace-nowrap">
+                    {reviewAgeLabel(row.age_minutes)}
+                    <span className="block text-xs text-muted-foreground">
+                      threshold {row.overdue_threshold_minutes ?? threshold} min
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </Panel>
   );

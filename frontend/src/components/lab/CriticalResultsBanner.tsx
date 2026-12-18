@@ -14,7 +14,7 @@ export function CriticalResultsBanner() {
   const queryClient = useQueryClient();
   const alerts = useQuery({
     queryKey: labKeys.criticalAlerts,
-    queryFn: listCriticalAlerts,
+    queryFn: () => listCriticalAlerts(),
     refetchInterval: 30_000,
   });
   const [open, setOpen] = useState<string | null>(null);
@@ -32,6 +32,7 @@ export function CriticalResultsBanner() {
           <span>
             awaiting your acknowledgment for {alert.patient_name} ({alert.patient_number}) · order{" "}
             {alert.order_reference} · released {elapsedSince(alert.released_at)} ago
+            {alert.covering_for && ` · covering for ${alert.covering_for}`}
             {alert.escalated_at && " · escalated"}
           </span>
           <Link

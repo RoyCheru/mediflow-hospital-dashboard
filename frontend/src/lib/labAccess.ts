@@ -15,6 +15,9 @@ export const canEditLabSettings = (role: Role | undefined) => role === "LAB_MANA
 /** LAB-1: the admin may change only the self-verification setting. */
 export const canEditSelfVerifySetting = (role: Role | undefined) =>
   role === "LAB_MANAGER" || role === "ADMIN";
+/** Covering-doctor escalation settings are shared by the lab manager and admin. */
+export const canEditEscalationSettings = (role: Role | undefined) =>
+  role === "LAB_MANAGER" || role === "ADMIN";
 /** UAT POT-1: who is shown the "Needs price" badge (only the admin links a price). */
 export const canSeePricing = (role: Role | undefined) => role === "LAB_MANAGER" || role === "ADMIN";
 export const canExportCatalog = (role: Role | undefined) =>

@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Badge, DetailRow, Field, PageHeader, Panel, inputCls } from "@/components/kit";
 import { ErrorBlock, LoadingRows } from "@/components/DataState";
+import { EscalationChainCard } from "@/components/lab/EscalationChainCard";
 import { RoleGate } from "@/components/RoleGate";
 import { Button } from "@/components/ui/button";
 import { errorMessage } from "@/lib/api/client";
@@ -20,7 +21,12 @@ import {
 } from "@/lib/api/lab";
 import { useAuth } from "@/lib/auth";
 import type { LabSettings } from "@/types/lab";
-import { canEditLabSettings, canEditSelfVerifySetting, canManageUnits } from "@/lib/labAccess";
+import {
+  canEditEscalationSettings,
+  canEditLabSettings,
+  canEditSelfVerifySetting,
+  canManageUnits,
+} from "@/lib/labAccess";
 import { formatDateTime } from "@/lib/format";
 import { requireRole } from "@/lib/roleGuard";
 
@@ -43,6 +49,7 @@ function SettingsPage() {
 function SettingsContent() {
   const { user } = useAuth();
   const editable = canEditLabSettings(user?.role);
+  const escalationEditable = canEditEscalationSettings(user?.role);
   return (
     <div>
       <PageHeader
@@ -50,11 +57,12 @@ function SettingsContent() {
         subtitle={
           editable
             ? "Lab policy and calibrations."
-            : "Admins may change the verification policy only; the rest is read-only."
+            : "Admins may change the verification policy and escalation settings; the rest is read-only."
         }
       />
       <div className="grid gap-6 xl:grid-cols-2">
         <PolicyCard editable={canEditSelfVerifySetting(user?.role)} escalationEditable={editable} />
+        <EscalationChainCard editable={escalationEditable} />
         <LoincCard />
         <CalibrationsCard editable={editable} />
         <UnitsCard editable={canManageUnits(user?.role)} />

@@ -453,6 +453,13 @@ export type LabOrder = {
   patient_number: string | null;
   ordering_doctor_id: string;
   ordering_doctor: string | null;
+  /** Set while a covering-doctor delegation lets this doctor act for the order. */
+  covering_for?: string | null;
+  covers_delegator_id?: string | null;
+  reviewed_at?: string | null;
+  reviewed_by?: string | null;
+  reviewed_on_behalf_of_id?: string | null;
+  review_note?: string | null;
   priority: "routine" | "stat";
   status: LabOrderStatus;
   clinical_notes: string | null;
@@ -549,6 +556,9 @@ export type RecentLabResult = {
   flags: Partial<Record<"critical" | "abnormal" | "normal", number>>;
   released_at: string;
   unacknowledged_critical: boolean;
+  /** Set when this doctor is actively covering the ordering doctor's work. */
+  covering_for?: string | null;
+  is_covering?: boolean;
 };
 
 // --- Phase 3: results, verification, release (LAB-10..14) -------------------------------
@@ -835,6 +845,18 @@ export type ResultVersion = {
   results: ReleasedResult[];
 };
 
+export type EscalationHistoryRow = {
+  id: string;
+  level: number;
+  recipient_user_id: string | null;
+  recipient_name: string | null;
+  recipient_rule: string | null;
+  channels: string[];
+  notified_at: string;
+  outcome: string;
+  error: string | null;
+};
+
 export type CriticalAlert = {
   id: string;
   item_id: string;
@@ -842,15 +864,124 @@ export type CriticalAlert = {
   visit_id: string;
   order_reference: string;
   test_name: string;
+  is_sensitive: boolean;
   patient_name: string;
   patient_number: string | null;
   ordering_doctor: string | null;
+  ordering_doctor_id: string | null;
+  covering_for?: string | null;
+  is_covering?: boolean;
   released_at: string;
   age_minutes: number;
+  current_level: number;
+  current_recipient: string | null;
+  current_recipient_id: string | null;
+  delivery_state: "pending" | "delivered" | "failed" | "not_reached" | string;
+  last_notified_at: string | null;
   escalated_at: string | null;
+  escalated_to: string[];
   acknowledged_at: string | null;
   acknowledged_by: string | null;
+  acknowledged_by_id: string | null;
   acknowledged_on_behalf: boolean;
+  acknowledged_on_behalf_of: string | null;
+  acknowledged_on_behalf_of_name: string | null;
+  action_taken: string | null;
+  acknowledgment_note: string | null;
+  previous_alert_id: string | null;
+  escalation_history: EscalationHistoryRow[];
+};
+
+export type DoctorDelegation = {
+  id: string;
+  delegator_id: string;
+  delegator_name: string | null;
+  delegate_id: string;
+  delegate_name: string | null;
+  start_at: string;
+  end_at: string;
+  reason: string;
+  lab_results_and_alerts: boolean;
+  include_sensitive_results: boolean;
+  created_by_id: string;
+  created_by: string | null;
+  created_at: string | null;
+  status: "scheduled" | "active" | "ended" | "revoked";
+  active: boolean;
+  revoked_by_id: string | null;
+  revoked_by: string | null;
+  revoked_at: string | null;
+  revoke_reason: string | null;
+};
+
+export type DelegationCandidate = {
+  user_id: string;
+  doctor_id: string;
+  name: string;
+  department_id: string | null;
+  department: string | null;
+  specialty: string | null;
+};
+
+export type EscalationChannel = "in_app" | "whatsapp" | "sms";
+
+export type EscalationLevel = {
+  level: number;
+  recipient_rule: string;
+  timeout_minutes: number | null;
+  channels: EscalationChannel[];
+};
+
+export type EscalationSettings = {
+  levels: EscalationLevel[];
+  is_default: boolean;
+  require_action_note: boolean;
+  repeat_interval_minutes: number | null;
+  unreviewed_overdue_minutes: number | null;
+  warning: string | null;
+  critical_escalation_minutes: number;
+};
+
+export type UnreviewedResult = {
+  order_id: string;
+  order_reference: string;
+  visit_id: string;
+  patient_id: string;
+  patient_name: string;
+  patient_number: string | null;
+  ordering_doctor: string | null;
+  ordering_doctor_id: string | null;
+  covering_for: string | null;
+  is_covering: boolean;
+  tests: string[];
+  flags: Partial<Record<"critical" | "abnormal" | "normal", number>>;
+  released_at: string;
+  age_minutes: number;
+  age_hours: number;
+  sensitive_locked: boolean;
+  overdue: boolean;
+  overdue_threshold_minutes: number | null;
+  reviewed_at: string | null;
+};
+
+export type AwaitingReviewResponse = {
+  items: UnreviewedResult[];
+  overdue_threshold_minutes: number | null;
+};
+
+export type OverdueReviewItem = {
+  order_id: string;
+  order_reference: string;
+  patient_id: string;
+  patient_name: string;
+  patient_number: string | null;
+  ordering_doctor: string | null;
+  ordering_doctor_id: string | null;
+  tests: string[];
+  released_at: string;
+  age_minutes: number;
+  age_hours: number;
+  overdue_threshold_minutes: number | null;
 };
 
 export type PatientLabReport = {

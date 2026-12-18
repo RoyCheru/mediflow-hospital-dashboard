@@ -24,6 +24,7 @@ import {
   createService,
   listDepartments,
   listServices,
+  listUsers,
   managementKeys,
   updateDepartment,
   updateService,
@@ -81,6 +82,11 @@ function Page() {
   const servicesQuery = useQuery({
     queryKey: managementKeys.services({}),
     queryFn: () => listServices({}),
+    staleTime: 60_000,
+  });
+  const doctorsQuery = useQuery({
+    queryKey: managementKeys.users({ role: "DOCTOR", page_size: 100 }),
+    queryFn: () => listUsers({ role: "DOCTOR", page_size: 100 }),
     staleTime: 60_000,
   });
 
@@ -162,6 +168,18 @@ function Page() {
     },
     onError: (error: Error) => toast.error(error.message),
   });
+  const assignHead = useMutation({
+    mutationFn: ({ department, headUserId }: { department: Department; headUserId: string }) =>
+      updateDepartment(department.id, { head_user_id: headUserId || null }),
+    onSuccess: () => {
+      toast.success("Department head updated");
+      invalidate();
+    },
+    onError: (error: Error) => toast.error(error.message),
+  });
+  const doctorUsers = (doctorsQuery.data?.items ?? []).filter(
+    (item) => item.role === "DOCTOR" && item.status === "ACTIVE",
+  );
 
   const toggleService = useMutation({
     mutationFn: (service: Service) => updateService(service.id, { is_active: !service.is_active }),
@@ -220,6 +238,7 @@ function Page() {
                   <th className={th}>Name</th>
                   <th className={th}>Code</th>
                   <th className={th}>Description</th>
+                  <th className={th}>Head</th>
                   <th className={th}>Status</th>
                   <th className={th}>Action</th>
                 </tr>
@@ -227,13 +246,13 @@ function Page() {
               <tbody>
                 {departmentsQuery.isLoading ? (
                   <tr>
-                    <td colSpan={5} className="p-0">
+                    <td colSpan={6} className="p-0">
                       <LoadingRows rows={4} className="p-3" />
                     </td>
                   </tr>
                 ) : departmentsQuery.error ? (
                   <tr>
-                    <td colSpan={5} className="p-3">
+                    <td colSpan={6} className="p-3">
                       <ErrorBlock
                         error={departmentsQuery.error}
                         onRetry={() => void departmentsQuery.refetch()}
@@ -241,13 +260,33 @@ function Page() {
                     </td>
                   </tr>
                 ) : departments.length === 0 ? (
-                  <EmptyState cols={5} message="No departments yet." />
+                  <EmptyState cols={6} message="No departments yet." />
                 ) : (
                   departments.map((department) => (
                     <tr key={department.id} className={tbodyRow}>
                       <td className={cn(td, "font-medium")}>{department.name}</td>
                       <td className={td}>{department.code}</td>
                       <td className={td}>{department.description ?? "—"}</td>
+                      <td className={td}>
+                        <select
+                          className="h-9 rounded-lg border border-input bg-secondary px-2 text-xs"
+                          aria-label={`Department head for ${department.name}`}
+                          value={department.head_user_id ?? ""}
+                          onChange={(event) =>
+                            assignHead.mutate({
+                              department,
+                              headUserId: event.target.value,
+                            })
+                          }
+                        >
+                          <option value="">No head</option>
+                          {doctorUsers.map((doctor) => (
+                            <option key={doctor.id} value={doctor.id}>
+                              {doctor.full_name}
+                            </option>
+                          ))}
+                        </select>
+                      </td>
                       <td className={td}>
                         <Badge tone={department.is_active ? "success" : "muted"}>
                           {department.is_active ? "Active" : "Inactive"}

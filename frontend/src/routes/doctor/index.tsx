@@ -15,6 +15,8 @@ import {
 import { Badge, PageHeader, Panel, StatCard } from "@/components/kit";
 import { ErrorBlock, LoadingRows } from "@/components/DataState";
 import { PayerBadge } from "@/components/PayerBadge";
+import { AwaitingReviewWidget } from "@/components/doctor/AwaitingReviewWidget";
+import { CoveringForPanel } from "@/components/doctor/CoveringForPanel";
 import { LabResultsWidget } from "@/components/doctor/LabResultsWidget";
 import { MonitoringDueWidget } from "@/components/doctor/MonitoringDueWidget";
 import { Button } from "@/components/ui/button";
@@ -578,6 +580,8 @@ function DoctorDashboard() {
             )}
           </Panel>
 
+          <CoveringForPanel />
+          <AwaitingReviewWidget />
           <LabResultsWidget />
           <MonitoringDueWidget />
 

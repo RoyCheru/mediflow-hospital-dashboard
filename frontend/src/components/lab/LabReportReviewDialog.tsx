@@ -107,7 +107,9 @@ export function LabReportReviewDialog({
       wide
       onClose={onClose}
       title={`Review lab order ${order.reference}`}
-      subtitle={`${order.patient_name ?? "Patient"} · ${order.ordering_doctor ?? "ordering doctor"}`}
+      subtitle={`${order.patient_name ?? "Patient"} · ${order.ordering_doctor ?? "ordering doctor"}${
+        order.covering_for ? ` · covering for ${order.covering_for}` : ""
+      }`}
       footer={
         <>
           <Button variant="outline" onClick={onClose}>

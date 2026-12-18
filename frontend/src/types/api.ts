@@ -435,6 +435,8 @@ export type Department = {
   code: string;
   description: string | null;
   is_active: boolean;
+  head_user_id?: string | null;
+  head_name?: string | null;
 };
 
 export type Service = {

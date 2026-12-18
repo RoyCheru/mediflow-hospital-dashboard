@@ -17,15 +17,20 @@ import type { LabOrderItem } from "@/types/lab";
 export function ReleasedResults({
   item,
   onAcknowledged,
+  coveringFor,
 }: {
   item: LabOrderItem;
   onAcknowledged: () => void;
+  coveringFor?: string | null | undefined;
 }) {
   const [acknowledging, setAcknowledging] = useState(false);
   const first = item.results[0];
   const alert = item.critical_alert;
   return (
     <div className="w-full rounded-lg bg-secondary/40 p-2">
+      {coveringFor && (
+        <p className="mb-1 text-xs font-medium text-info">Covering for {coveringFor}</p>
+      )}
       {alert && !alert.acknowledged_at && (
         <div
           role="alert"
@@ -116,7 +121,10 @@ export function AcknowledgeDialog({
 }) {
   const [note, setNote] = useState("");
   const run = useMutation({
-    mutationFn: () => acknowledgeCritical(alertId, note.trim() || undefined),
+    mutationFn: () => {
+      const text = note.trim();
+      return acknowledgeCritical(alertId, text ? { action_taken: text, note: text } : {});
+    },
     onSuccess: () => {
       toast.success("Critical result acknowledged");
       onDone();
@@ -128,7 +136,7 @@ export function AcknowledgeDialog({
       open
       onClose={onClose}
       title="Acknowledge critical result"
-      subtitle="Your acknowledgment is recorded with your name and the time, and stops the escalation."
+      subtitle="Your acknowledgment is recorded with your name and the time, and stops the escalation. Record the action taken when the escalation settings require it."
       footer={
         <>
           <Button variant="outline" onClick={onClose}>
@@ -140,11 +148,12 @@ export function AcknowledgeDialog({
         </>
       }
     >
-      <Field label="Note (optional)">
+      <Field label="Action taken / note">
         <textarea
           className={textareaCls}
-          rows={2}
+          rows={3}
           aria-label="Acknowledgment note"
+          placeholder="For example: called the ward and reviewed the result"
           value={note}
           onChange={(event) => setNote(event.target.value)}
         />

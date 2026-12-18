@@ -93,6 +93,11 @@ export function LabResultsWidget() {
                 >
                   {flagSummaryText(item.flags)}
                 </p>
+                {item.is_covering && (
+                  <p className="mt-1 text-[11px] font-medium text-info">
+                    Covering for {item.covering_for}
+                  </p>
+                )}
                 <p className="mt-1 text-[11px] text-muted-foreground">
                   Released {formatDateTime(item.released_at)}
                 </p>

@@ -43,6 +43,12 @@ import type {
   ResultVersion,
   VerificationRow,
   Worksheet,
+  DoctorDelegation,
+  DelegationCandidate,
+  EscalationSettings,
+  AwaitingReviewResponse,
+  OverdueReviewItem,
+  UnreviewedResult,
 } from "@/types/lab";
 
 type Kind = "test" | "panel";
@@ -79,6 +85,14 @@ export const labKeys = {
     ["lab", "amendment", amendmentId, "worksheet"] as const,
   amendmentReasons: ["lab", "amendment-reasons"] as const,
   resultVersions: (itemId: string) => ["lab", "item", itemId, "versions"] as const,
+  delegations: (params?: Record<string, string | undefined>) =>
+    ["lab", "delegations", params] as const,
+  covering: ["lab", "delegations", "covering"] as const,
+  delegationCandidates: ["lab", "delegation-candidates"] as const,
+  escalationSettings: ["lab", "escalation-settings"] as const,
+  awaitingReview: ["lab", "results", "awaiting-review"] as const,
+  overdueReview: ["lab", "results", "overdue-review"] as const,
+  adminClosures: ["lab", "critical-alerts", "admin-closures"] as const,
 };
 
 type Page<T> = {
@@ -316,9 +330,78 @@ export const listVerification = (filter?: string) =>
     filter ? { filter } : undefined,
   );
 export const listCompleted = () => api.get<{ items: CompletedRow[] }>("/lab/worklist/completed");
-export const listCriticalAlerts = () => api.get<{ items: CriticalAlert[] }>("/lab/critical-alerts");
-export const acknowledgeCritical = (id: string, note?: string) =>
-  api.post<CriticalAlert>(`/lab/critical-alerts/${id}/acknowledge`, note ? { note } : {});
+export const listCriticalAlerts = (params?: {
+  include_acknowledged?: boolean;
+  filter?: string;
+  delivery_state?: string;
+}) =>
+  api.get<{ items: CriticalAlert[] }>(
+    "/lab/critical-alerts",
+    params
+      ? {
+          ...params,
+          ...(params.include_acknowledged ? { include_acknowledged: "1" } : {}),
+        }
+      : undefined,
+  );
+export const acknowledgeCritical = (
+  id: string,
+  payload?:
+    | string
+    | {
+        note?: string;
+        action_taken?: string;
+      },
+) =>
+  api.post<CriticalAlert>(
+    `/lab/critical-alerts/${id}/acknowledge`,
+    typeof payload === "string" ? { note: payload } : (payload ?? {}),
+  );
+export const listAdminClosures = () =>
+  api.get<{ items: CriticalAlert[] }>("/lab/critical-alerts/admin-closures");
+
+// --- Covering doctor delegation and critical escalation settings -------------------------
+
+export const listDelegations = (params?: { delegator_id?: string; delegate_id?: string }) =>
+  api.get<{ items: DoctorDelegation[] }>("/lab/delegations", params);
+export const createDelegation = (body: {
+  delegator_id?: string;
+  delegate_id: string;
+  start_at: string;
+  end_at: string;
+  reason: string;
+  lab_results_and_alerts?: boolean;
+  include_sensitive_results?: boolean;
+}) => api.post<DoctorDelegation>("/lab/delegations", body);
+export const revokeDelegation = (id: string, reason: string) =>
+  api.post<DoctorDelegation>(`/lab/delegations/${id}/revoke`, { reason });
+export const listCoveringDelegations = () =>
+  api.get<{ items: DoctorDelegation[] }>("/lab/delegations/covering");
+export const listDelegationCandidates = () =>
+  api.get<{ items: DelegationCandidate[] }>("/lab/delegation-candidates");
+
+export const getEscalationSettings = () => api.get<EscalationSettings>("/lab/escalation-settings");
+export const updateEscalationSettings = (
+  body: Partial<
+    Pick<
+      EscalationSettings,
+      "levels" | "require_action_note" | "repeat_interval_minutes" | "unreviewed_overdue_minutes"
+    >
+  >,
+) => api.patch<EscalationSettings>("/lab/escalation-settings", body);
+
+// --- Ordinary result review (does not gate release, trends or billing) --------------------
+
+export const listAwaitingReview = () =>
+  api.get<AwaitingReviewResponse>("/lab/results/awaiting-review");
+export const reviewLabOrder = (orderId: string, note?: string) =>
+  api.post<LabOrder>(`/lab/orders/${orderId}/review`, note ? { note } : {});
+export const listOverdueReview = () =>
+  api.get<{ items: OverdueReviewItem[]; overdue_threshold_minutes: number | null }>(
+    "/lab/results/overdue-review",
+  );
+
+export type { UnreviewedResult };
 
 // --- Phase 4: official reports, sharing and amendments -----------------------------------
 

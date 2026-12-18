@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   canApproveCatalog,
   canEditCatalog,
+  canEditEscalationSettings,
   canEditLabSettings,
   canExportCatalog,
   canImportPrices,
@@ -26,6 +27,9 @@ describe("lab access mirrors the server", () => {
     expect(canEditLabSettings("ADMIN")).toBe(false);
     expect(canViewLabSettings("LAB_TECHNICIAN")).toBe(false);
     expect(canEditLabSettings("LAB_MANAGER")).toBe(true);
+    expect(canEditEscalationSettings("ADMIN")).toBe(true);
+    expect(canEditEscalationSettings("LAB_MANAGER")).toBe(true);
+    expect(canEditEscalationSettings("DOCTOR")).toBe(false);
   });
 });
 

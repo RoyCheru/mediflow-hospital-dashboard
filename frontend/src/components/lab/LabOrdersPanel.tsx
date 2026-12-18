@@ -91,6 +91,10 @@ export function LabOrdersPanel({ visitId }: { visitId: string }) {
                 <PriorityBadge priority={order.priority} />
                 <LabStatusBadge status={order.status} />
                 {order.status !== "draft" && <ClearanceBadge clearance={order.clearance} />}
+                {order.covering_for && (
+                  <Badge tone="info">{`Covering for ${order.covering_for}`}</Badge>
+                )}
+                {order.reviewed_at && <Badge tone="success">Reviewed</Badge>}
                 <span className="ml-auto text-xs text-muted-foreground">
                   {order.signed_at
                     ? `Signed ${formatDateTime(order.signed_at)} · ${elapsedSince(order.signed_at)} ago`
@@ -155,7 +159,11 @@ export function LabOrdersPanel({ visitId }: { visitId: string }) {
                       </Button>
                     )}
                     {item.results.length > 0 && (
-                      <ReleasedResults item={item} onAcknowledged={refresh} />
+                      <ReleasedResults
+                        item={item}
+                        onAcknowledged={refresh}
+                        coveringFor={order.covering_for}
+                      />
                     )}
                   </li>
                 ))}

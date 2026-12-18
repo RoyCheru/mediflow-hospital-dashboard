@@ -14,7 +14,12 @@ import {
 import { EmptyBlock, ErrorBlock, LoadingRows } from "@/components/DataState";
 import { Button } from "@/components/ui/button";
 import { ReasonDialog } from "@/components/lab/LabOrdersPanel";
-import { CompletedTab, CriticalAlertsView, VerificationTab } from "@/components/lab/ResultQueues";
+import {
+  CompletedTab,
+  CriticalAlertsView,
+  OverdueReviewView,
+  VerificationTab,
+} from "@/components/lab/ResultQueues";
 import {
   ClearanceBadge,
   LabStatusBadge,
@@ -49,7 +54,7 @@ export const Route = createFileRoute("/lab/worklist")({
   component: WorklistPage,
 });
 
-type Tab = "incoming" | "processing" | "verification" | "completed" | "critical";
+type Tab = "incoming" | "processing" | "verification" | "completed" | "critical" | "overdue";
 type Filter = "" | "stat" | "awaiting" | "in_processing" | "verification" | "critical";
 
 const TABS: { id: Tab; label: string }[] = [
@@ -60,6 +65,7 @@ const TABS: { id: Tab; label: string }[] = [
 ];
 
 function WorklistPage() {
+  const { user } = useAuth();
   const [tab, setTab] = useState<Tab>("incoming");
   const [filter, setFilter] = useState<Filter>("");
   const summary = useQuery({
@@ -133,7 +139,10 @@ function WorklistPage() {
         })}
       </div>
       <div className="mb-4 flex flex-wrap gap-2" role="tablist">
-        {TABS.map((item) => (
+        {(user?.role === "ADMIN" || user?.role === "LAB_MANAGER"
+          ? [...TABS, { id: "overdue" as const, label: "Overdue review" }]
+          : TABS
+        ).map((item) => (
           <button
             key={item.id}
             role="tab"
@@ -163,6 +172,7 @@ function WorklistPage() {
       )}
       {tab === "completed" && <CompletedTab />}
       {tab === "critical" && <CriticalAlertsView />}
+      {tab === "overdue" && <OverdueReviewView />}
     </div>
   );
 }
