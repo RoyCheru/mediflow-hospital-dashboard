@@ -1,0 +1,53 @@
+{
+  "department_id": "2377c249-4d1f-48e0-98d1-50429eea0ec8",
+  "staff_count": 11,
+  "patient_ids": {
+    "C1": "6007a467-7aec-42fc-b3d7-57c888e2af42",
+    "C2": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+    "C3": "4cdfba2b-7983-4cf8-b31b-52c04047528d",
+    "C4": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f"
+  },
+  "tests": {
+    "ordinary": "5fd98567-98f6-41b3-a170-c78495204d99",
+    "sensitive": "6edf1767-e7e6-419b-8bfb-458993a27a51"
+  },
+  "sandbox": {
+    "WHATSAPP": {
+      "test": {
+        "message": "Console provider is ready (development only)",
+        "ok": true
+      },
+      "delivery": {
+        "id": "476df269-fdc4-450d-983d-a0250c1e2d65",
+        "channel": "WHATSAPP",
+        "status": "SENT",
+        "provider_reference": "wa-sim-3c7ef0f6fd3f"
+      }
+    },
+    "SMS": {
+      "test": {
+        "message": "Console provider is ready (development only)",
+        "ok": true
+      },
+      "delivery": {
+        "id": "2997e5d5-52c7-49dd-9989-92cc60a545da",
+        "channel": "SMS",
+        "status": "SENT",
+        "provider_reference": "sms-sim-b3c058be7666"
+      }
+    },
+    "EMAIL": {
+      "test": {
+        "message": "Console provider is ready (development only)",
+        "ok": true
+      },
+      "delivery": {
+        "id": "3d485734-defe-4a58-a489-2ec089617837",
+        "channel": "EMAIL",
+        "status": "SENT",
+        "provider_reference": "email-sim-2dac00d185f7"
+      }
+    }
+  },
+  "clock_appointment_id": "23776380-3bf6-4a27-80c7-f54c09f91677"
+}

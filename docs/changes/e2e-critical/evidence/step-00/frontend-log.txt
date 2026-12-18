@@ -1,0 +1,9 @@
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+  VITE v8.1.5  ready in 11112 ms
+
+  ➜  Local:   http://localhost:8085/
+  ➜  Network: http://10.255.255.254:8085/
+  ➜  Network: http://172.30.44.29:8085/
+  ➜  Network: http://172.17.0.1:8085/
+3:45:52 PM [vite] (ssr) connected.

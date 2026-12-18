@@ -1,0 +1,32 @@
+=== PRD references read ===
+30:- G4: Enforce role-scoped data access at the API layer, not just in the UI.
+33:- G7: Keep a complete, tamper-resistant audit trail of sensitive actions.
+56:## 5. Role Permissions Matrix
+121:| AUTH-1 | Email and password login with short-lived JWT access tokens and refresh tokens | P0 |
+122:| AUTH-2 | Role-based access control enforced on every API endpoint | P0 |
+123:| AUTH-3 | Admin creates and deactivates staff accounts; patients self-register with email or phone verification | P0 |
+250:| LAB-1 | Laboratory roles: lab technician (collects samples, enters results), senior lab technologist (verifies, releases, amends) and lab manager (catalog, formulas, reference ranges, settings). A result must be verified by a different user than the one who performed it; a setting lets single-technician labs relax this, and every such case is audit-logged | P0 |
+252:| LAB-3 | Age- and sex-stratified reference ranges, critical thresholds and rule-based interpretations per parameter; changes are versioned and need lab manager approval before they take effect. Ranges for the same parameter, condition and age span must not overlap, and a range for sex "any" overlaps both male and female ranges. Limits must be in order: plausibility low < critical low < reference low < reference high < critical high < plausibility high. Critical limits are inclusive (at or beyond the limit is critical); the low and high limits themselves are normal. The editor warns about age spans with no range. A patient with no applicable range gets no flag and the result shows that no range applies | P0 |
+261:| LAB-12 | Verification queue showing flagged results; results become visible to clinicians only after a senior lab technologist verifies and releases them | P0 |
+262:| LAB-13 | Critical-value communication: release is blocked until a communication record exists (who was notified, when, how, and read-back confirmed). An alert banner and in-app notification stay active until the clinician acknowledges, with an escalation timer | P0 |
+264:| LAB-15 | Official A4 PDF report generated on release and stored in MinIO: letterhead, patient and specimen details, accession ID, collection and receipt times, results grouped by department with H, L and critical flags, units, patient-specific ranges, interpretation, performed-by and verified-by sign-off, and page numbers | P0 |
+265:| LAB-16 | Amendments: locked after verification. Amending needs a reason, keeps every version, issues a new report marked AMENDED that references the original, and notifies the doctor. Original reports are never overwritten | P0 |
+266:| LAB-17 | Sensitive tests are flagged per test: restricted visibility, and results are never sent by WhatsApp or email, only a report-ready notice. Resend actions respect the flag | P0 |
+288:| TRD-12 | Sensitive observations (from tests flagged sensitive) are visible only to the ordering doctor and lab roles, are marked, and are excluded from the dashboard care-gap list, exports and AI summaries | P0 |
+290:| TRD-14 | Access and audit: viewing a patient's trends counts as reading a clinical record and is audit-logged (see AUD-2). Only doctors who may open the patient's record can see them. Patients see only what their doctor has shared (see LAB-15 and the patient dashboard) | P0 |
+=== covering doctor change note sections ===
+11:## Schema (migration `0022_covering_doctor_escalation`)
+42:## Single delegation access function
+95:## Critical-result escalation chain
+145:## Ordinary-result review ownership
+161:## UI additions
+180:## Deviations / notes
+195:## 11-point final delivery check
+224:## Verification run
+=== covering doctor branch commit messages (PR description substitute) ===
+447f41e (HEAD -> test/critical-e2e, origin/feature/covering-doctor-escalation, feature/covering-doctor-escalation) docs: document covering doctor escalation changes
+23c23de feat(web): add covering doctor, escalation and review UI
+9e41b83 feat(api): add covering doctor delegation and escalation chain
+091c3c9 (origin/feature/lab-catalog-bulk, feature/lab-catalog-bulk) docs: document lab catalog bulk import, export and price linking
+1627b97 feat(web): add lab catalog bulk import, export, review and price linking
+87ff100 feat(api): add lab catalog bulk import, export, review and price linking

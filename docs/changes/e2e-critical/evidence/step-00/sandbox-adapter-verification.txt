@@ -1,0 +1,9 @@
+=== sandbox console capture (backend log, masked by app) ===
+2026-12-18 15:48:05,294 INFO app Simulated WhatsApp to=+2*********91 template=test_message params={'patient_name': 'Test recipient'}
+2026-12-18 15:48:05,395 INFO app Simulated SMS to=+2*********92
+2026-12-18 15:48:05,476 INFO app Simulated email to=sa**********************st subject=MediFlow test notification
+=== channel config ===
+MESSAGING_MODE= console EMAIL_PROVIDER= console
+EMAIL console enabled=True
+SMS console enabled=True
+WHATSAPP console enabled=True

@@ -1,0 +1,20 @@
+=== primary DB version/tables ===
+0022_covering_doctor_escalation
+85
+=== pre DB version/tables/columns after 0022 ===
+0022_covering_doctor_escalation
+doctor_delegations
+lab_critical_alert_escalations
+-[ RECORD 1 ]-------------+-------------------------------------
+id                        | a78edfca-39e4-4426-9e62-93ac796aa060
+item_id                   | c7c57c98-eaa8-4b00-beb8-31761e8df7e6
+order_id                  | 7d6a0f0a-1da7-4add-9fbc-42abea46ede3
+current_level             | 1
+delivery_state            | delivered
+acknowledged_at           | 
+acknowledged_on_behalf_of | 
+action_taken              | 
+current_recipient_id      | 
+last_notified_at          | 
+previous_alert_id         | 
+

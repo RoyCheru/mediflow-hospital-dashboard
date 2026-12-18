@@ -1,0 +1,86 @@
+ * Serving Flask app 'wsgi.py'
+ * Debug mode: off
+2026-12-18 15:45:38,818 INFO werkzeug [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5050
+2026-12-18 15:45:38,818 INFO werkzeug [33mPress CTRL+C to quit[0m
+2026-12-18 15:45:39,317 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:45:39] "GET /api/v1/health HTTP/1.1" 200 -
+2026-12-18 15:45:40,372 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:45:40] "GET /api/v1/health HTTP/1.1" 200 -
+2026-12-18 15:45:41,619 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:45:41] "GET /api/v1/health HTTP/1.1" 200 -
+2026-12-18 15:45:42,698 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:45:42] "GET /api/v1/health HTTP/1.1" 200 -
+2026-12-18 15:45:44,209 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:45:44] "GET /api/v1/health HTTP/1.1" 200 -
+2026-12-18 15:45:45,294 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:45:45] "GET /api/v1/health HTTP/1.1" 200 -
+2026-12-18 15:45:46,668 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:45:46] "GET /api/v1/health HTTP/1.1" 200 -
+2026-12-18 15:45:47,863 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:45:47] "GET /api/v1/health HTTP/1.1" 200 -
+2026-12-18 15:45:48,985 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:45:48] "GET /api/v1/health HTTP/1.1" 200 -
+2026-12-18 15:45:50,096 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:45:50] "GET /api/v1/health HTTP/1.1" 200 -
+2026-12-18 15:45:51,299 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:45:51] "GET /api/v1/health HTTP/1.1" 200 -
+2026-12-18 15:45:52,482 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:45:52] "GET /api/v1/health HTTP/1.1" 200 -
+2026-12-18 15:46:05,960 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:46:05] "GET /api/v1/health HTTP/1.1" 200 -
+2026-12-18 15:47:58,023 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:47:58] "POST /api/v1/auth/login HTTP/1.1" 200 -
+2026-12-18 15:47:58,085 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:47:58] "PATCH /api/v1/auth/me HTTP/1.1" 200 -
+2026-12-18 15:47:58,118 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:47:58] "[35m[1mPOST /api/v1/admin/departments HTTP/1.1[0m" 201 -
+2026-12-18 15:47:58,196 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:47:58] "[35m[1mPOST /api/v1/admin/services HTTP/1.1[0m" 201 -
+2026-12-18 15:47:58,244 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:47:58] "[35m[1mPOST /api/v1/admin/services HTTP/1.1[0m" 201 -
+2026-12-18 15:47:58,287 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:47:58] "[35m[1mPOST /api/v1/admin/services HTTP/1.1[0m" 201 -
+2026-12-18 15:47:58,645 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:47:58] "[35m[1mPOST /api/v1/admin/users HTTP/1.1[0m" 201 -
+2026-12-18 15:47:58,929 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:47:58] "POST /api/v1/auth/login HTTP/1.1" 200 -
+2026-12-18 15:47:59,123 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:47:59] "[35m[1mPOST /api/v1/admin/users HTTP/1.1[0m" 201 -
+2026-12-18 15:47:59,293 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:47:59] "POST /api/v1/auth/login HTTP/1.1" 200 -
+2026-12-18 15:47:59,424 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:47:59] "[35m[1mPOST /api/v1/admin/users HTTP/1.1[0m" 201 -
+2026-12-18 15:47:59,545 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:47:59] "POST /api/v1/auth/login HTTP/1.1" 200 -
+2026-12-18 15:47:59,757 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:47:59] "[35m[1mPOST /api/v1/admin/users HTTP/1.1[0m" 201 -
+2026-12-18 15:47:59,994 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:47:59] "POST /api/v1/auth/login HTTP/1.1" 200 -
+2026-12-18 15:48:00,331 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:00] "[35m[1mPOST /api/v1/admin/users HTTP/1.1[0m" 201 -
+2026-12-18 15:48:00,581 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:00] "POST /api/v1/auth/login HTTP/1.1" 200 -
+2026-12-18 15:48:00,755 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:00] "[35m[1mPOST /api/v1/admin/users HTTP/1.1[0m" 201 -
+2026-12-18 15:48:00,881 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:00] "POST /api/v1/auth/login HTTP/1.1" 200 -
+2026-12-18 15:48:01,018 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:01] "[35m[1mPOST /api/v1/admin/users HTTP/1.1[0m" 201 -
+2026-12-18 15:48:01,142 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:01] "POST /api/v1/auth/login HTTP/1.1" 200 -
+2026-12-18 15:48:01,284 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:01] "[35m[1mPOST /api/v1/admin/users HTTP/1.1[0m" 201 -
+2026-12-18 15:48:01,454 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:01] "POST /api/v1/auth/login HTTP/1.1" 200 -
+2026-12-18 15:48:01,725 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:01] "[35m[1mPOST /api/v1/admin/users HTTP/1.1[0m" 201 -
+2026-12-18 15:48:01,973 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:01] "POST /api/v1/auth/login HTTP/1.1" 200 -
+2026-12-18 15:48:02,236 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:02] "[35m[1mPOST /api/v1/admin/users HTTP/1.1[0m" 201 -
+2026-12-18 15:48:02,447 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:02] "POST /api/v1/auth/login HTTP/1.1" 200 -
+2026-12-18 15:48:02,653 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:02] "[35m[1mPOST /api/v1/admin/users HTTP/1.1[0m" 201 -
+2026-12-18 15:48:02,939 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:02] "POST /api/v1/auth/login HTTP/1.1" 200 -
+2026-12-18 15:48:02,984 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:02] "PATCH /api/v1/admin/departments/2377c249-4d1f-48e0-98d1-50429eea0ec8 HTTP/1.1" 200 -
+2026-12-18 15:48:03,475 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:03] "[35m[1mPOST /api/v1/patients/self-registration HTTP/1.1[0m" 201 -
+2026-12-18 15:48:03,727 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:03] "POST /api/v1/auth/login HTTP/1.1" 200 -
+2026-12-18 15:48:03,782 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:03] "[35m[1mPOST /api/v1/patients HTTP/1.1[0m" 201 -
+2026-12-18 15:48:03,821 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:03] "[35m[1mPOST /api/v1/patients HTTP/1.1[0m" 201 -
+2026-12-18 15:48:03,857 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:03] "[35m[1mPOST /api/v1/patients HTTP/1.1[0m" 201 -
+2026-12-18 15:48:03,898 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:03] "GET /api/v1/lab/reference-data HTTP/1.1" 200 -
+2026-12-18 15:48:04,020 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:04] "[35m[1mPOST /api/v1/lab/tests HTTP/1.1[0m" 201 -
+2026-12-18 15:48:04,125 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:04] "[35m[1mPOST /api/v1/lab/tests/5fd98567-98f6-41b3-a170-c78495204d99/parameters HTTP/1.1[0m" 201 -
+2026-12-18 15:48:04,244 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:04] "[35m[1mPOST /api/v1/lab/parameters/e6afb6a4-7aee-49b5-a5b3-a72449380317/ranges HTTP/1.1[0m" 201 -
+2026-12-18 15:48:04,306 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:04] "POST /api/v1/lab/tests/5fd98567-98f6-41b3-a170-c78495204d99/submit HTTP/1.1" 200 -
+2026-12-18 15:48:04,397 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:04] "[35m[1mPOST /api/v1/lab/tests/5fd98567-98f6-41b3-a170-c78495204d99/approve HTTP/1.1[0m" 201 -
+2026-12-18 15:48:04,456 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:04] "PUT /api/v1/lab/tests/5fd98567-98f6-41b3-a170-c78495204d99/billing HTTP/1.1" 200 -
+2026-12-18 15:48:04,490 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:04] "GET /api/v1/lab/tests/5fd98567-98f6-41b3-a170-c78495204d99 HTTP/1.1" 200 -
+2026-12-18 15:48:04,544 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:04] "[35m[1mPOST /api/v1/lab/tests HTTP/1.1[0m" 201 -
+2026-12-18 15:48:04,590 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:04] "[35m[1mPOST /api/v1/lab/tests/6edf1767-e7e6-419b-8bfb-458993a27a51/parameters HTTP/1.1[0m" 201 -
+2026-12-18 15:48:04,626 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:04] "[35m[1mPOST /api/v1/lab/parameters/a91df10f-6ab3-4e04-aab0-bea94d0ed626/ranges HTTP/1.1[0m" 201 -
+2026-12-18 15:48:04,675 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:04] "POST /api/v1/lab/tests/6edf1767-e7e6-419b-8bfb-458993a27a51/submit HTTP/1.1" 200 -
+2026-12-18 15:48:04,733 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:04] "[35m[1mPOST /api/v1/lab/tests/6edf1767-e7e6-419b-8bfb-458993a27a51/approve HTTP/1.1[0m" 201 -
+2026-12-18 15:48:04,799 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:04] "PUT /api/v1/lab/tests/6edf1767-e7e6-419b-8bfb-458993a27a51/billing HTTP/1.1" 200 -
+2026-12-18 15:48:04,847 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:04] "GET /api/v1/lab/tests/6edf1767-e7e6-419b-8bfb-458993a27a51 HTTP/1.1" 200 -
+2026-12-18 15:48:04,875 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:04] "GET /api/v1/admin/notification-channels HTTP/1.1" 200 -
+2026-12-18 15:48:04,920 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:04] "PATCH /api/v1/admin/notification-channels/WHATSAPP HTTP/1.1" 200 -
+2026-12-18 15:48:04,954 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:04] "PATCH /api/v1/admin/notification-channels/SMS HTTP/1.1" 200 -
+2026-12-18 15:48:04,994 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:04] "PATCH /api/v1/admin/notification-channels/EMAIL HTTP/1.1" 200 -
+2026-12-18 15:48:05,090 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:05] "PATCH /api/v1/admin/notification-settings HTTP/1.1" 200 -
+2026-12-18 15:48:05,110 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:05] "POST /api/v1/admin/notification-channels/WHATSAPP/test HTTP/1.1" 200 -
+2026-12-18 15:48:05,294 INFO app Simulated WhatsApp to=+2*********91 template=test_message params={'patient_name': 'Test recipient'}
+2026-12-18 15:48:05,314 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:05] "POST /api/v1/admin/notification-channels/WHATSAPP/test-message HTTP/1.1" 200 -
+2026-12-18 15:48:05,330 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:05] "POST /api/v1/admin/notification-channels/SMS/test HTTP/1.1" 200 -
+2026-12-18 15:48:05,395 INFO app Simulated SMS to=+2*********92
+2026-12-18 15:48:05,409 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:05] "POST /api/v1/admin/notification-channels/SMS/test-message HTTP/1.1" 200 -
+2026-12-18 15:48:05,421 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:05] "POST /api/v1/admin/notification-channels/EMAIL/test HTTP/1.1" 200 -
+2026-12-18 15:48:05,476 INFO app Simulated email to=sa**********************st subject=MediFlow test notification
+2026-12-18 15:48:05,496 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:05] "POST /api/v1/admin/notification-channels/EMAIL/test-message HTTP/1.1" 200 -
+2026-12-18 15:48:05,560 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:05] "GET /api/v1/lab/escalation-settings HTTP/1.1" 200 -
+2026-12-18 15:48:05,612 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:05] "GET /api/v1/lab/critical-alerts HTTP/1.1" 200 -
+2026-12-18 15:48:05,912 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:48:05] "[35m[1mPOST /api/v1/appointments HTTP/1.1[0m" 201 -
+2026-12-18 15:49:10,742 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:49:10] "GET /api/v1/health HTTP/1.1" 200 -
+2026-12-18 15:50:10,486 INFO werkzeug 127.0.0.1 - - [18/Dec/2026 15:50:10] "POST /api/v1/webhooks/notifications/status HTTP/1.1" 200 -

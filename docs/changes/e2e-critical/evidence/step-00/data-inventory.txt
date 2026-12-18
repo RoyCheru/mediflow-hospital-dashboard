@@ -1,0 +1,89 @@
+=== users (masked) ===
+                  id                  |          role           | phone_masked | status 
+--------------------------------------+-------------------------+--------------+--------
+ bba309a1-5e13-4e4a-9310-3eee3d696af9 | ADMIN                   | +25****00    | ACTIVE
+ 4a6a33be-e06a-48a2-869e-66b6a922c4ed | CASHIER                 | +25****15    | ACTIVE
+ d4a4cb48-aabf-4206-8081-bbb1a35e06c6 | DOCTOR                  | +25****01    | ACTIVE
+ f7421485-0d54-48bc-908f-bae049fe1cb3 | DOCTOR                  | +25****02    | ACTIVE
+ 0cf487e5-d211-4863-b4a8-477ef481097f | DOCTOR                  | +25****03    | ACTIVE
+ 8b51580f-71aa-4bbd-8e0a-8a5edef49209 | DOCTOR                  | +25****04    | ACTIVE
+ d05af98e-c37a-4784-93c1-3033fc275960 | DOCTOR                  | NO_PHONE     | ACTIVE
+ ad86c4a9-b498-49ec-ae08-0a39fa2d7630 | LAB_MANAGER             | +25****13    | ACTIVE
+ f29ab540-60c5-4c8d-9948-5c40cbf9510f | LAB_TECHNICIAN          | +25****11    | ACTIVE
+ b0ae479b-b4a1-492d-9d4b-4fc155fadec0 | PATIENT                 | +25****01    | ACTIVE
+ 1c95de00-8ae3-426b-8476-1f774ce1fd04 | PHARMACIST              | +25****16    | ACTIVE
+ d56960db-64dd-450e-8e2c-ebad20078401 | RECEPTIONIST            | +25****14    | ACTIVE
+ 64726aec-2261-4552-b764-920cb5b91213 | SENIOR_LAB_TECHNOLOGIST | +25****12    | ACTIVE
+(13 rows)
+
+=== patient consents ===
+ patient_number | channel  | granted 
+----------------+----------+---------
+ MF-2026-000001 | EMAIL    | t
+ MF-2026-000001 | WHATSAPP | t
+ MF-2026-000002 | EMAIL    | t
+ MF-2026-000002 | WHATSAPP | t
+ MF-2026-000003 | EMAIL    | t
+ MF-2026-000003 | WHATSAPP | t
+ MF-2026-000004 | EMAIL    | t
+ MF-2026-000004 | WHATSAPP | t
+(8 rows)
+
+=== staff consent columns (expected if modeled) ===
+ column_name 
+-------------
+(0 rows)
+
+=== approved catalog tests/ranges ===
+-[ RECORD 1 ]----------+----------------------------------
+code                   | E2EORD
+name                   | E2E TEST – NOT CLINICAL
+is_sensitive           | f
+workflow_status        | approved
+current_version_number | 1
+parameter_code         | k
+sex                    | any
+low                    | 3.5
+high                   | 5.1
+critical_low           | 2.5
+critical_high          | 6.5
+-[ RECORD 2 ]----------+----------------------------------
+code                   | E2ESENS
+name                   | E2E SENSITIVE TEST – NOT CLINICAL
+is_sensitive           | t
+workflow_status        | approved
+current_version_number | 1
+parameter_code         | k
+sex                    | any
+low                    | 3.5
+high                   | 5.1
+critical_low           | 2.5
+critical_high          | 6.5
+
+=== department head ===
+          name           |    code    |    head    |  role  
+-------------------------+------------+------------+--------
+ E2E Clinical Department | E2E-CLINIC | David Head | DOCTOR
+(1 row)
+
+=== clock appointment status/history ===
+                  id                  | status  |    scheduled_start     
+--------------------------------------+---------+------------------------
+ 23776380-3bf6-4a27-80c7-f54c09f91677 | NO_SHOW | 2026-12-18 16:00:00+00
+(1 row)
+
+ from_status | to_status | actor_type 
+-------------+-----------+------------
+ SCHEDULED   | NO_SHOW   | system
+(1 row)
+
+=== notification defaults fresh vs upgraded pre DB ===
+-- mediflow_critical_e2e
+lab.critical_alert_closed=1
+lab.critical_not_reached=1
+lab.delegation_created=1
+lab.delegation_expired=1
+lab.delegation_revoked=1
+new_templates=20
+-- mediflow_critical_e2e_pre
+new_templates=0

@@ -1,0 +1,7 @@
+=== git branch / upstream / gh availability ===
+test/critical-e2e
+  origin/HEAD -> origin/main
+  origin/feature/covering-doctor-escalation
+  origin/main
+gh CLI not installed
+PR description: no PR exists for feature/covering-doctor-escalation (prior step reported gh/token unavailable).

@@ -1,0 +1,37 @@
+=== process check ===
+ 822758  822756 npm exec vite dev --port 8085
+ 822759  822753 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/python3 .venv/bin/flask run --port 5050 --no-reload --no-debugger
+ 822761  822755 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/python3 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/celery -A app.tasks.celery_app.celery beat -l info --schedule /tmp/opencode/mediflow-critical-e2e/celerybeat-schedule
+ 822762  822754 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/python3 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/celery -A app.tasks.celery_app.celery worker -l info
+ 822797  822762 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/python3 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/celery -A app.tasks.celery_app.celery worker -l info
+ 822799  822798 node /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/frontend/node_modules/.bin/vite dev --port 8085
+ 822807  822762 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/python3 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/celery -A app.tasks.celery_app.celery worker -l info
+ 822812  822762 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/python3 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/celery -A app.tasks.celery_app.celery worker -l info
+ 822852  822762 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/python3 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/celery -A app.tasks.celery_app.celery worker -l info
+ 822886  822762 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/python3 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/celery -A app.tasks.celery_app.celery worker -l info
+ 822897  822762 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/python3 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/celery -A app.tasks.celery_app.celery worker -l info
+ 822903  822762 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/python3 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/celery -A app.tasks.celery_app.celery worker -l info
+ 822909  822762 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/python3 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/backend/.venv/bin/celery -A app.tasks.celery_app.celery worker -l info
+=== backend health ===
+{"service":"mediflow-api","status":"ok","version":"1"}
+
+=== frontend /auth/login status/title ===
+HTTP 200
+<title>Sign in — MediFlow
+=== beat due task sample ===
+[2026-12-18 15:51:40,501: INFO/MainProcess] Scheduler: Sending due task dispatch-due-notifications (app.tasks.notifications.dispatch_due)
+[2026-12-18 15:51:40,511: INFO/MainProcess] Scheduler: Sending due task appointment-no-show (app.tasks.appointments.mark_no_shows)
+[2026-12-18 15:51:40,517: INFO/MainProcess] Scheduler: Sending due task queue-wait-scan (app.tasks.notifications.queue_wait_scan)
+[2026-12-18 15:51:40,526: INFO/MainProcess] Scheduler: Sending due task lab-critical-escalation (app.tasks.lab.critical_escalation)
+[2026-12-18 15:51:40,534: INFO/MainProcess] Scheduler: Sending due task process-outbox (app.tasks.outbox.process)
+=== worker task sample ===
+[2026-12-18 15:51:40,512: INFO/MainProcess] Task app.tasks.notifications.dispatch_due[ed4d95f9-7946-4184-a66f-47ed3692a6b9] received
+[2026-12-18 15:51:40,518: INFO/MainProcess] Task app.tasks.appointments.mark_no_shows[e5f1f11a-c7a8-4bee-adbf-c661792efaad] received
+[2026-12-18 15:51:40,522: INFO/MainProcess] Task app.tasks.notifications.queue_wait_scan[2f8ca340-fbd8-4b2b-bf30-3885880fb7bd] received
+[2026-12-18 15:51:40,532: INFO/MainProcess] Task app.tasks.lab.critical_escalation[6f41af82-b46d-4f62-a53a-1b36a33ca21a] received
+[2026-12-18 15:51:40,540: INFO/MainProcess] Task app.tasks.outbox.process[b500f95b-e23c-4efb-8cca-59cc6430e623] received
+[2026-12-18 15:51:40,573: INFO/ForkPoolWorker-2] Task app.tasks.lab.critical_escalation[6f41af82-b46d-4f62-a53a-1b36a33ca21a] succeeded in 0.03844310400018003s: {'escalated': 0, 'minutes': 30}
+[2026-12-18 15:51:40,602: INFO/ForkPoolWorker-1] Task app.tasks.notifications.queue_wait_scan[2f8ca340-fbd8-4b2b-bf30-3885880fb7bd] succeeded in 0.07486059700022452s: {'created': 0, 'cleared': 0, 'checked_in': 0}
+[2026-12-18 15:51:40,605: INFO/ForkPoolWorker-7] Task app.tasks.notifications.dispatch_due[ed4d95f9-7946-4184-a66f-47ed3692a6b9] succeeded in 0.07724550900093163s: {'dispatched': 0}
+[2026-12-18 15:51:40,612: INFO/ForkPoolWorker-8] Task app.tasks.appointments.mark_no_shows[e5f1f11a-c7a8-4bee-adbf-c661792efaad] succeeded in 0.08211133499935386s: {'marked': []}
+[2026-12-18 15:51:40,796: INFO/ForkPoolWorker-3] Task app.tasks.outbox.process[b500f95b-e23c-4efb-8cca-59cc6430e623] succeeded in 0.20993791299770237s: {'processed': 0, 'failed': 0, 'total': 0}

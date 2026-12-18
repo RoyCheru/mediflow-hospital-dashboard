@@ -1,0 +1,175 @@
+2026-12-18 15:45:39,619 DEBUG celery.utils.functional 
+def expiry_check():
+    return 1
+
+2026-12-18 15:45:39,620 DEBUG celery.utils.functional 
+def xstarmap(task, it):
+    return 1
+
+2026-12-18 15:45:39,620 DEBUG celery.utils.functional 
+def build_export(export_id):
+    return 1
+
+2026-12-18 15:45:39,621 DEBUG celery.utils.functional 
+def dispatch_due():
+    return 1
+
+2026-12-18 15:45:39,622 DEBUG celery.utils.functional 
+def chunks(task, it, n):
+    return 1
+
+2026-12-18 15:45:39,622 DEBUG celery.utils.functional 
+def appointment_reminders():
+    return 1
+
+2026-12-18 15:45:39,623 DEBUG celery.utils.functional 
+def process(limit=0):
+    return 1
+
+2026-12-18 15:45:39,623 DEBUG celery.utils.functional 
+def reconcile():
+    return 1
+
+2026-12-18 15:45:39,624 DEBUG celery.utils.functional 
+def backend_cleanup():
+    return 1
+
+2026-12-18 15:45:39,624 DEBUG celery.utils.functional 
+def group(self, tasks, result, group_id, partial_args, add_to_parent=0):
+    return 1
+
+2026-12-18 15:45:39,625 DEBUG celery.utils.functional 
+def accumulate(self, *args, **kwargs):
+    return 1
+
+2026-12-18 15:45:39,625 DEBUG celery.utils.functional 
+def dispatch_one(notification_id):
+    return 1
+
+2026-12-18 15:45:39,626 DEBUG celery.utils.functional 
+def chain(*args, **kwargs):
+    return 1
+
+2026-12-18 15:45:39,626 DEBUG celery.utils.functional 
+def archive_old():
+    return 1
+
+2026-12-18 15:45:39,626 DEBUG celery.utils.functional 
+def check_aging():
+    return 1
+
+2026-12-18 15:45:39,627 DEBUG celery.utils.functional 
+def mark_no_shows():
+    return 1
+
+2026-12-18 15:45:39,628 DEBUG celery.utils.functional 
+def critical_escalation():
+    return 1
+
+2026-12-18 15:45:39,632 DEBUG celery.utils.functional 
+def unlock_chord(self, group_id, callback, interval=0, max_retries=1, result=2, Result=3, GroupResult=4, result_from_tuple=5, **kwargs):
+    return 1
+
+2026-12-18 15:45:39,632 DEBUG celery.utils.functional 
+def chord(self, header, body, partial_args=0, interval=1, countdown=2, max_retries=3, eager=4, **kwargs):
+    return 1
+
+2026-12-18 15:45:39,633 DEBUG celery.utils.functional 
+def queue_wait_scan():
+    return 1
+
+2026-12-18 15:45:39,633 DEBUG celery.utils.functional 
+def cash_reconciliation_check():
+    return 1
+
+2026-12-18 15:45:39,633 DEBUG celery.utils.functional 
+def xmap(task, it):
+    return 1
+
+ 
+ -------------- celery@TDL-CROY v5.7.0 (collider)
+--- ***** ----- 
+-- ******* ---- Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43 2026-12-18 15:45:39
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         mediflow:0x7c1b0917fcb0
+- ** ---------- .> transport:   redis://:**@localhost:6379/2
+- ** ---------- .> results:     redis://localhost:6379/3
+- *** --- * --- .> concurrency: 8 (prefork)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+                
+
+[tasks]
+  . app.tasks.appointments.mark_no_shows
+  . app.tasks.claims.check_aging
+  . app.tasks.documents.build_export
+  . app.tasks.lab.critical_escalation
+  . app.tasks.notifications.appointment_reminders
+  . app.tasks.notifications.archive_old
+  . app.tasks.notifications.cash_reconciliation_check
+  . app.tasks.notifications.dispatch_due
+  . app.tasks.notifications.dispatch_one
+  . app.tasks.notifications.queue_wait_scan
+  . app.tasks.outbox.process
+  . app.tasks.pharmacy.expiry_check
+  . app.tasks.pharmacy.reconcile
+
+[2026-12-18 15:45:49,504: INFO/MainProcess] Connected to redis://:**@localhost:6379/2
+[2026-12-18 15:45:49,524: INFO/MainProcess] mingle: searching for neighbors
+[2026-12-18 15:45:50,585: INFO/MainProcess] mingle: all alone
+[2026-12-18 15:45:51,193: INFO/MainProcess] celery@TDL-CROY ready.
+[2026-12-18 15:46:40,211: INFO/MainProcess] Task app.tasks.notifications.dispatch_due[0e18b812-5e09-4343-b34b-0d4dc52e488d] received
+[2026-12-18 15:46:40,245: INFO/MainProcess] Task app.tasks.appointments.mark_no_shows[383da476-ab5a-4f5b-aa4a-02ed0ce40108] received
+[2026-12-18 15:46:40,250: INFO/MainProcess] Task app.tasks.notifications.queue_wait_scan[91516464-5a98-4ae1-a58d-d40550e04a21] received
+[2026-12-18 15:46:40,255: INFO/MainProcess] Task app.tasks.lab.critical_escalation[746c4a1d-852e-4a75-8c57-c1d7a74bf189] received
+[2026-12-18 15:46:40,260: INFO/MainProcess] Task app.tasks.outbox.process[482e0703-693d-45c0-ac77-c1513f315959] received
+[2026-12-18 15:46:42,090: INFO/ForkPoolWorker-3] Task app.tasks.outbox.process[482e0703-693d-45c0-ac77-c1513f315959] succeeded in 1.7855926990014268s: {'processed': 0, 'failed': 0, 'total': 0}
+[2026-12-18 15:46:42,128: INFO/ForkPoolWorker-8] Task app.tasks.appointments.mark_no_shows[383da476-ab5a-4f5b-aa4a-02ed0ce40108] succeeded in 1.834360980999918s: {'marked': []}
+[2026-12-18 15:46:42,187: INFO/ForkPoolWorker-7] Task app.tasks.notifications.dispatch_due[0e18b812-5e09-4343-b34b-0d4dc52e488d] succeeded in 1.9074936040015018s: {'dispatched': 0}
+[2026-12-18 15:46:42,266: INFO/ForkPoolWorker-2] Task app.tasks.lab.critical_escalation[746c4a1d-852e-4a75-8c57-c1d7a74bf189] succeeded in 1.9482558499985316s: {'escalated': 0, 'minutes': 30}
+[2026-12-18 15:46:42,370: INFO/ForkPoolWorker-1] Task app.tasks.notifications.queue_wait_scan[91516464-5a98-4ae1-a58d-d40550e04a21] succeeded in 2.068742048999411s: {'created': 0, 'cleared': 0, 'checked_in': 0}
+[2026-12-18 15:47:40,350: INFO/MainProcess] Task app.tasks.notifications.dispatch_due[18c091db-9b30-4b68-9391-8a7cb8aad4f5] received
+[2026-12-18 15:47:40,368: INFO/MainProcess] Task app.tasks.appointments.mark_no_shows[278e841a-0967-473c-84ce-39abdf9e8342] received
+[2026-12-18 15:47:40,373: INFO/MainProcess] Task app.tasks.notifications.queue_wait_scan[e2d3a251-6d27-4745-8bf4-14a1e13c8a4a] received
+[2026-12-18 15:47:40,377: INFO/MainProcess] Task app.tasks.lab.critical_escalation[d5d185b9-e502-41c1-8203-3bcef76793c3] received
+[2026-12-18 15:47:40,381: INFO/MainProcess] Task app.tasks.outbox.process[6e9e2238-ee30-42d3-acb9-c9c3939c48a6] received
+[2026-12-18 15:47:40,688: INFO/ForkPoolWorker-3] Task app.tasks.outbox.process[6e9e2238-ee30-42d3-acb9-c9c3939c48a6] succeeded in 0.2632541780003521s: {'processed': 0, 'failed': 0, 'total': 0}
+[2026-12-18 15:47:40,701: INFO/ForkPoolWorker-7] Task app.tasks.notifications.dispatch_due[18c091db-9b30-4b68-9391-8a7cb8aad4f5] succeeded in 0.28752848600197467s: {'dispatched': 0}
+[2026-12-18 15:47:40,726: INFO/ForkPoolWorker-8] Task app.tasks.appointments.mark_no_shows[278e841a-0967-473c-84ce-39abdf9e8342] succeeded in 0.31382080299954396s: {'marked': []}
+[2026-12-18 15:47:40,732: INFO/ForkPoolWorker-2] Task app.tasks.lab.critical_escalation[d5d185b9-e502-41c1-8203-3bcef76793c3] succeeded in 0.3046685619992786s: {'escalated': 0, 'minutes': 30}
+[2026-12-18 15:47:40,777: INFO/ForkPoolWorker-1] Task app.tasks.notifications.queue_wait_scan[e2d3a251-6d27-4745-8bf4-14a1e13c8a4a] succeeded in 0.35847290299716406s: {'created': 0, 'cleared': 0, 'checked_in': 0}
+[2026-12-18 15:48:40,448: INFO/MainProcess] Task app.tasks.notifications.dispatch_due[5e347c58-5a32-47a3-a633-4d74351a7cc9] received
+[2026-12-18 15:48:40,457: INFO/MainProcess] Task app.tasks.appointments.mark_no_shows[d7286ac7-a58c-44f8-ad34-6d080a35e7c0] received
+[2026-12-18 15:48:40,460: INFO/MainProcess] Task app.tasks.notifications.queue_wait_scan[95695d77-4d5f-4e86-bad5-eb47ade107d2] received
+[2026-12-18 15:48:40,462: INFO/MainProcess] Task app.tasks.lab.critical_escalation[b63d9720-7b78-407e-80ae-3ea59e580d7a] received
+[2026-12-18 15:48:40,464: INFO/MainProcess] Task app.tasks.outbox.process[c0ace60b-f0ac-420e-be08-1c5beb60e6d5] received
+[2026-12-18 15:48:40,580: INFO/ForkPoolWorker-8] Task app.tasks.appointments.mark_no_shows[d7286ac7-a58c-44f8-ad34-6d080a35e7c0] succeeded in 0.11023141300029238s: {'marked': []}
+[2026-12-18 15:48:40,590: INFO/ForkPoolWorker-7] Task app.tasks.notifications.dispatch_due[5e347c58-5a32-47a3-a633-4d74351a7cc9] succeeded in 0.12309228400044958s: {'dispatched': 0}
+[2026-12-18 15:48:40,704: INFO/ForkPoolWorker-2] Task app.tasks.lab.critical_escalation[b63d9720-7b78-407e-80ae-3ea59e580d7a] succeeded in 0.2118602769987774s: {'escalated': 0, 'minutes': 30}
+[2026-12-18 15:48:40,789: INFO/ForkPoolWorker-3] Task app.tasks.outbox.process[c0ace60b-f0ac-420e-be08-1c5beb60e6d5] succeeded in 0.3004340689985838s: {'processed': 2, 'failed': 0, 'total': 2}
+[2026-12-18 15:48:40,795: INFO/ForkPoolWorker-1] Task app.tasks.notifications.queue_wait_scan[95695d77-4d5f-4e86-bad5-eb47ade107d2] succeeded in 0.3045951919993968s: {'created': 0, 'cleared': 0, 'checked_in': 0}
+[2026-12-18 15:49:40,519: INFO/MainProcess] Task app.tasks.notifications.dispatch_due[1348e28a-168e-4047-b14e-b676d5a92ab3] received
+[2026-12-18 15:49:40,531: INFO/MainProcess] Task app.tasks.appointments.mark_no_shows[40a14271-c9c5-4fce-9c06-2ca5d93a4333] received
+[2026-12-18 15:49:40,533: INFO/MainProcess] Task app.tasks.notifications.queue_wait_scan[fe255304-8ce8-427d-819d-7664e8921f1b] received
+[2026-12-18 15:49:40,536: INFO/MainProcess] Task app.tasks.lab.critical_escalation[32e8c1d3-1a4f-467a-bc6e-1f38e6db80f8] received
+[2026-12-18 15:49:40,539: INFO/MainProcess] Task app.tasks.outbox.process[0d9daa0e-8011-4348-8805-91221e1ccbf4] received
+[2026-12-18 15:49:40,689: INFO/ForkPoolWorker-8] Task app.tasks.appointments.mark_no_shows[40a14271-c9c5-4fce-9c06-2ca5d93a4333] succeeded in 0.13664542699916638s: {'marked': []}
+[2026-12-18 15:49:40,697: INFO/ForkPoolWorker-7] Task app.tasks.notifications.dispatch_due[1348e28a-168e-4047-b14e-b676d5a92ab3] succeeded in 0.15171710800132132s: {'dispatched': 0}
+[2026-12-18 15:49:40,705: INFO/ForkPoolWorker-3] Task app.tasks.outbox.process[0d9daa0e-8011-4348-8805-91221e1ccbf4] succeeded in 0.14152495400048792s: {'processed': 0, 'failed': 0, 'total': 0}
+[2026-12-18 15:49:40,736: INFO/ForkPoolWorker-2] Task app.tasks.lab.critical_escalation[32e8c1d3-1a4f-467a-bc6e-1f38e6db80f8] succeeded in 0.17371092499888618s: {'escalated': 0, 'minutes': 30}
+[2026-12-18 15:49:40,797: INFO/ForkPoolWorker-1] Task app.tasks.notifications.queue_wait_scan[fe255304-8ce8-427d-819d-7664e8921f1b] succeeded in 0.23534085400024196s: {'created': 0, 'cleared': 0, 'checked_in': 0}
+[2026-12-18 15:50:39,901: INFO/MainProcess] Task app.tasks.notifications.appointment_reminders[353ba485-cda2-42fc-8ba7-d7d66f731ab2] received
+[2026-12-18 15:50:40,281: INFO/ForkPoolWorker-7] Task app.tasks.notifications.appointment_reminders[353ba485-cda2-42fc-8ba7-d7d66f731ab2] succeeded in 0.3637467039989133s: {'created': 0}
+[2026-12-18 15:50:40,511: INFO/MainProcess] Task app.tasks.notifications.dispatch_due[922661a6-0855-4b93-815e-93c701b5af6d] received
+[2026-12-18 15:50:40,522: INFO/MainProcess] Task app.tasks.appointments.mark_no_shows[b72b76a5-7b63-48bb-9092-ee1270b04ec8] received
+[2026-12-18 15:50:40,530: INFO/MainProcess] Task app.tasks.notifications.queue_wait_scan[44d7ebdc-a69c-4a7f-a1ec-7e078832c923] received
+[2026-12-18 15:50:40,539: INFO/MainProcess] Task app.tasks.lab.critical_escalation[760d748b-ed5c-4a4c-aca3-6af20fa6ea19] received
+[2026-12-18 15:50:40,551: INFO/MainProcess] Task app.tasks.outbox.process[745f9db2-4566-42ea-9634-4ab679ae5aa9] received
+[2026-12-18 15:50:40,551: INFO/ForkPoolWorker-7] Task app.tasks.notifications.dispatch_due[922661a6-0855-4b93-815e-93c701b5af6d] succeeded in 0.03704982299677795s: {'dispatched': 0}
+[2026-12-18 15:50:40,626: INFO/ForkPoolWorker-2] Task app.tasks.lab.critical_escalation[760d748b-ed5c-4a4c-aca3-6af20fa6ea19] succeeded in 0.0796353639998415s: {'escalated': 0, 'minutes': 30}
+[2026-12-18 15:50:40,627: INFO/ForkPoolWorker-7] Task app.tasks.outbox.process[745f9db2-4566-42ea-9634-4ab679ae5aa9] succeeded in 0.06305350799812004s: {'processed': 0, 'failed': 0, 'total': 0}
+[2026-12-18 15:50:40,649: INFO/ForkPoolWorker-8] Task app.tasks.appointments.mark_no_shows[b72b76a5-7b63-48bb-9092-ee1270b04ec8] succeeded in 0.10055683300015517s: {'marked': []}
+[2026-12-18 15:50:40,650: INFO/ForkPoolWorker-1] Task app.tasks.notifications.queue_wait_scan[44d7ebdc-a69c-4a7f-a1ec-7e078832c923] succeeded in 0.09850782600187813s: {'created': 0, 'cleared': 0, 'checked_in': 0}

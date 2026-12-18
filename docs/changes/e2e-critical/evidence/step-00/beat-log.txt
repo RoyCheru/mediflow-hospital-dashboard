@@ -1,0 +1,115 @@
+2026-12-18 15:45:39,527 DEBUG celery.utils.functional 
+def xstarmap(task, it):
+    return 1
+
+2026-12-18 15:45:39,528 DEBUG celery.utils.functional 
+def queue_wait_scan():
+    return 1
+
+2026-12-18 15:45:39,529 DEBUG celery.utils.functional 
+def cash_reconciliation_check():
+    return 1
+
+2026-12-18 15:45:39,529 DEBUG celery.utils.functional 
+def expiry_check():
+    return 1
+
+2026-12-18 15:45:39,530 DEBUG celery.utils.functional 
+def chunks(task, it, n):
+    return 1
+
+2026-12-18 15:45:39,531 DEBUG celery.utils.functional 
+def build_export(export_id):
+    return 1
+
+2026-12-18 15:45:39,532 DEBUG celery.utils.functional 
+def backend_cleanup():
+    return 1
+
+2026-12-18 15:45:39,532 DEBUG celery.utils.functional 
+def group(self, tasks, result, group_id, partial_args, add_to_parent=0):
+    return 1
+
+2026-12-18 15:45:39,533 DEBUG celery.utils.functional 
+def dispatch_due():
+    return 1
+
+2026-12-18 15:45:39,534 DEBUG celery.utils.functional 
+def appointment_reminders():
+    return 1
+
+2026-12-18 15:45:39,534 DEBUG celery.utils.functional 
+def process(limit=0):
+    return 1
+
+2026-12-18 15:45:39,535 DEBUG celery.utils.functional 
+def accumulate(self, *args, **kwargs):
+    return 1
+
+2026-12-18 15:45:39,536 DEBUG celery.utils.functional 
+def reconcile():
+    return 1
+
+2026-12-18 15:45:39,537 DEBUG celery.utils.functional 
+def chain(*args, **kwargs):
+    return 1
+
+2026-12-18 15:45:39,545 DEBUG celery.utils.functional 
+def unlock_chord(self, group_id, callback, interval=0, max_retries=1, result=2, Result=3, GroupResult=4, result_from_tuple=5, **kwargs):
+    return 1
+
+2026-12-18 15:45:39,546 DEBUG celery.utils.functional 
+def chord(self, header, body, partial_args=0, interval=1, countdown=2, max_retries=3, eager=4, **kwargs):
+    return 1
+
+2026-12-18 15:45:39,547 DEBUG celery.utils.functional 
+def dispatch_one(notification_id):
+    return 1
+
+2026-12-18 15:45:39,548 DEBUG celery.utils.functional 
+def archive_old():
+    return 1
+
+2026-12-18 15:45:39,548 DEBUG celery.utils.functional 
+def check_aging():
+    return 1
+
+2026-12-18 15:45:39,548 DEBUG celery.utils.functional 
+def mark_no_shows():
+    return 1
+
+2026-12-18 15:45:39,549 DEBUG celery.utils.functional 
+def xmap(task, it):
+    return 1
+
+2026-12-18 15:45:39,549 DEBUG celery.utils.functional 
+def critical_escalation():
+    return 1
+
+[2026-12-18 15:45:39,808: INFO/MainProcess] beat: Starting...
+[2026-12-18 15:46:40,060: INFO/MainProcess] Scheduler: Sending due task dispatch-due-notifications (app.tasks.notifications.dispatch_due)
+[2026-12-18 15:46:40,192: INFO/MainProcess] Scheduler: Sending due task appointment-no-show (app.tasks.appointments.mark_no_shows)
+[2026-12-18 15:46:40,195: INFO/MainProcess] Scheduler: Sending due task queue-wait-scan (app.tasks.notifications.queue_wait_scan)
+[2026-12-18 15:46:40,199: INFO/MainProcess] Scheduler: Sending due task lab-critical-escalation (app.tasks.lab.critical_escalation)
+[2026-12-18 15:46:40,202: INFO/MainProcess] Scheduler: Sending due task process-outbox (app.tasks.outbox.process)
+[2026-12-18 15:47:40,257: INFO/MainProcess] Scheduler: Sending due task dispatch-due-notifications (app.tasks.notifications.dispatch_due)
+[2026-12-18 15:47:40,344: INFO/MainProcess] Scheduler: Sending due task appointment-no-show (app.tasks.appointments.mark_no_shows)
+[2026-12-18 15:47:40,347: INFO/MainProcess] Scheduler: Sending due task queue-wait-scan (app.tasks.notifications.queue_wait_scan)
+[2026-12-18 15:47:40,350: INFO/MainProcess] Scheduler: Sending due task lab-critical-escalation (app.tasks.lab.critical_escalation)
+[2026-12-18 15:47:40,353: INFO/MainProcess] Scheduler: Sending due task process-outbox (app.tasks.outbox.process)
+[2026-12-18 15:48:40,383: INFO/MainProcess] Scheduler: Sending due task dispatch-due-notifications (app.tasks.notifications.dispatch_due)
+[2026-12-18 15:48:40,444: INFO/MainProcess] Scheduler: Sending due task appointment-no-show (app.tasks.appointments.mark_no_shows)
+[2026-12-18 15:48:40,447: INFO/MainProcess] Scheduler: Sending due task queue-wait-scan (app.tasks.notifications.queue_wait_scan)
+[2026-12-18 15:48:40,450: INFO/MainProcess] Scheduler: Sending due task lab-critical-escalation (app.tasks.lab.critical_escalation)
+[2026-12-18 15:48:40,452: INFO/MainProcess] Scheduler: Sending due task process-outbox (app.tasks.outbox.process)
+[2026-12-18 15:49:40,473: INFO/MainProcess] Scheduler: Sending due task dispatch-due-notifications (app.tasks.notifications.dispatch_due)
+[2026-12-18 15:49:40,510: INFO/MainProcess] Scheduler: Sending due task appointment-no-show (app.tasks.appointments.mark_no_shows)
+[2026-12-18 15:49:40,515: INFO/MainProcess] Scheduler: Sending due task queue-wait-scan (app.tasks.notifications.queue_wait_scan)
+[2026-12-18 15:49:40,518: INFO/MainProcess] Scheduler: Sending due task lab-critical-escalation (app.tasks.lab.critical_escalation)
+[2026-12-18 15:49:40,520: INFO/MainProcess] Scheduler: Sending due task process-outbox (app.tasks.outbox.process)
+[2026-12-18 15:50:39,871: INFO/MainProcess] Scheduler: Sending due task appointment-reminders (app.tasks.notifications.appointment_reminders)
+[2026-12-18 15:50:40,501: INFO/MainProcess] Scheduler: Sending due task dispatch-due-notifications (app.tasks.notifications.dispatch_due)
+[2026-12-18 15:50:40,511: INFO/MainProcess] Scheduler: Sending due task appointment-no-show (app.tasks.appointments.mark_no_shows)
+[2026-12-18 15:50:40,517: INFO/MainProcess] Scheduler: Sending due task queue-wait-scan (app.tasks.notifications.queue_wait_scan)
+[2026-12-18 15:50:40,526: INFO/MainProcess] Scheduler: Sending due task lab-critical-escalation (app.tasks.lab.critical_escalation)
+[2026-12-18 15:50:40,533: INFO/MainProcess] Scheduler: Sending due task process-outbox (app.tasks.outbox.process)
