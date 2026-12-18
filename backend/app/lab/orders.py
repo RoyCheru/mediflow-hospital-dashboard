@@ -656,14 +656,24 @@ def sign_order(order, actor):
     for item in order.items:
         _orderable_test(item.test_id, require_price=item.panel_id is None)
         _price_for(item)
-    # UAT round 2: a deliberate pregnancy status when a test depends on it.
+    # UAT round 2: a deliberate pregnancy status when a test depends on it, and
+    # TRD-11: confirm/change the status suggested by an active pregnancy record.
     if pregnancy_applicable(order.patient):
-        if order.pregnancy_status is None and pregnancy_required(order):
-            raise conflict(
-                "Choose the pregnancy status (yes, no or unknown) before signing: "
-                "a test on this order has pregnancy-specific ranges or calculations",
-                {"code": "LAB_PREGNANCY_STATUS_REQUIRED"},
-            )
+        from app.trends.service import active_pregnancy
+
+        suggested = active_pregnancy(order.patient_id) is not None
+        if order.pregnancy_status is None and (pregnancy_required(order) or suggested):
+            if suggested:
+                message = (
+                    "Confirm or change the pregnancy status (yes, no or unknown) before "
+                    "signing: an active pregnancy record suggests Pregnant"
+                )
+            else:
+                message = (
+                    "Choose the pregnancy status (yes, no or unknown) before signing: "
+                    "a test on this order has pregnancy-specific ranges or calculations"
+                )
+            raise conflict(message, {"code": "LAB_PREGNANCY_STATUS_REQUIRED"})
         pregnancy = order.pregnancy_status or "unknown"
     else:
         pregnancy = "not_applicable"

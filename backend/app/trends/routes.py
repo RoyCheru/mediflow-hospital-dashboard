@@ -19,7 +19,7 @@ def _body():
 
 
 @bp.get("/patients/<uuid:patient_id>/trends")
-@auth_required(Role.DOCTOR, Role.ADMIN)
+@auth_required(Role.DOCTOR)
 def patient_trends(patient_id):
     return ok(
         service.patient_trends(
@@ -43,7 +43,7 @@ def monitoring_due():
 
 
 @bp.get("/patients/<uuid:patient_id>/conditions")
-@auth_required(Role.DOCTOR, Role.ADMIN)
+@auth_required(Role.DOCTOR)
 def list_conditions(patient_id):
     return ok({"items": service.list_conditions(patient_id, current_user())})
 
@@ -68,7 +68,7 @@ def update_condition(condition_id):
 
 
 @bp.get("/patients/<uuid:patient_id>/pregnancies")
-@auth_required(Role.DOCTOR, Role.ADMIN)
+@auth_required(Role.DOCTOR)
 def list_pregnancies(patient_id):
     return ok({"items": service.list_pregnancies(patient_id, current_user())})
 
@@ -93,7 +93,7 @@ def update_pregnancy(pregnancy_id):
 
 
 @bp.get("/patients/<uuid:patient_id>/clinical-events")
-@auth_required(Role.DOCTOR, Role.ADMIN)
+@auth_required(Role.DOCTOR)
 def list_events(patient_id):
     return ok(
         {
@@ -153,10 +153,10 @@ def set_target(patient_id):
 
 
 @bp.get("/admin/monitoring-panels")
-@auth_required(Role.ADMIN)
+@auth_required(Role.ADMIN, Role.DOCTOR)
 def list_panels():
     status = request.args.get("status")
-    panels = service.list_panels(request.args.get("condition_code"), status)
+    panels = service.list_panels(current_user(), request.args.get("condition_code"), status)
     return ok({"items": [service.serialize_panel(panel) for panel in panels]})
 
 

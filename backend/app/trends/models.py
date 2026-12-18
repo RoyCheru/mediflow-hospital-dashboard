@@ -10,7 +10,7 @@ RESTRICT = {"ondelete": "RESTRICT"}
 CONDITION_STATUSES = ("active", "resolved")
 OBSERVATION_STATUSES = ("final", "amended", "entered_in_error")
 OBSERVATION_SOURCES = ("lab_result", "vitals", "external", "manual")
-PANEL_STATUSES = ("draft", "approved")
+PANEL_STATUSES = ("draft", "approved", "superseded")
 BETTER_DIRECTIONS = ("lower", "higher", "band", "none")
 EVENT_TYPES = (
     "visit",
@@ -259,11 +259,11 @@ from sqlalchemy import event as _sa_event  # noqa: E402
 
 @_sa_event.listens_for(MonitoringPanelItem, "before_update")
 def _approved_panel_item_immutable(mapper, connection, target):
-    if target.panel is not None and target.panel.status == "approved":
+    if target.panel is not None and target.panel.status in ("approved", "superseded"):
         raise ValueError("Approved monitoring panel items are immutable; create a new draft")
 
 
 @_sa_event.listens_for(MonitoringPanelItem, "before_delete")
 def _approved_panel_item_not_deleted(mapper, connection, target):
-    if target.panel is not None and target.panel.status == "approved":
+    if target.panel is not None and target.panel.status in ("approved", "superseded"):
         raise ValueError("Approved monitoring panel items cannot be deleted")
