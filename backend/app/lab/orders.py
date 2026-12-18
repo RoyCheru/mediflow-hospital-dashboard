@@ -1507,7 +1507,11 @@ def _notify_rejected(specimen):
 
 
 def link_billing_service(test, data, actor):
-    """Link a test or panel to its price-list service (admin only)."""
+    """Link a test or panel to its price-list service (admin only).
+
+    The service may be named by id or by its existing service code (optionally
+    narrowed by department_id).
+    """
     from app.scheduling.models import Service
 
     kind = "panel" if isinstance(test, LabPanel) else "test"
@@ -1515,6 +1519,21 @@ def link_billing_service(test, data, actor):
     service = db.session.get(Service, _uuid(value, "service_id")) if value else None
     if value and service is None:
         raise not_found("Service not found")
+    if service is None and data.get("service_code"):
+        query = Service.query.filter(Service.code == str(data["service_code"]).strip())
+        if data.get("department_id"):
+            query = query.filter(
+                Service.department_id == _uuid(data["department_id"], "department_id")
+            )
+        matches = query.all()
+        if len(matches) > 1:
+            raise unprocessable(
+                "Service code matches more than one service; give department_id or service_id",
+                {"service_code": ["Ambiguous service code"]},
+            )
+        service = matches[0] if matches else None
+        if service is None:
+            raise not_found("Service not found")
     before = str(test.service_id) if test.service_id else None
     test.service_id = service.id if service else None
     record_audit(

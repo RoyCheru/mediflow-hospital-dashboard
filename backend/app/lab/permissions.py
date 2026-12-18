@@ -19,6 +19,10 @@ CATALOG_VIEW = (
     Role.SENIOR_LAB_TECHNOLOGIST,
     Role.LAB_TECHNICIAN,
 )
+# Export the catalog template/workbook (lab manager and admin only).
+CATALOG_EXPORT = (Role.LAB_MANAGER, Role.ADMIN)
+# Bulk price linking is billing metadata, administered by the admin only.
+PRICE_IMPORT = (Role.ADMIN,)
 # Lab settings: the lab manager edits, the admin views.
 SETTINGS_EDIT = (Role.LAB_MANAGER,)
 # PATCH /lab/settings: the lab manager, and the admin for the self-verification

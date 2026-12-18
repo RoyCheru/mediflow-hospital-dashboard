@@ -327,6 +327,112 @@ def bulk_approve():
     return ok(service.bulk_approve(body.get("department_id"), current_user(), body.get("codes")))
 
 
+# --- bulk catalog import/export and price linking -------------------------------------
+
+
+def _uploaded_files():
+    files = []
+    for key in ("file", "files"):
+        for item in request.files.getlist(key):
+            if item and item.filename:
+                files.append((item.filename, item.content_type or "", item.read()))
+    return files
+
+
+def _valid_only():
+    value = (request.form.get("valid_only") or request.args.get("valid_only") or "").lower()
+    return value in ("1", "true", "yes", "on")
+
+
+def _attachment(content, content_type, filename):
+    from flask import Response
+
+    return Response(
+        content,
+        mimetype=content_type,
+        headers={
+            "Content-Disposition": f'attachment; filename="{filename}"',
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
+
+
+@bp.get("/lab/catalog/template")
+@auth_required(*P.CATALOG_EDIT)
+def catalog_template():
+    from app.lab import bulk
+
+    fmt = request.args.get("format", "xlsx")
+    data, content_type, filename = bulk.catalog_template("csv" if fmt == "csv" else "xlsx")
+    return _attachment(data, content_type, filename)
+
+
+@bp.post("/lab/catalog/import/preview")
+@auth_required(*P.CATALOG_EDIT)
+def catalog_import_preview():
+    from app.lab import bulk
+
+    return ok(bulk.preview_catalog_import(_uploaded_files()))
+
+
+@bp.post("/lab/catalog/import/confirm")
+@auth_required(*P.CATALOG_EDIT)
+def catalog_import_confirm():
+    from app.lab import bulk
+
+    return ok(
+        bulk.confirm_catalog_import(_uploaded_files(), current_user(), valid_only=_valid_only())
+    )
+
+
+@bp.get("/lab/catalog/export")
+@auth_required(*P.CATALOG_EXPORT)
+def catalog_export():
+    from app.lab import bulk
+
+    scope = request.args.get("scope") or request.args.get("which") or "approved"
+    fmt = request.args.get("format", "xlsx")
+    data, content_type, filename = bulk.export_catalog(
+        scope, current_user(), "csv" if fmt == "csv" else "xlsx"
+    )
+    return _attachment(data, content_type, filename)
+
+
+@bp.post("/lab/catalog/bulk-approve")
+@auth_required(*P.CATALOG_APPROVE)
+def bulk_review_approve():
+    body = _body()
+    return ok(service.bulk_approve_items(body.get("items"), current_user()))
+
+
+@bp.get("/lab/catalog/prices/template")
+@auth_required(*P.PRICE_IMPORT)
+def price_template():
+    from app.lab import bulk
+
+    fmt = request.args.get("format", "xlsx")
+    data, content_type, filename = bulk.price_template("csv" if fmt == "csv" else "xlsx")
+    return _attachment(data, content_type, filename)
+
+
+@bp.post("/lab/catalog/prices/import/preview")
+@auth_required(*P.PRICE_IMPORT)
+def price_import_preview():
+    from app.lab import bulk
+
+    return ok(bulk.preview_price_import(_uploaded_files()))
+
+
+@bp.post("/lab/catalog/prices/import/confirm")
+@auth_required(*P.PRICE_IMPORT)
+def price_import_confirm():
+    from app.lab import bulk
+
+    return ok(
+        bulk.confirm_price_import(_uploaded_files(), current_user(), valid_only=_valid_only())
+    )
+
+
 @bp.patch("/lab/settings")
 @auth_required(*P.SETTINGS_PATCH)
 def update_settings():

@@ -206,6 +206,10 @@ def serialize_parameter(parameter):
         "delta_mode": parameter.delta_mode,
         "delta_value": parameter.delta_value,
         "delta_window_hours": parameter.delta_window_hours,
+        "better_direction": getattr(parameter, "better_direction", "none") or "none",
+        "needs_formula": (
+            parameter.result_type == ResultType.CALCULATED and parameter.formula is None
+        ),
         "visibility": parameter.visibility,
         "alternate_units": parameter.alternate_units or [],
         "is_active": parameter.is_active,
@@ -312,6 +316,7 @@ def _catalogued(item, priced_ids=None):
         "loinc_code": item.loinc_code,
         "loinc_status": item.loinc_status,
         "loinc_hint": item.loinc_hint,
+        "display_order": getattr(item, "display_order", 0) or 0,
         "workflow_status": item.workflow_status,
         "current_version_number": item.current_version_number,
         "has_approved_version": approved,
@@ -359,6 +364,14 @@ def serialize_panel(panel, full=False, priced_ids=None):
     data = {
         **_catalogued(panel, priced_ids),
         "kind": "panel",
+        "specimen_type": {
+            "id": str(panel.specimen_type.id),
+            "name": panel.specimen_type.name,
+            "container": panel.specimen_type.container,
+        }
+        if getattr(panel, "specimen_type", None)
+        else None,
+        "differential": getattr(panel, "differential", None),
         "members": [
             {
                 "test_id": str(member.test_id),
@@ -547,12 +560,21 @@ def validation_report(item):
             overlaps, gaps = range_issues(parameter)
             errors += overlaps
             warnings += gaps
+            for range_ in parameter.ranges:
+                if range_.is_active:
+                    errors += _limit_order_errors(parameter, range_)
             if parameter.unit and parameter.unit not in managed:
                 errors.append(
                     f"{parameter.code}: unit '{parameter.unit}' is not in the managed unit list"
                 )
             for field, problem in _delta_problems(parameter).items():
                 errors.append(f"{parameter.code}: {problem[0].lower()} ({field})")
+            if (
+                parameter.plausibility_low is not None
+                and parameter.plausibility_high is not None
+                and parameter.plausibility_low >= parameter.plausibility_high
+            ):
+                errors.append(f"{parameter.code}: plausibility_low must be below plausibility_high")
             if (
                 parameter.result_type in (ResultType.NUMERIC, ResultType.CALCULATED)
                 and parameter.visibility == "printed"
@@ -597,6 +619,19 @@ def validation_report(item):
                 errors.append(f"{member.test.code}: approve this test before the panel")
             if not member.test.is_active:
                 errors.append(f"{member.test.code}: inactive test in panel")
+        if getattr(item, "differential", None):
+            known = {
+                parameter.code
+                for member in members
+                for parameter in _active_parameters(member.test)
+                if parameter.result_type == ResultType.NUMERIC
+            }
+            missing = [code for code in item.differential.get("codes", []) if code not in known]
+            if missing:
+                errors.append(
+                    "Panel differential: not numeric parameters of panel tests: "
+                    + ", ".join(missing)
+                )
     if item.loinc_status in (LoincStatus.PENDING, LoincStatus.AMBIGUOUS):
         warnings.append("LOINC code not mapped yet")
     return {"errors": errors, "warnings": warnings}
@@ -713,7 +748,15 @@ def discard(item_type, item_id, actor):
     return item
 
 
-_BASIC_FIELDS = ("name", "description", "is_active", "is_sensitive", "loinc_code", "loinc_status")
+_BASIC_FIELDS = (
+    "name",
+    "description",
+    "is_active",
+    "is_sensitive",
+    "loinc_code",
+    "loinc_status",
+    "display_order",
+)
 _TEST_FIELDS = (
     "short_code",
     "alternate_specimens",
@@ -737,6 +780,7 @@ _PARAM_FIELDS = (
     "delta_mode",
     "delta_value",
     "delta_window_hours",
+    "better_direction",
     "visibility",
     "alternate_units",
 )
@@ -769,6 +813,8 @@ def _restore(item, snapshot):
             rule.rule_order, rule.condition = saved["rule_order"], saved["condition"]
             rule.text, rule.severity = saved["text"], saved["severity"]
     if isinstance(item, LabPanel):
+        for field in ("specimen_type_id", "differential"):
+            setattr(item, field, snapshot.get(field))
         saved_members = {m["test_id"]: m for m in snapshot.get("members", [])}
         for member in item.members:
             saved = saved_members.get(str(member.test_id))
@@ -848,6 +894,78 @@ def bulk_approve(department_id, actor, codes):
     return {"approved": approved, "skipped": skipped}
 
 
+def bulk_approve_items(selections, actor):
+    """Approve selected tests/panels after running the existing validation per item.
+
+    Items with errors are skipped and listed with the reason; the rest are
+    approved individually (each approval is audited by ``approve``).
+    """
+    if not isinstance(selections, list) or not selections:
+        raise unprocessable("Choose items to approve", {"items": ["Required"]})
+    approved, skipped = [], []
+    for selection in selections:
+        kind = selection.get("kind") if isinstance(selection, dict) else None
+        item_id = selection.get("id") if isinstance(selection, dict) else None
+        if kind not in ("test", "panel") or not item_id:
+            skipped.append(
+                {
+                    "kind": kind,
+                    "id": str(item_id) if item_id else None,
+                    "reason": "Invalid item selection",
+                }
+            )
+            continue
+        item = db.session.get(LabTest if kind == "test" else LabPanel, _uuid(item_id, "id"))
+        if item is None:
+            skipped.append({"kind": kind, "id": str(item_id), "reason": "Not found"})
+            continue
+        if item.workflow_status == WorkflowStatus.APPROVED:
+            skipped.append(
+                {
+                    "kind": kind,
+                    "id": str(item.id),
+                    "code": item.code,
+                    "reason": "Nothing changed since the approved version",
+                }
+            )
+            continue
+        if not item.is_active:
+            skipped.append(
+                {"kind": kind, "id": str(item.id), "code": item.code, "reason": "Inactive item"}
+            )
+            continue
+        report = validation_report(item)
+        if report["errors"]:
+            skipped.append(
+                {
+                    "kind": kind,
+                    "id": str(item.id),
+                    "code": item.code,
+                    "reason": "; ".join(report["errors"]),
+                }
+            )
+            continue
+        try:
+            item.workflow_status = WorkflowStatus.PENDING_APPROVAL
+            item.submitted_at = utcnow()
+            db.session.flush()
+            version = approve(kind, item.id, actor, note="Bulk review approval")
+            approved.append(
+                {
+                    "kind": kind,
+                    "id": str(item.id),
+                    "code": item.code,
+                    "version": version.version_number,
+                }
+            )
+        except ApiError as exc:
+            db.session.rollback()
+            skipped.append(
+                {"kind": kind, "id": str(item_id), "code": item.code, "reason": exc.message}
+            )
+    return {"approved": approved, "skipped": skipped}
+
+
 # --- tests and panels ----------------------------------------------------------------
 
 
@@ -886,15 +1004,16 @@ def _apply_test_fields(test, data):
     for field in ("tat_routine_minutes", "tat_stat_minutes"):
         if field in data:
             setattr(test, field, _int(data, field, 1, 60 * 24 * 60))
+    if "display_order" in data:
+        test.display_order = _int(data, "display_order", 0, 100000) or 0
     if "is_sensitive" in data:
         test.is_sensitive = _bool(data, "is_sensitive")
     if "differential" in data:
         test.differential = _differential(test, data["differential"])
 
 
-def _differential(test, value):
-    """LAB-11: percentage parameters that must add up to ``total`` +/- ``tolerance``."""
-    if value in (None, {}):
+def _differential_shape(value):
+    if value in (None, "", {}):
         return None
     message = 'Use {"codes": [parameter codes], "total": 100, "tolerance": 2}'
     if not isinstance(value, dict):
@@ -913,18 +1032,26 @@ def _differential(test, value):
         or tolerance < 0
     ):
         raise unprocessable("Invalid differential", {"differential": [message]})
+    return {"codes": codes, "total": float(total), "tolerance": float(tolerance)}
+
+
+def _differential(test, value):
+    """LAB-11: percentage parameters that must add up to ``total`` +/- ``tolerance``."""
+    clean = _differential_shape(value)
+    if clean is None:
+        return None
     known = {
         parameter.code
         for parameter in _active_parameters(test)
         if parameter.result_type == ResultType.NUMERIC
     }
-    unknown = [code for code in codes if code not in known]
+    unknown = [code for code in clean["codes"] if code not in known]
     if unknown:
         raise unprocessable(
             "Invalid differential",
             {"differential": [f"Not numeric parameters of this test: {', '.join(unknown)}"]},
         )
-    return {"codes": codes, "total": float(total), "tolerance": float(tolerance)}
+    return clean
 
 
 def _alternate_units(parameter, value):
@@ -1097,6 +1224,12 @@ def duplicate_test(test, data, actor):
     return copy
 
 
+def _optional_specimen(value):
+    if value in (None, ""):
+        return None
+    return _specimen(value)
+
+
 def create_panel(data, actor):
     code = _text(data, "code", required=True, max_length=40)
     if LabTest.query.filter_by(code=code).first() or LabPanel.query.filter_by(code=code).first():
@@ -1105,8 +1238,13 @@ def create_panel(data, actor):
         code=code,
         name=_text(data, "name", required=True, max_length=160),
         department_id=_department(data.get("department_id")).id,
+        specimen_type_id=_optional_specimen(data.get("specimen_type_id")).id
+        if data.get("specimen_type_id")
+        else None,
+        differential=_differential_shape(data.get("differential")),
         description=_text(data, "description", max_length=2000),
         is_sensitive=bool(data.get("is_sensitive", False)),
+        display_order=_int(data, "display_order", 0, 100000) or 0,
         seed_touched=True,
     )
     db.session.add(panel)
@@ -1146,6 +1284,13 @@ def update_panel(panel, data, actor):
         panel.description = _text(data, "description", max_length=2000)
     if "department_id" in data:
         panel.department_id = _department(data["department_id"]).id
+    if "specimen_type_id" in data:
+        specimen = _optional_specimen(data.get("specimen_type_id"))
+        panel.specimen_type_id = specimen.id if specimen else None
+    if "differential" in data:
+        panel.differential = _differential_shape(data.get("differential"))
+    if "display_order" in data:
+        panel.display_order = _int(data, "display_order", 0, 100000) or 0
     if "is_sensitive" in data:
         panel.is_sensitive = _bool(data, "is_sensitive")
     if "test_ids" in data:
@@ -1168,7 +1313,7 @@ def update_panel(panel, data, actor):
 
 
 def _validate_value_set(result_type, value_set):
-    if result_type in (ResultType.CODED, ResultType.SEMI_QUANTITATIVE):
+    if result_type in (ResultType.CODED, ResultType.SEMI_QUANTITATIVE, ResultType.TITRE):
         if not isinstance(value_set, list) or not value_set:
             raise unprocessable("Invalid value set", {"value_set": ["List the possible values"]})
         for option in value_set:
@@ -1235,6 +1380,13 @@ def _apply_parameter_fields(parameter, data):
         parameter.decimals = _int(data, "decimals", 0, 6)
     if "display_order" in data:
         parameter.display_order = _int(data, "display_order", 0, 10000)
+    if "better_direction" in data:
+        direction = data.get("better_direction") or "none"
+        if direction not in ("none", "lower", "higher", "band"):
+            raise unprocessable(
+                "Invalid better direction", {"better_direction": ["none, lower, higher or band"]}
+            )
+        parameter.better_direction = direction
     for field in ("plausibility_low", "plausibility_high", "delta_value"):
         if field in data:
             setattr(parameter, field, _float(data, field))
@@ -1345,7 +1497,36 @@ def reorder_parameters(test, ordered_ids, actor):
     return test
 
 
-def _apply_range_fields(range_, data):
+def _limit_order_errors(parameter, range_):
+    """LAB-3 limit order: plausibility < critical < reference < critical < plausibility."""
+    errors = []
+    pl, ph = parameter.plausibility_low, parameter.plausibility_high
+    cl, ch = range_.critical_low, range_.critical_high
+    low, high = range_.low, range_.high
+    if pl is not None and ph is not None and pl >= ph:
+        errors.append(f"{parameter.code}: plausibility_low must be below plausibility_high")
+    if cl is not None and ch is not None and cl >= ch:
+        errors.append(f"{parameter.code}: critical_low must be below critical_high")
+    if cl is not None and low is not None and cl >= low:
+        errors.append(f"{parameter.code}: critical_low must be below low")
+    if ch is not None and high is not None and ch <= high:
+        errors.append(f"{parameter.code}: critical_high must be above high")
+    if low is not None and high is not None and low >= high:
+        errors.append(f"{parameter.code}: low must be below high")
+    if pl is not None:
+        marker = cl if cl is not None else low
+        if marker is not None and pl >= marker:
+            errors.append(f"{parameter.code}: plausibility_low must be below critical_low/low")
+        if cl is not None and low is None and pl >= cl:
+            errors.append(f"{parameter.code}: plausibility_low must be below critical_low")
+    if ph is not None:
+        marker = ch if ch is not None else high
+        if marker is not None and ph <= marker:
+            errors.append(f"{parameter.code}: plausibility_high must be above high/critical_high")
+    return errors
+
+
+def _apply_range_fields(range_, data, parameter=None):
     if "sex" in data:
         if data["sex"] not in SEX:
             raise unprocessable("Invalid sex", {"sex": list(SEX)})
@@ -1393,6 +1574,11 @@ def _apply_range_fields(range_, data):
             range_.valid_from = date.fromisoformat(value) if value else None
         except (TypeError, ValueError) as exc:
             raise unprocessable("Invalid date", {"valid_from": ["Use YYYY-MM-DD"]}) from exc
+    parameter = parameter or getattr(range_, "parameter", None)
+    if parameter is not None:
+        order_errors = _limit_order_errors(parameter, range_)
+        if order_errors:
+            raise unprocessable("Invalid limits", {"range": order_errors})
 
 
 def _check_overlap(parameter, range_):
@@ -1414,7 +1600,7 @@ def add_range(parameter_id, data, actor):
     range_ = LabReferenceRange(
         parameter_id=parameter.id, status="draft", sex="any", age_unit="years", age_low_value=0
     )
-    _apply_range_fields(range_, {"sex": "any", "age_unit": "years", **data})
+    _apply_range_fields(range_, {"sex": "any", "age_unit": "years", **data}, parameter)
     _check_overlap(parameter, range_)
     db.session.add(range_)
     _touch(parameter.test, actor)
@@ -1432,7 +1618,7 @@ def update_range(range_id, data, actor):
     if range_ is None:
         raise not_found("Range not found")
     before = serialize_range(range_)
-    _apply_range_fields(range_, data)
+    _apply_range_fields(range_, data, range_.parameter)
     if "is_active" in data:
         range_.is_active = _bool(data, "is_active")
     if range_.is_active:
@@ -1940,9 +2126,15 @@ def catalog_query(filters):
             query = query.filter(
                 LabTest.specimen_type_id == _uuid(filters["specimen_type_id"], "specimen_type_id")
             )
-        items += [serialize_test(test, priced_ids=priced_ids) for test in query.all()]
+        for test in query.all():
+            row = serialize_test(test, priced_ids=priced_ids)
+            row["validation"] = validation_report(test)
+            items.append(row)
     if kinds in (None, "", "panel") and not filters.get("specimen_type_id"):
-        items += [serialize_panel(panel, priced_ids=priced_ids) for panel in LabPanel.query.all()]
+        for panel in LabPanel.query.all():
+            row = serialize_panel(panel, priced_ids=priced_ids)
+            row["validation"] = validation_report(panel)
+            items.append(row)
     q = (filters.get("q") or "").strip().lower()
     if q:
         items = [
@@ -1967,6 +2159,20 @@ def catalog_query(filters):
         items = [i for i in items if i["range_required"]]
     elif status == "needs_price":
         items = [i for i in items if i["needs_price"]]
+    elif status == "validation_errors":
+        items = [i for i in items if i["validation"]["errors"]]
+    elif status == "validation_warnings":
+        items = [i for i in items if i["validation"]["warnings"]]
+    elif status == "needs_attention":
+        items = [
+            i
+            for i in items
+            if (
+                i["workflow_status"] != WorkflowStatus.APPROVED
+                and (i["validation"]["errors"] or i["validation"]["warnings"])
+            )
+            or (i["kind"] == "test" and i["has_approved_version"] and i["needs_price"])
+        ]
     if filters.get("sensitive") in ("true", "false"):
         items = [i for i in items if i["is_sensitive"] == (filters["sensitive"] == "true")]
     if filters.get("loinc_status") in LoincStatus.ALL:
@@ -1974,7 +2180,14 @@ def catalog_query(filters):
     if filters.get("has_approved_version") in ("true", "false"):
         wanted = filters["has_approved_version"] == "true"
         items = [i for i in items if i["has_approved_version"] == wanted]
-    items.sort(key=lambda i: ((i["department"] or {}).get("name", ""), i["kind"], i["name"]))
+    items.sort(
+        key=lambda i: (
+            (i["department"] or {}).get("name", ""),
+            i["kind"],
+            i.get("display_order", 0),
+            i["name"],
+        )
+    )
     return items
 
 
