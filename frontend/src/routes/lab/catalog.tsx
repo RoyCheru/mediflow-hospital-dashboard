@@ -1,9 +1,10 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query";
-import { Plus, Search, ShieldAlert } from "lucide-react";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { CheckCircle2, Download, Plus, Search, ShieldAlert, Upload } from "lucide-react";
 import { toast } from "sonner";
 import {
+  Badge,
   EmptyState,
   Field,
   Modal,
@@ -20,17 +21,29 @@ import { ErrorBlock, LoadingRows } from "@/components/DataState";
 import { ListPagination } from "@/components/billing/ListPagination";
 import { Button } from "@/components/ui/button";
 import { StatusBadges } from "@/components/lab/StatusBadges";
+import { CatalogBulkImportDialog } from "@/components/lab/CatalogBulkImportDialog";
 import { errorMessage } from "@/lib/api/client";
 import {
+  bulkApproveItems,
   createLabPanel,
   createLabTest,
+  downloadCatalogExport,
+  downloadCatalogTemplate,
+  downloadPriceTemplate,
   getReferenceData,
   labKeys,
   listCatalog,
 } from "@/lib/api/lab";
 import { useAuth } from "@/lib/auth";
-import { canEditCatalog } from "@/lib/labAccess";
+import { saveBlob } from "@/lib/download";
+import {
+  canApproveCatalog,
+  canEditCatalog,
+  canExportCatalog,
+  canImportPrices,
+} from "@/lib/labAccess";
 import { cn } from "@/lib/utils";
+import type { BulkApproveResult, CatalogItem } from "@/types/lab";
 
 export const Route = createFileRoute("/lab/catalog")({
   head: () => ({ meta: [{ title: "Test catalog — MediFlow" }] }),
@@ -44,6 +57,9 @@ const STATUS_OPTIONS = [
   ["approved", "Approved"],
   ["range_required", "Range required"],
   ["needs_price", "Needs price"],
+  ["validation_errors", "Validation errors"],
+  ["validation_warnings", "Validation warnings"],
+  ["needs_attention", "Needs attention"],
   ["inactive", "Inactive"],
 ] as const;
 
@@ -54,7 +70,11 @@ function minutes(value: number | null) {
 
 function CatalogPage() {
   const { user } = useAuth();
+  const queryClient = useQueryClient();
   const editable = canEditCatalog(user?.role);
+  const approver = canApproveCatalog(user?.role);
+  const exporter = canExportCatalog(user?.role);
+  const priceImporter = canImportPrices(user?.role);
   const [filters, setFilters] = useState({
     q: "",
     kind: "",
@@ -65,6 +85,10 @@ function CatalogPage() {
   });
   const [page, setPage] = useState(1);
   const [creating, setCreating] = useState<"test" | "panel" | null>(null);
+  const [importKind, setImportKind] = useState<"catalog" | "prices" | null>(null);
+  const [exportScope, setExportScope] = useState<"approved" | "drafts">("approved");
+  const [selected, setSelected] = useState<CatalogItem[]>([]);
+  const [skipped, setSkipped] = useState<BulkApproveResult["skipped"]>([]);
   const params = {
     ...Object.fromEntries(Object.entries(filters).filter(([, value]) => value !== "")),
     page,
@@ -76,12 +100,52 @@ function CatalogPage() {
     placeholderData: keepPreviousData,
   });
   const reference = useQuery({ queryKey: labKeys.reference, queryFn: getReferenceData });
+  const approveSelected = useMutation({
+    mutationFn: () => bulkApproveItems(selected.map((item) => ({ kind: item.kind, id: item.id }))),
+    onSuccess: (result) => {
+      toast.success(`Approved ${result.approved.length}; skipped ${result.skipped.length}`, {
+        description: result.skipped.length
+          ? "Skipped items are listed below the table with the reason."
+          : undefined,
+      });
+      setSkipped(result.skipped);
+      setSelected([]);
+      void queryClient.invalidateQueries({ queryKey: labKeys.all });
+    },
+    onError: (failure: unknown) => toast.error(errorMessage(failure)),
+  });
   const set = (key: keyof typeof filters) => (value: string) => {
     setFilters({ ...filters, [key]: value });
     setPage(1);
+    setSelected([]);
   };
   const items = catalog.data?.items ?? [];
-
+  const selectedIds = new Set(selected.map((item) => item.id));
+  const allOnPageSelected = items.length > 0 && items.every((item) => selectedIds.has(item.id));
+  const toggleItem = (item: CatalogItem) => {
+    setSelected((current) =>
+      current.some((row) => row.id === item.id)
+        ? current.filter((row) => row.id !== item.id)
+        : [...current, item],
+    );
+  };
+  const togglePage = () => {
+    if (allOnPageSelected) {
+      setSelected((current) => current.filter((row) => !items.some((i) => i.id === row.id)));
+    } else {
+      setSelected((current) => [
+        ...current,
+        ...items.filter((item) => !current.some((row) => row.id === item.id)),
+      ]);
+    }
+  };
+  const download = async (save: () => Promise<Blob>, filename: string) => {
+    try {
+      saveBlob(await save(), filename);
+    } catch (failure) {
+      toast.error(errorMessage(failure));
+    }
+  };
   return (
     <div>
       <PageHeader
@@ -92,16 +156,75 @@ function CatalogPage() {
             : "Read-only: only the lab manager edits the catalog."
         }
         actions={
-          editable && (
-            <>
-              <Button variant="outline" onClick={() => setCreating("panel")}>
-                <Plus /> New panel
-              </Button>
-              <Button onClick={() => setCreating("test")}>
-                <Plus /> New test
-              </Button>
-            </>
-          )
+          <div className="flex flex-wrap items-center gap-2">
+            {editable && (
+              <>
+                <Button
+                  variant="outline"
+                  onClick={() =>
+                    void download(
+                      () => downloadCatalogTemplate("xlsx"),
+                      "lab-catalog-template.xlsx",
+                    )
+                  }
+                >
+                  <Download /> Template
+                </Button>
+                <Button variant="outline" onClick={() => setImportKind("catalog")}>
+                  <Upload /> Import catalog
+                </Button>
+              </>
+            )}
+            {exporter && (
+              <>
+                <select
+                  aria-label="Export scope"
+                  className={cn(inputCls, "w-auto")}
+                  value={exportScope}
+                  onChange={(event) => setExportScope(event.target.value as "approved" | "drafts")}
+                >
+                  <option value="approved">Approved versions</option>
+                  <option value="drafts">Working copies / drafts</option>
+                </select>
+                <Button
+                  variant="outline"
+                  onClick={() =>
+                    void download(
+                      () => downloadCatalogExport(exportScope, "xlsx"),
+                      `lab-catalog-${exportScope}.xlsx`,
+                    )
+                  }
+                >
+                  <Download /> Export
+                </Button>
+              </>
+            )}
+            {priceImporter && (
+              <>
+                <Button
+                  variant="outline"
+                  onClick={() =>
+                    void download(() => downloadPriceTemplate("xlsx"), "lab-price-template.xlsx")
+                  }
+                >
+                  <Download /> Price template
+                </Button>
+                <Button variant="outline" onClick={() => setImportKind("prices")}>
+                  <Upload /> Bulk prices
+                </Button>
+              </>
+            )}
+            {editable && (
+              <>
+                <Button variant="outline" onClick={() => setCreating("panel")}>
+                  <Plus /> New panel
+                </Button>
+                <Button onClick={() => setCreating("test")}>
+                  <Plus /> New test
+                </Button>
+              </>
+            )}
+          </div>
         }
       />
       <Panel>
@@ -164,10 +287,56 @@ function CatalogPage() {
             <option value="manual">LOINC manual</option>
           </select>
         </div>
+        {approver && selected.length > 0 && (
+          <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl bg-secondary/60 p-3 text-sm">
+            <span className="font-semibold">{selected.length} selected</span>
+            <Button
+              size="sm"
+              onClick={() => approveSelected.mutate()}
+              disabled={approveSelected.isPending}
+            >
+              <CheckCircle2 /> Approve selected
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => setSelected([])}>
+              Clear
+            </Button>
+          </div>
+        )}
+        {skipped.length > 0 && (
+          <div
+            role="status"
+            className="mb-3 rounded-xl border border-warning/40 bg-warning/10 p-3 text-xs"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <p className="font-semibold text-warning">Skipped items</p>
+              <button type="button" className="underline" onClick={() => setSkipped([])}>
+                Dismiss
+              </button>
+            </div>
+            <ul className="mt-1 space-y-1" aria-label="Skipped approval reasons">
+              {skipped.map((item, index) => (
+                <li key={`${item.code ?? item.id}-${index}`}>
+                  <span className="font-medium">{item.code ?? item.id ?? "Item"}:</span>{" "}
+                  {item.reason}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <div className={tableWrap}>
           <table className="w-full" aria-label="Lab catalog">
             <thead>
               <tr className={theadRow}>
+                {approver && (
+                  <th className={th}>
+                    <input
+                      type="checkbox"
+                      aria-label="Select all catalog items"
+                      checked={allOnPageSelected}
+                      onChange={togglePage}
+                    />
+                  </th>
+                )}
                 <th className={th}>Name</th>
                 <th className={th}>Department</th>
                 <th className={th}>Specimen</th>
@@ -178,24 +347,34 @@ function CatalogPage() {
             <tbody>
               {catalog.isLoading ? (
                 <tr>
-                  <td colSpan={5} className="p-3">
+                  <td colSpan={approver ? 6 : 5} className="p-3">
                     <LoadingRows rows={6} />
                   </td>
                 </tr>
               ) : catalog.error ? (
                 <tr>
-                  <td colSpan={5} className="p-3">
+                  <td colSpan={approver ? 6 : 5} className="p-3">
                     <ErrorBlock error={catalog.error} onRetry={() => void catalog.refetch()} />
                   </td>
                 </tr>
               ) : items.length === 0 ? (
                 <EmptyState
-                  cols={5}
+                  cols={approver ? 6 : 5}
                   message="No tests yet. A lab manager can load the seed library with `flask seed-lab-catalog`."
                 />
               ) : (
                 items.map((item) => (
                   <tr key={item.id} className={tbodyRow}>
+                    {approver && (
+                      <td className={td}>
+                        <input
+                          type="checkbox"
+                          aria-label={`Select ${item.code}`}
+                          checked={selectedIds.has(item.id)}
+                          onChange={() => toggleItem(item)}
+                        />
+                      </td>
+                    )}
                     <td className={cn(td, "font-medium")}>
                       <Link
                         to={item.kind === "test" ? "/lab/tests/$testId" : "/lab/panels/$panelId"}
@@ -228,6 +407,20 @@ function CatalogPage() {
                     </td>
                     <td className={cn(td, "whitespace-normal")}>
                       <StatusBadges item={item} />
+                      {(item.validation?.errors.length ?? 0) > 0 && (
+                        <span className="ml-1 inline-block">
+                          <Badge tone="danger">
+                            {`${item.validation?.errors.length} error${item.validation?.errors.length === 1 ? "" : "s"}`}
+                          </Badge>
+                        </span>
+                      )}
+                      {(item.validation?.warnings.length ?? 0) > 0 && (
+                        <span className="ml-1 inline-block">
+                          <Badge tone="warning">
+                            {`${item.validation?.warnings.length} warning${item.validation?.warnings.length === 1 ? "" : "s"}`}
+                          </Badge>
+                        </span>
+                      )}
                     </td>
                   </tr>
                 ))
@@ -246,6 +439,9 @@ function CatalogPage() {
         )}
       </Panel>
       {creating && <CreateDialog kind={creating} onClose={() => setCreating(null)} />}
+      {importKind && (
+        <CatalogBulkImportDialog kind={importKind} onClose={() => setImportKind(null)} />
+      )}
     </div>
   );
 }

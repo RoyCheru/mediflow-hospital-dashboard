@@ -72,6 +72,8 @@ export type LabParameter = {
   delta_mode: "percent" | "absolute" | null;
   delta_value: number | null;
   delta_window_hours: number | null;
+  better_direction?: "none" | "lower" | "higher" | "band";
+  needs_formula?: boolean;
   visibility: "printed" | "hidden";
   /** LAB-11: approved alternative units, each with an explicit factor into `unit`. */
   alternate_units?: AlternateUnit[];
@@ -104,6 +106,7 @@ type CatalogBase = {
   loinc_code: string | null;
   loinc_status: LoincStatus;
   loinc_hint: Record<string, string> | null;
+  display_order?: number;
   workflow_status: WorkflowStatus;
   current_version_number: number | null;
   has_approved_version: boolean;
@@ -118,6 +121,7 @@ type CatalogBase = {
   updated_at: string | null;
   range_required: boolean;
   loinc_pending: boolean;
+  validation?: Validation;
 };
 
 export type LabTestSummary = CatalogBase & {
@@ -133,6 +137,8 @@ export type LabTestSummary = CatalogBase & {
 
 export type LabPanelSummary = CatalogBase & {
   kind: "panel";
+  specimen_type?: { id: string; name: string; container: string | null } | null;
+  differential?: Differential | null;
   members: {
     test_id: string;
     code: string;
@@ -219,6 +225,71 @@ export type PreviewResult = {
 };
 
 export type ApprovalItem = CatalogItem & { validation: Validation; changes: Change[] | null };
+
+// --- Catalog bulk import/export, approval and price linking ---------------------------------
+
+export type BulkSheetCounts = {
+  new: number;
+  changed: number;
+  unchanged: number;
+  errors: number;
+  warnings: number;
+};
+
+export type BulkImportIssue = {
+  sheet: string;
+  row: number;
+  column: string;
+  message: string;
+};
+
+export type BulkImportChange = {
+  sheet: string;
+  row: number;
+  kind: string;
+  code: string;
+  action: string;
+  service?: string;
+  price_minor?: number;
+};
+
+export type BulkImportPreview = {
+  file_name: string;
+  sha256: string;
+  counts: BulkSheetCounts;
+  sheets?: Record<string, BulkSheetCounts>;
+  errors: BulkImportIssue[];
+  warnings: BulkImportIssue[];
+  changes: BulkImportChange[];
+};
+
+export type BulkImportApplied = {
+  created?: { kind: string; code: string; id: string }[];
+  updated?: {
+    kind: string;
+    code: string;
+    id: string;
+    approved_version: number | null;
+    working_status: string;
+  }[];
+  created_draft_versions?: {
+    kind: string;
+    code: string;
+    id: string;
+    approved_version?: number | null;
+    working_status?: string;
+  }[];
+  created_services?: { id: string; name: string; code: string; department_id: string }[];
+  created_prices?: { service_id: string; amount_minor: number; effective_from: string }[];
+  linked?: { kind: string; code: string; service_id: string }[];
+};
+
+export type BulkImportResult = BulkImportPreview & { applied: BulkImportApplied };
+
+export type BulkApproveResult = {
+  approved: { kind: string; id: string; code: string; version: number }[];
+  skipped: { kind?: string; id?: string; code?: string; reason: string }[];
+};
 
 export type LabSettings = {
   require_separate_verifier: boolean;

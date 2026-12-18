@@ -17,6 +17,9 @@ export const canEditSelfVerifySetting = (role: Role | undefined) =>
   role === "LAB_MANAGER" || role === "ADMIN";
 /** UAT POT-1: who is shown the "Needs price" badge (only the admin links a price). */
 export const canSeePricing = (role: Role | undefined) => role === "LAB_MANAGER" || role === "ADMIN";
+export const canExportCatalog = (role: Role | undefined) =>
+  role === "LAB_MANAGER" || role === "ADMIN";
+export const canImportPrices = (role: Role | undefined) => role === "ADMIN";
 /** Why a test or panel is not offered to doctors. */
 export const needsPriceMessage = (kind: "test" | "panel") =>
   `An administrator must link this ${kind} to a priced service`;

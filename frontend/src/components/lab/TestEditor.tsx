@@ -339,6 +339,7 @@ export function ParametersTab({ test, editable }: { test: LabTestDetail; editabl
                   .join(" · ")}
               </p>
             </div>
+            {parameter.needs_formula && <Badge tone="warning">Needs formula</Badge>}
             {parameter.result_type !== "text" &&
               parameter.result_type !== "coded" &&
               parameter.ranges.length === 0 && <Badge tone="warning">Range required</Badge>}
@@ -409,6 +410,7 @@ function ParameterDialog({
     delta_mode: parameter?.delta_mode ?? "",
     delta_value: show(parameter?.delta_value),
     delta_window_hours: show(parameter?.delta_window_hours),
+    better_direction: parameter?.better_direction ?? "none",
     visibility: parameter?.visibility ?? "printed",
     alternate_units: (parameter?.alternate_units ?? [])
       .map((item) => `${item.unit} ${item.factor}${item.offset ? ` ${item.offset}` : ""}`)
@@ -436,6 +438,7 @@ function ParameterDialog({
     delta_mode: form.delta_mode || null,
     delta_value: num(form.delta_value),
     delta_window_hours: num(form.delta_window_hours),
+    better_direction: form.better_direction,
     visibility: form.visibility,
     ...(form.result_type === "numeric"
       ? { alternate_units: parseAlternateUnits(form.alternate_units) }
@@ -594,6 +597,18 @@ function ParameterDialog({
           >
             <option value="printed">Printed</option>
             <option value="hidden">Hidden helper value</option>
+          </select>
+        </Field>
+        <Field label="Better direction (optional)">
+          <select
+            className={inputCls}
+            value={form.better_direction}
+            onChange={(e) => set("better_direction")(e.target.value)}
+          >
+            <option value="none">Not set</option>
+            <option value="lower">Lower is better</option>
+            <option value="higher">Higher is better</option>
+            <option value="band">Within a band</option>
           </select>
         </Field>
         <Field label="Delta check">

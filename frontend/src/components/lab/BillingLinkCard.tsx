@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Field, Panel, inputCls } from "@/components/kit";
 import { Button } from "@/components/ui/button";
 import { errorMessage } from "@/lib/api/client";
-import { labKeys, linkBilling } from "@/lib/api/lab";
+import { labKeys, linkBilling, linkBillingByCode } from "@/lib/api/lab";
 import { listServices } from "@/lib/api/management";
 import { formatKshMinor } from "@/lib/format";
 import type { Service } from "@/types/api";
@@ -34,10 +34,20 @@ export function BillingLinkCard({
     enabled: canEdit,
   });
   const [choice, setChoice] = useState(current?.id ?? "");
+  const [serviceCode, setServiceCode] = useState("");
   const save = useMutation({
     mutationFn: () => linkBilling(kind, id, choice || null),
     onSuccess: () => {
       toast.success("Billing service saved");
+      void queryClient.invalidateQueries({ queryKey: labKeys.all });
+    },
+    onError: (failure: unknown) => toast.error(errorMessage(failure)),
+  });
+  const saveByCode = useMutation({
+    mutationFn: () => linkBillingByCode(kind, id, serviceCode.trim()),
+    onSuccess: () => {
+      toast.success("Linked by service code");
+      setServiceCode("");
       void queryClient.invalidateQueries({ queryKey: labKeys.all });
     },
     onError: (failure: unknown) => toast.error(errorMessage(failure)),
@@ -82,6 +92,31 @@ export function BillingLinkCard({
           </Field>
           <Button type="submit" disabled={save.isPending}>
             Save
+          </Button>
+        </form>
+      )}
+      {canEdit && (
+        <form
+          className="mt-3 flex items-end gap-2"
+          onSubmit={(event) => {
+            event.preventDefault();
+            saveByCode.mutate();
+          }}
+        >
+          <Field label="Or link an existing service by code">
+            <input
+              className={inputCls}
+              value={serviceCode}
+              onChange={(event) => setServiceCode(event.target.value)}
+              aria-label="Service code"
+            />
+          </Field>
+          <Button
+            type="submit"
+            variant="outline"
+            disabled={!serviceCode.trim() || saveByCode.isPending}
+          >
+            Link code
           </Button>
         </form>
       )}

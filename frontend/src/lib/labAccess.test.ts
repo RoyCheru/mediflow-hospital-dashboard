@@ -3,6 +3,8 @@ import {
   canApproveCatalog,
   canEditCatalog,
   canEditLabSettings,
+  canExportCatalog,
+  canImportPrices,
   canManageUnits,
   canSeePricing,
   needsPriceMessage,
@@ -58,5 +60,16 @@ describe("canSeePricing", () => {
     expect(needsPriceMessage("panel")).toBe(
       "An administrator must link this panel to a priced service",
     );
+  });
+});
+
+describe("bulk catalog access", () => {
+  it("lets the lab manager and admin export, and only the admin import prices", () => {
+    expect(canExportCatalog("LAB_MANAGER")).toBe(true);
+    expect(canExportCatalog("ADMIN")).toBe(true);
+    expect(canExportCatalog("LAB_TECHNICIAN")).toBe(false);
+    expect(canImportPrices("ADMIN")).toBe(true);
+    expect(canImportPrices("LAB_MANAGER")).toBe(false);
+    expect(canImportPrices("DOCTOR")).toBe(false);
   });
 });

@@ -4,6 +4,9 @@ import type {
   ApprovalItem,
   CatalogItem,
   CoagCalibration,
+  BulkApproveResult,
+  BulkImportPreview,
+  BulkImportResult,
   LabFormula,
   LabPanelDetail,
   LabParameter,
@@ -147,6 +150,38 @@ export const bulkApprove = (departmentId: string, codes: string[]) =>
     approved: { code: string; version: number }[];
     skipped: { code: string; reason: string }[];
   }>("/lab/approvals/bulk", { department_id: departmentId, codes });
+
+// --- Catalog bulk import/export, approval and price linking --------------------------------
+
+function uploadForm(files: File[], validOnly = false) {
+  const form = new FormData();
+  if (files.length === 1) form.append("file", files[0] as File);
+  else for (const file of files) form.append("files", file);
+  if (validOnly) form.append("valid_only", "true");
+  return form;
+}
+
+export const catalogTemplateUrl = (format: "xlsx" | "csv" = "xlsx") =>
+  `/lab/catalog/template${format === "csv" ? "?format=csv" : ""}`;
+export const downloadCatalogTemplate = (format: "xlsx" | "csv" = "xlsx") =>
+  apiBlob(catalogTemplateUrl(format));
+export const downloadCatalogExport = (scope: "approved" | "drafts", format = "xlsx") =>
+  apiBlob(`/lab/catalog/export?scope=${scope}&format=${format}`);
+export const previewCatalogImport = (files: File[]) =>
+  api.post<BulkImportPreview>("/lab/catalog/import/preview", uploadForm(files));
+export const confirmCatalogImport = (files: File[], validOnly = false) =>
+  api.post<BulkImportResult>("/lab/catalog/import/confirm", uploadForm(files, validOnly));
+export const bulkApproveItems = (items: { kind: "test" | "panel"; id: string }[]) =>
+  api.post<BulkApproveResult>("/lab/catalog/bulk-approve", { items });
+
+export const priceTemplateUrl = (format: "xlsx" | "csv" = "xlsx") =>
+  `/lab/catalog/prices/template${format === "csv" ? "?format=csv" : ""}`;
+export const downloadPriceTemplate = (format: "xlsx" | "csv" = "xlsx") =>
+  apiBlob(priceTemplateUrl(format));
+export const previewPriceImport = (files: File[]) =>
+  api.post<BulkImportPreview>("/lab/catalog/prices/import/preview", uploadForm(files));
+export const confirmPriceImport = (files: File[], validOnly = false) =>
+  api.post<BulkImportResult>("/lab/catalog/prices/import/confirm", uploadForm(files, validOnly));
 export const getLabSettings = () => api.get<LabSettings>("/lab/settings");
 export const updateLabSettings = (body: Partial<LabSettings>) =>
   api.patch<LabSettings>("/lab/settings", body);
@@ -232,6 +267,10 @@ export const listProcessing = (filter?: string) =>
 export const linkBilling = (kind: "test" | "panel", id: string, serviceId: string | null) =>
   api.put<{ id: string; billing_service: Service | null }>(`/lab/${kind}s/${id}/billing`, {
     service_id: serviceId,
+  });
+export const linkBillingByCode = (kind: "test" | "panel", id: string, serviceCode: string) =>
+  api.put<{ id: string; billing_service: Service | null }>(`/lab/${kind}s/${id}/billing`, {
+    service_code: serviceCode,
   });
 
 // --- Phase 3: results, verification, release, critical values ---------------------------
