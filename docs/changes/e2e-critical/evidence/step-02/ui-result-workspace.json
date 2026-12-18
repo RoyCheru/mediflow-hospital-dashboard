@@ -1,0 +1,49 @@
+[
+  {
+    "role": "senior",
+    "page": "/lab/results/551bce95-217c-429b-a98f-c57076385d2d",
+    "url": "http://127.0.0.1:8085/lab/results/551bce95-217c-429b-a98f-c57076385d2d",
+    "verifyButtons": [
+      {
+        "text": "Verify and release",
+        "disabled": true
+      }
+    ],
+    "blockedNotePresent": true,
+    "hasCriticalValueText": true,
+    "bodyExcerpt": "MediFlow\n\nLABORATORY\n\nOverview\nWorklist\nTest catalog\nApprovals\n\nSYSTEM\n\nNotifications\nLog out\nGV\nGeorge Verifier\nLaboratory\nLab results\n\nValues save as drafts while you type. Submitting locks entry for verification.\n\nBack to the worklist\nE2E TEST – NOT CLINICAL\nAwaiting Verification\nRoutine\nCatalog v1 · Order 081AA11D\n\nPatient\n\nC2 Critical · MF-2026-000002\n\nSex and age\n\nmale · 38.4 y\n\nSpecimen\n\nLAB-20261218-0001 · Serum\n\nOrdered by\n\nAmina Ordering\n\nCritical Value\nResults\nParameter\tValue\tUnit\tFlag\tReference range\tChecks\nPotassium\t\tmmol/L\t\nCritical Low\t3.5 – 5.1 (crit ≤ 2.5, crit ≥ 6.5)\t\nInterpretation and comments\nInterpretation\n\nSystem text: none. Edits keep the system text in the audit log.\n\nTechnician comment\nAttachments\n\nNo attachments.\n\nCritical value communication\n\nRelease is blocked until a communication record exists.\n\nWho was told\nTheir role\nHow\nPhone\nIn person\nSecure message\nRead-back confirmed\nChoose…\nYes\nNo\nRecord communication\nVerify and release\nReturn to technician\n\nCritical result: record who was told before release.\n\nThis material contains content from LOINC® (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc."
+  },
+  {
+    "role": "lab_tech",
+    "page": "/lab/results/551bce95-217c-429b-a98f-c57076385d2d",
+    "criticalLowMatches": 1,
+    "criticalValueMatches": 2,
+    "bodyExcerpt": "MediFlow\n\nLABORATORY\n\nOverview\nWorklist\nTest catalog\nApprovals\n\nSYSTEM\n\nNotifications\nLog out\nFT\nFaith Technician\nLaboratory\nLab results\n\nValues save as drafts while you type. Submitting locks entry for verification.\n\nBack to the worklist\nE2E TEST – NOT CLINICAL\nAwaiting Verification\nRoutine\nCatalog v1 · Order 081AA11D\n\nPatient\n\nC2 Critical · MF-2026-000002\n\nSex and age\n\nmale · 38.4 y\n\nSpecimen\n\nLAB-20261218-0001 · Serum\n\nOrdered by\n\nAmina Ordering\n\nCritical Value\nResults\nParameter\tValue\tUnit\tFlag\tReference range\tChecks\nPotassium\t\tmmol/L\t\nCritical Low\t3.5 – 5.1 (crit ≤ 2.5, crit ≥ 6.5)\t\nInterpretation and comments\nInterpretation\n\nSystem text: none. Edits keep the system text in the audit log.\n\nTechnician comment\nAttachments\n\nNo attachments.\n\nCritical value communication\n\nRelease is blocked until a communication record exists.\n\nWho was told\nTheir role\nHow\nPhone\nIn person\nSecure message\nRead-back confirmed\nChoose…\nYes\nNo\nRecord communication\n\nYou entered these results: a different senior technologist must verify them. Critical result: record who was told before release.\n\nThis material contains content from LOINC® (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc."
+  },
+  {
+    "role": "lab_tech",
+    "communicationDefaults": {
+      "who": "Amina Ordering",
+      "role": "Ordering doctor",
+      "how": "phone",
+      "readBack": "",
+      "recordDisabledBeforeReadBack": true,
+      "whenFieldCount": 0
+    }
+  },
+  {
+    "role": "lab_tech",
+    "recordEnabledAfterReadBack": true,
+    "recordsAfterDefault": 1,
+    "bodyExcerpt": "MediFlow\n\nLABORATORY\n\nOverview\nWorklist\nTest catalog\nApprovals\n\nSYSTEM\n\nNotifications\nLog out\nFT\nFaith Technician\nLaboratory\nLab results\n\nValues save as drafts while you type. Submitting locks entry for verification.\n\nBack to the worklist\nE2E TEST – NOT CLINICAL\nAwaiting Verification\nRoutine\nCatalog v1 · Order 081AA11D\n\nPatient\n\nC2 Critical · MF-2026-000002\n\nSex and age\n\nmale · 38.4 y\n\nSpecimen\n\nLAB-20261218-0001 · Serum\n\nOrdered by\n\nAmina Ordering\n\nCritical Value\nResults\nParameter\tValue\tUnit\tFlag\tReference range\tChecks\nPotassium\t\tmmol/L\t\nCritical Low\t3.5 – 5.1 (crit ≤ 2.5, crit ≥ 6.5)\t\nInterpretation and comments\nInterpretation\n\nSystem text: none. Edits keep the system text in the audit log.\n\nTechnician comment\nAttachments\n\nNo attachments.\n\nCritical value communication\nAmina Ordering (Ordering doctor) by Phone at 18 Dec 2026, 17:36 · read-back confirmed · recorded by Faith Technician\nWho was told\nTheir role\nHow\nPhone\nIn person\nSecure message\nRead-back confirmed\nChoose…\nYes\nNo\nRecord communication\n\nYou entered these results: a different senior technologist must verify them.\n\nThis material contains content from LOINC® (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.\nCommunication recorded"
+  },
+  {
+    "role": "lab_tech",
+    "recordEditedRecipient": true,
+    "recordsText": [
+      "Amina Ordering (Ordering doctor)",
+      "Cynthia Unrelated (Consulting clinician)"
+    ],
+    "bodyExcerpt": "MediFlow\n\nLABORATORY\n\nOverview\nWorklist\nTest catalog\nApprovals\n\nSYSTEM\n\nNotifications\nLog out\nFT\nFaith Technician\nLaboratory\nLab results\n\nValues save as drafts while you type. Submitting locks entry for verification.\n\nBack to the worklist\nE2E TEST – NOT CLINICAL\nAwaiting Verification\nRoutine\nCatalog v1 · Order 081AA11D\n\nPatient\n\nC2 Critical · MF-2026-000002\n\nSex and age\n\nmale · 38.4 y\n\nSpecimen\n\nLAB-20261218-0001 · Serum\n\nOrdered by\n\nAmina Ordering\n\nCritical Value\nResults\nParameter\tValue\tUnit\tFlag\tReference range\tChecks\nPotassium\t\tmmol/L\t\nCritical Low\t3.5 – 5.1 (crit ≤ 2.5, crit ≥ 6.5)\t\nInterpretation and comments\nInterpretation\n\nSystem text: none. Edits keep the system text in the audit log.\n\nTechnician comment\nAttachments\n\nNo attachments.\n\nCritical value communication\nAmina Ordering (Ordering doctor) by Phone at 18 Dec 2026, 17:36 · read-back confirmed · recorded by Faith Technician\nCynthia Unrelated (Consulting clinician) by Phone at 18 Dec 2026, 17:36 · read-back confirmed · recorded by Faith Technician\nWho was told\nTheir role\nHow\nPhone\nIn person\nSecure message\nRead-back confirmed\nChoose…\nYes\nNo\nRecord communication\n\nYou entered these results: a different senior technologist must verify them.\n\nThis material contains content from LOINC® (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC® is a registered United States trademark of Regenstrief Institute, Inc.\nCommunication recorded\nCommunication recorded"
+  }
+]

@@ -1,0 +1,10 @@
+=== services health ===
+{"service":"mediflow-api","status":"ok","version":"1"}
+
+frontend /auth/login: 200
+=== sandbox config (start of Step 2) ===
+MESSAGING_MODE= console EMAIL_PROVIDER= console
+channel EMAIL provider=console enabled=True
+channel SMS provider=console enabled=True
+channel WHATSAPP provider=console enabled=True
+lab.critical_result rule: {'enabled': True, 'channels': ['IN_APP', 'WHATSAPP', 'SMS'], 'quiet_hours_exempt': True, 'severity': 'CRITICAL'}

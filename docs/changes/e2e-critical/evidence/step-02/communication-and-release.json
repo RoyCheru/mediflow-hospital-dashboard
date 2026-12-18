@@ -1,0 +1,87 @@
+{
+  "negative_responses": {
+    "missing_method": {
+      "error": {
+        "code": "UNPROCESSABLE_ENTITY",
+        "details": {
+          "method": [
+            "phone",
+            "in_person",
+            "secure_message"
+          ]
+        },
+        "message": "Choose how they were told"
+      }
+    },
+    "missing_read_back": {
+      "error": {
+        "code": "UNPROCESSABLE_ENTITY",
+        "details": {
+          "read_back_confirmed": [
+            "true or false"
+          ]
+        },
+        "message": "Say whether read-back was confirmed"
+      }
+    },
+    "missing_notified_at": {
+      "amendment_id": null,
+      "created_at": "2026-12-18T14:36:38.427215+00:00",
+      "id": "cd4c6740-2f92-421d-908b-371da1159163",
+      "method": "phone",
+      "note": null,
+      "notified_at": "2026-12-18T14:36:38.404333+00:00",
+      "notified_name": "Amina Ordering",
+      "notified_role": "Ordering doctor",
+      "read_back_confirmed": true,
+      "recorded_by": "Faith Technician"
+    },
+    "missing_name_role": {
+      "error": {
+        "code": "UNPROCESSABLE_ENTITY",
+        "details": {
+          "notified_name": [
+            "Write at least 2 characters"
+          ]
+        },
+        "message": "A notified name is required"
+      }
+    }
+  },
+  "communications_after_tests": [
+    {
+      "id": "f9e9510f-b173-4419-827f-300a7a7b5a60",
+      "notified_name": "Amina Ordering",
+      "notified_role": "Ordering doctor",
+      "method": "phone",
+      "notified_at": "2026-12-18T14:36:12.382002+00:00",
+      "read_back_confirmed": true
+    },
+    {
+      "id": "082d95b7-5fd7-4d0d-86b6-683e791360ca",
+      "notified_name": "Cynthia Unrelated",
+      "notified_role": "Consulting clinician",
+      "method": "phone",
+      "notified_at": "2026-12-18T14:36:14.170432+00:00",
+      "read_back_confirmed": true
+    },
+    {
+      "id": "cd4c6740-2f92-421d-908b-371da1159163",
+      "notified_name": "Amina Ordering",
+      "notified_role": "Ordering doctor",
+      "method": "phone",
+      "notified_at": "2026-12-18T14:36:38.404333+00:00",
+      "read_back_confirmed": true
+    }
+  ],
+  "verify_as_lab_tech": {
+    "error": {
+      "code": "FORBIDDEN",
+      "details": {},
+      "message": "You do not have permission to perform this action"
+    }
+  },
+  "verify_as_senior_status": "verified",
+  "verify_as_senior_released_at": "2026-12-18T14:36:38.571764+00:00",
+  "verify_as_senior_verified_by": "George Verifier"
+}

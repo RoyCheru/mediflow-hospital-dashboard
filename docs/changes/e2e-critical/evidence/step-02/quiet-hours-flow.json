@@ -1,0 +1,113 @@
+{
+  "settings_before": {
+    "claim_aging_days": [
+      14,
+      30,
+      60
+    ],
+    "default_sender_email": "no-reply@mediflow.local",
+    "default_sender_name": "MediFlow",
+    "queue_escalation_minutes": 20,
+    "queue_warning_minutes": 10,
+    "quiet_hours_end": "19:45",
+    "quiet_hours_start": "16:45",
+    "reminder_offsets": [
+      24,
+      2
+    ],
+    "retention_days": 90,
+    "retry_backoff_seconds": 0,
+    "retry_max_attempts": 1
+  },
+  "channels": {
+    "items": [
+      {
+        "channel": "EMAIL",
+        "configured": true,
+        "configured_secrets": [],
+        "enabled": true,
+        "last_error": null,
+        "last_success_at": "2026-12-18T12:48:05.476817+00:00",
+        "provider": "console",
+        "settings": {}
+      },
+      {
+        "channel": "SMS",
+        "configured": true,
+        "configured_secrets": [],
+        "enabled": true,
+        "last_error": null,
+        "last_success_at": "2026-12-18T12:48:05.396208+00:00",
+        "provider": "console",
+        "settings": {}
+      },
+      {
+        "channel": "WHATSAPP",
+        "configured": true,
+        "configured_secrets": [],
+        "enabled": true,
+        "last_error": null,
+        "last_success_at": "2026-12-18T14:37:13.347085+00:00",
+        "provider": "console",
+        "settings": {}
+      }
+    ]
+  },
+  "quiet_window": {
+    "local_now": "2026-12-18T17:45:43.064967+03:00",
+    "start": "16:45",
+    "end": "19:45"
+  },
+  "settings_after_quiet_patch": {
+    "claim_aging_days": [
+      14,
+      30,
+      60
+    ],
+    "default_sender_email": "no-reply@mediflow.local",
+    "default_sender_name": "MediFlow",
+    "queue_escalation_minutes": 20,
+    "queue_warning_minutes": 10,
+    "quiet_hours_end": "19:45",
+    "quiet_hours_start": "16:45",
+    "reminder_offsets": [
+      24,
+      2
+    ],
+    "retention_days": 90,
+    "retry_backoff_seconds": 0,
+    "retry_max_attempts": 1
+  },
+  "order": {
+    "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e",
+    "order_id": "e1817e33-17df-4be9-aab7-4395bd1e98c1",
+    "reference": "E1817E33",
+    "item_id": "49f10865-1d27-4739-9369-d6b96376a57e",
+    "specimen_id": "ee06b50f-aa70-4445-b9b8-1b3eb4859c36",
+    "invoice_id": "1552b718-d309-4264-80b1-e970fbe89131",
+    "invoice_total_minor": 50000
+  },
+  "payment_id": "417ae82c-37fc-4b73-a6fd-39877888f668",
+  "entry_flags": {
+    "abnormal": true,
+    "critical": true,
+    "delta": false,
+    "plausibility": false,
+    "resubmitted": false
+  },
+  "entry_communication_required": true,
+  "communication": {
+    "amendment_id": null,
+    "created_at": "2026-12-18T14:45:44.622180+00:00",
+    "id": "62cea20d-d751-4847-babe-0015d7252fcf",
+    "method": "phone",
+    "note": null,
+    "notified_at": "2026-12-18T14:45:44.580396+00:00",
+    "notified_name": "Amina Ordering",
+    "notified_role": "Ordering doctor",
+    "read_back_confirmed": true,
+    "recorded_by": "Faith Technician"
+  },
+  "released_item_status": "verified",
+  "released_item_released_at": "2026-12-18T14:45:44.687741+00:00"
+}

@@ -1,0 +1,162 @@
+{
+  "critical_delivery_retry": {
+    "attempts": 2,
+    "channel": "WHATSAPP",
+    "created_at": "2026-12-18T14:45:44.963193+00:00",
+    "delivered_at": null,
+    "id": "f28371bd-92ce-484f-ba24-42ef56179b94",
+    "last_error": null,
+    "next_attempt_at": null,
+    "notification_id": null,
+    "patient_id": null,
+    "provider_reference": "wa-sim-e36b0ea57036",
+    "scheduled_at": "2026-12-18T14:45:44.957467+00:00",
+    "sent_at": "2026-12-18T14:46:06.635224+00:00",
+    "status": "SENT",
+    "template_key": "lab_critical_result"
+  },
+  "dr_a_alerts_before_ack_second": {
+    "items": [
+      {
+        "acknowledged_at": null,
+        "acknowledged_by": null,
+        "acknowledged_by_id": null,
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "acknowledged_on_behalf_of_name": null,
+        "acknowledgment_note": null,
+        "action_taken": null,
+        "age_minutes": 0,
+        "covering_for": null,
+        "current_level": 1,
+        "current_recipient": "Amina Ordering",
+        "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delivery_state": "delivered",
+        "escalated_at": null,
+        "escalated_to": [],
+        "escalation_history": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp",
+              "sms"
+            ],
+            "error": null,
+            "id": "bc4ae4b4-1dfe-4038-8948-bbbf167994ba",
+            "level": 1,
+            "notified_at": "2026-12-18T14:45:44.906630+00:00",
+            "outcome": "notified",
+            "recipient_name": "Amina Ordering",
+            "recipient_rule": "ordering_doctor",
+            "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          }
+        ],
+        "id": "2acfaeca-255f-4532-8dc2-f68c3dd556dd",
+        "is_covering": false,
+        "is_sensitive": false,
+        "item_id": "49f10865-1d27-4739-9369-d6b96376a57e",
+        "last_notified_at": "2026-12-18T14:45:44.906630+00:00",
+        "order_id": "e1817e33-17df-4be9-aab7-4395bd1e98c1",
+        "order_reference": "E1817E33",
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "previous_alert_id": null,
+        "released_at": "2026-12-18T14:45:44.687741+00:00",
+        "test_name": "E2E TEST \u2013 NOT CLINICAL",
+        "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+      }
+    ]
+  },
+  "quiet_hours_restore_response": {
+    "claim_aging_days": [
+      14,
+      30,
+      60
+    ],
+    "default_sender_email": "no-reply@mediflow.local",
+    "default_sender_name": "MediFlow",
+    "queue_escalation_minutes": 20,
+    "queue_warning_minutes": 10,
+    "quiet_hours_end": "00:00",
+    "quiet_hours_start": "00:00",
+    "reminder_offsets": [
+      24,
+      2
+    ],
+    "retention_days": 90,
+    "retry_backoff_seconds": 0,
+    "retry_max_attempts": 1
+  },
+  "dr_a_ack_second": {
+    "acknowledged_at": "2026-12-18T14:46:06.784491+00:00",
+    "acknowledged_by": "Amina Ordering",
+    "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "acknowledged_on_behalf": false,
+    "acknowledged_on_behalf_of": null,
+    "acknowledged_on_behalf_of_name": null,
+    "acknowledgment_note": null,
+    "action_taken": "Called ward and reviewed critical potassium; quiet-hours flow.",
+    "age_minutes": 0,
+    "covering_for": null,
+    "current_level": 1,
+    "current_recipient": "Amina Ordering",
+    "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "delivery_state": "delivered",
+    "escalated_at": null,
+    "escalated_to": [],
+    "escalation_history": [
+      {
+        "channels": [
+          "in_app",
+          "whatsapp",
+          "sms"
+        ],
+        "error": null,
+        "id": "bc4ae4b4-1dfe-4038-8948-bbbf167994ba",
+        "level": 1,
+        "notified_at": "2026-12-18T14:45:44.906630+00:00",
+        "outcome": "notified",
+        "recipient_name": "Amina Ordering",
+        "recipient_rule": "ordering_doctor",
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+      },
+      {
+        "channels": [
+          "in_app"
+        ],
+        "error": null,
+        "id": "ae786d9c-d474-44a0-9aea-e72ce7664c0f",
+        "level": 1,
+        "notified_at": "2026-12-18T14:46:06.784491+00:00",
+        "outcome": "acknowledged",
+        "recipient_name": "Amina Ordering",
+        "recipient_rule": "acknowledged",
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+      }
+    ],
+    "id": "2acfaeca-255f-4532-8dc2-f68c3dd556dd",
+    "is_covering": false,
+    "is_sensitive": false,
+    "item_id": "49f10865-1d27-4739-9369-d6b96376a57e",
+    "last_notified_at": "2026-12-18T14:45:44.906630+00:00",
+    "order_id": "e1817e33-17df-4be9-aab7-4395bd1e98c1",
+    "order_reference": "E1817E33",
+    "ordering_doctor": "Amina Ordering",
+    "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "patient_name": "C2 Critical",
+    "patient_number": "MF-2026-000002",
+    "previous_alert_id": null,
+    "released_at": "2026-12-18T14:45:44.687741+00:00",
+    "test_name": "E2E TEST \u2013 NOT CLINICAL",
+    "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+  },
+  "dr_a_open_alerts_after_second_ack": {
+    "items": []
+  },
+  "escalation_job_after_second_ack": {
+    "escalated": 0,
+    "minutes": 30
+  }
+}

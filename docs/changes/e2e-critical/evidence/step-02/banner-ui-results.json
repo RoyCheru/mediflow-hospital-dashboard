@@ -1,0 +1,73 @@
+{
+  "dr_a_pages": [
+    {
+      "path": "/doctor",
+      "bannerCount": 1,
+      "visible": true,
+      "text": "Critical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order 081AA11D · released 3 min ago\nOpen results\nAcknowledge",
+      "url": "http://127.0.0.1:8085/doctor"
+    },
+    {
+      "path": "/doctor/queue",
+      "bannerCount": 1,
+      "visible": true,
+      "text": "Critical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order 081AA11D · released 3 min ago\nOpen results\nAcknowledge",
+      "url": "http://127.0.0.1:8085/doctor/queue"
+    },
+    {
+      "path": "/doctor/appointments",
+      "bannerCount": 1,
+      "visible": true,
+      "text": "Critical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order 081AA11D · released 3 min ago\nOpen results\nAcknowledge",
+      "url": "http://127.0.0.1:8085/doctor/appointments?range=today"
+    },
+    {
+      "path": "/doctor/patients",
+      "bannerCount": 1,
+      "visible": true,
+      "text": "Critical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order 081AA11D · released 3 min ago\nOpen results\nAcknowledge",
+      "url": "http://127.0.0.1:8085/doctor/patients"
+    },
+    {
+      "path": "/doctor/consultations",
+      "bannerCount": 1,
+      "visible": true,
+      "text": "Critical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order 081AA11D · released 3 min ago\nOpen results\nAcknowledge",
+      "url": "http://127.0.0.1:8085/doctor/consultations"
+    },
+    {
+      "path": "/doctor/availability",
+      "bannerCount": 1,
+      "visible": true,
+      "text": "Critical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order 081AA11D · released 3 min ago\nOpen results\nAcknowledge",
+      "url": "http://127.0.0.1:8085/doctor/availability"
+    },
+    {
+      "path": "/doctor/reports",
+      "bannerCount": 1,
+      "visible": true,
+      "text": "Critical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order 081AA11D · released 3 min ago\nOpen results\nAcknowledge",
+      "url": "http://127.0.0.1:8085/doctor/reports"
+    },
+    {
+      "path": "/doctor/awaiting-review",
+      "bannerCount": 1,
+      "visible": true,
+      "text": "Critical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order 081AA11D · released 3 min ago\nOpen results\nAcknowledge",
+      "url": "http://127.0.0.1:8085/doctor/awaiting-review"
+    },
+    {
+      "path": "/doctor/delegations",
+      "bannerCount": 1,
+      "visible": true,
+      "text": "Critical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order 081AA11D · released 3 min ago\nOpen results\nAcknowledge",
+      "url": "http://127.0.0.1:8085/doctor/delegations"
+    }
+  ],
+  "dr_c_home": {
+    "bannerCount": 0,
+    "visible": false,
+    "hasCriticalResultText": false,
+    "url": "http://127.0.0.1:8085/doctor"
+  }
+}

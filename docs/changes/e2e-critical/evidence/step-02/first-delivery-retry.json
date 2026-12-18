@@ -1,0 +1,16 @@
+{
+  "attempts": 2,
+  "channel": "WHATSAPP",
+  "created_at": "2026-12-18T14:36:38.981721+00:00",
+  "delivered_at": null,
+  "id": "0ca986a6-553b-492c-9b6d-727b1a3168bc",
+  "last_error": null,
+  "next_attempt_at": null,
+  "notification_id": null,
+  "patient_id": null,
+  "provider_reference": "wa-sim-8cebdf3a06d5",
+  "scheduled_at": "2026-12-18T14:36:38.974448+00:00",
+  "sent_at": "2026-12-18T14:37:13.347065+00:00",
+  "status": "SENT",
+  "template_key": "lab_critical_result"
+}

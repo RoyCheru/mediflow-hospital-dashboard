@@ -1,0 +1,53 @@
+{
+  "before": {
+    "alert_count_for_item": 1,
+    "critical_result_notifications": 1,
+    "results_released_notifications": 1,
+    "critical_escalated_notifications": 0,
+    "critical_not_reached_notifications": 0,
+    "critical_result_deliveries": 1,
+    "escalation_rows": 1,
+    "alert": {
+      "id": "422724b0-dc3a-471f-9077-01e51c7362e6",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "escalated_at": null,
+      "acknowledged_at": null
+    }
+  },
+  "after_notify_released_x2": {
+    "alert_count_for_item": 1,
+    "critical_result_notifications": 1,
+    "results_released_notifications": 1,
+    "critical_escalated_notifications": 0,
+    "critical_not_reached_notifications": 0,
+    "critical_result_deliveries": 1,
+    "escalation_rows": 1,
+    "alert": {
+      "id": "422724b0-dc3a-471f-9077-01e51c7362e6",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "escalated_at": null,
+      "acknowledged_at": null
+    }
+  },
+  "after_notify_critical_x2": {
+    "alert_count_for_item": 1,
+    "critical_result_notifications": 1,
+    "results_released_notifications": 1,
+    "critical_escalated_notifications": 1,
+    "critical_not_reached_notifications": 1,
+    "critical_result_deliveries": 1,
+    "escalation_rows": 6,
+    "alert": {
+      "id": "422724b0-dc3a-471f-9077-01e51c7362e6",
+      "current_level": 2,
+      "delivery_state": "not_reached",
+      "current_recipient_id": null,
+      "escalated_at": "2026-12-18T14:42:02.648800+00:00",
+      "acknowledged_at": null
+    }
+  }
+}

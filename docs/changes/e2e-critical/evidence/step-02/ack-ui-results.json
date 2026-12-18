@@ -1,0 +1,49 @@
+{
+  "before": {
+    "url": "http://127.0.0.1:8085/doctor",
+    "bannerText": "Critical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order 081AA11D · released 7 min ago · escalated\nOpen results\nAcknowledge",
+    "bannerCount": 1,
+    "escalatedShown": true
+  },
+  "dialogTitle": "Acknowledge critical result\n\nYour acknowledgment is recorded with your name and the time, and stops the escalation. Record the action taken when the escalation settings require it.\n\nAction taken / note\nBack\nAcknowledge",
+  "after": {
+    "url": "http://127.0.0.1:8085/doctor",
+    "dialogCount": 0,
+    "bannerCount": 0,
+    "acknowledgedVisible": false,
+    "toastOrText": true,
+    "bodyExcerpt": "MediFlow\n\nCLINIC\n\nDashboard\nToday's Queue\nAppointments\nMy Patients\nConsultations\nAwaiting review\nCover my results\nMonitoring review\nMy Availability\n\nINSIGHTS\n\nReports & Stats\nAI Assistant\n\nSYSTEM\n\nNotifications\nSettings\nLog out\nAO\nAmina Ordering\nDoctor\nHabari, Amina 👋\n\n18 Dec 2026\n\nManage availability\nOpen queue\nWaiting now\n0\n—\n\nno comparison\n\nIn consultation\n1\n—\n\nno comparison\n\nCompleted today\n0\n—\n\nno comparison\n\nOpen visits\n1\n—\n\nno comparison\n\nToday's queue\nOpen queue\nCC\n\nC2 Critical\n\nCash\n\nE2E consultation · Arrived 16:23\n\nIn Consultation\nRecent consultations\nView all\n\nC2 Critical\n\nMF-2026-000002 · 18 Dec 2026, 16:23\n\nIn Progress\nMy week\nReports\nSat\nSun\nMon\nTue\nWed\nThu\nFri\n0\n1\n2\n3\n4\n\nPatients seen\n\n1\n\nAvg. consultation\n\n—\n\nCollected\n\nKsh 0\n\nQuick patient search\nAll patients\n\nRECENT PATIENTS\n\nCC\nC2 Critical\nMF-2026-000002 · Male\nCN\nC1 Normal\nMF-2026-000001 · Female\nSchedule & availabi"
+  },
+  "bannerGoneAfterAck": [
+    {
+      "path": "/doctor",
+      "bannerCount": 0
+    },
+    {
+      "path": "/doctor/queue",
+      "bannerCount": 0
+    },
+    {
+      "path": "/doctor/appointments",
+      "bannerCount": 0
+    },
+    {
+      "path": "/doctor/patients",
+      "bannerCount": 0
+    },
+    {
+      "path": "/doctor/consultations",
+      "bannerCount": 0
+    },
+    {
+      "path": "/doctor/reports",
+      "bannerCount": 0
+    }
+  ],
+  "visitCheck": {
+    "url": "http://127.0.0.1:8085/doctor/consultations/41ebab82-eac9-48ff-872d-5f40aa71881e",
+    "hasAckText": true,
+    "hasCriticalValue": true,
+    "excerpt": "MediFlow\n\nCLINIC\n\nDashboard\nToday's Queue\nAppointments\nMy Patients\nConsultations\nAwaiting review\nCover my results\nMonitoring review\nMy Availability\n\nINSIGHTS\n\nReports & Stats\nAI Assistant\n\nSYSTEM\n\nNotifications\nSettings\nLog out\nAO\nAmina Ordering\nDoctor\nC2 Critical\n\nMF-2026-000002 · 38 yrs · Male · Co-pay Ksh 1,000\n\nBack to queue\nIn Consultation\nCash\nStarted 18 Dec 2026, 16:23\nVitals\nTemperature (°C)\nPulse (bpm)\nBP systolic (mmHg)\nBP diastolic (mmHg)\nResp. rate (/min)\nSpO₂ (%)\nWeight (kg)\nHeight (cm)\nConsultation\nPresenting complaint\nClinical notes\nDiagnosis\nPlan\nNo changes\nSave\nComplete visit\nPrescriptions\n\nNo prescriptions yet.\n\nDrug\nDose\nFrequency\nDuration\nQuantity\nInstructions\nAdd prescription\nLab orders\nOrder lab tests\nOrder 081AA11D\nRoutine\nVerified And Released\nCleared (Paid)\nSigned 18 Dec 2026, 16:23 · 1 h 20 min ago\n\nLab invoice INV-2026-000001 · Ksh 500 · Paid\n\nE2E TEST – NOT CLINICAL· Serum · v1\nResults Released\n\nCritical result acknowledged by Amina Ordering at 18 Dec 2026, 17:43.\n\nParameter\tResult\tFlag\tReference range\nPotassium\t2.1 mmol/L\t\nCritical Low\t3.5 – 5.1\n\nReleased 18 Dec 2026, 17:36 · performed by Faith Technician · verified by George Verifier · catalog v1\n\nReview & share\nEncounter bill\nDraft\n\nE2E consultation\n\n1 × Ksh 1,000 · consultation\n\nKsh 1,000\nEncounter bill total\nKsh 1,000\nOrder service\nImaging, procedure, supplies…\nE2E consultation · Ksh 1,000\nQty\nAdd to bill\n\nPrices come from the price list; the total is recalculated on the server. The bill is fi"
+  }
+}

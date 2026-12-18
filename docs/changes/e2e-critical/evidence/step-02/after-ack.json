@@ -1,0 +1,169 @@
+{
+  "dr_a_open_alerts_after_ack": {
+    "status": 200,
+    "body": {
+      "data": {
+        "items": []
+      }
+    }
+  },
+  "dr_a_all_alerts_after_ack": {
+    "status": 200,
+    "body": {
+      "data": {
+        "items": [
+          {
+            "acknowledged_at": "2026-12-18T14:43:44.755203+00:00",
+            "acknowledged_by": "Amina Ordering",
+            "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "acknowledged_on_behalf": false,
+            "acknowledged_on_behalf_of": null,
+            "acknowledged_on_behalf_of_name": null,
+            "acknowledgment_note": "Called ward and reviewed the critical potassium result.",
+            "action_taken": "Called ward and reviewed the critical potassium result.",
+            "age_minutes": 7,
+            "covering_for": null,
+            "current_level": 2,
+            "current_recipient": null,
+            "current_recipient_id": null,
+            "delivery_state": "not_reached",
+            "escalated_at": "2026-12-18T14:42:02.648800+00:00",
+            "escalated_to": [
+              "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+            ],
+            "escalation_history": [
+              {
+                "channels": [
+                  "in_app",
+                  "whatsapp",
+                  "sms"
+                ],
+                "error": null,
+                "id": "dfcd09c6-112e-434a-8b52-c90ac9228a95",
+                "level": 1,
+                "notified_at": "2026-12-18T14:36:38.908666+00:00",
+                "outcome": "notified",
+                "recipient_name": "Amina Ordering",
+                "recipient_rule": "ordering_doctor",
+                "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+              },
+              {
+                "channels": [
+                  "in_app",
+                  "whatsapp",
+                  "sms"
+                ],
+                "error": "No notification was created",
+                "id": "83d072e3-ee3b-46b6-8864-8e776b17936f",
+                "level": 1,
+                "notified_at": "2026-12-18T14:42:02.496000+00:00",
+                "outcome": "failed",
+                "recipient_name": "Amina Ordering",
+                "recipient_rule": "ordering_doctor",
+                "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+              },
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": null,
+                "id": "c55f220e-0091-47f7-b95a-c3225ba901f3",
+                "level": 2,
+                "notified_at": "2026-12-18T14:42:02.496000+00:00",
+                "outcome": "notified",
+                "recipient_name": "E2E Admin",
+                "recipient_rule": "role:admin",
+                "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+              },
+              {
+                "channels": [
+                  "in_app",
+                  "whatsapp",
+                  "sms"
+                ],
+                "error": "No notification was created",
+                "id": "6407c15c-9a9c-426f-a6ab-7bd152c86193",
+                "level": 1,
+                "notified_at": "2026-12-18T14:42:02.648800+00:00",
+                "outcome": "failed",
+                "recipient_name": "Amina Ordering",
+                "recipient_rule": "ordering_doctor",
+                "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+              },
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": "No notification was created",
+                "id": "e267b85d-3f7c-4c2c-8d87-c133fac842b2",
+                "level": 2,
+                "notified_at": "2026-12-18T14:42:02.648800+00:00",
+                "outcome": "failed",
+                "recipient_name": "E2E Admin",
+                "recipient_rule": "role:admin",
+                "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+              },
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": null,
+                "id": "82b65b3b-a1f4-495b-8449-deb658910898",
+                "level": 2,
+                "notified_at": "2026-12-18T14:42:02.648800+00:00",
+                "outcome": "not_reached",
+                "recipient_name": "Hellen Manager",
+                "recipient_rule": "role:lab_manager",
+                "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630"
+              },
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": null,
+                "id": "a372ca2d-ddbc-4aee-b064-2dc1aa1e6be2",
+                "level": 2,
+                "notified_at": "2026-12-18T14:43:44.755203+00:00",
+                "outcome": "acknowledged",
+                "recipient_name": "Amina Ordering",
+                "recipient_rule": "acknowledged",
+                "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+              }
+            ],
+            "id": "422724b0-dc3a-471f-9077-01e51c7362e6",
+            "is_covering": false,
+            "is_sensitive": false,
+            "item_id": "551bce95-217c-429b-a98f-c57076385d2d",
+            "last_notified_at": "2026-12-18T14:42:02.648800+00:00",
+            "order_id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3",
+            "order_reference": "081AA11D",
+            "ordering_doctor": "Amina Ordering",
+            "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "previous_alert_id": null,
+            "released_at": "2026-12-18T14:36:38.571764+00:00",
+            "test_name": "E2E TEST \u2013 NOT CLINICAL",
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          }
+        ]
+      }
+    }
+  },
+  "dr_a_duplicate_ack": {
+    "status": 409,
+    "body": {
+      "error": {
+        "code": "CONFLICT",
+        "details": {
+          "code": "LAB_ALREADY_ACKNOWLEDGED"
+        },
+        "message": "Already acknowledged"
+      }
+    }
+  },
+  "escalation_job_after_ack_15_15": {
+    "escalated": 0,
+    "minutes": 30
+  }
+}
