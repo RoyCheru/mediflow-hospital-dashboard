@@ -1,0 +1,448 @@
+=== Step 3 database evidence ===
+-[ RECORD 1 ]-------------+--------------------------------------------------
+id                        | 83bab071-7768-462b-ba3a-22ff150db742
+delegator_id              | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+delegate_id               | f7421485-0d54-48bc-908f-bae049fe1cb3
+start_at                  | 2026-12-18 20:00:00+00
+end_at                    | 2026-12-18 20:30:00+00
+status                    | ended
+reason                    | Annual leave — Dr B covers lab results and alerts
+lab_results_and_alerts    | t
+include_sensitive_results | f
+created_by_id             | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+revoked_by_id             | 
+revoked_at                | 
+revoke_reason             | 
+-[ RECORD 2 ]-------------+--------------------------------------------------
+id                        | 6940aac7-ed5a-47f5-8fb6-84cdd19f78a4
+delegator_id              | f7421485-0d54-48bc-908f-bae049fe1cb3
+delegate_id               | 0cf487e5-d211-4863-b4a8-477ef481097f
+start_at                  | 2026-12-18 20:05:00+00
+end_at                    | 2026-12-18 20:25:00+00
+status                    | ended
+reason                    | Dr B delegates own lab results while away
+lab_results_and_alerts    | t
+include_sensitive_results | f
+created_by_id             | f7421485-0d54-48bc-908f-bae049fe1cb3
+revoked_by_id             | 
+revoked_at                | 
+revoke_reason             | 
+-[ RECORD 3 ]-------------+--------------------------------------------------
+id                        | 30b236a0-25ad-481c-a071-75395112931e
+delegator_id              | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+delegate_id               | f7421485-0d54-48bc-908f-bae049fe1cb3
+start_at                  | 2026-12-18 20:31:00+00
+end_at                    | 2026-12-18 21:00:00+00
+status                    | revoked
+reason                    | Second coverage period for active revocation test
+lab_results_and_alerts    | t
+include_sensitive_results | f
+created_by_id             | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+revoked_by_id             | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+revoked_at                | 2026-12-18 20:40:00+00
+revoke_reason             | Returned early — coverage no longer needed
+-[ RECORD 4 ]-------------+--------------------------------------------------
+id                        | db6ca297-3f2a-4793-ad8a-9b11d53230d3
+delegator_id              | 0cf487e5-d211-4863-b4a8-477ef481097f
+delegate_id               | d05af98e-c37a-4784-93c1-3033fc275960
+start_at                  | 2026-12-19 09:00:00+00
+end_at                    | 2026-12-19 10:00:00+00
+status                    | scheduled
+reason                    | Admin-arranged coverage for Dr C clinic day
+lab_results_and_alerts    | t
+include_sensitive_results | f
+created_by_id             | bba309a1-5e13-4e4a-9310-3eee3d696af9
+revoked_by_id             | 
+revoked_at                | 
+revoke_reason             | 
+-[ RECORD 5 ]-------------+--------------------------------------------------
+id                        | a7a3506c-f4a0-4a01-ae58-8de3d61991f3
+delegator_id              | f7421485-0d54-48bc-908f-bae049fe1cb3
+delegate_id               | d05af98e-c37a-4784-93c1-3033fc275960
+start_at                  | 2026-12-19 10:30:00+00
+end_at                    | 2026-12-19 11:30:00+00
+status                    | scheduled
+reason                    | Department head arranging Dr B covering by Dr E
+lab_results_and_alerts    | t
+include_sensitive_results | f
+created_by_id             | 8b51580f-71aa-4bbd-8e0a-8a5edef49209
+revoked_by_id             | 
+revoked_at                | 
+revoke_reason             | 
+
+--- trial notification counts for Dr A/B delegation create ---
+-[ RECORD 1 ]-----+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+id                | 432b53d0-b6cf-446e-af8a-125f053e6037
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.delegation_created
+body              | Amina Ordering delegated lab results and critical alerts from Amina Ordering to Brian Delegate from 2026-12-18T20:00:00+00:00 until 2026-12-18T20:30:00+00:00.
+template_key      | lab_delegation_created
+status            | SENT
+dedupe_key        | lab.delegation_created:83bab071-7768-462b-ba3a-22ff150db742:scheduled:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-18 19:51:00.313487+00
+-[ RECORD 2 ]-----+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+id                | f7c8cfeb-199a-4a6c-bda7-ecd3cfff3011
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+event_type        | lab.delegation_created
+body              | Amina Ordering delegated lab results and critical alerts from Amina Ordering to Brian Delegate from 2026-12-18T20:00:00+00:00 until 2026-12-18T20:30:00+00:00.
+template_key      | lab_delegation_created
+status            | SENT
+dedupe_key        | lab.delegation_created:83bab071-7768-462b-ba3a-22ff150db742:scheduled:f7421485-0d54-48bc-908f-bae049fe1cb3
+created_at        | 2026-12-18 19:51:00.31884+00
+
+--- delegation created email deliveries main ---
+-[ RECORD 1 ]------+-----------------------------------------------------------------------------------------------------------------------
+id                 | 8b8e8dd2-98e4-47ad-b5d9-9fe30ada6068
+channel            | EMAIL
+template_key       | lab_delegation_created
+status             | SENT
+attempts           | 1
+provider_reference | email-sim-5f92c93ae24c
+sent_at            | 2026-12-18 19:51:21.624788+00
+dedupe_key         | lab.delegation_created:83bab071-7768-462b-ba3a-22ff150db742:scheduled:d4a4cb48-aabf-4206-8081-bbb1a35e06c6:staff:EMAIL
+-[ RECORD 2 ]------+-----------------------------------------------------------------------------------------------------------------------
+id                 | cfd0cf75-3dd2-46b6-a0a3-74c7b3954a90
+channel            | EMAIL
+template_key       | lab_delegation_created
+status             | SENT
+attempts           | 1
+provider_reference | email-sim-f09bc6f8631a
+sent_at            | 2026-12-18 19:51:21.702739+00
+dedupe_key         | lab.delegation_created:83bab071-7768-462b-ba3a-22ff150db742:scheduled:f7421485-0d54-48bc-908f-bae049fe1cb3:staff:EMAIL
+
+--- expired / revoked notifications and deliveries ---
+-[ RECORD 1 ]-----+---------------------------------------------------------------------------------------------------------
+id                | f6f09690-fae9-4fd3-86e3-80bbf24b7e38
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.delegation_expired
+body              | The lab results delegation from Amina Ordering to Brian Delegate ended at 2026-12-18T20:30:00+00:00.
+template_key      | lab_delegation_expired
+status            | SENT
+dedupe_key        | lab.delegation_expired:83bab071-7768-462b-ba3a-22ff150db742:ended:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-18 20:07:41.869428+00
+-[ RECORD 2 ]-----+---------------------------------------------------------------------------------------------------------
+id                | a7faec28-dc53-4b65-b0c6-d25a0b51cc79
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+event_type        | lab.delegation_expired
+body              | The lab results delegation from Amina Ordering to Brian Delegate ended at 2026-12-18T20:30:00+00:00.
+template_key      | lab_delegation_expired
+status            | SENT
+dedupe_key        | lab.delegation_expired:83bab071-7768-462b-ba3a-22ff150db742:ended:f7421485-0d54-48bc-908f-bae049fe1cb3
+created_at        | 2026-12-18 20:07:41.874265+00
+-[ RECORD 3 ]-----+---------------------------------------------------------------------------------------------------------
+id                | 1ea8ac58-a54b-402c-a74b-ce21b245aa4e
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+event_type        | lab.delegation_expired
+body              | The lab results delegation from Brian Delegate to Cynthia Unrelated ended at 2026-12-18T20:25:00+00:00.
+template_key      | lab_delegation_expired
+status            | SENT
+dedupe_key        | lab.delegation_expired:6940aac7-ed5a-47f5-8fb6-84cdd19f78a4:ended:f7421485-0d54-48bc-908f-bae049fe1cb3
+created_at        | 2026-12-18 20:07:41.950899+00
+-[ RECORD 4 ]-----+---------------------------------------------------------------------------------------------------------
+id                | d6351c4e-ccd8-44e0-bf16-d10f9dd747ff
+recipient_user_id | 0cf487e5-d211-4863-b4a8-477ef481097f
+event_type        | lab.delegation_expired
+body              | The lab results delegation from Brian Delegate to Cynthia Unrelated ended at 2026-12-18T20:25:00+00:00.
+template_key      | lab_delegation_expired
+status            | SENT
+dedupe_key        | lab.delegation_expired:6940aac7-ed5a-47f5-8fb6-84cdd19f78a4:ended:0cf487e5-d211-4863-b4a8-477ef481097f
+created_at        | 2026-12-18 20:07:41.955501+00
+-[ RECORD 5 ]-----+---------------------------------------------------------------------------------------------------------
+id                | 159b5150-68f3-4aa5-a1f9-dc0960a3ae51
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.delegation_revoked
+body              | The lab results delegation from Amina Ordering to Brian Delegate was revoked.
+template_key      | lab_delegation_revoked
+status            | SENT
+dedupe_key        | lab.delegation_revoked:30b236a0-25ad-481c-a071-75395112931e:revoked:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-18 20:08:33.201358+00
+-[ RECORD 6 ]-----+---------------------------------------------------------------------------------------------------------
+id                | f53e1d96-b39e-4254-8484-782eba889126
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+event_type        | lab.delegation_revoked
+body              | The lab results delegation from Amina Ordering to Brian Delegate was revoked.
+template_key      | lab_delegation_revoked
+status            | SENT
+dedupe_key        | lab.delegation_revoked:30b236a0-25ad-481c-a071-75395112931e:revoked:f7421485-0d54-48bc-908f-bae049fe1cb3
+created_at        | 2026-12-18 20:08:33.206711+00
+
+(0 rows)
+
+--- alert reassignment / covering alert ---
+-[ RECORD 1 ]-------------+---------------------------------------------------------------
+id                        | 901c8717-b8a3-452b-8719-824cf55a0b81
+order_id                  | e455f603-5126-4971-b372-8462be537704
+doctor_user_id            | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+current_level             | 1
+delivery_state            | delivered
+current_recipient_id      | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+last_notified_at          | 2026-12-18 19:50:00+00
+acknowledged_at           | 2026-12-18 20:10:00+00
+acknowledged_by_id        | f7421485-0d54-48bc-908f-bae049fe1cb3
+acknowledged_on_behalf    | t
+acknowledged_on_behalf_of | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+action_taken              | Called ward and reviewed critical potassium as covering doctor
+-[ RECORD 2 ]-------------+---------------------------------------------------------------
+id                        | 5d29555d-1af4-40fe-ac6b-7827f87408a9
+order_id                  | a631a682-4f5c-4b13-9ad3-3399565cf579
+doctor_user_id            | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+current_level             | 1
+delivery_state            | delivered
+current_recipient_id      | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+last_notified_at          | 2026-12-18 20:30:00+00
+acknowledged_at           | 
+acknowledged_by_id        | 
+acknowledged_on_behalf    | f
+acknowledged_on_behalf_of | 
+action_taken              | 
+
+-[ RECORD 1 ]-----+-------------------------------------
+id                | 78d934b7-c2b8-43a3-97bc-e7461df67cbe
+alert_id          | 5d29555d-1af4-40fe-ac6b-7827f87408a9
+level             | 1
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+recipient_rule    | covering_doctor
+channels          | ["in_app"]
+notified_at       | 2026-12-18 20:10:00+00
+outcome           | notified
+error             | 
+-[ RECORD 2 ]-----+-------------------------------------
+id                | 6a6fcb53-c83e-4f43-a7df-3f8843aa4727
+alert_id          | 5d29555d-1af4-40fe-ac6b-7827f87408a9
+level             | 1
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | ordering_doctor
+channels          | ["in_app"]
+notified_at       | 2026-12-18 20:30:00+00
+outcome           | reassigned
+error             | Covering doctor access ended
+-[ RECORD 3 ]-----+-------------------------------------
+id                | 7928aefb-e0c7-4863-895c-458c09236283
+alert_id          | 901c8717-b8a3-452b-8719-824cf55a0b81
+level             | 1
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | ordering_doctor
+channels          | ["in_app", "whatsapp", "sms"]
+notified_at       | 2026-12-18 19:50:00+00
+outcome           | notified
+error             | 
+-[ RECORD 4 ]-----+-------------------------------------
+id                | eda2bccc-0441-4e4a-bea1-aff30859aa13
+alert_id          | 901c8717-b8a3-452b-8719-824cf55a0b81
+level             | 1
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+recipient_rule    | acknowledged
+channels          | ["in_app"]
+notified_at       | 2026-12-18 20:10:00+00
+outcome           | acknowledged
+error             | 
+
+--- covering / reassigned notifications ---
+-[ RECORD 1 ]-----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | b108d486-3f75-4716-9846-bf4a8169d91a
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.critical_result
+body              | Critical lab result awaiting your acknowledgment for C2 Critical (order E455F603).
+template_key      | lab_critical_result
+status            | SENT
+dedupe_key        | lab.critical_result:901c8717-b8a3-452b-8719-824cf55a0b81:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-18 19:51:01.795023+00
+-[ RECORD 2 ]-----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 8bf511ad-f7c9-47a4-9331-bb46c5c432d4
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+event_type        | lab.critical_result
+body              | Critical lab result awaiting your acknowledgment for C2 Critical (order A631A682). You are covering for Amina Ordering.
+template_key      | lab_critical_result
+status            | SENT
+dedupe_key        | lab.critical_result:5d29555d-1af4-40fe-ac6b-7827f87408a9:f7421485-0d54-48bc-908f-bae049fe1cb3
+created_at        | 2026-12-18 20:01:21.107549+00
+-[ RECORD 3 ]-----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 4d114e18-1651-483e-9d93-66e3a49341ab
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.critical_result
+body              | Critical lab result awaiting your acknowledgment for C2 Critical (order A631A682).
+template_key      | lab_critical_result
+status            | SENT
+dedupe_key        | lab.critical_result:5d29555d-1af4-40fe-ac6b-7827f87408a9:reassigned:83bab071-7768-462b-ba3a-22ff150db742:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-18 20:07:41.806294+00
+
+--- Dr B audit rows for delegated actions ---
+-[ RECORD 1 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id            | e9612317-eeb7-4aea-856f-6b0f854d7d6c
+action        | lab.result_reviewed
+entity_type   | lab_order
+entity_id     | e455f603-5126-4971-b372-8462be537704
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+actor_role    | DOCTOR
+before        | null
+after         | {"reviewed_at": "2026-12-18T20:10:00+00:00", "review_note": "Covering review by Dr B in UI", "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "83bab071-7768-462b-ba3a-22ff150db742"}
+created_at    | 2026-12-18 20:10:00+00
+-[ RECORD 2 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id            | 7d511231-83ac-465c-b84e-9d80062872b7
+action        | lab.report_unshared
+entity_type   | lab_order
+entity_id     | 081aa11d-01ee-4825-bcc5-fe9e7bf628e3
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+actor_role    | DOCTOR
+before        | null
+after         | {"reason": "Covering doctor withdrew share after review", "shares": ["5ef5c3e8-4e77-4c2e-98a3-b2e1ac131421"], "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "83bab071-7768-462b-ba3a-22ff150db742"}
+created_at    | 2026-12-18 20:10:00+00
+-[ RECORD 3 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id            | d390a53a-22f3-427a-b331-6991c3f95d63
+action        | lab.report_shared
+entity_type   | lab_report_share
+entity_id     | 5ef5c3e8-4e77-4c2e-98a3-b2e1ac131421
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+actor_role    | DOCTOR
+before        | null
+after         | {"order_id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3", "report_id": "cb3c4545-461b-4cad-bbdc-266871d79364", "on_behalf": true, "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "83bab071-7768-462b-ba3a-22ff150db742", "reason": null, "sensitive_items": [], "critical_confirmed": true, "comment": true}
+created_at    | 2026-12-18 20:10:00+00
+-[ RECORD 4 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id            | 9559f66f-b1db-4f78-a752-f5b35ae41052
+action        | lab.report_download
+entity_type   | lab_report
+entity_id     | cb3c4545-461b-4cad-bbdc-266871d79364
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+actor_role    | DOCTOR
+before        | null
+after         | null
+created_at    | 2026-12-18 20:10:00+00
+-[ RECORD 5 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id            | 71076dc5-8eb4-4189-827e-59562b1a4d16
+action        | lab.critical_acknowledged_on_behalf
+entity_type   | lab_critical_alert
+entity_id     | 901c8717-b8a3-452b-8719-824cf55a0b81
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+actor_role    | DOCTOR
+before        | null
+after         | {"acknowledged_at": "2026-12-18T20:10:00+00:00", "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "on_behalf_of_name": "Amina Ordering", "delegation_id": "83bab071-7768-462b-ba3a-22ff150db742", "admin_closure": false, "current_level": 1, "action_taken": "Called ward and reviewed critical potassium as covering doctor", "note": null, "acknowledged_on_behalf": true}
+created_at    | 2026-12-18 20:10:00+00
+-[ RECORD 6 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id            | e0bba7a9-3cc7-431a-8ad1-39ee894a4833
+action        | lab.report_download
+entity_type   | lab_report
+entity_id     | b586cf8b-d221-4ccd-80b3-4a6fe8131e36
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+actor_role    | DOCTOR
+before        | null
+after         | null
+created_at    | 2026-12-18 20:10:00+00
+-[ RECORD 7 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id            | 483aeec3-5352-4516-9357-a5333e961e56
+action        | lab.report_download
+entity_type   | lab_report
+entity_id     | cb3c4545-461b-4cad-bbdc-266871d79364
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+actor_role    | DOCTOR
+before        | null
+after         | null
+created_at    | 2026-12-18 20:10:00+00
+
+--- delegation create/expire/revoke audit ---
+-[ RECORD 1 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action        | delegation.create
+entity_type   | doctor_delegation
+entity_id     | 83bab071-7768-462b-ba3a-22ff150db742
+actor_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+actor_role    | DOCTOR
+after         | {"id": "83bab071-7768-462b-ba3a-22ff150db742", "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegator_name": "Amina Ordering", "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3", "delegate_name": "Brian Delegate", "start_at": "2026-12-18T20:00:00+00:00", "end_at": "2026-12-18T20:30:00+00:00", "reason": "Annual leave \u2014 Dr B covers lab results and alerts", "lab_results_and_alerts": true, "include_sensitive_results": false, "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "created_by": "Amina Ordering", "created_at": "2026-12-18T19:51:00.283240+00:00", "status": "scheduled", "active": false, "revoked_by_id": null, "revoked_by": null, "revoked_at": null, "revoke_reason": null}
+created_at    | 2026-12-18 19:50:00+00
+-[ RECORD 2 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action        | delegation.expire
+entity_type   | doctor_delegation
+entity_id     | 83bab071-7768-462b-ba3a-22ff150db742
+actor_user_id | 
+actor_role    | SYSTEM
+after         | {"delegation_id": "83bab071-7768-462b-ba3a-22ff150db742", "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3", "ended_at": "2026-12-18T20:30:00+00:00"}
+created_at    | 2026-12-18 20:07:41.550046+00
+-[ RECORD 3 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action        | delegation.expire
+entity_type   | doctor_delegation
+entity_id     | 6940aac7-ed5a-47f5-8fb6-84cdd19f78a4
+actor_user_id | 
+actor_role    | SYSTEM
+after         | {"delegation_id": "6940aac7-ed5a-47f5-8fb6-84cdd19f78a4", "delegator_id": "f7421485-0d54-48bc-908f-bae049fe1cb3", "delegate_id": "0cf487e5-d211-4863-b4a8-477ef481097f", "ended_at": "2026-12-18T20:25:00+00:00"}
+created_at    | 2026-12-18 20:07:41.550056+00
+-[ RECORD 4 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action        | lab.critical_alert_reassigned
+entity_type   | lab_critical_alert
+entity_id     | 5d29555d-1af4-40fe-ac6b-7827f87408a9
+actor_user_id | 
+actor_role    | SYSTEM
+after         | {"from_delegate": "f7421485-0d54-48bc-908f-bae049fe1cb3", "to_doctor": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "83bab071-7768-462b-ba3a-22ff150db742", "previous_level": 1, "level": 1}
+created_at    | 2026-12-18 20:07:41.834681+00
+-[ RECORD 5 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action        | delegation.create
+entity_type   | doctor_delegation
+entity_id     | 6940aac7-ed5a-47f5-8fb6-84cdd19f78a4
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+actor_role    | DOCTOR
+after         | {"id": "6940aac7-ed5a-47f5-8fb6-84cdd19f78a4", "delegator_id": "f7421485-0d54-48bc-908f-bae049fe1cb3", "delegator_name": "Brian Delegate", "delegate_id": "0cf487e5-d211-4863-b4a8-477ef481097f", "delegate_name": "Cynthia Unrelated", "start_at": "2026-12-18T20:05:00+00:00", "end_at": "2026-12-18T20:25:00+00:00", "reason": "Dr B delegates own lab results while away", "lab_results_and_alerts": true, "include_sensitive_results": false, "created_by_id": "f7421485-0d54-48bc-908f-bae049fe1cb3", "created_by": "Brian Delegate", "created_at": "2026-12-18T19:54:24.057689+00:00", "status": "active", "active": true, "revoked_by_id": null, "revoked_by": null, "revoked_at": null, "revoke_reason": null}
+created_at    | 2026-12-18 20:10:00+00
+-[ RECORD 6 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action        | delegation.create
+entity_type   | doctor_delegation
+entity_id     | 30b236a0-25ad-481c-a071-75395112931e
+actor_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+actor_role    | DOCTOR
+after         | {"id": "30b236a0-25ad-481c-a071-75395112931e", "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegator_name": "Amina Ordering", "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3", "delegate_name": "Brian Delegate", "start_at": "2026-12-18T20:31:00+00:00", "end_at": "2026-12-18T21:00:00+00:00", "reason": "Second coverage period for active revocation test", "lab_results_and_alerts": true, "include_sensitive_results": false, "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "created_by": "Amina Ordering", "created_at": "2026-12-18T20:08:32.780009+00:00", "status": "active", "active": true, "revoked_by_id": null, "revoked_by": null, "revoked_at": null, "revoke_reason": null}
+created_at    | 2026-12-18 20:40:00+00
+-[ RECORD 7 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action        | delegation.revoke
+entity_type   | doctor_delegation
+entity_id     | 30b236a0-25ad-481c-a071-75395112931e
+actor_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+actor_role    | DOCTOR
+after         | {"id": "30b236a0-25ad-481c-a071-75395112931e", "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegator_name": "Amina Ordering", "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3", "delegate_name": "Brian Delegate", "start_at": "2026-12-18T20:31:00+00:00", "end_at": "2026-12-18T21:00:00+00:00", "reason": "Second coverage period for active revocation test", "lab_results_and_alerts": true, "include_sensitive_results": false, "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "created_by": "Amina Ordering", "created_at": "2026-12-18T20:08:32.780009+00:00", "status": "revoked", "active": false, "revoked_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "revoked_by": "Amina Ordering", "revoked_at": "2026-12-18T20:40:00+00:00", "revoke_reason": "Returned early \u2014 coverage no longer needed"}
+created_at    | 2026-12-18 20:40:00+00
+-[ RECORD 8 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action        | delegation.create
+entity_type   | doctor_delegation
+entity_id     | db6ca297-3f2a-4793-ad8a-9b11d53230d3
+actor_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+actor_role    | ADMIN
+after         | {"id": "db6ca297-3f2a-4793-ad8a-9b11d53230d3", "delegator_id": "0cf487e5-d211-4863-b4a8-477ef481097f", "delegator_name": "Cynthia Unrelated", "delegate_id": "d05af98e-c37a-4784-93c1-3033fc275960", "delegate_name": "Esther NoPhone", "start_at": "2026-12-19T09:00:00+00:00", "end_at": "2026-12-19T10:00:00+00:00", "reason": "Admin-arranged coverage for Dr C clinic day", "lab_results_and_alerts": true, "include_sensitive_results": false, "created_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9", "created_by": "E2E Admin", "created_at": "2026-12-18T20:09:04.521197+00:00", "status": "scheduled", "active": false, "revoked_by_id": null, "revoked_by": null, "revoked_at": null, "revoke_reason": null}
+created_at    | 2026-12-18 20:45:00+00
+-[ RECORD 9 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action        | delegation.create
+entity_type   | doctor_delegation
+entity_id     | a7a3506c-f4a0-4a01-ae58-8de3d61991f3
+actor_user_id | 8b51580f-71aa-4bbd-8e0a-8a5edef49209
+actor_role    | DOCTOR
+after         | {"id": "a7a3506c-f4a0-4a01-ae58-8de3d61991f3", "delegator_id": "f7421485-0d54-48bc-908f-bae049fe1cb3", "delegator_name": "Brian Delegate", "delegate_id": "d05af98e-c37a-4784-93c1-3033fc275960", "delegate_name": "Esther NoPhone", "start_at": "2026-12-19T10:30:00+00:00", "end_at": "2026-12-19T11:30:00+00:00", "reason": "Department head arranging Dr B covering by Dr E", "lab_results_and_alerts": true, "include_sensitive_results": false, "created_by_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209", "created_by": "David Head", "created_at": "2026-12-18T20:09:04.646832+00:00", "status": "scheduled", "active": false, "revoked_by_id": null, "revoked_by": null, "revoked_at": null, "revoke_reason": null}
+created_at    | 2026-12-18 20:45:00+00
+
+--- share record & report share audit ---
+-[ RECORD 1 ]-+--------------------------------------------
+id            | 5ef5c3e8-4e77-4c2e-98a3-b2e1ac131421
+order_id      | 081aa11d-01ee-4825-bcc5-fe9e7bf628e3
+doctor_id     | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487
+shared_by_id  | f7421485-0d54-48bc-908f-bae049fe1cb3
+on_behalf     | t
+shared_at     | 2026-12-18 20:10:00+00
+revoked_at    | 2026-12-18 20:10:00+00
+revoked_by_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+revoke_reason | Covering doctor withdrew share after review
+
+-[ RECORD 1 ]-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action        | lab.report_unshared
+entity_type   | lab_order
+entity_id     | 081aa11d-01ee-4825-bcc5-fe9e7bf628e3
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+after         | {"reason": "Covering doctor withdrew share after review", "shares": ["5ef5c3e8-4e77-4c2e-98a3-b2e1ac131421"], "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "83bab071-7768-462b-ba3a-22ff150db742"}
+created_at    | 2026-12-18 20:10:00+00
+-[ RECORD 2 ]-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action        | lab.report_shared
+entity_type   | lab_report_share
+entity_id     | 5ef5c3e8-4e77-4c2e-98a3-b2e1ac131421
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+after         | {"order_id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3", "report_id": "cb3c4545-461b-4cad-bbdc-266871d79364", "on_behalf": true, "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "83bab071-7768-462b-ba3a-22ff150db742", "reason": null, "sensitive_items": [], "critical_confirmed": true, "comment": true}
+created_at    | 2026-12-18 20:10:00+00
+
+--- audit append-only triggers on audit_logs ---
+           tgname           | table_name 
+----------------------------+------------
+ trg_audit_logs_append_only | audit_logs
+ trg_audit_logs_no_truncate | audit_logs
+(2 rows)
+

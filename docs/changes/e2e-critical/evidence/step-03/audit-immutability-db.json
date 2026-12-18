@@ -1,0 +1,26 @@
+{
+  "target": {
+    "id": "71076dc5-8eb4-4189-827e-59562b1a4d16",
+    "action": "lab.critical_acknowledged_on_behalf",
+    "entity_id": "901c8717-b8a3-452b-8719-824cf55a0b81"
+  },
+  "count_before": 302,
+  "update_action": {
+    "blocked": true,
+    "error": "ProgrammingError: (psycopg.errors.InsufficientPrivilege) audit_logs is append-only: UPDATE refused\nCONTEXT:  PL/pgSQL function mediflow_refuse_change() line 3 at RAISE\n[SQL: UPDATE audit_logs SET action=%(action)s::VARCHAR WHERE audit_logs.id = %(id_1)s::UUID]\n[parameters: {'action': 'tampered', 'id_1': UUID('71076dc5-8eb4-4189-827e-59562b1a4d16')}]\n(Background on this error at: https://sqlalche.me/e/21/f405)"
+  },
+  "delete_row": {
+    "blocked": true,
+    "error": "ProgrammingError: (psycopg.errors.InsufficientPrivilege) audit_logs is append-only: DELETE refused\nCONTEXT:  PL/pgSQL function mediflow_refuse_change() line 3 at RAISE\n[SQL: DELETE FROM audit_logs WHERE audit_logs.id = %(id_1)s::UUID]\n[parameters: {'id_1': UUID('71076dc5-8eb4-4189-827e-59562b1a4d16')}]\n(Background on this error at: https://sqlalche.me/e/21/f405)"
+  },
+  "truncate_table": {
+    "blocked": true,
+    "error": "ProgrammingError: (psycopg.errors.InsufficientPrivilege) audit_logs is append-only: TRUNCATE refused\nCONTEXT:  PL/pgSQL function mediflow_refuse_change() line 3 at RAISE\n[SQL: TRUNCATE TABLE audit_logs]\n(Background on this error at: https://sqlalche.me/e/21/f405)"
+  },
+  "row_after": {
+    "exists": true,
+    "action": "lab.critical_acknowledged_on_behalf",
+    "entity_id": "901c8717-b8a3-452b-8719-824cf55a0b81"
+  },
+  "count_after": 302
+}

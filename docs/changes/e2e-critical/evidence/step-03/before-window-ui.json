@@ -1,0 +1,23 @@
+{
+  "dr_a": {
+    "url": "http://127.0.0.1:8085/doctor",
+    "bannerCount": 1,
+    "bannerText": "Critical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order E455F603 · released 2 min ago\nOpen results\nAcknowledge",
+    "hasCoveringPanel": true,
+    "hasAlert": true
+  },
+  "dr_b": {
+    "url": "http://127.0.0.1:8085/doctor",
+    "bannerCount": 0,
+    "coveringText": "not covering",
+    "hasCoveringForAmina": false,
+    "hasEndDate": false,
+    "hasAlertText": false,
+    "excerpt": "MediFlow\n\nCLINIC\n\nDashboard\nToday's Queue\nAppointments\nMy Patients\nConsultations\nAwaiting review\nCover my results\nMonitoring review\nMy Availability\n\nINSIGHTS\n\nReports & Stats\nAI Assistant\n\nSYSTEM\n\nNotifications\nSettings\nLog out\nBD\nBrian Delegate\nDoctor\nHabari, Brian 👋\n\n18 Dec 2026\n\nManage availability\nOpen queue\nWaiting now\n0\n—\n\nno comparison\n\nIn consultation\n0\n—\n\nno comparison\n\nCompleted today\n0\n—\n\nno comparison\n\nOpen visits\n0\n—\n\nno comparison\n\nToday's queue\nOpen queue\n\nNo patients waiting.\n\nRecent consultations\nView all\n\nNo consultations yet.\n\nMy week\nReports\nSat\nSun\nMon\nTue\nWed\nThu\nFri\n0\n1\n2\n3\n4\n\nPatients seen\n\n0\n\nAvg. consultation\n\n—\n\nCollected\n\nKsh 0\n\nQuick patient search\nAll patients\n\nRECENT PATIENTS\n\nNo patients yet.\nSchedule & availability\nManage\n\nToday's shift\n\nNot working today\n\nSlot length\n\n—\n\nNEXT OPEN SLOTS TODAY\n\nNo open slots left today.\n\nMY APPOINTMENTS TODAY\n\nSee all\n\nNo appointments today.\n\nCovering for\nCover my results\n\nYou are not covering another doctor's results right now.\n\nResults awaiting review\nView all\n\nNothing awaiting review\n\nReleased ordinary results appear here until you mark them reviewed.\n\nLab results\n\nNo released lab results yet.\n\nMonitoring due\n\nN"
+  },
+  "dr_b_consult_attempt": {
+    "url": "http://127.0.0.1:8085/doctor/consultations/41ebab82-eac9-48ff-872d-5f40aa71881e",
+    "hasForbidden": false,
+    "excerpt": "MediFlow\n\nCLINIC\n\nDashboard\nToday's Queue\nAppointments\nMy Patients\nConsultations\nAwaiting review\nCover my results\nMonitoring review\nMy Availability\n\nINSIGHTS\n\nReports & Stats\nAI Assistant\n\nSYSTEM\n\nNotifications\nSettings\nLog out\nBD\nBrian Delegate\nDoctor"
+  }
+}

@@ -1,0 +1,45 @@
+=== Ordering doctor ownership check (files/synthetic data) ===
+--- PDF text lines (from Dr B download of fresh report E455F603 / LAB-RPT-2026-000004) ---
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Ordering doctor) Tj T* ET
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (Amina Ordering) Tj T* ET
+--- PDF name counts ---
+Amina Ordering count: 1
+Brian Delegate count: 0
+--- DB order ownership and share rows ---
+                  id                  |          ordering_doctor_id          |          doctor_profile_id           |            doctor_user_id            | ordering_doctor 
+--------------------------------------+--------------------------------------+--------------------------------------+--------------------------------------+-----------------
+ 081aa11d-01ee-4825-bcc5-fe9e7bf628e3 | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487 | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487 | d4a4cb48-aabf-4206-8081-bbb1a35e06c6 | Amina Ordering
+ e1817e33-17df-4be9-aab7-4395bd1e98c1 | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487 | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487 | d4a4cb48-aabf-4206-8081-bbb1a35e06c6 | Amina Ordering
+ a680bf58-8d89-4d74-9cd5-5d105751c3c0 | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487 | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487 | d4a4cb48-aabf-4206-8081-bbb1a35e06c6 | Amina Ordering
+ e455f603-5126-4971-b372-8462be537704 | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487 | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487 | d4a4cb48-aabf-4206-8081-bbb1a35e06c6 | Amina Ordering
+ a631a682-4f5c-4b13-9ad3-3399565cf579 | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487 | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487 | d4a4cb48-aabf-4206-8081-bbb1a35e06c6 | Amina Ordering
+(5 rows)
+
+-[ RECORD 1 ]-+--------------------------------------------
+id            | 5ef5c3e8-4e77-4c2e-98a3-b2e1ac131421
+order_id      | 081aa11d-01ee-4825-bcc5-fe9e7bf628e3
+report_id     | cb3c4545-461b-4cad-bbdc-266871d79364
+doctor_id     | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487
+shared_by_id  | f7421485-0d54-48bc-908f-bae049fe1cb3
+on_behalf     | t
+reason        | 
+revoked_at    | 2026-12-18 20:10:00+00
+revoke_reason | Covering doctor withdrew share after review
+shared_by     | Brian Delegate
+
+                  id                  |               order_id               |      reference      |   kind   | has_sensitive | version_number | byte_size 
+--------------------------------------+--------------------------------------+---------------------+----------+---------------+----------------+-----------
+ cb3c4545-461b-4cad-bbdc-266871d79364 | 081aa11d-01ee-4825-bcc5-fe9e7bf628e3 | LAB-RPT-2026-000001 | original | f             |              1 |      7402
+ 7493c4dc-b55b-4c72-91a2-583a40c0e085 | e1817e33-17df-4be9-aab7-4395bd1e98c1 | LAB-RPT-2026-000002 | original | f             |              1 |      7402
+ 542ebeb2-ecab-4751-b9fd-abe29a75dc3b | a680bf58-8d89-4d74-9cd5-5d105751c3c0 | LAB-RPT-2026-000003 | original | t             |              1 |      7406
+ b586cf8b-d221-4ccd-80b3-4a6fe8131e36 | e455f603-5126-4971-b372-8462be537704 | LAB-RPT-2026-000004 | original | f             |              1 |      7402
+ 63393f09-d9e0-4a3e-b7b3-d949c0af6b82 | a631a682-4f5c-4b13-9ad3-3399565cf579 | LAB-RPT-2026-000005 | original | f             |              1 |      7402
+(5 rows)
+
+--- report payload ordering doctor if stored in lab_report_versions/payload (inspect tables) ---
+    table_name     
+-------------------
+ lab_reports
+ lab_report_shares
+(2 rows)
+

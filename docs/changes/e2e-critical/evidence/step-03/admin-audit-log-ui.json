@@ -1,0 +1,33 @@
+{
+  "initialHasRows": true,
+  "initialExcerpt": "MediFlow\n\nGENERAL\n\nDashboard\nAppointments\nPatients\nClinical Visits\nDoctors & Staff\nDepartments & Services\nPharmacy\nLaboratory\n\nFINANCE & COMPLIANCE\n\nBilling & Payments\nSHA Claims\nAudit Log\nAnalytics & Reports\n\nSYSTEM\n\nNotifications\nAI Assistant\nSettings\nLog out\nEA\nE2E Admin\nAdministrator\nAudit Log\n\nEvery sensitive action, who did it, and from where.\n\nExport CSV\nAudit events\n306\n—\n\nno comparison\n\nOn this page\n15\n—\n\nno comparison\n\nSensitive (page)\n0\n—\n\nno comparison\n\nExports (page)\n0\n—\n\nno comparison\n\nRole: All\nADMIN\nDOCTOR\nRECEPTIONIST\nCASHIER\nPATIENT\nFrom\nTo\nTIMESTAMP\tACTOR\tROLE\tACTION\tENTITY\tENTITY ID\tIP / DEVICE\tACTION\n18 Dec 2026, 23:45\tE2E Admin\t\nAdmin\tAuth.Login\tUser\tbba309a1-5e1\t127.0.0.1\t\nView\n18 Dec 2026, 23:45\tAmina Ordering\t\nDoctor\tAuth.Login\tUser\td4a4cb48-aab\t127.0.0.1\t\nView\n18 Dec 2026, 23:45\tBrian Delegate\t\nDoctor\tAuth.Login\tUser\tf7421485-0d5\t127.0.0.1\t\nView\n18 Dec 2026, 23:45\tE2E Admin\t\nAdmin\tAuth.Login\tUser\tbba309a1-5e1\t127.0.0.1\t\nView\n18 Dec 2026, 23:45\tE2E Admin\t\nAdmin\tNotification Delivery.Retry\tNotification Delivery\tb604ad77-f08\t127.0.0.1\t\nView\n18 Dec 2026, 23:45\tE2E Admin\t\nAdmin\tNotification Delivery.Retry\tNotification Delivery\t78959dfb-678\t127.0.0.1\t\nView\n18 Dec 2026, 23:45\tE2E Admin\t\nAdmin\tAuth.Login\tUser\tbba309a1-5e1\t127.0.0.1\t\nView\n18 Dec 2026, 23:45\tAmina Ordering\t\nDoctor\tAuth.Login\tUser\td4a4cb48-aab\t127.0.0.1\t\nView\n18 Dec 2026, 23:45\tE2E Admin\t\nAdmin\tA",
+  "afterSearchHasBrian": true,
+  "afterSearchRows": [],
+  "afterSearchExcerpt": "MediFlow\n\nGENERAL\n\nDashboard\nAppointments\nPatients\nClinical Visits\nDoctors & Staff\nDepartments & Services\nPharmacy\nLaboratory\n\nFINANCE & COMPLIANCE\n\nBilling & Payments\nSHA Claims\nAudit Log\nAnalytics & Reports\n\nSYSTEM\n\nNotifications\nAI Assistant\nSettings\nLog out\nEA\nE2E Admin\nAdministrator\nAudit Log\n\nEvery sensitive action, who did it, and from where.\n\nExport CSV\nAudit events\n21\n—\n\nno comparison\n\nOn this page\n15\n—\n\nno comparison\n\nSensitive (page)\n0\n—\n\nno comparison\n\nExports (page)\n0\n—\n\nno comparison\n\nRole: All\nADMIN\nDOCTOR\nRECEPTIONIST\nCASHIER\nPATIENT\nFrom\nTo\nTIMESTAMP\tACTOR\tROLE\tACTION\tENTITY\tENTITY ID\tIP / DEVICE\tACTION\n18 Dec 2026, 23:45\tBrian Delegate\t\nDoctor\tAuth.Login\tUser\tf7421485-0d5\t127.0.0.1\t\nView\n18 Dec 2026, 23:45\tBrian Delegate\t\nDoctor\tAuth.Login\tUser\tf7421485-0d5\t127.0.0.1\t\nView\n18 Dec 2026, 23:40\tBrian Delegate\t\nDoctor\tAuth.Login\tUser\tf7421485-0d5\t127.0.0.1\t\nView\n18 Dec 2026, 23:29\tBrian Delegate\t\nDoctor\tAuth.Login\tUser\tf7421485-0d5\t127.0.0.1\t\nView\n18 Dec 2026, 23:10\tBrian Delegate\t\nDoctor\tLab.Report Download\tLab Report\tcb3c4545-461\t127.0.0.1\t\nView\n18 Dec 2026, 23:10\tBrian Delegate\t\nDoctor\tLab.Report Download\tLab Report\tb586cf8b-d22\t127.0.0.1\t\nView\n18 Dec 2026, 23:10\tBrian Delegate\t\nDoctor\tLab.Critical Acknowledged On Behalf\tLab Critical Alert\t901c8717-b8a\t127.0.0.1\t\nView\n18 Dec 2026, 23:10\tBrian Delegate\t\nDoctor\tLab.Report Download\tLab Report\tcb3c4545-461\t127.0.0.1\t\nView\n18 Dec 2026, 23:10\tBrian Delegate\t\nDoctor\tLab.Report Shared\tLab Report Share\t5ef5c3e8-4e7\t127.0.0.1\t\nView\n18 Dec 2026, 23:10\tBrian Delegate\t\nDoctor\tAuth.Login\tUser\tf7421485-0d5\t127.0.0.1\t\nView\n18 Dec 2026, 23:10\tBrian Delegate\t\nDoctor\tLab.Report Unshared\tLab Order\t081aa11d-01e\t127.0.0.1\t\nView\n18 Dec 2026, 23:10\tBrian Delegate\t\nDoctor\tAuth.Login\tUser\tf7421485-0d5\t127.0.0.1\t\nView\n18 Dec 2026, 23:10\tBrian Delegate\t\nDoctor\tLab.Result Reviewed\tLab Order\te455f603-512\t127.0.0.1\t\nView\n18 Dec 2026, 23:10\tBrian Delegate\t\nDoctor\tAuth.Login\tUser\tf7421485-0d5\t127.0.0.1\t\nView\n18 Dec 2026, 23:10\tBrian Delegate\t\nDoctor\tDelegation.Create\tDoctor Delegation\t6940aac7-ed5\t127.0.0.1\t\nView\nPage 1 of 2 · 21 events\nPrevious\nNext",
+  "buttons": [
+    "Log out",
+    "EA\nE2E Admin\nAdministrator",
+    "Export CSV",
+    "View",
+    "View",
+    "View",
+    "View",
+    "View",
+    "View",
+    "View",
+    "View",
+    "View",
+    "View",
+    "View",
+    "View",
+    "View",
+    "View",
+    "View",
+    "Previous",
+    "Next"
+  ],
+  "rowButtons": [
+    "View"
+  ],
+  "hasEditDelete": false
+}

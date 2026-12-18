@@ -1,0 +1,144 @@
+{
+  "restore_escalation_settings": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": true,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp",
+              "sms"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 30
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 2,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": null
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Fri, 18 Dec 2026 20:12:23 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "375",
+      "X-Request-Id": "f3f5fb5f-b363-4505-9988-18b73ffe5a06",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "escalation_after_restore": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": true,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp",
+              "sms"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 30
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 2,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": null
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Fri, 18 Dec 2026 20:12:23 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "375",
+      "X-Request-Id": "c3ea6868-6ff6-4060-ab5d-244330f3c222",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "dr_a_orders": {
+    "081aa11d": {
+      "status": 200,
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "f658a7dc-d78d-4c7c-b9fe-a1a036c7b487",
+      "covering_for": null,
+      "share": null,
+      "report": {
+        "id": "cb3c4545-461b-4cad-bbdc-266871d79364",
+        "reference": "LAB-RPT-2026-000001",
+        "has_sensitive": false
+      }
+    },
+    "e455f603": {
+      "status": 200,
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "f658a7dc-d78d-4c7c-b9fe-a1a036c7b487",
+      "covering_for": null,
+      "share": null,
+      "report": {
+        "id": "b586cf8b-d221-4ccd-80b3-4a6fe8131e36",
+        "reference": "LAB-RPT-2026-000004",
+        "has_sensitive": false
+      }
+    },
+    "a631a682": {
+      "status": 200,
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "f658a7dc-d78d-4c7c-b9fe-a1a036c7b487",
+      "covering_for": null,
+      "share": null,
+      "report": {
+        "id": "63393f09-d9e0-4a3e-b7b3-d949c0af6b82",
+        "reference": "LAB-RPT-2026-000005",
+        "has_sensitive": false
+      }
+    },
+    "sensitive": {
+      "status": 200,
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "f658a7dc-d78d-4c7c-b9fe-a1a036c7b487",
+      "covering_for": null,
+      "share": null,
+      "report": {
+        "id": "542ebeb2-ecab-4751-b9fd-abe29a75dc3b",
+        "reference": "LAB-RPT-2026-000003",
+        "has_sensitive": true
+      }
+    }
+  }
+}

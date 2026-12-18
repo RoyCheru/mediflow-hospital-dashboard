@@ -1,0 +1,81 @@
+{
+  "channels": {
+    "items": [
+      {
+        "channel": "EMAIL",
+        "configured": true,
+        "configured_secrets": [],
+        "enabled": true,
+        "last_error": null,
+        "last_success_at": "2026-12-18T12:48:05.476817+00:00",
+        "provider": "console",
+        "settings": {}
+      },
+      {
+        "channel": "SMS",
+        "configured": true,
+        "configured_secrets": [],
+        "enabled": true,
+        "last_error": null,
+        "last_success_at": "2026-12-18T12:48:05.396208+00:00",
+        "provider": "console",
+        "settings": {}
+      },
+      {
+        "channel": "WHATSAPP",
+        "configured": true,
+        "configured_secrets": [],
+        "enabled": true,
+        "last_error": null,
+        "last_success_at": "2026-12-18T18:56:21.777659+00:00",
+        "provider": "console",
+        "settings": {}
+      }
+    ]
+  },
+  "escalation_settings_initial": {
+    "critical_escalation_minutes": 30,
+    "is_default": true,
+    "levels": [
+      {
+        "channels": [
+          "in_app",
+          "whatsapp",
+          "sms"
+        ],
+        "level": 1,
+        "recipient_rule": "ordering_doctor",
+        "timeout_minutes": 30
+      },
+      {
+        "channels": [
+          "in_app"
+        ],
+        "level": 2,
+        "recipient_rule": "role:admin",
+        "timeout_minutes": null
+      }
+    ],
+    "repeat_interval_minutes": null,
+    "require_action_note": false,
+    "unreviewed_overdue_minutes": null,
+    "warning": null
+  },
+  "delegations_initial": {
+    "items": []
+  },
+  "sensitive_order": {
+    "order_id": "a680bf58-8d89-4d74-9cd5-5d105751c3c0",
+    "reference": "A680BF58",
+    "item_id": "1d5bce1a-f558-4a0a-bfee-1c8fa1be1c84",
+    "specimen_id": "fe2e97b1-6dbf-4485-a84b-50910917df0c",
+    "invoice_id": "2d1c7468-f8f8-4f38-be28-4909f5d251e9",
+    "total_minor": 60000,
+    "item_name": "E2E SENSITIVE TEST \u2013 NOT CLINICAL",
+    "is_sensitive": true,
+    "flag": "normal",
+    "result_state": "released",
+    "status": "verified",
+    "alert_created": false
+  }
+}

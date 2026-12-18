@@ -1,0 +1,157 @@
+{
+  "admin_create_no_reason": {
+    "status": 422,
+    "body": {
+      "error": {
+        "code": "UNPROCESSABLE_ENTITY",
+        "details": {
+          "reason": [
+            "At least 5 characters"
+          ]
+        },
+        "message": "Give a reason for the delegation"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Fri, 18 Dec 2026 20:09:04 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "134",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "X-Request-Id": "18f0add2-4bd2-4590-8d79-b0239e573d6a",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Connection": "close"
+    }
+  },
+  "admin_create_valid": {
+    "status": 201,
+    "body": {
+      "data": {
+        "active": false,
+        "created_at": "2026-12-18T20:09:04.521197+00:00",
+        "created_by": "E2E Admin",
+        "created_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+        "delegate_id": "d05af98e-c37a-4784-93c1-3033fc275960",
+        "delegate_name": "Esther NoPhone",
+        "delegator_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+        "delegator_name": "Cynthia Unrelated",
+        "end_at": "2026-12-19T10:00:00+00:00",
+        "id": "db6ca297-3f2a-4793-ad8a-9b11d53230d3",
+        "include_sensitive_results": false,
+        "lab_results_and_alerts": true,
+        "reason": "Admin-arranged coverage for Dr C clinic day",
+        "revoke_reason": null,
+        "revoked_at": null,
+        "revoked_by": null,
+        "revoked_by_id": null,
+        "start_at": "2026-12-19T09:00:00+00:00",
+        "status": "scheduled"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Fri, 18 Dec 2026 20:09:04 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "669",
+      "X-Request-Id": "c0f93618-e6cd-4e13-84ab-4ea35bf71e4a",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "head_create_no_reason": {
+    "status": 422,
+    "body": {
+      "error": {
+        "code": "UNPROCESSABLE_ENTITY",
+        "details": {
+          "reason": [
+            "At least 5 characters"
+          ]
+        },
+        "message": "Give a reason for the delegation"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Fri, 18 Dec 2026 20:09:04 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "134",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "X-Request-Id": "1d920a7c-944a-43a2-92a9-785ca60b7bba",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Connection": "close"
+    }
+  },
+  "head_create_valid": {
+    "status": 201,
+    "body": {
+      "data": {
+        "active": false,
+        "created_at": "2026-12-18T20:09:04.646832+00:00",
+        "created_by": "David Head",
+        "created_by_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+        "delegate_id": "d05af98e-c37a-4784-93c1-3033fc275960",
+        "delegate_name": "Esther NoPhone",
+        "delegator_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "delegator_name": "Brian Delegate",
+        "end_at": "2026-12-19T11:30:00+00:00",
+        "id": "a7a3506c-f4a0-4a01-ae58-8de3d61991f3",
+        "include_sensitive_results": false,
+        "lab_results_and_alerts": true,
+        "reason": "Department head arranging Dr B covering by Dr E",
+        "revoke_reason": null,
+        "revoked_at": null,
+        "revoked_by": null,
+        "revoked_by_id": null,
+        "start_at": "2026-12-19T10:30:00+00:00",
+        "status": "scheduled"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Fri, 18 Dec 2026 20:09:04 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "671",
+      "X-Request-Id": "50cd847f-7207-4af8-8557-8482e2469fe9",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "dr_e_create_for_others": {
+    "status": 403,
+    "body": {
+      "error": {
+        "code": "FORBIDDEN",
+        "details": {},
+        "message": "Only the doctor, an admin or the department head can create this delegation"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Fri, 18 Dec 2026 20:09:04 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "132",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "X-Request-Id": "e7df9c52-8549-478e-b624-45a67b8122c5",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Connection": "close"
+    }
+  }
+}

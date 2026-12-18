@@ -1,0 +1,1743 @@
+{
+  "job_result": {
+    "escalated": 0,
+    "minutes": 30
+  },
+  "cover_alert_after_job": {
+    "id": "5d29555d-1af4-40fe-ac6b-7827f87408a9",
+    "current_level": 1,
+    "delivery_state": "delivered",
+    "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "last_notified_at": "2026-12-18T20:30:00+00:00",
+    "acknowledged_at": null
+  },
+  "before_end_1s_http": {
+    "summary": {
+      "dr_b_order_081": {
+        "status": 200,
+        "reference": "081AA11D",
+        "covering_for": "Amina Ordering"
+      },
+      "dr_b_order_prewindow": {
+        "status": 200,
+        "reference": "E455F603",
+        "covering_for": "Amina Ordering"
+      },
+      "dr_b_order_cover": {
+        "status": 200,
+        "reference": "A631A682",
+        "covering_for": "Amina Ordering"
+      },
+      "dr_b_covering": {
+        "status": 200,
+        "items": [
+          {
+            "id": "83bab071-7768-462b-ba3a-22ff150db742",
+            "delegator_name": "Amina Ordering",
+            "delegate_name": "Brian Delegate",
+            "status": "active",
+            "start_at": "2026-12-18T20:00:00+00:00",
+            "end_at": "2026-12-18T20:30:00+00:00"
+          }
+        ]
+      },
+      "dr_b_alerts": {
+        "status": 200,
+        "items": [
+          {
+            "id": "5d29555d-1af4-40fe-ac6b-7827f87408a9",
+            "order_reference": "A631A682",
+            "covering_for": "Amina Ordering",
+            "current_level": 1,
+            "current_recipient": "Amina Ordering",
+            "delivery_state": "delivered",
+            "acknowledged_at": null
+          }
+        ]
+      },
+      "dr_a_alerts": {
+        "status": 200,
+        "items": [
+          {
+            "id": "5d29555d-1af4-40fe-ac6b-7827f87408a9",
+            "order_reference": "A631A682",
+            "covering_for": null,
+            "current_level": 1,
+            "current_recipient": "Amina Ordering",
+            "delivery_state": "delivered",
+            "acknowledged_at": null
+          }
+        ]
+      },
+      "dr_a_order_081": {
+        "status": 200,
+        "reference": "081AA11D",
+        "covering_for": null
+      }
+    },
+    "full": {
+      "dr_b_order_081": {
+        "status": 200,
+        "body": {
+          "data": {
+            "cancel_reason": null,
+            "cancelled_at": null,
+            "clearance": "cleared",
+            "clearance_reason": "Invoice paid in full",
+            "cleared_at": "2026-12-18T13:23:21.778209+00:00",
+            "clinical_notes": null,
+            "covering_for": "Amina Ordering",
+            "covers_delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "created_at": "2026-12-18T13:23:20.091878+00:00",
+            "id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3",
+            "invoice": {
+              "balance_minor": 0,
+              "currency": "KES",
+              "id": "ca888aa5-d6f6-46c2-93f2-6de734686cc3",
+              "invoice_number": "INV-2026-000001",
+              "status": "PAID",
+              "total_minor": 50000
+            },
+            "items": [
+              {
+                "cancel_reason": null,
+                "cancelled_at": null,
+                "cleared_at": "2026-12-18T13:23:21.778209+00:00",
+                "code": "E2EORD",
+                "collected_at": "2026-12-18T13:23:23.395510+00:00",
+                "critical_alert": {
+                  "acknowledged_at": "2026-12-18T14:43:44.755203+00:00",
+                  "acknowledged_by": "Amina Ordering",
+                  "id": "422724b0-dc3a-471f-9077-01e51c7362e6"
+                },
+                "id": "551bce95-217c-429b-a98f-c57076385d2d",
+                "is_sensitive": false,
+                "name": "E2E TEST \u2013 NOT CLINICAL",
+                "panel_id": null,
+                "pregnancy_status": "not_applicable",
+                "processing_at": "2026-12-18T13:23:23.609618+00:00",
+                "received_at": "2026-12-18T13:23:23.511543+00:00",
+                "released_at": "2026-12-18T14:36:38.571764+00:00",
+                "result_state": "released",
+                "results": [
+                  {
+                    "amendment": null,
+                    "catalog": {
+                      "approved_at": "2026-12-18T12:48:04.313899+00:00",
+                      "test_code": "E2EORD",
+                      "test_name": "E2E TEST \u2013 NOT CLINICAL",
+                      "version_id": "ef6a9f15-e908-4289-9057-98cc02f36784",
+                      "version_number": 1
+                    },
+                    "critical": {
+                      "high": 6.5,
+                      "low": 2.5
+                    },
+                    "display_value": "2.1",
+                    "entered": null,
+                    "flag": "critical_low",
+                    "formula": null,
+                    "interpretation": null,
+                    "interpretation_system": null,
+                    "item_comment": null,
+                    "item_interpretation": null,
+                    "not_performed_reason": null,
+                    "parameter": {
+                      "code": "k",
+                      "display_order": 10,
+                      "loinc_code": null,
+                      "name": "Potassium",
+                      "result_type": "numeric",
+                      "visibility": "printed"
+                    },
+                    "patient": {
+                      "age_years": 38.43,
+                      "on_date": "2026-12-18",
+                      "pregnancy_status": "not_applicable",
+                      "sex": "male"
+                    },
+                    "performed_at": "2026-12-18T13:23:25.977476+00:00",
+                    "performed_by": {
+                      "id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+                      "name": "Faith Technician"
+                    },
+                    "range": {
+                      "age_high_value": null,
+                      "age_low_value": 0,
+                      "age_unit": "years",
+                      "condition": null,
+                      "high": 5.1,
+                      "low": 3.5,
+                      "normal_text": null,
+                      "sex": "any",
+                      "text": "3.5 \u2013 5.1"
+                    },
+                    "range_status": "found",
+                    "released_at": "2026-12-18T14:36:38.571764+00:00",
+                    "safeguards": {
+                      "delta_acknowledged_at": null,
+                      "delta_failed": false,
+                      "delta_previous": null,
+                      "plausibility_override_reason": null
+                    },
+                    "self_verified": false,
+                    "technician_comment": null,
+                    "unit": "mmol/L",
+                    "value": 2.1,
+                    "verified_at": "2026-12-18T14:36:38.571764+00:00",
+                    "verified_by": {
+                      "id": "64726aec-2261-4552-b764-920cb5b91213",
+                      "name": "George Verifier"
+                    },
+                    "version_number": 1
+                  }
+                ],
+                "results_entered_at": "2026-12-18T13:23:26.277678+00:00",
+                "specimen_id": "ae373216-24ba-4fdf-942f-bd615c4ee757",
+                "specimen_type": "Serum",
+                "status": "verified",
+                "status_changed_at": "2026-12-18T14:36:38.571764+00:00",
+                "test_id": "5fd98567-98f6-41b3-a170-c78495204d99",
+                "version_number": 1
+              }
+            ],
+            "lock_reason": null,
+            "locked": false,
+            "ordering_doctor": "Amina Ordering",
+            "ordering_doctor_id": "f658a7dc-d78d-4c7c-b9fe-a1a036c7b487",
+            "override_by": null,
+            "override_justification": null,
+            "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "pregnancy": {
+              "applicable": false,
+              "required": null,
+              "status": "not_applicable"
+            },
+            "priority": "routine",
+            "reference": "081AA11D",
+            "report": {
+              "amended": false,
+              "byte_size": 7402,
+              "generated_at": "2026-12-18T14:36:38.756809+00:00",
+              "has_sensitive": false,
+              "id": "cb3c4545-461b-4cad-bbdc-266871d79364",
+              "kind": "original",
+              "order_id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3",
+              "page_count": 1,
+              "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+              "reference": "LAB-RPT-2026-000001",
+              "released_at": "2026-12-18T14:36:38.571764+00:00",
+              "sha256": "ee1657694fbba9f0ce55d8763af145a8c3bfbf23a6ed336aa01fbb2de99850ba",
+              "supersedes": null,
+              "verification_code": "D7BE26DC72B30276",
+              "version_number": 1
+            },
+            "review_note": null,
+            "reviewed_at": null,
+            "reviewed_by": null,
+            "reviewed_on_behalf_of_id": null,
+            "share": null,
+            "signed_at": "2026-12-18T13:23:20.649129+00:00",
+            "specimens": [
+              {
+                "accession_id": "LAB-20261218-0001",
+                "collected_at": "2026-12-18T13:23:23.395510+00:00",
+                "collected_by": "Faith Technician",
+                "container": "Red or gold top (plain or SST)",
+                "created_at": "2026-12-18T13:23:21.102692+00:00",
+                "id": "ae373216-24ba-4fdf-942f-bd615c4ee757",
+                "order_id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3",
+                "processing_at": "2026-12-18T13:23:23.609618+00:00",
+                "received_at": "2026-12-18T13:23:23.511543+00:00",
+                "received_by": "Faith Technician",
+                "recollection_of": null,
+                "rejected_at": null,
+                "rejection_code": null,
+                "rejection_reason": null,
+                "specimen_type": "Serum",
+                "specimen_type_code": "SERUM",
+                "status": "in_processing",
+                "tests": [
+                  "E2E TEST \u2013 NOT CLINICAL"
+                ]
+              }
+            ],
+            "status": "verified",
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          }
+        }
+      },
+      "dr_b_order_prewindow": {
+        "status": 200,
+        "body": {
+          "data": {
+            "cancel_reason": null,
+            "cancelled_at": null,
+            "clearance": "cleared",
+            "clearance_reason": "Invoice paid in full",
+            "cleared_at": "2026-12-18T19:50:00+00:00",
+            "clinical_notes": null,
+            "covering_for": "Amina Ordering",
+            "covers_delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "created_at": "2026-12-18T19:51:00.414536+00:00",
+            "id": "e455f603-5126-4971-b372-8462be537704",
+            "invoice": {
+              "balance_minor": 0,
+              "currency": "KES",
+              "id": "2b3a0f0a-b779-45fb-87c0-4cc8ae94f062",
+              "invoice_number": "INV-2026-000004",
+              "status": "PAID",
+              "total_minor": 50000
+            },
+            "items": [
+              {
+                "cancel_reason": null,
+                "cancelled_at": null,
+                "cleared_at": "2026-12-18T19:50:00+00:00",
+                "code": "E2EORD",
+                "collected_at": "2026-12-18T19:50:00+00:00",
+                "critical_alert": {
+                  "acknowledged_at": "2026-12-18T20:10:00+00:00",
+                  "acknowledged_by": "Brian Delegate",
+                  "id": "901c8717-b8a3-452b-8719-824cf55a0b81"
+                },
+                "id": "dbf83e4d-6495-48a4-bd2d-de45fd005ba4",
+                "is_sensitive": false,
+                "name": "E2E TEST \u2013 NOT CLINICAL",
+                "panel_id": null,
+                "pregnancy_status": "not_applicable",
+                "processing_at": "2026-12-18T19:50:00+00:00",
+                "received_at": "2026-12-18T19:50:00+00:00",
+                "released_at": "2026-12-18T19:50:00+00:00",
+                "result_state": "released",
+                "results": [
+                  {
+                    "amendment": null,
+                    "catalog": {
+                      "approved_at": "2026-12-18T12:48:04.313899+00:00",
+                      "test_code": "E2EORD",
+                      "test_name": "E2E TEST \u2013 NOT CLINICAL",
+                      "version_id": "ef6a9f15-e908-4289-9057-98cc02f36784",
+                      "version_number": 1
+                    },
+                    "critical": {
+                      "high": 6.5,
+                      "low": 2.5
+                    },
+                    "display_value": "2.3",
+                    "entered": null,
+                    "flag": "critical_low",
+                    "formula": null,
+                    "interpretation": null,
+                    "interpretation_system": null,
+                    "item_comment": null,
+                    "item_interpretation": null,
+                    "not_performed_reason": null,
+                    "parameter": {
+                      "code": "k",
+                      "display_order": 10,
+                      "loinc_code": null,
+                      "name": "Potassium",
+                      "result_type": "numeric",
+                      "visibility": "printed"
+                    },
+                    "patient": {
+                      "age_years": 38.43,
+                      "on_date": "2026-12-18",
+                      "pregnancy_status": "not_applicable",
+                      "sex": "male"
+                    },
+                    "performed_at": "2026-12-18T19:50:00+00:00",
+                    "performed_by": {
+                      "id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+                      "name": "Faith Technician"
+                    },
+                    "range": {
+                      "age_high_value": null,
+                      "age_low_value": 0,
+                      "age_unit": "years",
+                      "condition": null,
+                      "high": 5.1,
+                      "low": 3.5,
+                      "normal_text": null,
+                      "sex": "any",
+                      "text": "3.5 \u2013 5.1"
+                    },
+                    "range_status": "found",
+                    "released_at": "2026-12-18T19:50:00+00:00",
+                    "safeguards": {
+                      "delta_acknowledged_at": null,
+                      "delta_failed": false,
+                      "delta_previous": null,
+                      "plausibility_override_reason": null
+                    },
+                    "self_verified": false,
+                    "technician_comment": null,
+                    "unit": "mmol/L",
+                    "value": 2.3,
+                    "verified_at": "2026-12-18T19:50:00+00:00",
+                    "verified_by": {
+                      "id": "64726aec-2261-4552-b764-920cb5b91213",
+                      "name": "George Verifier"
+                    },
+                    "version_number": 1
+                  }
+                ],
+                "results_entered_at": "2026-12-18T19:50:00+00:00",
+                "specimen_id": "cdfe47c1-67fa-4fc5-ace6-05f9c6076157",
+                "specimen_type": "Serum",
+                "status": "verified",
+                "status_changed_at": "2026-12-18T19:50:00+00:00",
+                "test_id": "5fd98567-98f6-41b3-a170-c78495204d99",
+                "version_number": 1
+              }
+            ],
+            "lock_reason": null,
+            "locked": false,
+            "ordering_doctor": "Amina Ordering",
+            "ordering_doctor_id": "f658a7dc-d78d-4c7c-b9fe-a1a036c7b487",
+            "override_by": null,
+            "override_justification": null,
+            "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "pregnancy": {
+              "applicable": false,
+              "required": null,
+              "status": "not_applicable"
+            },
+            "priority": "routine",
+            "reference": "E455F603",
+            "report": {
+              "amended": false,
+              "byte_size": 7402,
+              "generated_at": "2026-12-18T19:50:00+00:00",
+              "has_sensitive": false,
+              "id": "b586cf8b-d221-4ccd-80b3-4a6fe8131e36",
+              "kind": "original",
+              "order_id": "e455f603-5126-4971-b372-8462be537704",
+              "page_count": 1,
+              "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+              "reference": "LAB-RPT-2026-000004",
+              "released_at": "2026-12-18T19:50:00+00:00",
+              "sha256": "9a3775a49b5a31343cacaeded0567c192e7a2d6b6de865734fef8e04f2045241",
+              "supersedes": null,
+              "verification_code": "3C5978BE1268A6C2",
+              "version_number": 1
+            },
+            "review_note": "Covering review by Dr B in UI",
+            "reviewed_at": "2026-12-18T20:10:00+00:00",
+            "reviewed_by": "Brian Delegate",
+            "reviewed_on_behalf_of_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "share": null,
+            "signed_at": "2026-12-18T19:50:00+00:00",
+            "specimens": [
+              {
+                "accession_id": "LAB-20261218-0004",
+                "collected_at": "2026-12-18T19:50:00+00:00",
+                "collected_by": "Faith Technician",
+                "container": "Red or gold top (plain or SST)",
+                "created_at": "2026-12-18T19:51:00.716439+00:00",
+                "id": "cdfe47c1-67fa-4fc5-ace6-05f9c6076157",
+                "order_id": "e455f603-5126-4971-b372-8462be537704",
+                "processing_at": "2026-12-18T19:50:00+00:00",
+                "received_at": "2026-12-18T19:50:00+00:00",
+                "received_by": "Faith Technician",
+                "recollection_of": null,
+                "rejected_at": null,
+                "rejection_code": null,
+                "rejection_reason": null,
+                "specimen_type": "Serum",
+                "specimen_type_code": "SERUM",
+                "status": "in_processing",
+                "tests": [
+                  "E2E TEST \u2013 NOT CLINICAL"
+                ]
+              }
+            ],
+            "status": "verified",
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          }
+        }
+      },
+      "dr_b_order_cover": {
+        "status": 200,
+        "body": {
+          "data": {
+            "cancel_reason": null,
+            "cancelled_at": null,
+            "clearance": "cleared",
+            "clearance_reason": "Invoice paid in full",
+            "cleared_at": "2026-12-18T20:10:00+00:00",
+            "clinical_notes": null,
+            "covering_for": "Amina Ordering",
+            "covers_delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "created_at": "2026-12-18T20:01:18.255247+00:00",
+            "id": "a631a682-4f5c-4b13-9ad3-3399565cf579",
+            "invoice": {
+              "balance_minor": 0,
+              "currency": "KES",
+              "id": "03414feb-69b4-493f-8aef-171d0127e97b",
+              "invoice_number": "INV-2026-000005",
+              "status": "PAID",
+              "total_minor": 50000
+            },
+            "items": [
+              {
+                "cancel_reason": null,
+                "cancelled_at": null,
+                "cleared_at": "2026-12-18T20:10:00+00:00",
+                "code": "E2EORD",
+                "collected_at": "2026-12-18T20:10:00+00:00",
+                "critical_alert": {
+                  "acknowledged_at": null,
+                  "acknowledged_by": null,
+                  "id": "5d29555d-1af4-40fe-ac6b-7827f87408a9"
+                },
+                "id": "05223ba3-64db-4fd0-ba5b-9f4d6d158cec",
+                "is_sensitive": false,
+                "name": "E2E TEST \u2013 NOT CLINICAL",
+                "panel_id": null,
+                "pregnancy_status": "not_applicable",
+                "processing_at": "2026-12-18T20:10:00+00:00",
+                "received_at": "2026-12-18T20:10:00+00:00",
+                "released_at": "2026-12-18T20:10:00+00:00",
+                "result_state": "released",
+                "results": [
+                  {
+                    "amendment": null,
+                    "catalog": {
+                      "approved_at": "2026-12-18T12:48:04.313899+00:00",
+                      "test_code": "E2EORD",
+                      "test_name": "E2E TEST \u2013 NOT CLINICAL",
+                      "version_id": "ef6a9f15-e908-4289-9057-98cc02f36784",
+                      "version_number": 1
+                    },
+                    "critical": {
+                      "high": 6.5,
+                      "low": 2.5
+                    },
+                    "display_value": "2.4",
+                    "entered": null,
+                    "flag": "critical_low",
+                    "formula": null,
+                    "interpretation": null,
+                    "interpretation_system": null,
+                    "item_comment": null,
+                    "item_interpretation": null,
+                    "not_performed_reason": null,
+                    "parameter": {
+                      "code": "k",
+                      "display_order": 10,
+                      "loinc_code": null,
+                      "name": "Potassium",
+                      "result_type": "numeric",
+                      "visibility": "printed"
+                    },
+                    "patient": {
+                      "age_years": 38.43,
+                      "on_date": "2026-12-18",
+                      "pregnancy_status": "not_applicable",
+                      "sex": "male"
+                    },
+                    "performed_at": "2026-12-18T20:10:00+00:00",
+                    "performed_by": {
+                      "id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+                      "name": "Faith Technician"
+                    },
+                    "range": {
+                      "age_high_value": null,
+                      "age_low_value": 0,
+                      "age_unit": "years",
+                      "condition": null,
+                      "high": 5.1,
+                      "low": 3.5,
+                      "normal_text": null,
+                      "sex": "any",
+                      "text": "3.5 \u2013 5.1"
+                    },
+                    "range_status": "found",
+                    "released_at": "2026-12-18T20:10:00+00:00",
+                    "safeguards": {
+                      "delta_acknowledged_at": null,
+                      "delta_failed": false,
+                      "delta_previous": null,
+                      "plausibility_override_reason": null
+                    },
+                    "self_verified": false,
+                    "technician_comment": null,
+                    "unit": "mmol/L",
+                    "value": 2.4,
+                    "verified_at": "2026-12-18T20:10:00+00:00",
+                    "verified_by": {
+                      "id": "64726aec-2261-4552-b764-920cb5b91213",
+                      "name": "George Verifier"
+                    },
+                    "version_number": 1
+                  }
+                ],
+                "results_entered_at": "2026-12-18T20:10:00+00:00",
+                "specimen_id": "9d31cd95-9dc0-4ece-9e7c-d5fc7a4a0579",
+                "specimen_type": "Serum",
+                "status": "verified",
+                "status_changed_at": "2026-12-18T20:10:00+00:00",
+                "test_id": "5fd98567-98f6-41b3-a170-c78495204d99",
+                "version_number": 1
+              }
+            ],
+            "lock_reason": null,
+            "locked": false,
+            "ordering_doctor": "Amina Ordering",
+            "ordering_doctor_id": "f658a7dc-d78d-4c7c-b9fe-a1a036c7b487",
+            "override_by": null,
+            "override_justification": null,
+            "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "pregnancy": {
+              "applicable": false,
+              "required": null,
+              "status": "not_applicable"
+            },
+            "priority": "routine",
+            "reference": "A631A682",
+            "report": {
+              "amended": false,
+              "byte_size": 7402,
+              "generated_at": "2026-12-18T20:10:00+00:00",
+              "has_sensitive": false,
+              "id": "63393f09-d9e0-4a3e-b7b3-d949c0af6b82",
+              "kind": "original",
+              "order_id": "a631a682-4f5c-4b13-9ad3-3399565cf579",
+              "page_count": 1,
+              "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+              "reference": "LAB-RPT-2026-000005",
+              "released_at": "2026-12-18T20:10:00+00:00",
+              "sha256": "d2f8016de28f49fbbe54dd0d5e4e8e0f4edc3fe8ad05c5f280e1a2fb575d5d82",
+              "supersedes": null,
+              "verification_code": "FF2FA3C9F5D50BF9",
+              "version_number": 1
+            },
+            "review_note": null,
+            "reviewed_at": null,
+            "reviewed_by": null,
+            "reviewed_on_behalf_of_id": null,
+            "share": null,
+            "signed_at": "2026-12-18T20:10:00+00:00",
+            "specimens": [
+              {
+                "accession_id": "LAB-20261218-0005",
+                "collected_at": "2026-12-18T20:10:00+00:00",
+                "collected_by": "Faith Technician",
+                "container": "Red or gold top (plain or SST)",
+                "created_at": "2026-12-18T20:01:18.899529+00:00",
+                "id": "9d31cd95-9dc0-4ece-9e7c-d5fc7a4a0579",
+                "order_id": "a631a682-4f5c-4b13-9ad3-3399565cf579",
+                "processing_at": "2026-12-18T20:10:00+00:00",
+                "received_at": "2026-12-18T20:10:00+00:00",
+                "received_by": "Faith Technician",
+                "recollection_of": null,
+                "rejected_at": null,
+                "rejection_code": null,
+                "rejection_reason": null,
+                "specimen_type": "Serum",
+                "specimen_type_code": "SERUM",
+                "status": "in_processing",
+                "tests": [
+                  "E2E TEST \u2013 NOT CLINICAL"
+                ]
+              }
+            ],
+            "status": "verified",
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          }
+        }
+      },
+      "dr_b_covering": {
+        "status": 200,
+        "body": {
+          "data": {
+            "items": [
+              {
+                "active": true,
+                "created_at": "2026-12-18T19:51:00.283240+00:00",
+                "created_by": "Amina Ordering",
+                "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+                "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+                "delegate_name": "Brian Delegate",
+                "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+                "delegator_name": "Amina Ordering",
+                "end_at": "2026-12-18T20:30:00+00:00",
+                "id": "83bab071-7768-462b-ba3a-22ff150db742",
+                "include_sensitive_results": false,
+                "lab_results_and_alerts": true,
+                "reason": "Annual leave \u2014 Dr B covers lab results and alerts",
+                "revoke_reason": null,
+                "revoked_at": null,
+                "revoked_by": null,
+                "revoked_by_id": null,
+                "start_at": "2026-12-18T20:00:00+00:00",
+                "status": "active"
+              }
+            ]
+          }
+        }
+      },
+      "dr_b_alerts": {
+        "status": 200,
+        "body": {
+          "data": {
+            "items": [
+              {
+                "acknowledged_at": null,
+                "acknowledged_by": null,
+                "acknowledged_by_id": null,
+                "acknowledged_on_behalf": false,
+                "acknowledged_on_behalf_of": null,
+                "acknowledged_on_behalf_of_name": null,
+                "acknowledgment_note": null,
+                "action_taken": null,
+                "age_minutes": 19,
+                "covering_for": "Amina Ordering",
+                "current_level": 1,
+                "current_recipient": "Amina Ordering",
+                "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+                "delivery_state": "delivered",
+                "escalated_at": null,
+                "escalated_to": [],
+                "escalation_history": [
+                  {
+                    "channels": [
+                      "in_app"
+                    ],
+                    "error": null,
+                    "id": "78d934b7-c2b8-43a3-97bc-e7461df67cbe",
+                    "level": 1,
+                    "notified_at": "2026-12-18T20:10:00+00:00",
+                    "outcome": "notified",
+                    "recipient_name": "Brian Delegate",
+                    "recipient_rule": "covering_doctor",
+                    "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                  },
+                  {
+                    "channels": [
+                      "in_app"
+                    ],
+                    "error": "Covering doctor access ended",
+                    "id": "6a6fcb53-c83e-4f43-a7df-3f8843aa4727",
+                    "level": 1,
+                    "notified_at": "2026-12-18T20:30:00+00:00",
+                    "outcome": "reassigned",
+                    "recipient_name": "Amina Ordering",
+                    "recipient_rule": "ordering_doctor",
+                    "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                  }
+                ],
+                "id": "5d29555d-1af4-40fe-ac6b-7827f87408a9",
+                "is_covering": true,
+                "is_sensitive": false,
+                "item_id": "05223ba3-64db-4fd0-ba5b-9f4d6d158cec",
+                "last_notified_at": "2026-12-18T20:30:00+00:00",
+                "order_id": "a631a682-4f5c-4b13-9ad3-3399565cf579",
+                "order_reference": "A631A682",
+                "ordering_doctor": "Amina Ordering",
+                "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+                "patient_name": "C2 Critical",
+                "patient_number": "MF-2026-000002",
+                "previous_alert_id": null,
+                "released_at": "2026-12-18T20:10:00+00:00",
+                "test_name": "E2E TEST \u2013 NOT CLINICAL",
+                "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+              }
+            ]
+          }
+        }
+      },
+      "dr_a_alerts": {
+        "status": 200,
+        "body": {
+          "data": {
+            "items": [
+              {
+                "acknowledged_at": null,
+                "acknowledged_by": null,
+                "acknowledged_by_id": null,
+                "acknowledged_on_behalf": false,
+                "acknowledged_on_behalf_of": null,
+                "acknowledged_on_behalf_of_name": null,
+                "acknowledgment_note": null,
+                "action_taken": null,
+                "age_minutes": 19,
+                "covering_for": null,
+                "current_level": 1,
+                "current_recipient": "Amina Ordering",
+                "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+                "delivery_state": "delivered",
+                "escalated_at": null,
+                "escalated_to": [],
+                "escalation_history": [
+                  {
+                    "channels": [
+                      "in_app"
+                    ],
+                    "error": null,
+                    "id": "78d934b7-c2b8-43a3-97bc-e7461df67cbe",
+                    "level": 1,
+                    "notified_at": "2026-12-18T20:10:00+00:00",
+                    "outcome": "notified",
+                    "recipient_name": "Brian Delegate",
+                    "recipient_rule": "covering_doctor",
+                    "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                  },
+                  {
+                    "channels": [
+                      "in_app"
+                    ],
+                    "error": "Covering doctor access ended",
+                    "id": "6a6fcb53-c83e-4f43-a7df-3f8843aa4727",
+                    "level": 1,
+                    "notified_at": "2026-12-18T20:30:00+00:00",
+                    "outcome": "reassigned",
+                    "recipient_name": "Amina Ordering",
+                    "recipient_rule": "ordering_doctor",
+                    "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                  }
+                ],
+                "id": "5d29555d-1af4-40fe-ac6b-7827f87408a9",
+                "is_covering": false,
+                "is_sensitive": false,
+                "item_id": "05223ba3-64db-4fd0-ba5b-9f4d6d158cec",
+                "last_notified_at": "2026-12-18T20:30:00+00:00",
+                "order_id": "a631a682-4f5c-4b13-9ad3-3399565cf579",
+                "order_reference": "A631A682",
+                "ordering_doctor": "Amina Ordering",
+                "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+                "patient_name": "C2 Critical",
+                "patient_number": "MF-2026-000002",
+                "previous_alert_id": null,
+                "released_at": "2026-12-18T20:10:00+00:00",
+                "test_name": "E2E TEST \u2013 NOT CLINICAL",
+                "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+              }
+            ]
+          }
+        }
+      },
+      "dr_a_order_081": {
+        "status": 200,
+        "body": {
+          "data": {
+            "cancel_reason": null,
+            "cancelled_at": null,
+            "clearance": "cleared",
+            "clearance_reason": "Invoice paid in full",
+            "cleared_at": "2026-12-18T13:23:21.778209+00:00",
+            "clinical_notes": null,
+            "covering_for": null,
+            "covers_delegator_id": null,
+            "created_at": "2026-12-18T13:23:20.091878+00:00",
+            "id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3",
+            "invoice": {
+              "balance_minor": 0,
+              "currency": "KES",
+              "id": "ca888aa5-d6f6-46c2-93f2-6de734686cc3",
+              "invoice_number": "INV-2026-000001",
+              "status": "PAID",
+              "total_minor": 50000
+            },
+            "items": [
+              {
+                "cancel_reason": null,
+                "cancelled_at": null,
+                "cleared_at": "2026-12-18T13:23:21.778209+00:00",
+                "code": "E2EORD",
+                "collected_at": "2026-12-18T13:23:23.395510+00:00",
+                "critical_alert": {
+                  "acknowledged_at": "2026-12-18T14:43:44.755203+00:00",
+                  "acknowledged_by": "Amina Ordering",
+                  "id": "422724b0-dc3a-471f-9077-01e51c7362e6"
+                },
+                "id": "551bce95-217c-429b-a98f-c57076385d2d",
+                "is_sensitive": false,
+                "name": "E2E TEST \u2013 NOT CLINICAL",
+                "panel_id": null,
+                "pregnancy_status": "not_applicable",
+                "processing_at": "2026-12-18T13:23:23.609618+00:00",
+                "received_at": "2026-12-18T13:23:23.511543+00:00",
+                "released_at": "2026-12-18T14:36:38.571764+00:00",
+                "result_state": "released",
+                "results": [
+                  {
+                    "amendment": null,
+                    "catalog": {
+                      "approved_at": "2026-12-18T12:48:04.313899+00:00",
+                      "test_code": "E2EORD",
+                      "test_name": "E2E TEST \u2013 NOT CLINICAL",
+                      "version_id": "ef6a9f15-e908-4289-9057-98cc02f36784",
+                      "version_number": 1
+                    },
+                    "critical": {
+                      "high": 6.5,
+                      "low": 2.5
+                    },
+                    "display_value": "2.1",
+                    "entered": null,
+                    "flag": "critical_low",
+                    "formula": null,
+                    "interpretation": null,
+                    "interpretation_system": null,
+                    "item_comment": null,
+                    "item_interpretation": null,
+                    "not_performed_reason": null,
+                    "parameter": {
+                      "code": "k",
+                      "display_order": 10,
+                      "loinc_code": null,
+                      "name": "Potassium",
+                      "result_type": "numeric",
+                      "visibility": "printed"
+                    },
+                    "patient": {
+                      "age_years": 38.43,
+                      "on_date": "2026-12-18",
+                      "pregnancy_status": "not_applicable",
+                      "sex": "male"
+                    },
+                    "performed_at": "2026-12-18T13:23:25.977476+00:00",
+                    "performed_by": {
+                      "id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+                      "name": "Faith Technician"
+                    },
+                    "range": {
+                      "age_high_value": null,
+                      "age_low_value": 0,
+                      "age_unit": "years",
+                      "condition": null,
+                      "high": 5.1,
+                      "low": 3.5,
+                      "normal_text": null,
+                      "sex": "any",
+                      "text": "3.5 \u2013 5.1"
+                    },
+                    "range_status": "found",
+                    "released_at": "2026-12-18T14:36:38.571764+00:00",
+                    "safeguards": {
+                      "delta_acknowledged_at": null,
+                      "delta_failed": false,
+                      "delta_previous": null,
+                      "plausibility_override_reason": null
+                    },
+                    "self_verified": false,
+                    "technician_comment": null,
+                    "unit": "mmol/L",
+                    "value": 2.1,
+                    "verified_at": "2026-12-18T14:36:38.571764+00:00",
+                    "verified_by": {
+                      "id": "64726aec-2261-4552-b764-920cb5b91213",
+                      "name": "George Verifier"
+                    },
+                    "version_number": 1
+                  }
+                ],
+                "results_entered_at": "2026-12-18T13:23:26.277678+00:00",
+                "specimen_id": "ae373216-24ba-4fdf-942f-bd615c4ee757",
+                "specimen_type": "Serum",
+                "status": "verified",
+                "status_changed_at": "2026-12-18T14:36:38.571764+00:00",
+                "test_id": "5fd98567-98f6-41b3-a170-c78495204d99",
+                "version_number": 1
+              }
+            ],
+            "lock_reason": null,
+            "locked": false,
+            "ordering_doctor": "Amina Ordering",
+            "ordering_doctor_id": "f658a7dc-d78d-4c7c-b9fe-a1a036c7b487",
+            "override_by": null,
+            "override_justification": null,
+            "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "pregnancy": {
+              "applicable": false,
+              "required": null,
+              "status": "not_applicable"
+            },
+            "priority": "routine",
+            "reference": "081AA11D",
+            "report": {
+              "amended": false,
+              "byte_size": 7402,
+              "generated_at": "2026-12-18T14:36:38.756809+00:00",
+              "has_sensitive": false,
+              "id": "cb3c4545-461b-4cad-bbdc-266871d79364",
+              "kind": "original",
+              "order_id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3",
+              "page_count": 1,
+              "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+              "reference": "LAB-RPT-2026-000001",
+              "released_at": "2026-12-18T14:36:38.571764+00:00",
+              "sha256": "ee1657694fbba9f0ce55d8763af145a8c3bfbf23a6ed336aa01fbb2de99850ba",
+              "supersedes": null,
+              "verification_code": "D7BE26DC72B30276",
+              "version_number": 1
+            },
+            "review_note": null,
+            "reviewed_at": null,
+            "reviewed_by": null,
+            "reviewed_on_behalf_of_id": null,
+            "share": null,
+            "signed_at": "2026-12-18T13:23:20.649129+00:00",
+            "specimens": [
+              {
+                "accession_id": "LAB-20261218-0001",
+                "collected_at": "2026-12-18T13:23:23.395510+00:00",
+                "collected_by": "Faith Technician",
+                "container": "Red or gold top (plain or SST)",
+                "created_at": "2026-12-18T13:23:21.102692+00:00",
+                "id": "ae373216-24ba-4fdf-942f-bd615c4ee757",
+                "order_id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3",
+                "processing_at": "2026-12-18T13:23:23.609618+00:00",
+                "received_at": "2026-12-18T13:23:23.511543+00:00",
+                "received_by": "Faith Technician",
+                "recollection_of": null,
+                "rejected_at": null,
+                "rejection_code": null,
+                "rejection_reason": null,
+                "specimen_type": "Serum",
+                "specimen_type_code": "SERUM",
+                "status": "in_processing",
+                "tests": [
+                  "E2E TEST \u2013 NOT CLINICAL"
+                ]
+              }
+            ],
+            "status": "verified",
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          }
+        }
+      }
+    }
+  },
+  "at_end_http_before_job": {
+    "summary": {
+      "dr_b_order_081": {
+        "status": 404,
+        "reference": null,
+        "covering_for": null,
+        "error": "NOT_FOUND"
+      },
+      "dr_b_order_prewindow": {
+        "status": 404,
+        "reference": null,
+        "covering_for": null,
+        "error": "NOT_FOUND"
+      },
+      "dr_b_order_cover": {
+        "status": 404,
+        "reference": null,
+        "covering_for": null,
+        "error": "NOT_FOUND"
+      },
+      "dr_b_covering": {
+        "status": 200,
+        "items": []
+      },
+      "dr_b_alerts": {
+        "status": 200,
+        "items": []
+      },
+      "dr_a_alerts": {
+        "status": 200,
+        "items": [
+          {
+            "id": "5d29555d-1af4-40fe-ac6b-7827f87408a9",
+            "order_reference": "A631A682",
+            "covering_for": null,
+            "current_level": 1,
+            "current_recipient": "Amina Ordering",
+            "delivery_state": "delivered",
+            "acknowledged_at": null
+          }
+        ]
+      },
+      "dr_a_order_081": {
+        "status": 200,
+        "reference": "081AA11D",
+        "covering_for": null
+      }
+    },
+    "full": {
+      "dr_b_order_081": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "NOT_FOUND",
+            "details": {},
+            "message": "Lab order not found"
+          }
+        }
+      },
+      "dr_b_order_prewindow": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "NOT_FOUND",
+            "details": {},
+            "message": "Lab order not found"
+          }
+        }
+      },
+      "dr_b_order_cover": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "NOT_FOUND",
+            "details": {},
+            "message": "Lab order not found"
+          }
+        }
+      },
+      "dr_b_covering": {
+        "status": 200,
+        "body": {
+          "data": {
+            "items": []
+          }
+        }
+      },
+      "dr_b_alerts": {
+        "status": 200,
+        "body": {
+          "data": {
+            "items": []
+          }
+        }
+      },
+      "dr_a_alerts": {
+        "status": 200,
+        "body": {
+          "data": {
+            "items": [
+              {
+                "acknowledged_at": null,
+                "acknowledged_by": null,
+                "acknowledged_by_id": null,
+                "acknowledged_on_behalf": false,
+                "acknowledged_on_behalf_of": null,
+                "acknowledged_on_behalf_of_name": null,
+                "acknowledgment_note": null,
+                "action_taken": null,
+                "age_minutes": 20,
+                "covering_for": null,
+                "current_level": 1,
+                "current_recipient": "Amina Ordering",
+                "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+                "delivery_state": "delivered",
+                "escalated_at": null,
+                "escalated_to": [],
+                "escalation_history": [
+                  {
+                    "channels": [
+                      "in_app"
+                    ],
+                    "error": null,
+                    "id": "78d934b7-c2b8-43a3-97bc-e7461df67cbe",
+                    "level": 1,
+                    "notified_at": "2026-12-18T20:10:00+00:00",
+                    "outcome": "notified",
+                    "recipient_name": "Brian Delegate",
+                    "recipient_rule": "covering_doctor",
+                    "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                  },
+                  {
+                    "channels": [
+                      "in_app"
+                    ],
+                    "error": "Covering doctor access ended",
+                    "id": "6a6fcb53-c83e-4f43-a7df-3f8843aa4727",
+                    "level": 1,
+                    "notified_at": "2026-12-18T20:30:00+00:00",
+                    "outcome": "reassigned",
+                    "recipient_name": "Amina Ordering",
+                    "recipient_rule": "ordering_doctor",
+                    "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                  }
+                ],
+                "id": "5d29555d-1af4-40fe-ac6b-7827f87408a9",
+                "is_covering": false,
+                "is_sensitive": false,
+                "item_id": "05223ba3-64db-4fd0-ba5b-9f4d6d158cec",
+                "last_notified_at": "2026-12-18T20:30:00+00:00",
+                "order_id": "a631a682-4f5c-4b13-9ad3-3399565cf579",
+                "order_reference": "A631A682",
+                "ordering_doctor": "Amina Ordering",
+                "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+                "patient_name": "C2 Critical",
+                "patient_number": "MF-2026-000002",
+                "previous_alert_id": null,
+                "released_at": "2026-12-18T20:10:00+00:00",
+                "test_name": "E2E TEST \u2013 NOT CLINICAL",
+                "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+              }
+            ]
+          }
+        }
+      },
+      "dr_a_order_081": {
+        "status": 200,
+        "body": {
+          "data": {
+            "cancel_reason": null,
+            "cancelled_at": null,
+            "clearance": "cleared",
+            "clearance_reason": "Invoice paid in full",
+            "cleared_at": "2026-12-18T13:23:21.778209+00:00",
+            "clinical_notes": null,
+            "covering_for": null,
+            "covers_delegator_id": null,
+            "created_at": "2026-12-18T13:23:20.091878+00:00",
+            "id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3",
+            "invoice": {
+              "balance_minor": 0,
+              "currency": "KES",
+              "id": "ca888aa5-d6f6-46c2-93f2-6de734686cc3",
+              "invoice_number": "INV-2026-000001",
+              "status": "PAID",
+              "total_minor": 50000
+            },
+            "items": [
+              {
+                "cancel_reason": null,
+                "cancelled_at": null,
+                "cleared_at": "2026-12-18T13:23:21.778209+00:00",
+                "code": "E2EORD",
+                "collected_at": "2026-12-18T13:23:23.395510+00:00",
+                "critical_alert": {
+                  "acknowledged_at": "2026-12-18T14:43:44.755203+00:00",
+                  "acknowledged_by": "Amina Ordering",
+                  "id": "422724b0-dc3a-471f-9077-01e51c7362e6"
+                },
+                "id": "551bce95-217c-429b-a98f-c57076385d2d",
+                "is_sensitive": false,
+                "name": "E2E TEST \u2013 NOT CLINICAL",
+                "panel_id": null,
+                "pregnancy_status": "not_applicable",
+                "processing_at": "2026-12-18T13:23:23.609618+00:00",
+                "received_at": "2026-12-18T13:23:23.511543+00:00",
+                "released_at": "2026-12-18T14:36:38.571764+00:00",
+                "result_state": "released",
+                "results": [
+                  {
+                    "amendment": null,
+                    "catalog": {
+                      "approved_at": "2026-12-18T12:48:04.313899+00:00",
+                      "test_code": "E2EORD",
+                      "test_name": "E2E TEST \u2013 NOT CLINICAL",
+                      "version_id": "ef6a9f15-e908-4289-9057-98cc02f36784",
+                      "version_number": 1
+                    },
+                    "critical": {
+                      "high": 6.5,
+                      "low": 2.5
+                    },
+                    "display_value": "2.1",
+                    "entered": null,
+                    "flag": "critical_low",
+                    "formula": null,
+                    "interpretation": null,
+                    "interpretation_system": null,
+                    "item_comment": null,
+                    "item_interpretation": null,
+                    "not_performed_reason": null,
+                    "parameter": {
+                      "code": "k",
+                      "display_order": 10,
+                      "loinc_code": null,
+                      "name": "Potassium",
+                      "result_type": "numeric",
+                      "visibility": "printed"
+                    },
+                    "patient": {
+                      "age_years": 38.43,
+                      "on_date": "2026-12-18",
+                      "pregnancy_status": "not_applicable",
+                      "sex": "male"
+                    },
+                    "performed_at": "2026-12-18T13:23:25.977476+00:00",
+                    "performed_by": {
+                      "id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+                      "name": "Faith Technician"
+                    },
+                    "range": {
+                      "age_high_value": null,
+                      "age_low_value": 0,
+                      "age_unit": "years",
+                      "condition": null,
+                      "high": 5.1,
+                      "low": 3.5,
+                      "normal_text": null,
+                      "sex": "any",
+                      "text": "3.5 \u2013 5.1"
+                    },
+                    "range_status": "found",
+                    "released_at": "2026-12-18T14:36:38.571764+00:00",
+                    "safeguards": {
+                      "delta_acknowledged_at": null,
+                      "delta_failed": false,
+                      "delta_previous": null,
+                      "plausibility_override_reason": null
+                    },
+                    "self_verified": false,
+                    "technician_comment": null,
+                    "unit": "mmol/L",
+                    "value": 2.1,
+                    "verified_at": "2026-12-18T14:36:38.571764+00:00",
+                    "verified_by": {
+                      "id": "64726aec-2261-4552-b764-920cb5b91213",
+                      "name": "George Verifier"
+                    },
+                    "version_number": 1
+                  }
+                ],
+                "results_entered_at": "2026-12-18T13:23:26.277678+00:00",
+                "specimen_id": "ae373216-24ba-4fdf-942f-bd615c4ee757",
+                "specimen_type": "Serum",
+                "status": "verified",
+                "status_changed_at": "2026-12-18T14:36:38.571764+00:00",
+                "test_id": "5fd98567-98f6-41b3-a170-c78495204d99",
+                "version_number": 1
+              }
+            ],
+            "lock_reason": null,
+            "locked": false,
+            "ordering_doctor": "Amina Ordering",
+            "ordering_doctor_id": "f658a7dc-d78d-4c7c-b9fe-a1a036c7b487",
+            "override_by": null,
+            "override_justification": null,
+            "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "pregnancy": {
+              "applicable": false,
+              "required": null,
+              "status": "not_applicable"
+            },
+            "priority": "routine",
+            "reference": "081AA11D",
+            "report": {
+              "amended": false,
+              "byte_size": 7402,
+              "generated_at": "2026-12-18T14:36:38.756809+00:00",
+              "has_sensitive": false,
+              "id": "cb3c4545-461b-4cad-bbdc-266871d79364",
+              "kind": "original",
+              "order_id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3",
+              "page_count": 1,
+              "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+              "reference": "LAB-RPT-2026-000001",
+              "released_at": "2026-12-18T14:36:38.571764+00:00",
+              "sha256": "ee1657694fbba9f0ce55d8763af145a8c3bfbf23a6ed336aa01fbb2de99850ba",
+              "supersedes": null,
+              "verification_code": "D7BE26DC72B30276",
+              "version_number": 1
+            },
+            "review_note": null,
+            "reviewed_at": null,
+            "reviewed_by": null,
+            "reviewed_on_behalf_of_id": null,
+            "share": null,
+            "signed_at": "2026-12-18T13:23:20.649129+00:00",
+            "specimens": [
+              {
+                "accession_id": "LAB-20261218-0001",
+                "collected_at": "2026-12-18T13:23:23.395510+00:00",
+                "collected_by": "Faith Technician",
+                "container": "Red or gold top (plain or SST)",
+                "created_at": "2026-12-18T13:23:21.102692+00:00",
+                "id": "ae373216-24ba-4fdf-942f-bd615c4ee757",
+                "order_id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3",
+                "processing_at": "2026-12-18T13:23:23.609618+00:00",
+                "received_at": "2026-12-18T13:23:23.511543+00:00",
+                "received_by": "Faith Technician",
+                "recollection_of": null,
+                "rejected_at": null,
+                "rejection_code": null,
+                "rejection_reason": null,
+                "specimen_type": "Serum",
+                "specimen_type_code": "SERUM",
+                "status": "in_processing",
+                "tests": [
+                  "E2E TEST \u2013 NOT CLINICAL"
+                ]
+              }
+            ],
+            "status": "verified",
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          }
+        }
+      }
+    }
+  },
+  "after_expiry_job_http": {
+    "summary": {
+      "dr_b_order_081": {
+        "status": 404,
+        "reference": null,
+        "covering_for": null,
+        "error": "NOT_FOUND"
+      },
+      "dr_b_order_prewindow": {
+        "status": 404,
+        "reference": null,
+        "covering_for": null,
+        "error": "NOT_FOUND"
+      },
+      "dr_b_order_cover": {
+        "status": 404,
+        "reference": null,
+        "covering_for": null,
+        "error": "NOT_FOUND"
+      },
+      "dr_b_covering": {
+        "status": 200,
+        "items": []
+      },
+      "dr_b_alerts": {
+        "status": 200,
+        "items": []
+      },
+      "dr_a_alerts": {
+        "status": 200,
+        "items": [
+          {
+            "id": "5d29555d-1af4-40fe-ac6b-7827f87408a9",
+            "order_reference": "A631A682",
+            "covering_for": null,
+            "current_level": 1,
+            "current_recipient": "Amina Ordering",
+            "delivery_state": "delivered",
+            "acknowledged_at": null
+          }
+        ]
+      },
+      "dr_a_order_081": {
+        "status": 200,
+        "reference": "081AA11D",
+        "covering_for": null
+      }
+    },
+    "full": {
+      "dr_b_order_081": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "NOT_FOUND",
+            "details": {},
+            "message": "Lab order not found"
+          }
+        }
+      },
+      "dr_b_order_prewindow": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "NOT_FOUND",
+            "details": {},
+            "message": "Lab order not found"
+          }
+        }
+      },
+      "dr_b_order_cover": {
+        "status": 404,
+        "body": {
+          "error": {
+            "code": "NOT_FOUND",
+            "details": {},
+            "message": "Lab order not found"
+          }
+        }
+      },
+      "dr_b_covering": {
+        "status": 200,
+        "body": {
+          "data": {
+            "items": []
+          }
+        }
+      },
+      "dr_b_alerts": {
+        "status": 200,
+        "body": {
+          "data": {
+            "items": []
+          }
+        }
+      },
+      "dr_a_alerts": {
+        "status": 200,
+        "body": {
+          "data": {
+            "items": [
+              {
+                "acknowledged_at": null,
+                "acknowledged_by": null,
+                "acknowledged_by_id": null,
+                "acknowledged_on_behalf": false,
+                "acknowledged_on_behalf_of": null,
+                "acknowledged_on_behalf_of_name": null,
+                "acknowledgment_note": null,
+                "action_taken": null,
+                "age_minutes": 20,
+                "covering_for": null,
+                "current_level": 1,
+                "current_recipient": "Amina Ordering",
+                "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+                "delivery_state": "delivered",
+                "escalated_at": null,
+                "escalated_to": [],
+                "escalation_history": [
+                  {
+                    "channels": [
+                      "in_app"
+                    ],
+                    "error": null,
+                    "id": "78d934b7-c2b8-43a3-97bc-e7461df67cbe",
+                    "level": 1,
+                    "notified_at": "2026-12-18T20:10:00+00:00",
+                    "outcome": "notified",
+                    "recipient_name": "Brian Delegate",
+                    "recipient_rule": "covering_doctor",
+                    "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                  },
+                  {
+                    "channels": [
+                      "in_app"
+                    ],
+                    "error": "Covering doctor access ended",
+                    "id": "6a6fcb53-c83e-4f43-a7df-3f8843aa4727",
+                    "level": 1,
+                    "notified_at": "2026-12-18T20:30:00+00:00",
+                    "outcome": "reassigned",
+                    "recipient_name": "Amina Ordering",
+                    "recipient_rule": "ordering_doctor",
+                    "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                  }
+                ],
+                "id": "5d29555d-1af4-40fe-ac6b-7827f87408a9",
+                "is_covering": false,
+                "is_sensitive": false,
+                "item_id": "05223ba3-64db-4fd0-ba5b-9f4d6d158cec",
+                "last_notified_at": "2026-12-18T20:30:00+00:00",
+                "order_id": "a631a682-4f5c-4b13-9ad3-3399565cf579",
+                "order_reference": "A631A682",
+                "ordering_doctor": "Amina Ordering",
+                "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+                "patient_name": "C2 Critical",
+                "patient_number": "MF-2026-000002",
+                "previous_alert_id": null,
+                "released_at": "2026-12-18T20:10:00+00:00",
+                "test_name": "E2E TEST \u2013 NOT CLINICAL",
+                "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+              }
+            ]
+          }
+        }
+      },
+      "dr_a_order_081": {
+        "status": 200,
+        "body": {
+          "data": {
+            "cancel_reason": null,
+            "cancelled_at": null,
+            "clearance": "cleared",
+            "clearance_reason": "Invoice paid in full",
+            "cleared_at": "2026-12-18T13:23:21.778209+00:00",
+            "clinical_notes": null,
+            "covering_for": null,
+            "covers_delegator_id": null,
+            "created_at": "2026-12-18T13:23:20.091878+00:00",
+            "id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3",
+            "invoice": {
+              "balance_minor": 0,
+              "currency": "KES",
+              "id": "ca888aa5-d6f6-46c2-93f2-6de734686cc3",
+              "invoice_number": "INV-2026-000001",
+              "status": "PAID",
+              "total_minor": 50000
+            },
+            "items": [
+              {
+                "cancel_reason": null,
+                "cancelled_at": null,
+                "cleared_at": "2026-12-18T13:23:21.778209+00:00",
+                "code": "E2EORD",
+                "collected_at": "2026-12-18T13:23:23.395510+00:00",
+                "critical_alert": {
+                  "acknowledged_at": "2026-12-18T14:43:44.755203+00:00",
+                  "acknowledged_by": "Amina Ordering",
+                  "id": "422724b0-dc3a-471f-9077-01e51c7362e6"
+                },
+                "id": "551bce95-217c-429b-a98f-c57076385d2d",
+                "is_sensitive": false,
+                "name": "E2E TEST \u2013 NOT CLINICAL",
+                "panel_id": null,
+                "pregnancy_status": "not_applicable",
+                "processing_at": "2026-12-18T13:23:23.609618+00:00",
+                "received_at": "2026-12-18T13:23:23.511543+00:00",
+                "released_at": "2026-12-18T14:36:38.571764+00:00",
+                "result_state": "released",
+                "results": [
+                  {
+                    "amendment": null,
+                    "catalog": {
+                      "approved_at": "2026-12-18T12:48:04.313899+00:00",
+                      "test_code": "E2EORD",
+                      "test_name": "E2E TEST \u2013 NOT CLINICAL",
+                      "version_id": "ef6a9f15-e908-4289-9057-98cc02f36784",
+                      "version_number": 1
+                    },
+                    "critical": {
+                      "high": 6.5,
+                      "low": 2.5
+                    },
+                    "display_value": "2.1",
+                    "entered": null,
+                    "flag": "critical_low",
+                    "formula": null,
+                    "interpretation": null,
+                    "interpretation_system": null,
+                    "item_comment": null,
+                    "item_interpretation": null,
+                    "not_performed_reason": null,
+                    "parameter": {
+                      "code": "k",
+                      "display_order": 10,
+                      "loinc_code": null,
+                      "name": "Potassium",
+                      "result_type": "numeric",
+                      "visibility": "printed"
+                    },
+                    "patient": {
+                      "age_years": 38.43,
+                      "on_date": "2026-12-18",
+                      "pregnancy_status": "not_applicable",
+                      "sex": "male"
+                    },
+                    "performed_at": "2026-12-18T13:23:25.977476+00:00",
+                    "performed_by": {
+                      "id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+                      "name": "Faith Technician"
+                    },
+                    "range": {
+                      "age_high_value": null,
+                      "age_low_value": 0,
+                      "age_unit": "years",
+                      "condition": null,
+                      "high": 5.1,
+                      "low": 3.5,
+                      "normal_text": null,
+                      "sex": "any",
+                      "text": "3.5 \u2013 5.1"
+                    },
+                    "range_status": "found",
+                    "released_at": "2026-12-18T14:36:38.571764+00:00",
+                    "safeguards": {
+                      "delta_acknowledged_at": null,
+                      "delta_failed": false,
+                      "delta_previous": null,
+                      "plausibility_override_reason": null
+                    },
+                    "self_verified": false,
+                    "technician_comment": null,
+                    "unit": "mmol/L",
+                    "value": 2.1,
+                    "verified_at": "2026-12-18T14:36:38.571764+00:00",
+                    "verified_by": {
+                      "id": "64726aec-2261-4552-b764-920cb5b91213",
+                      "name": "George Verifier"
+                    },
+                    "version_number": 1
+                  }
+                ],
+                "results_entered_at": "2026-12-18T13:23:26.277678+00:00",
+                "specimen_id": "ae373216-24ba-4fdf-942f-bd615c4ee757",
+                "specimen_type": "Serum",
+                "status": "verified",
+                "status_changed_at": "2026-12-18T14:36:38.571764+00:00",
+                "test_id": "5fd98567-98f6-41b3-a170-c78495204d99",
+                "version_number": 1
+              }
+            ],
+            "lock_reason": null,
+            "locked": false,
+            "ordering_doctor": "Amina Ordering",
+            "ordering_doctor_id": "f658a7dc-d78d-4c7c-b9fe-a1a036c7b487",
+            "override_by": null,
+            "override_justification": null,
+            "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "pregnancy": {
+              "applicable": false,
+              "required": null,
+              "status": "not_applicable"
+            },
+            "priority": "routine",
+            "reference": "081AA11D",
+            "report": {
+              "amended": false,
+              "byte_size": 7402,
+              "generated_at": "2026-12-18T14:36:38.756809+00:00",
+              "has_sensitive": false,
+              "id": "cb3c4545-461b-4cad-bbdc-266871d79364",
+              "kind": "original",
+              "order_id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3",
+              "page_count": 1,
+              "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+              "reference": "LAB-RPT-2026-000001",
+              "released_at": "2026-12-18T14:36:38.571764+00:00",
+              "sha256": "ee1657694fbba9f0ce55d8763af145a8c3bfbf23a6ed336aa01fbb2de99850ba",
+              "supersedes": null,
+              "verification_code": "D7BE26DC72B30276",
+              "version_number": 1
+            },
+            "review_note": null,
+            "reviewed_at": null,
+            "reviewed_by": null,
+            "reviewed_on_behalf_of_id": null,
+            "share": null,
+            "signed_at": "2026-12-18T13:23:20.649129+00:00",
+            "specimens": [
+              {
+                "accession_id": "LAB-20261218-0001",
+                "collected_at": "2026-12-18T13:23:23.395510+00:00",
+                "collected_by": "Faith Technician",
+                "container": "Red or gold top (plain or SST)",
+                "created_at": "2026-12-18T13:23:21.102692+00:00",
+                "id": "ae373216-24ba-4fdf-942f-bd615c4ee757",
+                "order_id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3",
+                "processing_at": "2026-12-18T13:23:23.609618+00:00",
+                "received_at": "2026-12-18T13:23:23.511543+00:00",
+                "received_by": "Faith Technician",
+                "recollection_of": null,
+                "rejected_at": null,
+                "rejection_code": null,
+                "rejection_reason": null,
+                "specimen_type": "Serum",
+                "specimen_type_code": "SERUM",
+                "status": "in_processing",
+                "tests": [
+                  "E2E TEST \u2013 NOT CLINICAL"
+                ]
+              }
+            ],
+            "status": "verified",
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          }
+        }
+      }
+    }
+  }
+}

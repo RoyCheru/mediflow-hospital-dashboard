@@ -1,0 +1,424 @@
+{
+  "create_no_reason": {
+    "status": 422,
+    "body": {
+      "error": {
+        "code": "UNPROCESSABLE_ENTITY",
+        "details": {
+          "reason": [
+            "At least 5 characters"
+          ]
+        },
+        "message": "Give a reason for the delegation"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Fri, 18 Dec 2026 19:51:00 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "134",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "X-Request-Id": "e8e13603-8f07-4651-862f-6fab64a3687c",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Connection": "close"
+    }
+  },
+  "create_self": {
+    "status": 422,
+    "body": {
+      "error": {
+        "code": "UNPROCESSABLE_ENTITY",
+        "details": {
+          "delegate_id": [
+            "Choose another doctor"
+          ]
+        },
+        "message": "A doctor cannot delegate to themselves"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Fri, 18 Dec 2026 19:51:00 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "145",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "X-Request-Id": "36a2991f-6a62-497a-bff0-c4ee6a9bd410",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Connection": "close"
+    }
+  },
+  "create_non_doctor": {
+    "status": 422,
+    "body": {
+      "error": {
+        "code": "UNPROCESSABLE_ENTITY",
+        "details": {
+          "user": [
+            "Not an active doctor"
+          ]
+        },
+        "message": "The delegate must be an active doctor"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Fri, 18 Dec 2026 19:51:00 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "136",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "X-Request-Id": "00495194-1713-4207-ba8e-ff03593317c3",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Connection": "close"
+    }
+  },
+  "create_end_before_start": {
+    "status": 422,
+    "body": {
+      "error": {
+        "code": "UNPROCESSABLE_ENTITY",
+        "details": {
+          "end_at": [
+            "Must be after start_at"
+          ]
+        },
+        "message": "The end must be after the start"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Fri, 18 Dec 2026 19:51:00 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "134",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "X-Request-Id": "97c7a2e9-7c25-4285-b60d-5e73f715d953",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Connection": "close"
+    }
+  },
+  "create_valid": {
+    "status": 201,
+    "body": {
+      "data": {
+        "active": false,
+        "created_at": "2026-12-18T19:51:00.283240+00:00",
+        "created_by": "Amina Ordering",
+        "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "delegate_name": "Brian Delegate",
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegator_name": "Amina Ordering",
+        "end_at": "2026-12-18T20:30:00+00:00",
+        "id": "83bab071-7768-462b-ba3a-22ff150db742",
+        "include_sensitive_results": false,
+        "lab_results_and_alerts": true,
+        "reason": "Annual leave \u2014 Dr B covers lab results and alerts",
+        "revoke_reason": null,
+        "revoked_at": null,
+        "revoked_by": null,
+        "revoked_by_id": null,
+        "start_at": "2026-12-18T20:00:00+00:00",
+        "status": "scheduled"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Fri, 18 Dec 2026 19:51:00 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "682",
+      "X-Request-Id": "65efeb90-1669-4301-a22d-9e3e2beda644",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "create_overlap": {
+    "status": 409,
+    "body": {
+      "error": {
+        "code": "CONFLICT",
+        "details": {
+          "code": "DELEGATION_OVERLAP"
+        },
+        "message": "This doctor already has an overlapping delegation for this scope"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Fri, 18 Dec 2026 19:51:00 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "147",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "X-Request-Id": "6b5a5d68-13d2-46d3-b2bb-05f6aabf9365",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Connection": "close"
+    }
+  },
+  "prewindow_order": {
+    "order_id": "e455f603-5126-4971-b372-8462be537704",
+    "reference": "E455F603",
+    "item_id": "dbf83e4d-6495-48a4-bd2d-de45fd005ba4",
+    "invoice_id": "2b3a0f0a-b779-45fb-87c0-4cc8ae94f062",
+    "specimen_id": "cdfe47c1-67fa-4fc5-ace6-05f9c6076157",
+    "report_id": "b586cf8b-d221-4ccd-80b3-4a6fe8131e36"
+  },
+  "before_window_checks": {
+    "order_detail": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "details": {},
+          "message": "Lab order not found"
+        }
+      }
+    },
+    "prewindow_order_detail": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "details": {},
+          "message": "Lab order not found"
+        }
+      }
+    },
+    "sensitive_order_detail": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "details": {},
+          "message": "Lab order not found"
+        }
+      }
+    },
+    "order_list": {
+      "status": 200,
+      "body": {
+        "data": {
+          "items": []
+        }
+      }
+    },
+    "results_recent": {
+      "status": 200,
+      "body": {
+        "data": {
+          "items": []
+        }
+      }
+    },
+    "awaiting_review": {
+      "status": 200,
+      "body": {
+        "data": {
+          "items": [],
+          "overdue_threshold_minutes": null
+        }
+      }
+    },
+    "alerts_list": {
+      "status": 200,
+      "body": {
+        "data": {
+          "items": []
+        }
+      }
+    },
+    "alerts_include_ack": {
+      "status": 200,
+      "body": {
+        "data": {
+          "items": []
+        }
+      }
+    },
+    "covering_panel_before": {
+      "status": 200,
+      "body": {
+        "data": {
+          "items": []
+        }
+      }
+    },
+    "order_reports": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "details": {},
+          "message": "Lab order not found"
+        }
+      }
+    },
+    "order_report": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "details": {},
+          "message": "Lab order not found"
+        }
+      }
+    },
+    "order_report_pdf": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "details": {},
+          "message": "Lab order not found"
+        }
+      }
+    },
+    "report_by_id": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "details": {},
+          "message": "Lab report not found"
+        }
+      }
+    },
+    "report_pdf_by_id": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "details": {},
+          "message": "Lab report not found"
+        }
+      }
+    },
+    "share": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "details": {},
+          "message": "Lab order not found"
+        }
+      }
+    },
+    "unshare": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "details": {},
+          "message": "Lab order not found"
+        }
+      }
+    },
+    "resend": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "details": {},
+          "message": "Lab order not found"
+        }
+      }
+    },
+    "visit": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "You do not have permission to perform this action"
+        }
+      }
+    },
+    "prescriptions": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "You do not have permission to perform this action"
+        }
+      }
+    },
+    "appointment": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "You do not have permission to perform this action"
+        }
+      }
+    },
+    "create_for_A": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "Only the doctor, an admin or the department head can create this delegation"
+        }
+      }
+    },
+    "revoke_main_as_dr_b": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "A delegate cannot revoke a delegation"
+        }
+      }
+    },
+    "create_for_other_as_dr_c": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "Only the doctor, an admin or the department head can create this delegation"
+        }
+      }
+    }
+  },
+  "main_delegation": {
+    "active": false,
+    "created_at": "2026-12-18T19:51:00.283240+00:00",
+    "created_by": "Amina Ordering",
+    "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+    "delegate_name": "Brian Delegate",
+    "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "delegator_name": "Amina Ordering",
+    "end_at": "2026-12-18T20:30:00+00:00",
+    "id": "83bab071-7768-462b-ba3a-22ff150db742",
+    "include_sensitive_results": false,
+    "lab_results_and_alerts": true,
+    "reason": "Annual leave \u2014 Dr B covers lab results and alerts",
+    "revoke_reason": null,
+    "revoked_at": null,
+    "revoked_by": null,
+    "revoked_by_id": null,
+    "start_at": "2026-12-18T20:00:00+00:00",
+    "status": "scheduled"
+  }
+}

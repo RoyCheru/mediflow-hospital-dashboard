@@ -1,0 +1,450 @@
+{
+  "audit_events_dr_b_response": {
+    "status": 200,
+    "body": {
+      "data": {
+        "items": [
+          {
+            "action": "auth.login",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": null,
+            "before": null,
+            "created_at": "2026-12-18T20:45:00+00:00",
+            "entity_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "entity_type": "user",
+            "id": "a8fecbf0-209d-4927-91ab-d69edd8047a9",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "auth.login",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": null,
+            "before": null,
+            "created_at": "2026-12-18T20:40:00+00:00",
+            "entity_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "entity_type": "user",
+            "id": "ae606e0d-7e29-42e3-b26a-2993ffe64210",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "auth.login",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": null,
+            "before": null,
+            "created_at": "2026-12-18T20:29:59+00:00",
+            "entity_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "entity_type": "user",
+            "id": "0cf487b5-8d2e-42d2-a844-ca34f5aa88ad",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "delegation.create",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": {
+              "active": true,
+              "created_at": "2026-12-18T19:54:24.057689+00:00",
+              "created_by": "Brian Delegate",
+              "created_by_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+              "delegate_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+              "delegate_name": "Cynthia Unrelated",
+              "delegator_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+              "delegator_name": "Brian Delegate",
+              "end_at": "2026-12-18T20:25:00+00:00",
+              "id": "6940aac7-ed5a-47f5-8fb6-84cdd19f78a4",
+              "include_sensitive_results": false,
+              "lab_results_and_alerts": true,
+              "reason": "Dr B delegates own lab results while away",
+              "revoke_reason": null,
+              "revoked_at": null,
+              "revoked_by": null,
+              "revoked_by_id": null,
+              "start_at": "2026-12-18T20:05:00+00:00",
+              "status": "active"
+            },
+            "before": null,
+            "created_at": "2026-12-18T20:10:00+00:00",
+            "entity_id": "6940aac7-ed5a-47f5-8fb6-84cdd19f78a4",
+            "entity_type": "doctor_delegation",
+            "id": "7f5af672-dea0-4bc7-9edc-267d3f5193b2",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "auth.login",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": null,
+            "before": null,
+            "created_at": "2026-12-18T20:10:00+00:00",
+            "entity_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "entity_type": "user",
+            "id": "e39fb1a4-51d7-4158-86ca-052a1c5b883b",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+          },
+          {
+            "action": "lab.result_reviewed",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": {
+              "delegation_id": "83bab071-7768-462b-ba3a-22ff150db742",
+              "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "review_note": "Covering review by Dr B in UI",
+              "reviewed_at": "2026-12-18T20:10:00+00:00"
+            },
+            "before": null,
+            "created_at": "2026-12-18T20:10:00+00:00",
+            "entity_id": "e455f603-5126-4971-b372-8462be537704",
+            "entity_type": "lab_order",
+            "id": "e9612317-eeb7-4aea-856f-6b0f854d7d6c",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+          },
+          {
+            "action": "auth.login",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": null,
+            "before": null,
+            "created_at": "2026-12-18T20:10:00+00:00",
+            "entity_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "entity_type": "user",
+            "id": "bc68075a-e05e-460e-8df4-017f55d84237",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+          },
+          {
+            "action": "lab.report_unshared",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": {
+              "delegation_id": "83bab071-7768-462b-ba3a-22ff150db742",
+              "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "reason": "Covering doctor withdrew share after review",
+              "shares": [
+                "5ef5c3e8-4e77-4c2e-98a3-b2e1ac131421"
+              ]
+            },
+            "before": null,
+            "created_at": "2026-12-18T20:10:00+00:00",
+            "entity_id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3",
+            "entity_type": "lab_order",
+            "id": "7d511231-83ac-465c-b84e-9d80062872b7",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "auth.login",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": null,
+            "before": null,
+            "created_at": "2026-12-18T20:10:00+00:00",
+            "entity_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "entity_type": "user",
+            "id": "7d1ac333-1db1-4883-ac37-b2572e190921",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "auth.login",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": null,
+            "before": null,
+            "created_at": "2026-12-18T20:10:00+00:00",
+            "entity_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "entity_type": "user",
+            "id": "e9954cf8-124f-467c-aed1-b584e95d5ea0",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "lab.report_download",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": null,
+            "before": null,
+            "created_at": "2026-12-18T20:10:00+00:00",
+            "entity_id": "cb3c4545-461b-4cad-bbdc-266871d79364",
+            "entity_type": "lab_report",
+            "id": "9559f66f-b1db-4f78-a752-f5b35ae41052",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "lab.critical_acknowledged_on_behalf",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": {
+              "acknowledged_at": "2026-12-18T20:10:00+00:00",
+              "acknowledged_on_behalf": true,
+              "action_taken": "Called ward and reviewed critical potassium as covering doctor",
+              "admin_closure": false,
+              "current_level": 1,
+              "delegation_id": "83bab071-7768-462b-ba3a-22ff150db742",
+              "note": null,
+              "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "on_behalf_of_name": "Amina Ordering"
+            },
+            "before": null,
+            "created_at": "2026-12-18T20:10:00+00:00",
+            "entity_id": "901c8717-b8a3-452b-8719-824cf55a0b81",
+            "entity_type": "lab_critical_alert",
+            "id": "71076dc5-8eb4-4189-827e-59562b1a4d16",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "lab.report_download",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": null,
+            "before": null,
+            "created_at": "2026-12-18T20:10:00+00:00",
+            "entity_id": "b586cf8b-d221-4ccd-80b3-4a6fe8131e36",
+            "entity_type": "lab_report",
+            "id": "e0bba7a9-3cc7-431a-8ad1-39ee894a4833",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "lab.report_download",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": null,
+            "before": null,
+            "created_at": "2026-12-18T20:10:00+00:00",
+            "entity_id": "cb3c4545-461b-4cad-bbdc-266871d79364",
+            "entity_type": "lab_report",
+            "id": "483aeec3-5352-4516-9357-a5333e961e56",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "auth.login",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": null,
+            "before": null,
+            "created_at": "2026-12-18T20:10:00+00:00",
+            "entity_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "entity_type": "user",
+            "id": "77f1de35-f75b-4550-9952-a47cd8b0d061",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "lab.report_shared",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": {
+              "comment": true,
+              "critical_confirmed": true,
+              "delegation_id": "83bab071-7768-462b-ba3a-22ff150db742",
+              "on_behalf": true,
+              "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "order_id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3",
+              "reason": null,
+              "report_id": "cb3c4545-461b-4cad-bbdc-266871d79364",
+              "sensitive_items": []
+            },
+            "before": null,
+            "created_at": "2026-12-18T20:10:00+00:00",
+            "entity_id": "5ef5c3e8-4e77-4c2e-98a3-b2e1ac131421",
+            "entity_type": "lab_report_share",
+            "id": "d390a53a-22f3-427a-b331-6991c3f95d63",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "auth.login",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": null,
+            "before": null,
+            "created_at": "2026-12-18T19:50:00+00:00",
+            "entity_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "entity_type": "user",
+            "id": "459dc4dd-ddb7-40bb-9e06-51527b9bf576",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.18 Safari/537.36"
+          },
+          {
+            "action": "auth.login",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": null,
+            "before": null,
+            "created_at": "2026-12-18T19:50:00+00:00",
+            "entity_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "entity_type": "user",
+            "id": "0670ec8f-2de3-420d-977d-31683b5298f2",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "auth.login",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": null,
+            "before": null,
+            "created_at": "2026-12-18T19:50:00+00:00",
+            "entity_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "entity_type": "user",
+            "id": "c4efcd66-d45f-479a-888b-e7609b3ce533",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "auth.login",
+            "actor_name": "Brian Delegate",
+            "actor_role": "DOCTOR",
+            "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "after": null,
+            "before": null,
+            "created_at": "2026-12-18T12:47:59.286813+00:00",
+            "entity_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "entity_type": "user",
+            "id": "3c73603b-f858-4823-941f-5a6afeac3b0e",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "page_size": 100,
+          "pages": 1,
+          "per_page": 100,
+          "total": 20
+        }
+      }
+    }
+  },
+  "event_count": 20,
+  "sample_event_id": "a8fecbf0-209d-4927-91ab-d69edd8047a9",
+  "patch_event": {
+    "status": 404,
+    "body": {
+      "error": {
+        "code": "NOT_FOUND",
+        "details": {},
+        "message": "Resource not found"
+      }
+    },
+    "allow": null
+  },
+  "put_event": {
+    "status": 404,
+    "body": {
+      "error": {
+        "code": "NOT_FOUND",
+        "details": {},
+        "message": "Resource not found"
+      }
+    },
+    "allow": null
+  },
+  "delete_event": {
+    "status": 404,
+    "body": {
+      "error": {
+        "code": "NOT_FOUND",
+        "details": {},
+        "message": "Resource not found"
+      }
+    },
+    "allow": null
+  },
+  "post_collection": {
+    "status": 405,
+    "body": {
+      "error": {
+        "code": "METHOD_NOT_ALLOWED",
+        "details": {},
+        "message": "Method not allowed"
+      }
+    },
+    "allow": null
+  },
+  "patch_collection": {
+    "status": 405,
+    "body": {
+      "error": {
+        "code": "METHOD_NOT_ALLOWED",
+        "details": {},
+        "message": "Method not allowed"
+      }
+    },
+    "allow": null
+  },
+  "delete_collection": {
+    "status": 405,
+    "body": {
+      "error": {
+        "code": "METHOD_NOT_ALLOWED",
+        "details": {},
+        "message": "Method not allowed"
+      }
+    },
+    "allow": null
+  },
+  "get_event_route": {
+    "status": 404,
+    "body": {
+      "error": {
+        "code": "NOT_FOUND",
+        "details": {},
+        "message": "Resource not found"
+      }
+    },
+    "allow": null
+  },
+  "unchanged_after_attempts": true
+}

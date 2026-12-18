@@ -1,0 +1,39 @@
+{
+  "dashboard": {
+    "url": "http://127.0.0.1:8085/doctor",
+    "bannerCount": 0,
+    "bannerText": "",
+    "coveringLines": [
+      "Covering for"
+    ],
+    "hasCoveringPanel": false,
+    "hasEndDate": false,
+    "hasAwaitingBadge": true,
+    "excerpt": "MediFlow\n\nCLINIC\n\nDashboard\nToday's Queue\nAppointments\nMy Patients\nConsultations\nAwaiting review\nCover my results\nMonitoring review\nMy Availability\n\nINSIGHTS\n\nReports & Stats\nAI Assistant\n\nSYSTEM\n\nNotifications\nSettings\nLog out\nBD\nBrian Delegate\nDoctor\nHabari, Brian 👋\n\n18 Dec 2026\n\nManage availability\nOpen queue\nWaiting now\n—\n—\n\nno comparison\n\nIn consultation\n—\n—\n\nno comparison\n\nCompleted today\n—\n—\n\nno comparison\n\nOpen visits\n—\n—\n\nno comparison\n\nToday's queue\nOpen queue\nRecent consultations\nView all\nMy week\nReports\nSat\nSun\nMon\nTue\nWed\nThu\nFri\n0\n1\n2\n3\n4\n\nPatients seen\n\n—\n\nAvg. consultation\n\n—\n\nCollected\n\n—\n\nQuick patient search\nAll patients\n\nRECENT PATIENTS\n\nSchedule & availability\nManage\n\nMY APPOINTMENTS TODAY\n\nSee all\nCovering for\nCover my results\nResults awaiting review\nView all\nLab results\nMonitoring due\nExternal reports and scans\nInbox\n0"
+  },
+  "awaiting_review": {
+    "beforeExcerpt": "MediFlow\n\nCLINIC\n\nDashboard\nToday's Queue\nAppointments\nMy Patients\nConsultations\nAwaiting review\nCover my results\nMonitoring review\nMy Availability\n\nINSIGHTS\n\nReports & Stats\nAI Assistant\n\nSYSTEM\n\nNotifications\nSettings\nLog out\nBD\nBrian Delegate\nDoctor\nCritical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order E455F603 · released 6 min ago · covering for Amina Ordering\nOpen results\nAcknowledge\nResults awaiting review\n\nReleased ordinary results on your orders and those you are covering. Reviewing does not gate release, trends or billing.\n\nResults awaiting review\n1 Awaiting\nOldest 20 min\nC2 Critical\nMF-2026-000002 · order E455F603\nCovering For Amina Ordering\n20 Min\n\nOwner: Amina Ordering · Released 18 Dec 2026, 22:50\n\nE2E TEST – NOT CLINICAL\n\n1 critical\n\nMark reviewed\nOpen results",
+    "reviewResult": {
+      "rowCount": 1,
+      "rowText": "C2 Critical\nMF-2026-000002 · order E455F603\nCovering For Amina Ordering\n20 Min\n\nOwner: Amina Ordering · Released 18 Dec 2026, 22:50\n\nE2E TEST – NOT CLINICAL\n\n1 critical\n\nMark reviewed\nOpen results",
+      "coveredBadge": false,
+      "error": null,
+      "dialogText": "Mark result reviewed: C2 Critical\n\nReviewing is recorded on the order and does not change or gate release, trends or billing.\n\nReview note (optional)\nCancel\nMark reviewed",
+      "dialogClosed": true,
+      "rowStillPresent": false,
+      "toastOrMarked": true,
+      "bodyExcerpt": "MediFlow\n\nCLINIC\n\nDashboard\nToday's Queue\nAppointments\nMy Patients\nConsultations\nAwaiting review\nCover my results\nMonitoring review\nMy Availability\n\nINSIGHTS\n\nReports & Stats\nAI Assistant\n\nSYSTEM\n\nNotifications\nSettings\nLog out\nBD\nBrian Delegate\nDoctor\nCritical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order E455F603 · released 6 min ago · covering for Amina Ordering\nOpen results\nAcknowledge\nResults awaiting review\n\nReleased ordinary results on your orders and those you are covering. Reviewing does not gate release, trends or billing.\n\nResults awaiting review\n\nNothing awaiting review\n\nReleased ordinary results appear here until you mark them reviewed.\n\nResult marked reviewed"
+    }
+  },
+  "consult": {
+    "url": "http://127.0.0.1:8085/doctor/consultations/41ebab82-eac9-48ff-872d-5f40aa71881e",
+    "hasPermissionError": false,
+    "hasOrderPanel": false,
+    "excerpt": "MediFlow\n\nCLINIC\n\nDashboard\nToday's Queue\nAppointments\nMy Patients\nConsultations\nAwaiting review\nCover my results\nMonitoring review\nMy Availability\n\nINSIGHTS\n\nReports & Stats\nAI Assistant\n\nSYSTEM\n\nNotifications\nSettings\nLog out\nBD\nBrian Delegate\nDoctor\nCritical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order E455F603 · released 6 min ago · covering for Amina Ordering\nOpen results\nAcknowledge"
+  },
+  "delegations": {
+    "url": "http://127.0.0.1:8085/doctor/delegations",
+    "hasCoveringDelegation": true,
+    "excerpt": "MediFlow\n\nCLINIC\n\nDashboard\nToday's Queue\nAppointments\nMy Patients\nConsultations\nAwaiting review\nCover my results\nMonitoring review\nMy Availability\n\nINSIGHTS\n\nReports & Stats\nAI Assistant\n\nSYSTEM\n\nNotifications\nSettings\nLog out\nBD\nBrian Delegate\nDoctor\nCritical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order E455F603 · released 6 min ago · covering for Amina Ordering\nOpen results\nAcknowledge\nCover my results\n\nChoose a doctor to cover your lab results and critical alerts while you are away. Delegations are time-limited, direct (no onward chaining) and audit-logged.\n\nDelegate coverage\nDoctor covering you\nChoose a doctor\nAmina Ordering · E2E Clinical Department\nCynthia Unrelated · E2E Clinical Department\nDavid Head · E2E Clinical Department\nEsther NoPhone · E2E Clinical Department\nStart\nEnd\nReason (required)\nLab results and critical alerts\nThe delegate can view, acknowledge, review and share/unshare the released report on your behalf. They cannot manage orders or change clinical work.\nInclude sensitive results\nOff by default. Restricted tests remain hidden from the delegate unless you explicitly include them; every delegated sensitive view is audit-logged.\nDelegate coverage\nDelegation history\nBrian Delegate → Cynthia Unrelated\nActive\n\nStart\n\n18 Dec 2026, 23:05\n\nEnd\n\n18 Dec 2026, 23:25\n\nReason: Dr B delegates own lab results while away\n\nCreated by Brian Delegate · 18 Dec 2026, 22:54\n\nRevoke\nAmina Ordering → Brian Delegate\nActive\n\nStart\n\n18 Dec 2026, 23:00\n\nEnd\n\n18 Dec 2026, 23:30\n\nReason: Annual leave — Dr B covers lab results and alerts\n\nCreate"
+  }
+}

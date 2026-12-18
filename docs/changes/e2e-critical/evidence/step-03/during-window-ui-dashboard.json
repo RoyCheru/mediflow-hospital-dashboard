@@ -1,0 +1,101 @@
+{
+  "dashboard": {
+    "url": "http://127.0.0.1:8085/doctor",
+    "bannerCount": 1,
+    "bannerText": "Critical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order E455F603 · released 10 min ago · covering for Amina Ordering\nOpen results\nAcknowledge",
+    "hasCoveringPanel": true,
+    "hasCoveringForAmina": true,
+    "coveringMatches": [
+      "Covering for",
+      "Covering for Amina Ordering",
+      "Covering for Amina Ordering",
+      "Covering for Amina Ordering",
+      "Covering for Amina Ordering",
+      "Covering for Amina Ordering"
+    ],
+    "hasEndDate": true,
+    "hasLabResultsSection": true,
+    "hasReleasedE455": true,
+    "bodyExcerpt": "MediFlow\n\nCLINIC\n\nDashboard\nToday's Queue\nAppointments\nMy Patients\nConsultations\nAwaiting review\nCover my results\nMonitoring review\nMy Availability\n\nINSIGHTS\n\nReports & Stats\nAI Assistant\n\nSYSTEM\n\nNotifications\nSettings\nLog out\nBD\nBrian Delegate\nDoctor\nCritical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order E455F603 · released 10 min ago · covering for Amina Ordering\nOpen results\nAcknowledge\nHabari, Brian 👋\n\n18 Dec 2026\n\nManage availability\nOpen queue\nWaiting now\n0\n—\n\nno comparison\n\nIn consultation\n0\n—\n\nno comparison\n\nCompleted today\n0\n—\n\nno comparison\n\nOpen visits\n0\n—\n\nno comparison\n\nToday's queue\nOpen queue\n\nNo patients waiting.\n\nRecent consultations\nView all\n\nNo consultations yet.\n\nMy week\nReports\nSat\nSun\nMon\nTue\nWed\nThu\nFri\n0\n1\n2\n3\n4\n\nPatients seen\n\n0\n\nAvg. consultation\n\n—\n\nCollected\n\nKsh 0\n\nQuick patient search\nAll patients\n\nRECENT PATIENTS\n\nNo patients yet.\nSchedule & availability\nManage\n\nToday's shift\n\nNot working today\n\nSlot length\n\n—\n\nNEXT OPEN SLOTS TODAY\n\nNo open slots left today.\n\nMY APPOINTMENTS TODAY\n\nSee all\n\nNo appointments today.\n\nCovering for\nCover my results\nCovering for Amina Ordering\nActive\n\n18 Dec 2026, 23:00 – 18 Dec 2026, 23:30 · Annual leave — Dr B covers lab results and alerts\n\nYou can view, acknowledge and review their lab results and critical alerts while this delegation is active. They remain the ordering doctor on reports.\n\nResults awaiting review\nView all\n\nNothing awaiting review\n\nReleased ordinary results appear here until you mark them reviewed.\n\nLab results\n1 Critical To Acknowledge\n\nC2 Critical\n\nRestricted test\n\nNo flagged values\n\nCovering for Amina Ordering\n\nReleased 18 Dec 2026, 22:50\n\nC2 Critical\n\nE2E TEST – NOT CLINICAL\n\nCritical, Unacknowledged\n\n1 critical\n\nCovering for Amina Ordering\n\nReleased 18 Dec 2026, 22:50\n\nC2 Critical\n\nE2E TEST – NOT CLINICAL\n\n1 critical\n\nCovering for Amina Ordering\n\nReleased 18 Dec 2026, 17:45\n\nC2 Critical\n\nE2E TEST – NOT CLINICAL\n\n1 critical\n\nCovering for Amina Ordering\n\nReleased 18 Dec 2026, 17:36\n\nMonitoring due\n\nNo overdue monitoring for your patients.\n\nExternal reports and scans\nInbox\n\nNo new external reports or scans.\n\n0"
+  },
+  "consult": {
+    "url": "http://127.0.0.1:8085/doctor/consultations/41ebab82-eac9-48ff-872d-5f40aa71881e",
+    "mainCount": 1,
+    "mainText": "Critical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order E455F603 · released 10 min ago · covering for Amina Ordering\nOpen results\nAcknowledge",
+    "bodyExcerpt": "MediFlow\n\nCLINIC\n\nDashboard\nToday's Queue\nAppointments\nMy Patients\nConsultations\nAwaiting review\nCover my results\nMonitoring review\nMy Availability\n\nINSIGHTS\n\nReports & Stats\nAI Assistant\n\nSYSTEM\n\nNotifications\nSettings\nLog out\nBD\nBrian Delegate\nDoctor\nCritical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order E455F603 · released 10 min ago · covering for Amina Ordering\nOpen results\nAcknowledge",
+    "responses": [
+      {
+        "status": 200,
+        "url": "/lab/delegations/covering"
+      },
+      {
+        "status": 200,
+        "url": "/lab/critical-alerts"
+      },
+      {
+        "status": 200,
+        "url": "/visits/mine?completed=true&date=2026-12-18&page_size=1"
+      },
+      {
+        "status": 200,
+        "url": "/visits/mine?date=2026-12-12&page_size=1"
+      },
+      {
+        "status": 200,
+        "url": "/lab/results/awaiting-review"
+      },
+      {
+        "status": 200,
+        "url": "/visits/mine?page_size=5"
+      },
+      {
+        "status": 200,
+        "url": "/visits/mine?completed=false&page_size=1"
+      },
+      {
+        "status": 200,
+        "url": "/visits/mine?date=2026-12-13&page_size=1"
+      },
+      {
+        "status": 200,
+        "url": "/visits/mine?date=2026-12-14&page_size=1"
+      },
+      {
+        "status": 200,
+        "url": "/visits/mine?date=2026-12-16&page_size=1"
+      },
+      {
+        "status": 200,
+        "url": "/visits/mine?date=2026-12-15&page_size=1"
+      },
+      {
+        "status": 200,
+        "url": "/lab/results/recent"
+      },
+      {
+        "status": 200,
+        "url": "/visits/mine?date=2026-12-18&page_size=1"
+      },
+      {
+        "status": 200,
+        "url": "/visits/mine?date=2026-12-17&page_size=1"
+      },
+      {
+        "status": 403,
+        "url": "/visits/41ebab82-eac9-48ff-872d-5f40aa71881e"
+      },
+      {
+        "status": 200,
+        "url": "/lab/critical-alerts"
+      },
+      {
+        "status": 403,
+        "url": "/visits/41ebab82-eac9-48ff-872d-5f40aa71881e"
+      },
+      {
+        "status": 403,
+        "url": "/visits/41ebab82-eac9-48ff-872d-5f40aa71881e"
+      }
+    ]
+  }
+}

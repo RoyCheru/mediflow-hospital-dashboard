@@ -1,0 +1,29 @@
+{
+  "audit_log_ui": {
+    "url": "http://127.0.0.1:8085/admin/audit-log",
+    "hasBrianActions": false,
+    "hasEditDeleteButtons": false,
+    "buttons": [
+      "Log out",
+      "Notifications",
+      "EA\nE2E Admin\nAdministrator",
+      "Export CSV",
+      "Previous",
+      "Next"
+    ],
+    "excerpt": "MediFlow\n\nGENERAL\n\nDashboard\nAppointments\nPatients\nClinical Visits\nDoctors & Staff\nDepartments & Services\nPharmacy\nLaboratory\n\nFINANCE & COMPLIANCE\n\nBilling & Payments\nSHA Claims\nAudit Log\nAnalytics & Reports\n\nSYSTEM\n\nNotifications\nAI Assistant\nSettings\nLog out\nEA\nE2E Admin\nAdministrator\nAudit Log\n\nEvery sensitive action, who did it, and from where.\n\nExport CSV\nAudit events\n0\n—\n\nno comparison\n\nOn this page\n0\n—\n\nno comparison\n\nSensitive (page)\n0\n—\n\nno comparison\n\nExports (page)\n0\n—\n\nno comparison\n\nRole: All\nADMIN\nDOCTOR\nRECEPTIONIST\nCASHIER\nPATIENT\nFrom\nTo\nTIMESTAMP\tACTOR\tROLE\tACTION\tENTITY\tENTITY ID\tIP / DEVICE\tACTION\nNo audit events match these filters.\nPage 1 of 1 · 0 events\nPrevious\nNext"
+  },
+  "dr_b_after_expiry": {
+    "bannerCount": 0,
+    "hasCoveringForAmina": false,
+    "notCoveringText": true,
+    "hasA631": false,
+    "excerpt": "MediFlow\n\nCLINIC\n\nDashboard\nToday's Queue\nAppointments\nMy Patients\nConsultations\nAwaiting review\nCover my results\nMonitoring review\nMy Availability\n\nINSIGHTS\n\nReports & Stats\nAI Assistant\n\nSYSTEM\n\nNotifications\nSettings\nLog out\nBD\nBrian Delegate\nDoctor\nHabari, Brian 👋\n\n18 Dec 2026\n\nManage availability\nOpen queue\nWaiting now\n0\n—\n\nno comparison\n\nIn consultation\n0\n—\n\nno comparison\n\nCompleted today\n0\n—\n\nno comparison\n\nOpen visits\n0\n—\n\nno comparison\n\nToday's queue\nOpen queue\n\nNo patients waiting.\n\nRecent consultations\nView all\n\nNo consultations yet.\n\nMy week\nReports\nSat\nSun\nMon\nTue\nWed\nThu\nFri\n0\n1\n2\n3\n4\n\nPatients seen\n\n0\n\nAvg. consultation\n\n—\n\nCollected\n\nKsh 0\n\nQuick patient search\nAll patients\n\nRECENT PATIENTS\n\nNo patients yet.\nSchedule & availability\nManage\n\nToday's shift\n\nNot working today\n\nSlot length\n\n—\n\nNEXT OPEN SLOTS TODAY\n\nNo open slots left today.\n\nMY APPOINTMENTS TODAY\n\nSee all\n\nNo appointments today.\n\nCovering for\nCover my results\n\nYou are not covering another doctor's results right now.\n\nResults awaiting review\nView all\n\nNothing awaiting review\n\nReleased ordinary results appear here until you mark them reviewed.\n\nLab results\n\nNo released lab results yet.\n\nMonitoring due\n\nNo overdue monitoring for your patients.\n\nExternal reports and scans\nInbox\n\nNo new external reports or scans.\n\n0"
+  },
+  "dr_a_after_expiry": {
+    "bannerCount": 1,
+    "bannerText": "Critical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order A631A682 · released 0 min ago\nOpen results\nAcknowledge",
+    "hasA631": true,
+    "excerpt": "MediFlow\n\nCLINIC\n\nDashboard\nToday's Queue\nAppointments\nMy Patients\nConsultations\nAwaiting review\nCover my results\nMonitoring review\nMy Availability\n\nINSIGHTS\n\nReports & Stats\nAI Assistant\n\nSYSTEM\n\nNotifications\nSettings\nLog out\nAO\nAmina Ordering\nDoctor\nCritical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order A631A682 · released 0 min ago\nOpen results\nAcknowledge\nHabari, Amina 👋\n\n18 Dec 2026\n\nManage availability\nOpen queue\nWaiting now\n0\n—\n\nno comparison\n\nIn consultation\n1\n—\n\nno comparison\n\nCompleted today\n0\n—\n\nno comparison\n\nOpen visits\n1\n—\n\nno comparison\n\nToday's queue\nOpen queue\nCC\n\nC2 Critical\n\nCash\n\nE2E consultation · Arrived 16:23\n\nIn Consultation\nRecent consultations\nView all\n\nC2 Critical\n\nMF-2026-000002 · 18 Dec 2026, 16:23\n\nIn Progress\nMy week\nReports\nSat\nSun\nMon\nTue\nWed\nThu\nFri\n0\n1\n2\n3\n4\n\nPatients seen\n\n1\n\nAvg. consultation\n\n—\n\nCollected\n\nKsh 0\n\nQuick patient search\nAll patients\n\nRECENT PATIENTS\n\nCC\nC2 Critical\nMF-2026-000002 · Male\nCN\nC1 Normal\nMF-2026-000001 · Female\nSchedule & availability\nManage\n\nToday's shift\n\nNot working today\n\nSlot length\n\n—\n\nNEXT OPEN SLOTS TODAY\n\nNo open slots left today.\n\nMY APPOINTMENTS TODAY\n\nSee all\nArrived 16:23\nC2 Critical\nIn Consultation\n19:00\nC1 Normal\nNo Show\nCovering for\nCover my results\n\nYou are not covering another doctor's results right now.\n\nResults awaiting review\n2 Awaiting\nOldest 55 min\nC2 Crit"
+  }
+}
