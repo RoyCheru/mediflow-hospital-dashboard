@@ -127,12 +127,21 @@ export function MonitoringPanelsSection() {
 
       {panels.data?.items.map((panel) => {
         const items = drafts[panel.id] ?? panel.items;
+        const readOnly = panel.status === "superseded";
         return (
           <Panel
             key={panel.id}
             title={`${panel.name} · v${panel.version}`}
             action={
-              <Badge tone={panel.status === "approved" ? "success" : "warning"}>
+              <Badge
+                tone={
+                  panel.status === "approved"
+                    ? "success"
+                    : panel.status === "superseded"
+                      ? "muted"
+                      : "warning"
+                }
+              >
                 {panel.status}
               </Badge>
             }
@@ -163,6 +172,7 @@ export function MonitoringPanelsSection() {
                         <select
                           className={inputCls}
                           value={item.better_direction}
+                          disabled={readOnly}
                           onChange={(e) =>
                             updateItem(
                               panel,
@@ -188,6 +198,7 @@ export function MonitoringPanelsSection() {
                             type="number"
                             placeholder="low"
                             className={inputCls}
+                            disabled={readOnly}
                             value={item.target_low ?? ""}
                             onChange={(e) =>
                               updateItem(
@@ -205,6 +216,7 @@ export function MonitoringPanelsSection() {
                             type="number"
                             placeholder="high"
                             className={inputCls}
+                            disabled={readOnly}
                             value={item.target_high ?? ""}
                             onChange={(e) =>
                               updateItem(
@@ -227,6 +239,7 @@ export function MonitoringPanelsSection() {
                             type="number"
                             placeholder="at"
                             className={inputCls}
+                            disabled={readOnly}
                             value={item.interval_at_target_days ?? ""}
                             onChange={(e) =>
                               updateItem(
@@ -245,6 +258,7 @@ export function MonitoringPanelsSection() {
                             type="number"
                             placeholder="not"
                             className={inputCls}
+                            disabled={readOnly}
                             value={item.interval_not_at_target_days ?? ""}
                             onChange={(e) =>
                               updateItem(
@@ -265,6 +279,7 @@ export function MonitoringPanelsSection() {
                         <input
                           type="number"
                           className={inputCls}
+                          disabled={readOnly}
                           value={item.meaningful_change_threshold ?? ""}
                           onChange={(e) =>
                             updateItem(
@@ -284,6 +299,7 @@ export function MonitoringPanelsSection() {
                         <input
                           type="number"
                           className={inputCls}
+                          disabled={readOnly}
                           value={item.applies_from_gestational_week ?? ""}
                           onChange={(e) =>
                             updateItem(
@@ -304,25 +320,27 @@ export function MonitoringPanelsSection() {
                 </tbody>
               </table>
             </div>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <Button
-                size="sm"
-                variant="outline"
-                onClick={() => savePanel.mutate(panel)}
-                disabled={savePanel.isPending}
-              >
-                <Save /> Save draft
-              </Button>
-              {panel.status === "draft" && (
+            {!readOnly && (
+              <div className="mt-3 flex flex-wrap gap-2">
                 <Button
                   size="sm"
-                  onClick={() => approve.mutate(panel)}
-                  disabled={approve.isPending}
+                  variant="outline"
+                  onClick={() => savePanel.mutate(panel)}
+                  disabled={savePanel.isPending}
                 >
-                  <CheckCircle2 /> Approve
+                  <Save /> {panel.status === "approved" ? "Save as new draft" : "Save draft"}
                 </Button>
-              )}
-            </div>
+                {panel.status === "draft" && (
+                  <Button
+                    size="sm"
+                    onClick={() => approve.mutate(panel)}
+                    disabled={approve.isPending}
+                  >
+                    <CheckCircle2 /> Approve
+                  </Button>
+                )}
+              </div>
+            )}
           </Panel>
         );
       })}

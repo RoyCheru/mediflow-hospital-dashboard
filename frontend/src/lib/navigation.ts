@@ -121,6 +121,11 @@ const doctorNavigation: RoleNavigation = {
         { to: "/doctor/appointments", label: "Appointments", icon: CalendarDays },
         { to: "/doctor/patients", label: "My Patients", icon: Users },
         { to: "/doctor/consultations", label: "Consultations", icon: ClipboardList },
+        {
+          to: "/doctor/monitoring-panels",
+          label: "Monitoring review",
+          icon: ClipboardCheck,
+        },
         { to: "/doctor/availability", label: "My Availability", icon: CalendarCheck },
       ],
     },

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   CartesianGrid,
@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { Activity, AlertTriangle, Plus, Target } from "lucide-react";
+import { Activity, Plus, Target } from "lucide-react";
 import { toast } from "sonner";
 import { Badge, Field, Modal, Panel, inputCls, textareaCls } from "@/components/kit";
 import { EmptyBlock, ErrorBlock, LoadingRows } from "@/components/DataState";
@@ -29,14 +29,14 @@ import {
   updatePregnancy,
 } from "@/lib/api/trends";
 import { formatDate, formatDateTime, titleize } from "@/lib/format";
+import { chartRows, formatPointValue, markerLabels, seriesMarkers } from "@/lib/trends";
+import type { TrendChartRow } from "@/lib/trends";
 import { cn } from "@/lib/utils";
 import type {
   ClinicalEvent,
   PatientCondition,
   PregnancyRecord,
   TrendMeasurement,
-  TrendPoint,
-  TrendPanel,
 } from "@/types/trends";
 
 const RANGES = ["3 months", "6 months", "1 year", "All"] as const;
@@ -259,13 +259,37 @@ export function HealthTrendsPanel({ patientId }: { patientId: string }) {
           </div>
         </div>
 
+        {data.pending_panels.length > 0 && (
+          <div
+            role="status"
+            className="mb-4 rounded-xl border border-warning/40 bg-warning/10 p-3 text-sm"
+          >
+            <p className="font-semibold">Panel awaiting clinical approval</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {data.pending_panels.map((panel) => panel.name).join(", ")}{" "}
+              {data.pending_panels.length === 1 ? "exists as a draft" : "exist as drafts"} and
+              cannot be selected or applied until the designated clinical reviewer approves{" "}
+              {data.pending_panels.length === 1 ? "it" : "them"}. Targets, intervals and direction
+              labels are not active yet.
+            </p>
+          </div>
+        )}
+
         {measurements.length === 0 ? (
           <EmptyBlock
-            title={panels.length === 0 ? "No approved monitoring panel" : "No measurements"}
+            title={
+              panels.length === 0 && data.pending_panels.length > 0
+                ? "Panel awaiting clinical approval"
+                : panels.length === 0
+                  ? "No approved monitoring panel"
+                  : "No measurements"
+            }
             message={
-              panels.length === 0
-                ? "Add an active condition with an approved panel, or enter an external result. Panels ship as drafts and must be approved by the clinical reviewer."
-                : "No final observations match this selection."
+              panels.length === 0 && data.pending_panels.length > 0
+                ? "A monitoring panel matches this patient's condition but is still a draft. It becomes available after the designated clinical reviewer approves it."
+                : panels.length === 0
+                  ? "Add an active condition with an approved panel, or enter an external result. Panels ship as drafts and must be approved by the clinical reviewer."
+                  : "No final observations match this selection."
             }
             icon={<Activity className="h-5 w-5" />}
           />
@@ -377,81 +401,139 @@ function TrendTable({
   events: ClinicalEvent[];
 }) {
   return (
-    <div className="overflow-x-auto" aria-label="Health trends table">
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="text-left text-xs text-muted-foreground">
-            <th className="p-2">Measurement</th>
-            <th className="p-2">Latest</th>
-            <th className="p-2">Flag</th>
-            <th className="p-2">Change</th>
-            <th className="p-2">Target</th>
-            <th className="p-2">Direction</th>
-            <th className="p-2">Next due</th>
-            <th className="p-2">Points</th>
-          </tr>
-        </thead>
-        <tbody>
-          {measurements.map((measurement) => (
-            <tr key={measurement.measurement_code} className="border-t border-border align-top">
-              <td className="p-2 font-medium">{measurement.display_name}</td>
-              <td className="p-2">
-                {measurement.latest
-                  ? `${formatValue(measurement.latest)} ${measurement.latest.unit ?? ""}`
-                  : "Never recorded"}
-              </td>
-              <td className="p-2">
-                {measurement.latest && (
-                  <Badge tone={flagTone(measurement.latest.flag)}>
-                    {measurement.latest.flag_label ?? "—"}
-                  </Badge>
-                )}
-              </td>
-              <td className="p-2">
-                {measurement.change
-                  ? `${measurement.change.value > 0 ? "+" : ""}${measurement.change.value.toFixed(2)}${measurement.change.elapsed_days != null ? ` · ${measurement.change.elapsed_days} d` : ""}`
-                  : "—"}
-              </td>
-              <td className="p-2">
-                {measurement.target.low != null || measurement.target.high != null
-                  ? `${measurement.target.low ?? "—"}–${measurement.target.high ?? "—"} (${measurement.target.origin})`
-                  : "Not set"}
-              </td>
-              <td className="p-2">
-                {measurement.direction ? (
-                  <Badge tone={directionTone(measurement.direction)}>
-                    {titleize(measurement.direction)}
-                  </Badge>
-                ) : (
-                  <span className="text-xs text-muted-foreground">
-                    {measurement.direction_reason ?? "No label"}
-                  </span>
-                )}
-              </td>
-              <td className="p-2">
-                {measurement.next_due
-                  ? `${formatDate(measurement.next_due)}${measurement.overdue ? " · overdue" : ""}`
-                  : measurement.never_recorded
-                    ? "Never recorded"
-                    : "—"}
-              </td>
-              <td className="p-2">{measurement.series.length}</td>
+    <div className="space-y-4" aria-label="Health trends table">
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left text-xs text-muted-foreground">
+              <th className="p-2">Measurement</th>
+              <th className="p-2">Latest</th>
+              <th className="p-2">Flag</th>
+              <th className="p-2">Change</th>
+              <th className="p-2">Target</th>
+              <th className="p-2">Direction</th>
+              <th className="p-2">Next due</th>
+              <th className="p-2">Points</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {measurements.map((measurement) => (
+              <tr key={measurement.measurement_code} className="border-t border-border align-top">
+                <td className="p-2 font-medium">{measurement.display_name}</td>
+                <td className="p-2">
+                  {measurement.latest
+                    ? `${formatPointValue(measurement.latest)} ${measurement.latest.unit ?? ""}`
+                    : "Never recorded"}
+                </td>
+                <td className="p-2">
+                  {measurement.latest && (
+                    <Badge tone={flagTone(measurement.latest.flag)}>
+                      {measurement.latest.flag_label ?? "—"}
+                    </Badge>
+                  )}
+                </td>
+                <td className="p-2">
+                  {measurement.change
+                    ? `${measurement.change.value > 0 ? "+" : ""}${measurement.change.value.toFixed(2)}${measurement.change.elapsed_days != null ? ` · ${measurement.change.elapsed_days} d` : ""}`
+                    : measurement.change_reason
+                      ? titleize(measurement.change_reason)
+                      : "—"}
+                  {measurement.latest && markerLabels(measurement.latest).length > 0 && (
+                    <span className="block text-xs text-warning">
+                      {markerLabels(measurement.latest).join(", ")}
+                    </span>
+                  )}
+                </td>
+                <td className="p-2">
+                  {measurement.target.low != null || measurement.target.high != null
+                    ? `${measurement.target.low ?? "—"}–${measurement.target.high ?? "—"} (${measurement.target.origin})`
+                    : "Not set"}
+                </td>
+                <td className="p-2">
+                  {measurement.direction ? (
+                    <Badge tone={directionTone(measurement.direction)}>
+                      {titleize(measurement.direction)}
+                    </Badge>
+                  ) : (
+                    <span className="text-xs text-muted-foreground">
+                      {measurement.direction_reason ?? "No label"}
+                    </span>
+                  )}
+                </td>
+                <td className="p-2">
+                  {measurement.next_due
+                    ? `${formatDate(measurement.next_due)}${measurement.overdue ? " · overdue" : ""}`
+                    : measurement.never_recorded
+                      ? "Never recorded"
+                      : "—"}
+                </td>
+                <td className="p-2">{measurement.series.length}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       {events.length > 0 && (
-        <p className="mt-2 text-xs text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           {events.length} context event(s) shown on charts.
         </p>
       )}
+      {measurements.map((measurement) => (
+        <div key={measurement.measurement_code}>
+          <h3 className="mb-1 text-sm font-semibold">
+            {measurement.display_name} — observations ({measurement.series.length})
+          </h3>
+          <div className="overflow-x-auto">
+            <table
+              className="w-full text-xs"
+              aria-label={`${measurement.display_name} observations`}
+            >
+              <thead>
+                <tr className="text-left text-muted-foreground">
+                  <th className="p-2">Date</th>
+                  <th className="p-2">Value</th>
+                  <th className="p-2">Unit</th>
+                  <th className="p-2">Flag</th>
+                  <th className="p-2">Visit</th>
+                  <th className="p-2">Recorded by</th>
+                  <th className="p-2">Verifier</th>
+                  <th className="p-2">Source</th>
+                  <th className="p-2">Markers</th>
+                  <th className="p-2">Sensitive</th>
+                </tr>
+              </thead>
+              <tbody>
+                {measurement.series.length === 0 ? (
+                  <tr className="border-t border-border">
+                    <td className="p-2 text-muted-foreground" colSpan={10}>
+                      No observations recorded.
+                    </td>
+                  </tr>
+                ) : (
+                  measurement.series.map((point) => (
+                    <tr key={point.id} className="border-t border-border align-top">
+                      <td className="p-2">{formatDateTime(point.observed_at)}</td>
+                      <td className="p-2 font-medium">{formatPointValue(point)}</td>
+                      <td className="p-2">{point.unit ?? "—"}</td>
+                      <td className="p-2">
+                        <Badge tone={flagTone(point.flag)}>{point.flag_label ?? "—"}</Badge>
+                      </td>
+                      <td className="p-2 font-mono text-[11px]">{point.visit_id ?? "—"}</td>
+                      <td className="p-2">{point.recorded_by ?? "—"}</td>
+                      <td className="p-2">{point.verified_by ?? "Not verified"}</td>
+                      <td className="p-2">{titleize(point.source)}</td>
+                      <td className="p-2 text-warning">{markerLabels(point).join(", ") || "—"}</td>
+                      <td className="p-2">{point.sensitive ? "Sensitive" : "—"}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
     </div>
   );
-}
-
-function formatValue(point: TrendPoint): string {
-  if (point.value != null) return String(point.value);
-  return point.value_text ?? "—";
 }
 
 function MeasurementCard({
@@ -474,6 +556,8 @@ function MeasurementCard({
   isAntenatal: boolean;
 }) {
   const latest = measurement.latest;
+  const markers = seriesMarkers(measurement);
+  const latestMarkers = markerLabels(latest);
   return (
     <div className="rounded-xl border border-border p-3">
       <div className="flex flex-wrap items-start gap-2">
@@ -486,7 +570,7 @@ function MeasurementCard({
           <p className="font-semibold">{measurement.display_name}</p>
           <p className="mt-1 text-xl font-bold">
             {latest
-              ? `${formatValue(latest)}${pair?.latest ? `/${formatValue(pair.latest)}` : ""} ${latest.unit ?? ""}`
+              ? `${formatPointValue(latest)}${pair?.latest ? `/${formatPointValue(pair.latest)}` : ""} ${latest.unit ?? ""}`
               : "Never recorded"}
           </p>
           <p className="text-xs text-muted-foreground">
@@ -494,7 +578,9 @@ function MeasurementCard({
             {latest?.flag_label ? ` · ${latest.flag_label}` : ""}
             {measurement.change
               ? ` · ${measurement.change.value > 0 ? "+" : ""}${measurement.change.value.toFixed(2)} from previous`
-              : ""}
+              : measurement.change_reason
+                ? ` · ${titleize(measurement.change_reason)}; no change computed`
+                : ""}
           </p>
         </button>
         <div className="flex flex-wrap gap-1">
@@ -504,6 +590,8 @@ function MeasurementCard({
               {titleize(measurement.direction)}
             </Badge>
           )}
+          {latest?.sensitive && <Badge tone="danger">Sensitive</Badge>}
+          {latest?.unit_differs && <Badge tone="warning">Unit differs from panel</Badge>}
           {measurement.overdue && <Badge tone="danger">Overdue</Badge>}
           {measurement.at_target === true && <Badge tone="success">At target</Badge>}
           {measurement.at_target === false && <Badge tone="warning">Outside target</Badge>}
@@ -512,6 +600,18 @@ function MeasurementCard({
           </Button>
         </div>
       </div>
+      {latestMarkers.length > 0 && (
+        <p className="mt-2 text-xs text-warning">Comparability: {latestMarkers.join(", ")}</p>
+      )}
+      {markers.length > 0 && (
+        <ul className="mt-1 space-y-0.5 text-xs text-muted-foreground" aria-label="Change markers">
+          {markers.map(({ point, labels }) => (
+            <li key={`marker-${point.id}`}>
+              {formatDateTime(point.observed_at)}: {labels.join(", ")}
+            </li>
+          ))}
+        </ul>
+      )}
       {!expanded && measurement.series.length > 1 && (
         <div className="mt-2 h-16" aria-hidden="true">
           <MiniLine measurement={measurement} pair={pair} />
@@ -537,39 +637,6 @@ function MeasurementCard({
       )}
     </div>
   );
-}
-
-function chartRows(
-  measurement: TrendMeasurement,
-  pair?: TrendMeasurement,
-  pregnancy?: PregnancyRecord | null,
-) {
-  const byTime = new Map<
-    string,
-    {
-      x: number;
-      date: string;
-      value?: number;
-      pair?: number;
-      point: TrendPoint;
-      pairPoint?: TrendPoint;
-    }
-  >();
-  const lmp = pregnancy?.last_menstrual_period
-    ? new Date(`${pregnancy.last_menstrual_period}T00:00:00Z`)
-    : null;
-  for (const point of measurement.series) {
-    if (point.value == null) continue;
-    const date = new Date(point.observed_at);
-    const x = lmp ? (date.getTime() - lmp.getTime()) / (7 * 24 * 3600 * 1000) : date.getTime();
-    byTime.set(point.observed_at, { x, date: point.observed_at, value: point.value, point });
-  }
-  for (const point of pair?.series ?? []) {
-    if (point.value == null) continue;
-    const existing = byTime.get(point.observed_at);
-    if (existing) existing.pair = point.value;
-  }
-  return [...byTime.values()].sort((a, b) => a.x - b.x);
 }
 
 function MiniLine({
@@ -598,6 +665,67 @@ function MiniLine({
   );
 }
 
+function TrendTooltip({
+  active,
+  payload,
+  pregnancy,
+  unit,
+  pairName,
+}: {
+  active?: boolean;
+  payload?: { payload?: TrendChartRow }[];
+  pregnancy?: PregnancyRecord | null;
+  unit?: string | null;
+  pairName?: string | null | undefined;
+}) {
+  const row = payload?.[0]?.payload;
+  if (!active || !row) return null;
+  const point = row.point;
+  return (
+    <div className="rounded-lg border border-border bg-popover p-2 text-xs shadow-lg">
+      <p className="font-semibold">
+        {pregnancy ? `Gestational week ${Math.round(row.x)} · ` : ""}
+        {formatDateTime(row.date)}
+      </p>
+      <p className="mt-1">
+        {point.sensitive ? "Sensitive observation · " : ""}
+        Value: {formatPointValue(point)} {point.unit ?? unit ?? ""}
+      </p>
+      <p>Flag: {point.flag_label ?? "—"}</p>
+      <p>Visit: {point.visit_id ?? "—"}</p>
+      <p>Verifier: {point.verified_by ?? "Not verified"}</p>
+      {markerLabels(point).map((label) => (
+        <p key={label} className="text-warning">
+          {label}
+        </p>
+      ))}
+      {row.pairPoint && row.pair != null && (
+        <p className="mt-1">
+          {pairName ?? "Paired value"}: {row.pair} {row.pairPoint.unit ?? ""} · Flag:{" "}
+          {row.pairPoint.flag_label ?? "—"}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function TrendDot(props: { cx?: number; cy?: number; payload?: TrendChartRow; pair?: boolean }) {
+  if (props.cx == null || props.cy == null || !props.payload) return null;
+  const point = props.pair ? props.payload.pairPoint : props.payload.point;
+  if (!point) return null;
+  const marked = markerLabels(point).length > 0 || Boolean(point.change_marker);
+  return (
+    <circle
+      cx={props.cx}
+      cy={props.cy}
+      r={marked ? 5 : 3}
+      fill={props.pair ? "var(--chart-2)" : "var(--chart-1)"}
+      stroke={point.sensitive ? "var(--destructive)" : marked ? "var(--warning)" : "none"}
+      strokeWidth={marked ? 2 : 0}
+    />
+  );
+}
+
 function TrendChart({
   measurement,
   pair,
@@ -615,8 +743,13 @@ function TrendChart({
     high?: number | null;
     critical?: { low?: number | null; high?: number | null };
   } | null;
-  const low = latestRange?.low ?? measurement.target.low;
-  const high = latestRange?.high ?? measurement.target.high;
+  const chartPoints = measurement.comparable_series ?? measurement.series;
+  const rangeChanged = chartPoints.some((point) => point.change_marker?.range_changed);
+  const unitMismatch = Boolean(
+    measurement.unit && measurement.latest?.unit && measurement.unit !== measurement.latest.unit,
+  );
+  const low = rangeChanged ? null : latestRange?.low;
+  const high = rangeChanged ? null : latestRange?.high;
   return (
     <ResponsiveContainer width="100%" height="100%">
       <LineChart data={rows} margin={{ left: -12, right: 8, top: 8 }}>
@@ -639,17 +772,15 @@ function TrendChart({
             border: "1px solid var(--border)",
             borderRadius: 10,
           }}
-          labelFormatter={(value: number) =>
-            pregnancy
-              ? `Gestational week ${Math.round(value)}`
-              : new Date(value).toLocaleString("en-KE")
+          content={
+            <TrendTooltip
+              pregnancy={pregnancy}
+              unit={measurement.latest?.unit ?? measurement.unit}
+              pairName={pair?.display_name}
+            />
           }
-          formatter={(value: number, name: string) => [
-            `${value}${measurement.unit ? ` ${measurement.unit}` : ""}`,
-            name,
-          ]}
         />
-        {measurement.target.low != null && measurement.target.high != null && (
+        {!unitMismatch && measurement.target.low != null && measurement.target.high != null && (
           <ReferenceArea
             y1={measurement.target.low}
             y2={measurement.target.high}
@@ -664,10 +795,10 @@ function TrendChart({
             y2={high}
             fill="var(--chart-1)"
             fillOpacity={0.09}
-            label="Reference range"
+            label="Latest reference range"
           />
         )}
-        {latestRange?.critical?.low != null && (
+        {!rangeChanged && latestRange?.critical?.low != null && (
           <ReferenceLine
             y={latestRange.critical.low}
             stroke="var(--destructive)"
@@ -675,7 +806,7 @@ function TrendChart({
             label="Critical low"
           />
         )}
-        {latestRange?.critical?.high != null && (
+        {!rangeChanged && latestRange?.critical?.high != null && (
           <ReferenceLine
             y={latestRange.critical.high}
             stroke="var(--destructive)"
@@ -703,7 +834,7 @@ function TrendChart({
           type="monotone"
           dataKey="value"
           name={measurement.display_name}
-          dot={{ r: 3 }}
+          dot={<TrendDot />}
           stroke="var(--chart-1)"
           strokeWidth={2}
         />
@@ -712,7 +843,7 @@ function TrendChart({
             type="monotone"
             dataKey="pair"
             name={pair.display_name}
-            dot={{ r: 3 }}
+            dot={<TrendDot pair />}
             stroke="var(--chart-2)"
             strokeWidth={2}
           />

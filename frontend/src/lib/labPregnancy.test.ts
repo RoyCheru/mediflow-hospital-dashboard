@@ -35,4 +35,22 @@ describe("pregnancyForm", () => {
       });
     }
   });
+
+  it("requires explicit confirmation of a suggested active pregnancy", () => {
+    expect(pregnancyForm(true, [plain], "", true)).toEqual({
+      asks: true,
+      required: false,
+      choice: "",
+      missing: true,
+    });
+    expect(pregnancyForm(true, [plain], "yes", true)).toMatchObject({
+      choice: "yes",
+      missing: false,
+    });
+    expect(pregnancyForm(true, [plain], "no", true)).toMatchObject({
+      choice: "no",
+      missing: false,
+    });
+    expect(pregnancyForm(false, [plain], "", true).missing).toBe(false);
+  });
 });

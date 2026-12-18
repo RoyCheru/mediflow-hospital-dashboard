@@ -11,8 +11,12 @@ export function pregnancyForm(
   applicable: boolean,
   selected: { pregnancy_sensitive?: boolean }[],
   chosen: PregnancyStatus | "",
+  suggested = false,
 ) {
   const required = applicable && selected.some((item) => item.pregnancy_sensitive);
-  const choice: PregnancyStatus | "" = !applicable ? "" : chosen || (required ? "" : "unknown");
-  return { asks: applicable, required, choice, missing: required && chosen === "" };
+  // A status suggested by an active pregnancy record is never applied
+  // silently: the doctor must explicitly confirm or change it before signing.
+  const needsChoice = required || (applicable && suggested);
+  const choice: PregnancyStatus | "" = !applicable ? "" : chosen || (needsChoice ? "" : "unknown");
+  return { asks: applicable, required, choice, missing: needsChoice && chosen === "" };
 }

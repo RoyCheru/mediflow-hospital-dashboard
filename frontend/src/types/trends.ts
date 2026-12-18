@@ -15,6 +15,7 @@ export type TrendPoint = {
   value: number | null;
   value_text: string | null;
   unit: string | null;
+  unit_differs: boolean;
   observed_at: string;
   flag: string | null;
   flag_label: string | null;
@@ -26,11 +27,13 @@ export type TrendPoint = {
   verified_by: string | null;
   status: string;
   amended: boolean;
+  sensitive: boolean;
   change_marker: {
     unit_changed: boolean;
     range_changed: boolean;
     method_changed: boolean;
     catalog_changed: boolean;
+    unit_differs?: boolean;
   } | null;
 };
 
@@ -47,6 +50,7 @@ export type TrendMeasurement = {
   unit: string | null;
   latest: TrendPoint | null;
   series: TrendPoint[];
+  comparable_series: TrendPoint[];
   target: TrendTarget;
   at_target: boolean | null;
   change: {
@@ -55,6 +59,7 @@ export type TrendMeasurement = {
     previous_value: number;
     previous_at: string;
   } | null;
+  change_reason: string | null;
   direction: "improving" | "worsening" | "stable" | null;
   direction_reason: string | null;
   next_due: string | null;
@@ -90,13 +95,15 @@ export type MonitoringPanel = {
   condition_code: string;
   condition_name: string;
   version: number;
-  status: "draft" | "approved";
+  status: "draft" | "approved" | "superseded";
   source_note: string;
   approved_by: string | null;
   approved_at: string | null;
   supersedes_id: string | null;
   items: MonitoringPanelItem[];
 };
+
+export type TrendPendingPanel = Omit<MonitoringPanel, "items">;
 
 export type TrendPanel = { panel: MonitoringPanel; measurements: TrendMeasurement[] };
 
@@ -129,6 +136,7 @@ export type TrendsResponse = {
   pregnancies: PregnancyRecord[];
   active_pregnancy: PregnancyRecord | null;
   panels: TrendPanel[];
+  pending_panels: TrendPendingPanel[];
   all_measurements: TrendMeasurement[];
   events: ClinicalEvent[];
 };

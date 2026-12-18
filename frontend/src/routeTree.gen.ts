@@ -51,6 +51,7 @@ import { Route as DoctorIndexRouteImport } from './routes/doctor/index'
 import { Route as DoctorAiRouteImport } from './routes/doctor/ai'
 import { Route as DoctorAppointmentsRouteImport } from './routes/doctor/appointments'
 import { Route as DoctorAvailabilityRouteImport } from './routes/doctor/availability'
+import { Route as DoctorMonitoringPanelsRouteImport } from './routes/doctor/monitoring-panels'
 import { Route as DoctorNotificationsRouteImport } from './routes/doctor/notifications'
 import { Route as DoctorPatientsRouteImport } from './routes/doctor/patients'
 import { Route as DoctorQueueRouteImport } from './routes/doctor/queue'
@@ -302,6 +303,11 @@ const DoctorAvailabilityRoute = DoctorAvailabilityRouteImport.update({
   path: '/availability',
   getParentRoute: () => DoctorRouteRoute,
 } as any)
+const DoctorMonitoringPanelsRoute = DoctorMonitoringPanelsRouteImport.update({
+  id: '/monitoring-panels',
+  path: '/monitoring-panels',
+  getParentRoute: () => DoctorRouteRoute,
+} as any)
 const DoctorNotificationsRoute = DoctorNotificationsRouteImport.update({
   id: '/notifications',
   path: '/notifications',
@@ -547,6 +553,7 @@ export interface FileRoutesByFullPath {
   '/doctor/ai': typeof DoctorAiRoute
   '/doctor/appointments': typeof DoctorAppointmentsRoute
   '/doctor/availability': typeof DoctorAvailabilityRoute
+  '/doctor/monitoring-panels': typeof DoctorMonitoringPanelsRoute
   '/doctor/notifications': typeof DoctorNotificationsRoute
   '/doctor/patients': typeof DoctorPatientsRoute
   '/doctor/queue': typeof DoctorQueueRoute
@@ -623,6 +630,7 @@ export interface FileRoutesByTo {
   '/doctor/ai': typeof DoctorAiRoute
   '/doctor/appointments': typeof DoctorAppointmentsRoute
   '/doctor/availability': typeof DoctorAvailabilityRoute
+  '/doctor/monitoring-panels': typeof DoctorMonitoringPanelsRoute
   '/doctor/notifications': typeof DoctorNotificationsRoute
   '/doctor/patients': typeof DoctorPatientsRoute
   '/doctor/queue': typeof DoctorQueueRoute
@@ -708,6 +716,7 @@ export interface FileRoutesById {
   '/doctor/ai': typeof DoctorAiRoute
   '/doctor/appointments': typeof DoctorAppointmentsRoute
   '/doctor/availability': typeof DoctorAvailabilityRoute
+  '/doctor/monitoring-panels': typeof DoctorMonitoringPanelsRoute
   '/doctor/notifications': typeof DoctorNotificationsRoute
   '/doctor/patients': typeof DoctorPatientsRoute
   '/doctor/queue': typeof DoctorQueueRoute
@@ -794,6 +803,7 @@ export interface FileRouteTypes {
     | '/doctor/ai'
     | '/doctor/appointments'
     | '/doctor/availability'
+    | '/doctor/monitoring-panels'
     | '/doctor/notifications'
     | '/doctor/patients'
     | '/doctor/queue'
@@ -870,6 +880,7 @@ export interface FileRouteTypes {
     | '/doctor/ai'
     | '/doctor/appointments'
     | '/doctor/availability'
+    | '/doctor/monitoring-panels'
     | '/doctor/notifications'
     | '/doctor/patients'
     | '/doctor/queue'
@@ -954,6 +965,7 @@ export interface FileRouteTypes {
     | '/doctor/ai'
     | '/doctor/appointments'
     | '/doctor/availability'
+    | '/doctor/monitoring-panels'
     | '/doctor/notifications'
     | '/doctor/patients'
     | '/doctor/queue'
@@ -1308,6 +1320,13 @@ declare module '@tanstack/react-router' {
       path: '/availability'
       fullPath: '/doctor/availability'
       preLoaderRoute: typeof DoctorAvailabilityRouteImport
+      parentRoute: typeof DoctorRouteRoute
+    }
+    '/doctor/monitoring-panels': {
+      id: '/doctor/monitoring-panels'
+      path: '/monitoring-panels'
+      fullPath: '/doctor/monitoring-panels'
+      preLoaderRoute: typeof DoctorMonitoringPanelsRouteImport
       parentRoute: typeof DoctorRouteRoute
     }
     '/doctor/notifications': {
@@ -1681,6 +1700,7 @@ interface DoctorRouteRouteChildren {
   DoctorAiRoute: typeof DoctorAiRoute
   DoctorAppointmentsRoute: typeof DoctorAppointmentsRoute
   DoctorAvailabilityRoute: typeof DoctorAvailabilityRoute
+  DoctorMonitoringPanelsRoute: typeof DoctorMonitoringPanelsRoute
   DoctorNotificationsRoute: typeof DoctorNotificationsRoute
   DoctorPatientsRoute: typeof DoctorPatientsRoute
   DoctorQueueRoute: typeof DoctorQueueRoute
@@ -1695,6 +1715,7 @@ const DoctorRouteRouteChildren: DoctorRouteRouteChildren = {
   DoctorAiRoute: DoctorAiRoute,
   DoctorAppointmentsRoute: DoctorAppointmentsRoute,
   DoctorAvailabilityRoute: DoctorAvailabilityRoute,
+  DoctorMonitoringPanelsRoute: DoctorMonitoringPanelsRoute,
   DoctorNotificationsRoute: DoctorNotificationsRoute,
   DoctorPatientsRoute: DoctorPatientsRoute,
   DoctorQueueRoute: DoctorQueueRoute,
