@@ -43,7 +43,7 @@ def test_0017_and_0018_round_trip(tmp_path):
         ).scalar()
         head = connection.execute(sa.text("SELECT version_num FROM alembic_version")).scalar()
     assert rule == 1 and template == 4
-    assert head == "0020_panel_superseded"
+    assert head == "0021_lab_catalog_bulk"
 
     down = runner.invoke(args=["db", "downgrade", "0016_lab_pregnancy_status"])
     assert down.exit_code == 0, down.output

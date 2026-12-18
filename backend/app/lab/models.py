@@ -128,6 +128,7 @@ class _Catalogued:
     seed_key = db.Column(db.String(80), nullable=True, unique=True)
     seed_touched = db.Column(db.Boolean, nullable=False, default=False)
     source_note = db.Column(db.Text, nullable=True)
+    display_order = db.Column(db.Integer, nullable=False, default=0)
 
 
 class LabTest(_Catalogued, BaseModel, TimestampMixin):
@@ -189,12 +190,17 @@ class LabPanel(_Catalogued, BaseModel, TimestampMixin):
     department_id = db.Column(
         db.Uuid(as_uuid=True), db.ForeignKey("lab_departments.id", **RESTRICT), nullable=False
     )
+    specimen_type_id = db.Column(
+        db.Uuid(as_uuid=True), db.ForeignKey("lab_specimen_types.id", **RESTRICT), nullable=True
+    )
     # The panel's own price-list service: a panel is billed as one line (POT-1).
     service_id = db.Column(
         db.Uuid(as_uuid=True), db.ForeignKey("services.id", **RESTRICT), nullable=True
     )
 
     department = db.relationship("LabDepartment", lazy="joined")
+    specimen_type = db.relationship("LabSpecimenType", lazy="joined")
+    differential = db.Column(db.JSON, nullable=True)
     members = db.relationship(
         "LabPanelTest", order_by="LabPanelTest.display_order", lazy="selectin"
     )
@@ -258,6 +264,7 @@ class LabParameter(BaseModel, TimestampMixin):
     delta_mode = db.Column(db.String(10), nullable=True)
     delta_value = db.Column(db.Float, nullable=True)
     delta_window_hours = db.Column(db.Integer, nullable=True)
+    better_direction = db.Column(db.String(10), nullable=False, default="none")
     visibility = db.Column(db.String(10), nullable=False, default="printed")
     # LAB-11: other units a value may be typed in, each with an explicit factor
     # into ``unit``: [{"unit": "mg/dL", "factor": 88.4, "offset": 0}]. Versioned,
