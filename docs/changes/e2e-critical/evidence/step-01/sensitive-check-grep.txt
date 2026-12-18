@@ -1,0 +1,137 @@
+backend/app/lab/access.py:125:        include_sensitive=True if action == "sensitive" else None,
+backend/app/lab/access.py:174:        if action == "sensitive" and not delegation.include_sensitive_results:
+backend/app/lab/access.py:40:        query = query.filter(DoctorDelegation.include_sensitive_results.is_(True))
+backend/app/lab/access.py:54:        query = query.filter(DoctorDelegation.include_sensitive_results.is_(True))
+backend/app/lab/access.py:87:    if action == "sensitive":
+backend/app/lab/bulk.py:143:        "is_sensitive": "sensitive",
+backend/app/lab/bulk.py:1571:        or (fields["sensitive_given"] and existing.is_sensitive != fields["sensitive"])
+backend/app/lab/bulk.py:1592:                is_sensitive=fields["sensitive"],
+backend/app/lab/bulk.py:1620:                    test.is_sensitive = fields["sensitive"]
+backend/app/lab/bulk.py:2044:                    "yes" if data.get("is_sensitive") else "no",
+backend/app/lab/bulk.py:2067:                    "yes" if test.is_sensitive else "no",
+backend/app/lab/bulk.py:667:            else (existing.is_sensitive if existing else False),
+backend/app/lab/bulk.py:684:                or (sensitive_given and existing.is_sensitive != sensitive)
+backend/app/lab/covering_routes.py:177:    order = results.review_order(order_id, _body(), current_user())
+backend/app/lab/covering_routes.py:185:def review_order(order_id):
+backend/app/lab/delegation.py:221:    include_sensitive = data.get("include_sensitive_results", False)
+backend/app/lab/delegation.py:225:            {"include_sensitive_results": ["Use true or false"]},
+backend/app/lab/delegation.py:248:        include_sensitive_results=include_sensitive,
+backend/app/lab/delegation.py:58:        "include_sensitive_results": delegation.include_sensitive_results,
+backend/app/lab/delegation_models.py:57:    include_sensitive_results = db.Column(db.Boolean, nullable=False, default=False)
+backend/app/lab/escalation.py:327:    sensitive = bool(item is not None and item.is_sensitive)
+backend/app/lab/escalation.py:335:                if sensitive and not delegation.include_sensitive_results:
+backend/app/lab/escalation.py:348:            if sensitive and not delegation.include_sensitive_results:
+backend/app/lab/models.py:120:    is_sensitive = db.Column(db.Boolean, nullable=False, default=False)
+backend/app/lab/order_models.py:203:    is_sensitive = db.Column(db.Boolean, nullable=False, default=False)
+backend/app/lab/order_routes.py:124:    return orders.serialize_specimen(specimen, orders.can_see_sensitive(specimen.order, user))
+backend/app/lab/orders.py:1176:    hidden = item.is_sensitive and not show_sensitive
+backend/app/lab/orders.py:1183:        "name": RESTRICTED_NAME if hidden else item.name,
+backend/app/lab/orders.py:1184:        "is_sensitive": item.is_sensitive,
+backend/app/lab/orders.py:1223:            RESTRICTED_NAME if item.is_sensitive and not show_sensitive else item.name
+backend/app/lab/orders.py:122:def can_see_sensitive(order, user):
+backend/app/lab/orders.py:1248:    show = can_see_sensitive(order, user)
+backend/app/lab/orders.py:1328:                item.is_sensitive for item in order.items
+backend/app/lab/orders.py:1420:        show = can_see_sensitive(order, user)
+backend/app/lab/orders.py:1431:                        "name": RESTRICTED_NAME if item.is_sensitive and not show else item.name,
+backend/app/lab/orders.py:145:        if delegation is not None and any(item.is_sensitive for item in order.items):
+backend/app/lab/orders.py:270:        is_sensitive=bool(snapshot.get("is_sensitive"))
+backend/app/lab/orders.py:271:        or bool(panel_version and (panel_version.snapshot or {}).get("is_sensitive")),
+backend/app/lab/orders.py:42:RESTRICTED_NAME = "Restricted test"
+backend/app/lab/orders.py:624:            sensitive = any(row.is_sensitive for row in members)
+backend/app/lab/orders.py:627:            sensitive, name = item.is_sensitive, item.name
+backend/app/lab/report_routes.py:105:def share_order(order_id):
+backend/app/lab/report_routes.py:107:    share = reports.share_order(order, _body(), current_user())
+backend/app/lab/report_routes.py:113:def unshare_order(order_id):
+backend/app/lab/report_routes.py:115:    return ok(reports.unshare_order(order, _body(), current_user()))
+backend/app/lab/report_routes.py:125:    share = reports.resend_notice(order, report, current_user())
+backend/app/lab/report_routes.py:155:    report = reports.report_for_download(report_id, current_user())
+backend/app/lab/report_routes.py:68:    allowed = reports.report_for_download(report.id, current_user())
+backend/app/lab/report_routes.py:79:    report = reports.report_for_download(report_id, current_user())
+backend/app/lab/report_routes.py:86:    report = reports.report_for_download(report_id, current_user())
+backend/app/lab/reports.py:290:        "has_sensitive": any(item.is_sensitive for item in items),
+backend/app/lab/reports.py:428:    return {str(item.id) for item in _released_items(order) if item.is_sensitive}
+backend/app/lab/reports.py:461:def share_order(order, data, actor):
+backend/app/lab/reports.py:559:def unshare_order(order, data, actor):
+backend/app/lab/reports.py:680:def report_for_download(report_id, user):
+backend/app/lab/reports.py:828:def resend_notice(order, report, actor):
+backend/app/lab/result_routes.py:124:    results._require_sensitive_access(amendment.item, current_user())
+backend/app/lab/result_routes.py:132:    results._require_sensitive_access(amendment.item, current_user())
+backend/app/lab/result_routes.py:141:    results._require_sensitive_access(amendment.item, current_user())
+backend/app/lab/result_routes.py:150:    results._require_sensitive_access(amendment.item, current_user())
+backend/app/lab/result_routes.py:159:    results._require_sensitive_access(amendment.item, current_user())
+backend/app/lab/result_routes.py:168:    results._require_sensitive_access(amendment.item, current_user())
+backend/app/lab/result_routes.py:28:    results._require_sensitive_access(item, user)
+backend/app/lab/results.py:1101:    _require_sensitive_access(item, user)
+backend/app/lab/results.py:118:def _require_sensitive_access(item, user):
+backend/app/lab/results.py:119:    if item.is_sensitive and not can_see_sensitive(item.order, user):
+backend/app/lab/results.py:1492:        action = "sensitive" if item.is_sensitive else "view"
+backend/app/lab/results.py:1756:            actor, order, "sensitive" if item is not None and item.is_sensitive else "view"
+backend/app/lab/results.py:1833:    if not sensitive_ok and all(item.is_sensitive for item in released_items):
+backend/app/lab/results.py:1849:    visible_items = [item for item in released_items if sensitive_ok or not item.is_sensitive]
+backend/app/lab/results.py:1865:            RESTRICTED_NAME if item.is_sensitive and not sensitive_ok else item.name
+backend/app/lab/results.py:1872:        "sensitive_locked": any(item.is_sensitive for item in released_items) and not sensitive_ok,
+backend/app/lab/results.py:1896:                item.is_sensitive
+backend/app/lab/results.py:1937:        show = can_see_sensitive(order, user)
+backend/app/lab/results.py:1948:                    RESTRICTED_NAME if item.is_sensitive and not show else item.name
+backend/app/lab/results.py:1961:def review_order(order_id, data, actor):
+backend/app/lab/results.py:2048:        show = can_see_sensitive(order, user)
+backend/app/lab/results.py:2049:        visible_items = [item for item in order_items if show or not item.is_sensitive]
+backend/app/lab/results.py:2050:        if any(item.is_sensitive for item in visible_items):
+backend/app/lab/results.py:2068:                    RESTRICTED_NAME if item.is_sensitive and not show else item.name
+backend/app/lab/results.py:2126:    action = "sensitive" if item is not None and item.is_sensitive else "view"
+backend/app/lab/results.py:2143:    show = can_see_sensitive(order, user)
+backend/app/lab/results.py:2148:    action = "sensitive" if item is not None and item.is_sensitive else "view"
+backend/app/lab/results.py:2161:        "test_name": RESTRICTED_NAME if item.is_sensitive and not show else item.name,
+backend/app/lab/results.py:2162:        "is_sensitive": bool(item.is_sensitive),
+backend/app/lab/results.py:2227:            if item is not None and item.is_sensitive and order is not None:
+backend/app/lab/results.py:2260:        action = "sensitive" if any(item.is_sensitive for item in order_items) else "view"
+backend/app/lab/results.py:2376:    _require_sensitive_access(item, user)
+backend/app/lab/results.py:2532:    _require_sensitive_access(item, user)
+backend/app/lab/results.py:2555:            "is_sensitive": item.is_sensitive,
+backend/app/lab/results.py:2690:    hidden = item.is_sensitive and not show_sensitive
+backend/app/lab/results.py:2719:    show = can_see_sensitive(order, user)
+backend/app/lab/results.py:2725:        "test_name": RESTRICTED_NAME if item.is_sensitive and not show else item.name,
+backend/app/lab/results.py:2726:        "is_sensitive": item.is_sensitive,
+backend/app/lab/results.py:40:    RESTRICTED_NAME,
+backend/app/lab/results.py:47:    can_see_sensitive,
+backend/app/lab/seed.py:102:    test.is_sensitive = spec_test.get("is_sensitive", False)
+backend/app/lab/seed.py:255:        panel.is_sensitive = spec_panel.get("sensitive", False)
+backend/app/lab/seed_data/catalog.json:1357:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:1420:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:1493:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:1534:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:1631:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:1669:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:1731:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:1787:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:1884:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:2184:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:2502:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:2731:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:2793:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:2842:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:291:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:3318:   "is_sensitive": true,
+backend/app/lab/seed_data/catalog.json:3363:   "is_sensitive": true,
+backend/app/lab/seed_data/catalog.json:3408:   "is_sensitive": true,
+backend/app/lab/seed_data/catalog.json:3453:   "is_sensitive": true,
+backend/app/lab/seed_data/catalog.json:3499:   "is_sensitive": true,
+backend/app/lab/seed_data/catalog.json:3540:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:366:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:459:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:523:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:566:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:607:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:648:   "is_sensitive": false,
+backend/app/lab/seed_data/catalog.json:706:   "is_sensitive": false,
+backend/app/lab/service.py:1009:    if "is_sensitive" in data:
+backend/app/lab/service.py:1010:        test.is_sensitive = _bool(data, "is_sensitive")
+backend/app/lab/service.py:1162:        is_sensitive=test.is_sensitive,
+backend/app/lab/service.py:1246:        is_sensitive=bool(data.get("is_sensitive", False)),
+backend/app/lab/service.py:1294:    if "is_sensitive" in data:
+backend/app/lab/service.py:1295:        panel.is_sensitive = _bool(data, "is_sensitive")
+backend/app/lab/service.py:2177:        items = [i for i in items if i["is_sensitive"] == (filters["sensitive"] == "true")]
+backend/app/lab/service.py:2257:                "is_sensitive": item["is_sensitive"],
+backend/app/lab/service.py:315:        "is_sensitive": item.is_sensitive,
+backend/app/lab/service.py:755:    "is_sensitive",
+backend/app/trends/service.py:677:            sensitive=item.is_sensitive,

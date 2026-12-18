@@ -1,0 +1,113 @@
+=== hardcoded timeout/role/phone scan (covering, escalation, reports, notifications) ===
+backend/app/lab/access.py:105:    if user.role in (Role.LAB_TECHNICIAN, Role.SENIOR_LAB_TECHNOLOGIST, Role.LAB_MANAGER):
+backend/app/lab/access.py:88:        if user.role in (Role.LAB_TECHNICIAN, Role.SENIOR_LAB_TECHNOLOGIST, Role.LAB_MANAGER):
+backend/app/lab/covering_routes.py:114:@auth_required(Role.ADMIN, Role.LAB_MANAGER)
+backend/app/lab/covering_routes.py:120:@auth_required(Role.ADMIN, Role.LAB_MANAGER)
+backend/app/lab/covering_routes.py:126:@auth_required(Role.ADMIN, Role.LAB_MANAGER)
+backend/app/lab/covering_routes.py:132:@auth_required(Role.ADMIN, Role.LAB_MANAGER)
+backend/app/lab/covering_routes.py:147:@auth_required(Role.ADMIN, Role.LAB_MANAGER, Role.DOCTOR)
+backend/app/lab/covering_routes.py:171:@auth_required(Role.ADMIN, Role.LAB_MANAGER)
+backend/app/lab/engine.py:185:    deadline = time.monotonic() + TIME_LIMIT_SECONDS
+backend/app/lab/engine.py:25:TIME_LIMIT_SECONDS = 0.05
+backend/app/lab/escalation.py:132:                                f"Level {level}: use role:admin or role:doctor (not {role.value})"
+backend/app/lab/escalation.py:163:            channels = ["in_app"]
+backend/app/lab/escalation.py:175:                    {"levels": [f"Level {level}: use in_app, whatsapp or sms"]},
+backend/app/lab/escalation.py:213:    effective = default_chain() if is_default else levels
+backend/app/lab/escalation.py:231:        "critical_escalation_minutes": _critical_minutes(),
+backend/app/lab/escalation.py:236:    if actor is None or actor.role not in (Role.ADMIN, Role.LAB_MANAGER):
+backend/app/lab/escalation.py:23:ALLOWED_CHANNELS = ("in_app", "whatsapp", "sms")
+backend/app/lab/escalation.py:425:    channels = list(level_cfg.get("channels") or ["in_app"])
+backend/app/lab/escalation.py:426:    external_requested = [channel for channel in channels if channel in ("whatsapp", "sms")]
+backend/app/lab/escalation.py:436:        "channels_override": channels,
+backend/app/lab/escalation.py:46:    return int(get_settings()["critical_escalation_minutes"])
+backend/app/lab/escalation.py:480:    channels = list(level_cfg.get("channels") or ["in_app"])
+backend/app/lab/escalation.py:49:def default_chain():
+backend/app/lab/escalation.py:55:            "channels": ["in_app", "whatsapp", "sms"],
+backend/app/lab/escalation.py:562:        "recipient_roles": [Role.LAB_MANAGER.value],
+backend/app/lab/escalation.py:563:        "channels_override": ["in_app"],
+backend/app/lab/escalation.py:579:            ["in_app"],
+backend/app/lab/escalation.py:592:            ["in_app"],
+backend/app/lab/escalation.py:59:            "recipient_rule": "role:admin",
+backend/app/lab/escalation.py:604:            ["in_app"],
+backend/app/lab/escalation.py:61:            "channels": ["in_app"],
+backend/app/lab/escalation.py:715:    external = [c for c in (level_cfg.get("channels") or []) if c in ("whatsapp", "sms")]
+backend/app/lab/escalation.py:743:        else {"level": 1, "recipient_rule": "ordering_doctor", "channels": ["in_app"]}
+backend/app/lab/escalation.py:759:            first.get("channels", ["in_app"]),
+backend/app/lab/escalation.py:778:                        "channels_override": first.get("channels", ["in_app"]),
+backend/app/lab/escalation.py:860:    minutes = int(get_settings()["critical_escalation_minutes"])
+backend/app/lab/permissions.py:11:CATALOG_EDIT = (Role.LAB_MANAGER,)
+backend/app/lab/permissions.py:13:CATALOG_APPROVE = (Role.LAB_MANAGER,)
+backend/app/lab/permissions.py:17:    Role.LAB_MANAGER,
+backend/app/lab/permissions.py:23:CATALOG_EXPORT = (Role.LAB_MANAGER, Role.ADMIN)
+backend/app/lab/permissions.py:27:SETTINGS_EDIT = (Role.LAB_MANAGER,)
+backend/app/lab/permissions.py:30:SETTINGS_PATCH = (Role.LAB_MANAGER, Role.ADMIN)
+backend/app/lab/permissions.py:31:SETTINGS_VIEW = (Role.LAB_MANAGER, Role.ADMIN)
+backend/app/lab/permissions.py:33:UNIT_MANAGE = (Role.LAB_MANAGER, Role.ADMIN)
+backend/app/lab/permissions.py:44:ORDER_CANCEL = (Role.DOCTOR, Role.SENIOR_LAB_TECHNOLOGIST, Role.LAB_MANAGER, Role.ADMIN)
+backend/app/lab/permissions.py:61:SENSITIVE_VIEW = (Role.LAB_TECHNICIAN, Role.SENIOR_LAB_TECHNOLOGIST, Role.LAB_MANAGER)
+backend/app/lab/permissions.py:76:    Role.LAB_MANAGER,
+backend/app/lab/reports.py:27:RESEND_SECONDS = 60
+backend/app/lab/reports.py:722:    if user.role in (Role.LAB_TECHNICIAN, Role.SENIOR_LAB_TECHNOLOGIST, Role.LAB_MANAGER):
+backend/app/lab/reports.py:835:        seconds=RESEND_SECONDS
+backend/app/lab/results.py:1774:            channels=["in_app"],
+backend/app/lab/results.py:1912:    if user is None or user.role not in (Role.ADMIN, Role.LAB_MANAGER):
+backend/app/lab/results.py:2117:        Role.LAB_MANAGER,
+backend/app/lab/seed_data/catalog.json:3294:     "code": "organisms",
+backend/app/lab/seed_data/catalog.json:3295:     "name": "Organisms / yeast / T. vaginalis",
+backend/app/lab/seed_data/catalog.json:500:     "code": "organisms",
+backend/app/lab/seed_data/catalog.json:501:     "name": "Organisms identified",
+backend/app/lab/service.py:1919:    if "critical_escalation_minutes" in values:
+backend/app/lab/service.py:1920:        minutes = values["critical_escalation_minutes"]
+backend/app/lab/service.py:1922:            errors["critical_escalation_minutes"] = ["Whole minutes from 1 to 1440"]
+backend/app/lab/service.py:43:    "critical_escalation_minutes": 30,
+backend/app/notifications/catalog.py:445:            Role.LAB_MANAGER.value,
+backend/app/notifications/catalog.py:458:            Role.LAB_MANAGER.value,
+backend/app/notifications/catalog.py:513:        "recipient_roles": [Role.LAB_MANAGER.value],
+backend/app/notifications/models.py:22:    whatsapp_template_name = db.Column(db.String(120), nullable=True)
+backend/app/notifications/schemas.py:11:    whatsapp_template_name = fields.String(required=False, allow_none=True)
+backend/app/notifications/service.py:1042:    values = [value for value in _TEST_SEND_WINDOW.get(key, []) if now - value < _TEST_SEND_SECONDS]
+backend/app/notifications/service.py:1043:    if len(values) >= _TEST_SEND_LIMIT:
+backend/app/notifications/service.py:1168:    for field in ("name", "subject", "body", "whatsapp_template_name", "is_active"):
+backend/app/notifications/service.py:142:        "whatsapp_template_name": item.whatsapp_template_name,
+backend/app/notifications/service.py:361:    override = (context or {}).get("channels_override")
+backend/app/notifications/service.py:680:            template.whatsapp_template_name or template.key,
+backend/app/notifications/service.py:896:            result = gateway.send_whatsapp(
+backend/app/notifications/service.py:898:                template.whatsapp_template_name or template.key,
+backend/app/notifications/service.py:970:_TEST_SEND_LIMIT = 5
+backend/app/notifications/service.py:971:_TEST_SEND_SECONDS = 60
+=== literal phone-like values in backend/app ===
+backend/app/demo_seed.py:240:        phone="070****12",
+backend/app/demo_seed.py:250:        phone="070****13",
+backend/app/pharmacy/seed.py:57:            phone="070****07",
+backend/app/cli.py:94:        make_user("ad***@mediflow.test", "070****01", "Admin12345!", Role.ADMIN, "Amina", "Admin")
+backend/app/cli.py:97:            "070****02",
+backend/app/cli.py:105:            "070****03",
+backend/app/cli.py:113:            "070****04",
+backend/app/cli.py:121:            "070****07",
+backend/app/cli.py:130:                "070****21",
+backend/app/cli.py:138:                "070****22",
+backend/app/cli.py:146:                "070****23",
+backend/app/cli.py:156:            "070****05",
+backend/app/cli.py:192:                "phone": "070****05",
+=== frontend hardcoded polling/roles in new covering/review UI ===
+frontend/src/routes/lab/settings.tsx:35:  beforeLoad: requireRole(["LAB_MANAGER", "ADMIN"]),
+frontend/src/routes/lab/settings.tsx:43:    <RoleGate roles={["LAB_MANAGER", "ADMIN"]}>
+frontend/src/routes/doctor/delegations.tsx:32:  beforeLoad: requireRole(["DOCTOR"]),
+frontend/src/components/doctor/AwaitingReviewWidget.tsx:28:    refetchInterval: 60_000,
+frontend/src/components/lab/CriticalResultsBanner.tsx:18:    refetchInterval: 30_000,
+frontend/src/components/lab/ResultQueues.tsx:61:    refetchInterval: 30_000,
+frontend/src/components/lab/ResultQueues.tsx:197:    refetchInterval: 60_000,
+frontend/src/components/lab/ResultQueues.tsx:279:                        canDownload={!(user?.role === "ADMIN" && row.report?.has_sensitive)}
+frontend/src/components/lab/ResultQueues.tsx:289:                      {(user?.role === "ADMIN" || user?.role === "DOCTOR") &&
+frontend/src/components/lab/ResultQueues.tsx:340:      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+frontend/src/components/lab/ResultQueues.tsx:351:      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+frontend/src/components/lab/ResultQueues.tsx:593:  const canReviewClosures = user?.role === "ADMIN" || user?.role === "LAB_MANAGER";
+frontend/src/components/lab/ResultQueues.tsx:600:    refetchInterval: 30_000,
+frontend/src/components/lab/ResultQueues.tsx:663:              (user?.role === "DOCTOR" || user?.role === "ADMIN");
+frontend/src/components/lab/ResultQueues.tsx:757:                  {user?.role === "ADMIN" && filter === "open" && (
+frontend/src/components/lab/ResultQueues.tsx:786:    refetchInterval: 60_000,
+frontend/src/components/lab/EscalationChainCard.tsx:28:  "role:admin",
+frontend/src/components/lab/EscalationChainCard.tsx:29:  "role:doctor",
+frontend/src/components/lab/EscalationChainCard.tsx:258:              Recipient rules: ordering_doctor, covering_doctor, department_head, role:admin,
+frontend/src/components/lab/EscalationChainCard.tsx:259:              role:doctor or user:&lt;id&gt;.
+frontend/src/components/lab/EscalationChainCard.tsx:274:                { recipient_rule: "role:admin", timeout_minutes: "", channels: ["in_app"] },

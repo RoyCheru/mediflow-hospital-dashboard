@@ -1,0 +1,136 @@
+=== lab_critical_result / lab_critical_escalated templates and rules ===
+   195	    # Lab phase 3 (LAB-12, LAB-13, LAB-17): never values and never test names;
+   196	    # these may go out by WhatsApp, SMS or email to the doctor.
+   197	    (
+   198	        "lab_results_released",
+   199	        "Lab report ready",
+   200	        "A lab report is ready for {patient_name} (order {order_reference}).",
+   201	    ),
+   202	    (
+   203	        "lab_critical_result",
+   204	        "Critical lab result",
+   205	        "Critical lab result awaiting your acknowledgment for {patient_name} "
+   206	        "(order {order_reference}).{covering_for_text}",
+   207	    ),
+   208	    (
+   209	        "lab_critical_escalated",
+   210	        "Critical lab result not acknowledged",
+   211	        "A critical lab result for {patient_name} (order {order_reference}) has not been "
+   212	        "acknowledged by {doctor_name} after {minutes} minutes.{covering_for_text}",
+   213	    ),
+   214	    (
+   215	        "lab_critical_not_reached",
+   216	        "Critical lab result not reached",
+   217	        "Critical lab result for {patient_name} (order {order_reference}) has not reached "
+   218	        "any clinician or administrator.",
+   219	    ),
+   220	    (
+   485	        "name": "Lab results released",
+   486	        "recipient_roles": [Role.DOCTOR.value],
+   487	        "channels": [IN_APP, WHATSAPP, EMAIL],
+   488	        "template_key": "lab_results_released",
+   489	        "severity": "INFO",
+   490	        "quiet_hours_exempt": False,
+   491	    },
+   492	    {
+   493	        "event_type": "lab.critical_result",
+   494	        "name": "Critical lab result released",
+   495	        "recipient_roles": [Role.DOCTOR.value],
+   496	        "channels": [IN_APP, WHATSAPP, SMS],
+   497	        "template_key": "lab_critical_result",
+   498	        "severity": "CRITICAL",
+   499	        "quiet_hours_exempt": True,
+   500	    },
+   501	    {
+   502	        "event_type": "lab.critical_escalated",
+   503	        "name": "Critical lab result escalated",
+   504	        "recipient_roles": [Role.ADMIN.value],
+   505	        "channels": [IN_APP],
+   506	        "template_key": "lab_critical_escalated",
+   507	        "severity": "CRITICAL",
+   508	        "quiet_hours_exempt": True,
+   509	    },
+   510	    {
+   511	        "event_type": "lab.critical_not_reached",
+   512	        "name": "Critical lab result not reached",
+   513	        "recipient_roles": [Role.LAB_MANAGER.value],
+   514	        "channels": [IN_APP],
+   515	        "template_key": "lab_critical_not_reached",
+   516	        "severity": "CRITICAL",
+   517	        "quiet_hours_exempt": True,
+   518	    },
+   519	    {
+   520	        "event_type": "lab.delegation_created",
+   521	        "name": "Covering doctor delegation created",
+   522	        "recipient_roles": [Role.DOCTOR.value],
+   523	        "channels": [IN_APP, EMAIL],
+   524	        "template_key": "lab_delegation_created",
+   525	        "severity": "INFO",
+   526	        "quiet_hours_exempt": True,
+   527	    },
+   528	    {
+   529	        "event_type": "lab.delegation_revoked",
+   530	        "name": "Covering doctor delegation revoked",
+   531	        "recipient_roles": [Role.DOCTOR.value],
+   532	        "channels": [IN_APP, EMAIL],
+   533	        "template_key": "lab_delegation_revoked",
+   534	        "severity": "INFO",
+   535	        "quiet_hours_exempt": True,
+=== notification context injection (patient_name) ===
+   488	    entity_type, entity_id = _entity_parts(entity, context)
+   489	    context.setdefault("entity_type", entity_type)
+   490	    context.setdefault("entity_id", str(entity_id) if entity_id else None)
+   491	    patient_id = context.get("patient_id") or getattr(entity, "patient_id", None)
+   492	    patient = _patient_for(patient_id)
+   493	    if patient is not None:
+   494	        context.setdefault("patient_id", str(patient.id))
+   495	        context.setdefault("patient_name", f"{patient.first_name} {patient.last_name}".strip())
+   496	        context.setdefault("patient_number", patient.patient_number)
+   497	    context = _json_safe(context)
+   498	    template = NotificationTemplate.query.filter_by(
+   499	        key=rule.template_key, channel=NotificationChannel.IN_APP, is_active=True
+   500	    ).first()
+   501	    if template is not None:
+   502	        title_text, body_text = template.subject or template.name, template.body
+   503	    else:
+   504	        # A template added after the defaults were seeded: use its default text.
+   505	        default = next((t for t in DEFAULT_TEMPLATES if t[0] == rule.template_key), None)
+   506	        title_text, body_text = (default[1], default[2]) if default else (rule.name, rule.name)
+   507	    title = render_text(title_text, context)
+   508	    body = render_text(body_text, context)
+   509	    users = _recipient_users(rule, context)
+   510	    # The patient is a recipient only when the rule or the event says so; a
+=== critical delivery context ===
+   420	def _deliver_recipient(
+   421	    alert, order, level_cfg, level_number, user, now, repeat_index=0, previous_minutes=0
+   422	):
+   423	    from app.notifications.service import notify
+   424	
+   425	    channels = list(level_cfg.get("channels") or ["in_app"])
+   426	    external_requested = [channel for channel in channels if channel in ("whatsapp", "sms")]
+   427	    event_type = "lab.critical_result" if level_number == 1 else "lab.critical_escalated"
+   428	    context = {
+   429	        "entity_type": "lab_critical_alert",
+   430	        "entity_id": str(alert.id),
+   431	        "patient_id": str(order.patient_id),
+   432	        "order_reference": str(order.id)[:8].upper(),
+   433	        "recipient_user_ids": [str(user.id)],
+   434	        "staff_external": True,
+   435	        "severity": "CRITICAL",
+   436	        "channels_override": channels,
+   437	        "critical_alert_level": level_number,
+   438	        "covering_for_text": _covering_text(user, alert, order, now),
+   439	        "doctor_name": _active_user(alert.doctor_user_id).full_name
+   440	        if _active_user(alert.doctor_user_id)
+   441	        else "the ordering doctor",
+   442	        "minutes": int(previous_minutes or 0),
+   443	    }
+   444	    suffix = f":repeat{repeat_index}" if repeat_index else ""
+   445	    context["dedupe_key"] = (
+   446	        f"lab.critical_result:{alert.id}{suffix}"
+   447	        if level_number == 1
+   448	        else f"lab.critical_escalated:{alert.id}:level{level_number}{suffix}"
+   449	    )
+   450	    try:
+   451	        created = notify(event_type, order, context)
+   452	    except Exception as exc:  # noqa: BLE001 - provider errors are recorded, not raised

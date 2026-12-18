@@ -1,0 +1,119 @@
+app/patients/service.py:225:            .filter(Appointment.doctor_id == doctor.id)
+app/scheduling/today.py:118:        query = query.filter(Appointment.doctor_id == doctor_id)
+app/scheduling/service.py:418:        return model.doctor_id == owner["doctor_id"]
+app/scheduling/service.py:599:        AvailabilityException.doctor_id == doctor.id,
+app/scheduling/service.py:604:        Appointment.doctor_id == doctor.id,
+app/scheduling/service.py:648:        Appointment.doctor_id == doctor_id,
+app/scheduling/service.py:995:        query = query.filter(Appointment.doctor_id == doctor_id)
+app/scheduling/routes.py:172:        AvailabilityException.doctor_id == doctor.id,
+app/scheduling/routes.py:306:        query = query.filter(Appointment.doctor_id == UUID(request.args["doctor_id"]))
+app/scheduling/routes.py:393:    if user.role == Role.DOCTOR and appointment.doctor_id != _doctor_for_user(user).id:
+app/scheduling/routes.py:458:        and appointment.doctor_id != _doctor_for_user(current_user()).id
+app/scheduling/routes.py:557:    if user.role == Role.DOCTOR and appointment.doctor_id != _doctor_for_user(user).id:
+app/claims/routes.py:123:            .filter(Visit.doctor_id == doctor.id)
+app/claims/routes.py:140:        if doctor is None or visit is None or visit.doctor_id != doctor.id:
+app/clinical_records/service.py:131:    if doctor is None or appointment.doctor_id != doctor.id:
+app/clinical_records/service.py:212:    if doctor is None or visit.doctor_id != doctor.id:
+app/clinical_records/service.py:338:    if doctor is None or visit.doctor_id != doctor.id:
+app/clinical_records/service.py:382:    if doctor is None or visit.doctor_id != doctor.id:
+app/clinical_records/service.py:503:    if doctor is None or visit.doctor_id != doctor.id:
+app/clinical_records/service.py:558:    if doctor is None or visit.doctor_id != doctor.id:
+app/clinical_records/routes.py:34:    if user.role == Role.DOCTOR and visit.doctor_id == _doctor(user).id:
+app/clinical_records/routes.py:53:    if appointment.doctor_id != _doctor(current_user()).id:
+app/clinical_records/routes.py:83:    query = Visit.query.filter(Visit.doctor_id == _doctor(current_user()).id)
+app/notifications/emitters.py:16:    doctor_user_id = appointment.doctor.user_id if appointment.doctor else None
+app/notifications/emitters.py:24:            "recipient_user_ids": [doctor_user_id] if doctor_user_id else [],
+app/notifications/emitters.py:34:    doctor_user_id = appointment.doctor.user_id if appointment.doctor else None
+app/notifications/emitters.py:42:            "recipient_user_ids": [doctor_user_id] if doctor_user_id else [],
+app/notifications/emitters.py:211:    doctor_user_id = appointment.doctor.user_id if appointment.doctor else None
+app/notifications/emitters.py:225:        "recipient_user_ids": [doctor_user_id] if doctor_user_id else [],
+app/analytics/service.py:150:        appointments = appointments.filter(Appointment.doctor_id == doctor_id)
+app/analytics/service.py:181:        Visit.doctor_id == doctor_id,
+app/trends/service.py:652:        ordering_doctor = item.order.doctor.user_id if item.order and item.order.doctor else None
+app/trends/service.py:678:            ordering_doctor_id=ordering_doctor,
+app/trends/service.py:1487:        observation.ordering_doctor_id == user.id
+app/trends/service.py:1593:        .filter(Visit.doctor_id == doctor.id)
+app/trends/models.py:104:    ordering_doctor_id = db.Column(
+app/lab/report_models.py:65:    doctor_user_id = db.Column(
+app/ai_assistance/service.py:69:    if doctor is None or visit.doctor_id != doctor.id:
+app/ai_assistance/service.py:108:    if doctor is None or visit.doctor_id != doctor.id:
+app/lab/access.py:19:def order_doctor_user_id(order):
+app/lab/access.py:86:    order_doctor_id = order_doctor_user_id(order)
+app/lab/access.py:91:            if order_doctor_id == user.id:
+app/lab/access.py:108:        if order_doctor_id == user.id:
+app/lab/access.py:119:    if order_doctor_user_id(order) == user.id:
+app/lab/access.py:122:        order_doctor_user_id(order),
+app/lab/access.py:156:    order_doctor_id = order_doctor_user_id(order)
+app/lab/results.py:1411:            doctor_user_id=order.doctor.user_id if order.doctor is not None else None,
+app/lab/results.py:1490:        if order.doctor is not None and order.doctor.user_id is not None:
+app/lab/results.py:1491:            recipients.add(str(order.doctor.user_id))
+app/lab/results.py:1753:    on_behalf = actor.role == Role.ADMIN or actor.id != alert.doctor_user_id
+app/lab/results.py:1764:    alert.acknowledged_on_behalf_of = alert.doctor_user_id if on_behalf else None
+app/lab/results.py:1790:            "on_behalf_of": str(alert.doctor_user_id)
+app/lab/results.py:1791:            if on_behalf and alert.doctor_user_id
+app/lab/results.py:1793:            "on_behalf_of_name": _user_name(alert.doctor_user_id) if on_behalf else None,
+app/lab/results.py:1845:    ordering_user_id = order.doctor.user_id if order.doctor is not None else None
+app/lab/results.py:1860:        "ordering_doctor": _user_name(ordering_user_id),
+app/lab/results.py:1861:        "ordering_doctor_id": str(ordering_user_id) if ordering_user_id else None,
+app/lab/results.py:1936:        ordering_user_id = order.doctor.user_id if order.doctor is not None else None
+app/lab/results.py:1945:                "ordering_doctor": _user_name(ordering_user_id),
+app/lab/results.py:1946:                "ordering_doctor_id": str(ordering_user_id) if ordering_user_id else None,
+app/lab/results.py:2055:        ordering_user_id = order.doctor.user_id if order.doctor is not None else None
+app/lab/results.py:2134:    return any(row.recipient_rule not in ("ordering_doctor", "covering_doctor") for row in rows)
+app/lab/results.py:2165:        "ordering_doctor": _user_name(alert.doctor_user_id),
+app/lab/results.py:2166:        "ordering_doctor_id": str(alert.doctor_user_id) if alert.doctor_user_id else None,
+app/lab/results.py:2257:        if order.doctor is None or order.doctor.user_id is None:
+app/lab/results.py:2259:        recipients = [str(order.doctor.user_id)]
+app/lab/results.py:2577:            "ordering_doctor": order.doctor.user.full_name
+app/tasks/notifications.py:66:        doctor_user_id = appointment.doctor.user_id if appointment.doctor else None
+app/tasks/notifications.py:88:                            for value in ([doctor_user_id] if doctor_user_id else [])
+app/integrations/lab_report_pdf.py:225:            _paragraph(order.get("ordering_doctor"), styles["cell"]),
+app/lab/result_models.py:233:    doctor_user_id = db.Column(
+app/lab/orders.py:354:    if visit is None or doctor is None or visit.doctor_id != doctor.id:
+app/lab/orders.py:494:        ordering_doctor_id=doctor.id,
+app/lab/orders.py:1266:        "ordering_doctor_id": str(order.ordering_doctor_id),
+app/lab/orders.py:1267:        "ordering_doctor": doctor_user.full_name if doctor_user else None,
+app/lab/orders.py:1512:    doctor_user_id = order.doctor.user_id if order.doctor is not None else None
+app/lab/orders.py:1515:        for value in (doctor_user_id, *_users_with_roles(Role.ADMIN, Role.CASHIER))
+app/lab/orders.py:1536:    if order.doctor is None or order.doctor.user_id is None:
+app/lab/orders.py:1538:    recipients = [str(order.doctor.user_id)] + [
+app/lab/order_models.py:120:    ordering_doctor_id = db.Column(
+app/lab/reports.py:284:            "ordering_doctor": order.doctor.user.full_name
+app/lab/reports.py:357:        doctor_user_id=order.doctor.user_id if order.doctor is not None else None,
+app/lab/reports.py:520:        actor.role == Role.DOCTOR and actor.id != order.doctor.user_id
+app/common/permissions.py:87:    if doctor is None or visit.doctor_id != doctor.id:
+app/demo_seed.py:912:            Appointment.doctor_id == doctor.id,
+app/lab/escalation.py:24:CLINICIAN_RULES = ("ordering_doctor", "covering_doctor", "department_head", "role:DOCTOR")
+app/lab/escalation.py:53:            "recipient_rule": "ordering_doctor",
+app/lab/escalation.py:117:        if rule not in ("ordering_doctor", "covering_doctor", "department_head"):
+app/lab/escalation.py:149:                            f"Level {level}: use ordering_doctor, covering_doctor, "
+app/lab/escalation.py:329:        alert.doctor_user_id or (order.doctor.user_id if order.doctor else None)
+app/lab/escalation.py:331:    if rule == "ordering_doctor":
+app/lab/escalation.py:358:            DoctorProfile.query.filter_by(user_id=alert.doctor_user_id).first()
+app/lab/escalation.py:359:            if alert.doctor_user_id
+app/lab/escalation.py:409:    if user.id == alert.doctor_user_id:
+app/lab/escalation.py:411:    delegation = active_delegation(alert.doctor_user_id, user.id, now=now)
+app/lab/escalation.py:416:    name = _user_name(alert.doctor_user_id) or "the ordering doctor"
+app/lab/escalation.py:439:        "doctor_name": _active_user(alert.doctor_user_id).full_name
+app/lab/escalation.py:440:        if _active_user(alert.doctor_user_id)
+app/lab/escalation.py:736:        LabCriticalAlert.doctor_user_id == delegation.delegator_id,
+app/lab/escalation.py:743:        else {"level": 1, "recipient_rule": "ordering_doctor", "channels": ["in_app"]}
+app/lab/escalation.py:758:            "ordering_doctor",
+app/lab/escalation.py:765:            if alert.doctor_user_id:
+app/lab/escalation.py:776:                        "recipient_user_ids": [str(alert.doctor_user_id)],
+app/lab/escalation.py:781:                        "doctor_name": _user_name_safe(alert.doctor_user_id),
+app/lab/escalation.py:876:        if alert.current_recipient_id and alert.doctor_user_id:
+app/lab/escalation.py:881:                and recipient.id != alert.doctor_user_id
+app/lab/escalation.py:882:                and active_delegation(alert.doctor_user_id, recipient.id, now=now) is None
+app/lab/escalation.py:886:                        delegator_id=alert.doctor_user_id, delegate_id=recipient.id
+app/admin/staff_routes.py:37:        query = query.filter(AvailabilityRule.doctor_id == owner["doctor_id"])
+app/admin/staff_routes.py:50:        query = query.filter(AvailabilityException.doctor_id == owner["doctor_id"])
+app/admin/routes.py:28:        query = query.filter(Visit.doctor_id == UUID(request.args["doctor_id"]))
+app/admin/staff_service.py:181:            query = query.filter(Appointment.doctor_id == UUID(str(doctor_id)))
+app/admin/staff_service.py:504:        AvailabilityException.doctor_id == doctor_id,
+app/admin/staff_service.py:509:        Appointment.doctor_id == doctor_id,
+app/admin/staff_service.py:558:        return item.doctor_id == doctor_id
+app/admin/staff_service.py:705:            AvailabilityRule.doctor_id == doctor.id
+app/admin/staff_service.py:716:            AvailabilityException.doctor_id == doctor.id
+app/admin/staff_service.py:728:            Appointment.doctor_id == doctor.id,
+app/admin/staff_service.py:798:        AvailabilityException.doctor_id == doctor.id

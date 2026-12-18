@@ -1,0 +1,121 @@
+=== test files ===
+backend/tests/test_admin_availability_migration.py
+backend/tests/test_admin_dashboard_days.py
+backend/tests/test_admin_date_filters.py
+backend/tests/test_admin_front_desk.py
+backend/tests/test_admin_integration.py
+backend/tests/test_admin_views.py
+backend/tests/test_ai.py
+backend/tests/test_analytics.py
+backend/tests/test_appointment_no_show_migration.py
+backend/tests/test_audit_rbac.py
+backend/tests/test_auth.py
+backend/tests/test_billing.py
+backend/tests/test_billing_amounts.py
+backend/tests/test_billing_discounts.py
+backend/tests/test_billing_eligibility_check_in.py
+backend/tests/test_billing_integrity.py
+backend/tests/test_billing_phase_d.py
+backend/tests/test_billing_phase_d_migration.py
+backend/tests/test_billing_postgres_locking.py
+backend/tests/test_billing_state.py
+backend/tests/test_billing_worklist.py
+backend/tests/test_claims.py
+backend/tests/test_covering_doctor_escalation.py
+backend/tests/test_covering_doctor_migration.py
+backend/tests/test_demo_seed.py
+backend/tests/test_doctor_lab_dashboard.py
+backend/tests/test_doctor_visits.py
+backend/tests/test_encounter_billing.py
+backend/tests/test_invoice_discount_migration.py
+backend/tests/test_invoice_lifecycle.py
+backend/tests/test_invoice_number_migration.py
+backend/tests/test_invoice_payment_guard.py
+backend/tests/test_lab_catalog.py
+backend/tests/test_lab_catalog_bulk.py
+backend/tests/test_lab_engine.py
+backend/tests/test_lab_migration.py
+backend/tests/test_lab_orders.py
+backend/tests/test_lab_orders_migration.py
+backend/tests/test_lab_reports.py
+backend/tests/test_lab_reports_migration.py
+backend/tests/test_lab_results.py
+backend/tests/test_lab_results_migration.py
+backend/tests/test_lab_round2_migration.py
+backend/tests/test_lab_units_migration.py
+backend/tests/test_mpesa_units.py
+backend/tests/test_no_show.py
+backend/tests/test_notifications.py
+backend/tests/test_notifications_center.py
+backend/tests/test_one_active_invoice_migration.py
+backend/tests/test_patients.py
+backend/tests/test_pharmacy.py
+backend/tests/test_pharmacy_discovery.py
+backend/tests/test_pharmacy_migration.py
+backend/tests/test_phase1_integration.py
+backend/tests/test_phase2_patient.py
+backend/tests/test_phase3_billing_ops.py
+backend/tests/test_queue_api.py
+backend/tests/test_report_exports.py
+backend/tests/test_scheduling.py
+backend/tests/test_todays_schedule.py
+backend/tests/test_trends.py
+backend/tests/test_trends_migration.py
+backend/tests/test_walk_in_appointments.py
+backend/tests/test_walk_in_migration.py
+backend/tests/test_webhook_security.py
+=== files named architecture ===
+./node_modules/@tanstack/start-plugin-core/src/rsbuild/COMPILER_ARCHITECTURE.md
+./node_modules/@tanstack/react-start/skills/react-start/server-components/docs/architecture.md
+./docs/changes/e2e-critical/evidence/step-01/architecture-test-search.txt
+=== grep architecture / single-access assertions in backend/tests ===
+backend/tests/test_lab_reports.py:335:                "ordering_doctor": "Dr Demo",
+backend/tests/test_covering_doctor_escalation.py:289:            _level(1, "ordering_doctor", 30, ["in_app"]),
+backend/tests/test_covering_doctor_escalation.py:363:    assert order_data["ordering_doctor"] == "Dan Doctor"
+backend/tests/test_covering_doctor_escalation.py:445:            _level(1, "ordering_doctor", 5, ["in_app", "whatsapp", "sms"]),
+backend/tests/test_covering_doctor_escalation.py:498:            _level(1, "ordering_doctor", 1, ["in_app"]),
+backend/tests/test_covering_doctor_escalation.py:535:        [_level(1, "ordering_doctor", None, ["whatsapp", "sms"])],
+backend/tests/test_covering_doctor_escalation.py:565:        [_level(1, "ordering_doctor", None, ["whatsapp"])],
+backend/tests/test_covering_doctor_escalation.py:583:            _level(1, "ordering_doctor", 30, ["whatsapp"]),
+backend/tests/test_covering_doctor_escalation.py:641:    _chain(client, manager, [_level(1, "ordering_doctor", 30, ["in_app"])])
+backend/tests/test_covering_doctor_escalation.py:761:        [_level(1, "ordering_doctor", 30, ["in_app"])],
+backend/tests/test_covering_doctor_escalation.py:828:        assert data["levels"][0]["recipient_rule"] == "ordering_doctor"
+backend/tests/test_covering_doctor_escalation.py:839:        {"levels": [_level(1, "ordering_doctor", 0)]},
+backend/tests/test_covering_doctor_escalation.py:840:        {"levels": [_level(1, "ordering_doctor", 5), _level(1, "role:admin")]},
+backend/tests/test_covering_doctor_escalation.py:842:        {"levels": [_level(1, "ordering_doctor", -1)]},
+backend/tests/test_covering_doctor_escalation.py:843:        {"levels": [_level(1, "ordering_doctor", 5, ["fax"])]},
+backend/tests/test_covering_doctor_escalation.py:844:        {"levels": [_level(1, "ordering_doctor", 5)], "require_action_note": "yes"},
+backend/tests/test_doctor_lab_dashboard.py:144:def test_feed_shows_released_results_to_the_ordering_doctor_only(client, lab, ids):
+=== grep all repo refs to can_act_for_order (excluding venv/node_modules) ===
+./docs/changes/covering-doctor-escalation.md:45:`backend/app/lab/access.py::can_act_for_order`. No route or service compares a
+./docs/changes/covering-doctor-escalation.md:48:Call sites using `can_act_for_order` / its helper functions:
+./docs/changes/covering-doctor-escalation.md:60:  - `_can_access_alert` uses `can_act_for_order` (`view` or `sensitive`),
+./docs/changes/covering-doctor-escalation.md:70:    `report_for_download` (`view`/`sensitive`) use `can_act_for_order`.
+./docs/changes/covering-doctor-escalation.md:77:`_is_own` now means `can_act_for_order(..., "manage")`, which is intentionally
+./docs/changes/covering-doctor-escalation.md:197:1. **Single access path** — `can_act_for_order` is the only delegation gate;
+./backend/app/lab/access.py:72:def can_act_for_order(user, order, action="view", now=None):
+./backend/app/lab/delegation.py:10:from app.lab.access import can_act_for_order
+./backend/app/lab/delegation.py:309:    if not can_act_for_order(user, order, action, now=now):
+./backend/app/lab/reports.py:456:    from app.lab.access import can_act_for_order
+./backend/app/lab/reports.py:458:    return can_act_for_order(user, order, action)
+./backend/app/lab/reports.py:700:        from app.lab.access import can_act_for_order, delegation_acting_for
+./backend/app/lab/reports.py:702:        if not can_act_for_order(user, order, "view"):
+./backend/app/lab/reports.py:704:        if report.has_sensitive and not can_act_for_order(user, order, "sensitive"):
+./backend/app/lab/results.py:1813:    from app.lab.access import can_act_for_order
+./backend/app/lab/results.py:1815:    if not can_act_for_order(user, order, "view", now=now):
+./backend/app/lab/results.py:1817:    sensitive_ok = can_act_for_order(user, order, "sensitive", now=now)
+./backend/app/lab/results.py:1888:    from app.lab.access import audit_sensitive_delegated_view, can_act_for_order
+./backend/app/lab/results.py:1895:            if can_act_for_order(user, order, "sensitive", now=now) and any(
+./backend/app/lab/results.py:2013:    from app.lab.access import can_act_for_order
+./backend/app/lab/results.py:2030:        if not can_act_for_order(user, order, "view"):
+./backend/app/lab/results.py:2109:    from app.lab.access import can_act_for_order
+./backend/app/lab/results.py:2127:    if can_act_for_order(user, order, action, now=now):
+./backend/app/lab/orders.py:115:    from app.lab.access import can_act_for_order
+./backend/app/lab/orders.py:118:        user is not None and user.role == Role.DOCTOR and can_act_for_order(user, order, "manage")
+./backend/app/lab/orders.py:123:    from app.lab.access import can_act_for_order
+./backend/app/lab/orders.py:125:    return can_act_for_order(user, order, "sensitive")
+./backend/app/lab/orders.py:138:    from app.lab.access import can_act_for_order, delegation_acting_for
+./backend/app/lab/orders.py:141:    if not can_act_for_order(user, order, action):
+./backend/app/lab/orders.py:1315:    from app.lab.access import audit_sensitive_delegated_view, can_act_for_order
+./backend/app/lab/orders.py:1324:        rows = [order for order in rows if can_act_for_order(user, order, "view")]
+./backend/app/lab/orders.py:1327:            if can_act_for_order(user, order, "sensitive") and any(
