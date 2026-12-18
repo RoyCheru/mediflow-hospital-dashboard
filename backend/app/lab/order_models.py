@@ -142,6 +142,15 @@ class LabOrder(BaseModel, TimestampMixin):
     cancelled_by_id = db.Column(
         db.Uuid(as_uuid=True), db.ForeignKey("users.id", **RESTRICT), nullable=True
     )
+    # Section 5: ordinary result review (does not gate release/trends/billing).
+    reviewed_at = db.Column(db.DateTime(timezone=True), nullable=True)
+    reviewed_by_id = db.Column(
+        db.Uuid(as_uuid=True), db.ForeignKey("users.id", **RESTRICT), nullable=True
+    )
+    reviewed_on_behalf_of_id = db.Column(
+        db.Uuid(as_uuid=True), db.ForeignKey("users.id", **RESTRICT), nullable=True
+    )
+    review_note = db.Column(db.Text, nullable=True)
 
     items = db.relationship(
         "LabOrderItem", order_by="LabOrderItem.created_at", lazy="selectin", back_populates="order"

@@ -43,7 +43,6 @@ from app.lab.orders import (
     _safe_notify,
     _set_item_status,
     _user_name,
-    _users_with_roles,
     _uuid,
     can_see_sensitive,
     get_order_for,
@@ -1400,6 +1399,11 @@ def _release(item, rows, actor, self_verified, when, amendment=None):
     )
     if item_flags(item, rows)["critical"]:
         order = item.order
+        previous = (
+            LabCriticalAlert.query.filter_by(item_id=item.id)
+            .order_by(LabCriticalAlert.created_at.desc())
+            .first()
+        )
         alert = LabCriticalAlert(
             item_id=item.id,
             order_id=order.id,
@@ -1407,6 +1411,9 @@ def _release(item, rows, actor, self_verified, when, amendment=None):
             doctor_user_id=order.doctor.user_id if order.doctor is not None else None,
             released_at=when,
             amendment_id=amendment.id if amendment else None,
+            previous_alert_id=previous.id if (previous and amendment) else None,
+            current_level=1,
+            delivery_state="pending",
         )
         db.session.add(alert)
         db.session.flush()
@@ -1415,10 +1422,98 @@ def _release(item, rows, actor, self_verified, when, amendment=None):
             "lab_critical_alert",
             alert.id,
             actor=actor,
-            after={"item_id": str(item.id), "released_at": _iso(when)},
+            after={
+                "item_id": str(item.id),
+                "released_at": _iso(when),
+                "previous_alert_id": str(previous.id) if previous and amendment else None,
+            },
         )
         return alert
+    if amendment is not None:
+        _close_amended_critical_alerts(item, amendment, actor, when)
     return None
+
+
+def _close_amended_critical_alerts(item, amendment, actor, when):
+    from app.lab.delegation_models import LabCriticalAlertEscalation
+    from app.notifications.service import resolve_notifications
+
+    alerts = (
+        LabCriticalAlert.query.filter_by(item_id=item.id, acknowledged_at=None)
+        .order_by(LabCriticalAlert.created_at)
+        .all()
+    )
+    for alert in alerts:
+        alert.acknowledged_at = when
+        alert.action_taken = "amended, no longer critical"
+        alert.acknowledgment_note = "amended, no longer critical"
+        alert.delivery_state = "delivered"
+        db.session.add(
+            LabCriticalAlertEscalation(
+                alert_id=alert.id,
+                level=alert.current_level,
+                recipient_user_id=None,
+                recipient_rule="system",
+                channels=[],
+                notified_at=when,
+                outcome="closed_amended_no_longer_critical",
+                error=None,
+            )
+        )
+        resolve_notifications("lab_critical_alert", alert.id)
+        record_audit(
+            "lab.critical_alert_closed_amendment",
+            "lab_critical_alert",
+            alert.id,
+            actor=actor,
+            after={
+                "reason": "amended, no longer critical",
+                "amendment_id": str(amendment.id),
+            },
+        )
+
+
+def _notify_amended_alert_closed(item, amendment, actor):
+    from app.lab.access import active_delegates_for_order
+    from app.lab.delegation_models import LabCriticalAlertEscalation
+    from app.notifications.service import notify
+
+    order = item.order
+    when = as_utc(amendment.verified_at)
+    alerts = LabCriticalAlert.query.filter_by(
+        item_id=item.id,
+        acknowledged_at=when,
+        action_taken="amended, no longer critical",
+    ).all()
+    for alert in alerts:
+        recipients = set()
+        if order.doctor is not None and order.doctor.user_id is not None:
+            recipients.add(str(order.doctor.user_id))
+        action = "sensitive" if item.is_sensitive else "view"
+        recipients.update(str(user.id) for user in active_delegates_for_order(order, action))
+        for row in LabCriticalAlertEscalation.query.filter_by(alert_id=alert.id).all():
+            if row.recipient_user_id is not None:
+                recipients.add(str(row.recipient_user_id))
+        if not recipients:
+            continue
+        try:
+            notify(
+                "lab.critical_alert_closed",
+                order,
+                {
+                    "entity_type": "lab_critical_alert",
+                    "entity_id": str(alert.id),
+                    "patient_id": str(order.patient_id),
+                    "order_reference": str(order.id)[:8].upper(),
+                    "recipient_user_ids": sorted(recipients),
+                    "actor_name": actor.full_name if actor else "System",
+                    "staff_external": False,
+                    "severity": "INFO",
+                    "dedupe_key": f"lab.critical_alert_closed:{alert.id}",
+                },
+            )
+        except Exception:  # noqa: BLE001 - notifications must not undo an amendment
+            db.session.rollback()
 
 
 def verify_items(items, actor, require_unflagged=False):
@@ -1482,6 +1577,7 @@ def verify_amendment(amendment, actor):
         reports.notify_amended(amendment.item.order, report)
     except Exception:  # noqa: BLE001 - a notification must not undo a release
         db.session.rollback()
+    _notify_amended_alert_closed(amendment.item, amendment, actor)
     return amendment
 
 
@@ -1621,21 +1717,66 @@ def serialize_communication(record):
 
 def get_alert_for(alert_id, user):
     alert = db.session.get(LabCriticalAlert, _uuid(alert_id))
-    if alert is None or (user.role == Role.DOCTOR and alert.doctor_user_id != user.id):
+    if alert is None:
         raise not_found("Critical alert not found")
+    if user.role == Role.DOCTOR and not _can_access_alert(alert, user):
+        raise not_found("Critical alert not found")
+    if user.role not in (Role.DOCTOR, Role.ADMIN):
+        raise forbidden()
     return alert
 
 
 def acknowledge_alert(alert, data, actor):
-    on_behalf = actor.role == Role.ADMIN
-    note = _reason(data, "note") if on_behalf else _text(data.get("note"))
+    from app.common.locking import lock_row
+    from app.lab.access import delegation_acting_for
+    from app.lab.delegation_models import LabCriticalAlertEscalation
+    from app.lab.escalation import get_chain_settings
+    from app.lab.order_models import LabOrder
+
+    lock_row(LabCriticalAlert, alert.id)
     db.session.refresh(alert)
     if alert.acknowledged_at is not None:
         raise conflict("Already acknowledged", {"code": "LAB_ALREADY_ACKNOWLEDGED"})
-    alert.acknowledged_at = utcnow()
+    order = db.session.get(LabOrder, alert.order_id)
+    item = db.session.get(LabOrderItem, alert.item_id)
+    settings = get_chain_settings()
+    action_taken = _text(data.get("action_taken"), 2000)
+    note = _text(data.get("note"), 2000)
+    if actor.role == Role.ADMIN:
+        note = _reason(data, "note")
+    if settings.get("require_action_note") and not action_taken:
+        raise unprocessable(
+            "Record the action taken for this critical result",
+            {"action_taken": ["Required by escalation settings"]},
+        )
+    now = utcnow()
+    on_behalf = actor.role == Role.ADMIN or actor.id != alert.doctor_user_id
+    delegation = (
+        delegation_acting_for(
+            actor, order, "sensitive" if item is not None and item.is_sensitive else "view"
+        )
+        if actor.role == Role.DOCTOR and order is not None
+        else None
+    )
+    alert.acknowledged_at = now
     alert.acknowledged_by_id = actor.id
     alert.acknowledged_on_behalf = on_behalf
+    alert.acknowledged_on_behalf_of = alert.doctor_user_id if on_behalf else None
     alert.acknowledgment_note = note
+    alert.action_taken = action_taken or note
+    alert.delivery_state = "delivered" if alert.delivery_state != "not_reached" else "not_reached"
+    db.session.add(
+        LabCriticalAlertEscalation(
+            alert_id=alert.id,
+            level=alert.current_level or 1,
+            recipient_user_id=actor.id,
+            recipient_rule="acknowledged",
+            channels=["in_app"],
+            notified_at=now,
+            outcome="acknowledged",
+            error=None,
+        )
+    )
     from app.notifications.service import resolve_notifications
 
     resolve_notifications("lab_critical_alert", alert.id)
@@ -1646,8 +1787,16 @@ def acknowledge_alert(alert, data, actor):
         actor=actor,
         after={
             "acknowledged_at": _iso(alert.acknowledged_at),
-            "on_behalf_of": _user_name(alert.doctor_user_id) if on_behalf else None,
+            "on_behalf_of": str(alert.doctor_user_id)
+            if on_behalf and alert.doctor_user_id
+            else None,
+            "on_behalf_of_name": _user_name(alert.doctor_user_id) if on_behalf else None,
+            "delegation_id": str(delegation.id) if delegation else None,
+            "admin_closure": actor.role == Role.ADMIN,
+            "current_level": alert.current_level,
+            "action_taken": alert.action_taken,
             "note": note,
+            "acknowledged_on_behalf": alert.acknowledged_on_behalf,
         },
     )
     db.session.commit()
@@ -1655,86 +1804,191 @@ def acknowledge_alert(alert, data, actor):
 
 
 def run_critical_escalations(now=None):
-    """Escalate critical alerts the doctor has not acknowledged in time (Celery beat)."""
-    from app.lab.service import get_settings
+    from app.lab.escalation import run_critical_escalations as run_chain
 
-    now = now or utcnow()
-    minutes = int(get_settings()["critical_escalation_minutes"])
-    due = (
-        LabCriticalAlert.query.filter(
-            LabCriticalAlert.acknowledged_at.is_(None),
-            LabCriticalAlert.escalated_at.is_(None),
-            LabCriticalAlert.released_at <= now - timedelta(minutes=minutes),
-        )
-        .order_by(LabCriticalAlert.released_at)
-        .limit(200)
-        .all()
+    return run_chain(now=now)
+
+
+def _order_visible_for_review(order, user, now=None):
+    from app.lab.access import can_act_for_order
+
+    if not can_act_for_order(user, order, "view", now=now):
+        return False, False
+    sensitive_ok = can_act_for_order(user, order, "sensitive", now=now)
+    return True, sensitive_ok
+
+
+def _unreviewed_row(order, user, now, threshold):
+
+    released_items = [
+        item
+        for item in order.items
+        if item.status in (ItemStatus.VERIFIED, ItemStatus.AMENDED) and item.released_at is not None
+    ]
+    if not released_items:
+        return None
+    visible, sensitive_ok = _order_visible_for_review(order, user, now=now)
+    if not visible:
+        return None
+    if not sensitive_ok and all(item.is_sensitive for item in released_items):
+        return None
+    alert_rows = LabCriticalAlert.query.filter(
+        LabCriticalAlert.item_id.in_([item.id for item in released_items])
+    ).all()
+    latest_released = max(as_utc(item.released_at) for item in released_items)
+    reviewed = order.reviewed_at is not None and as_utc(order.reviewed_at) >= latest_released
+    if reviewed:
+        return None
+    if alert_rows and all(alert.acknowledged_at is not None for alert in alert_rows):
+        if all(any(alert.item_id == item.id for alert in alert_rows) for item in released_items):
+            return None
+    ordering_user_id = order.doctor.user_id if order.doctor is not None else None
+    covering_for = (
+        _user_name(ordering_user_id) if ordering_user_id and ordering_user_id != user.id else None
     )
-    escalated = 0
-    for alert in due:
-        recipients = [str(value) for value in _users_with_roles(Role.ADMIN)]
-        alert.escalated_at = now
-        alert.escalated_to = recipients
-        record_audit(
-            "lab.critical_escalated",
-            "lab_critical_alert",
-            alert.id,
-            after={
-                "minutes": minutes,
-                "doctor": _user_name(alert.doctor_user_id),
-                "escalated_to": recipients,
-            },
-        )
-        db.session.commit()
-        escalated += 1
-        order = db.session.get(LabOrder, alert.order_id)
-        _safe_notify(
-            "lab.critical_escalated",
-            order,
-            {
-                **_alert_context(alert, order),
-                "minutes": minutes,
-                "doctor_name": _user_name(alert.doctor_user_id) or "the ordering doctor",
-                "recipient_user_ids": recipients,
-                "severity": "CRITICAL",
-                "dedupe_key": f"lab.critical_escalated:{alert.id}",
-            },
-        )
-    return {"escalated": escalated, "minutes": minutes}
-
-
-def _alert_context(alert, order):
-    return {
-        "entity_type": "lab_critical_alert",
-        "entity_id": str(alert.id),
-        "patient_id": str(order.patient_id),
-        "order_reference": str(order.id)[:8].upper(),
-    }
-
-
-def serialize_alert(alert, user):
-    item = db.session.get(LabOrderItem, alert.item_id)
-    order = item.order
+    visible_items = [item for item in released_items if sensitive_ok or not item.is_sensitive]
+    snapshots = [snapshot for item in visible_items for snapshot in released_results(item)]
+    age_minutes = max(int((now - latest_released).total_seconds() // 60), 0)
     patient = order.patient
-    show = can_see_sensitive(order, user)
-    now = utcnow()
     return {
-        "id": str(alert.id),
-        "item_id": str(item.id),
         "order_id": str(order.id),
-        "visit_id": str(order.visit_id),
         "order_reference": str(order.id)[:8].upper(),
-        "test_name": RESTRICTED_NAME if item.is_sensitive and not show else item.name,
+        "visit_id": str(order.visit_id),
+        "patient_id": str(order.patient_id),
         "patient_name": f"{patient.first_name} {patient.last_name}".strip(),
         "patient_number": patient.patient_number,
-        "ordering_doctor": _user_name(alert.doctor_user_id),
-        "released_at": _iso(alert.released_at),
-        "age_minutes": int((now - as_utc(alert.released_at)).total_seconds() // 60),
-        "escalated_at": _iso(alert.escalated_at),
-        "acknowledged_at": _iso(alert.acknowledged_at),
-        "acknowledged_by": _user_name(alert.acknowledged_by_id),
-        "acknowledged_on_behalf": alert.acknowledged_on_behalf,
+        "ordering_doctor": _user_name(ordering_user_id),
+        "ordering_doctor_id": str(ordering_user_id) if ordering_user_id else None,
+        "covering_for": covering_for,
+        "is_covering": covering_for is not None,
+        "tests": [
+            RESTRICTED_NAME if item.is_sensitive and not sensitive_ok else item.name
+            for item in released_items
+        ],
+        "flags": _flag_summary(snapshots),
+        "released_at": _iso(latest_released),
+        "age_minutes": age_minutes,
+        "age_hours": round(age_minutes / 60, 1),
+        "sensitive_locked": any(item.is_sensitive for item in released_items) and not sensitive_ok,
+        "overdue": threshold is not None and age_minutes >= int(threshold),
+        "overdue_threshold_minutes": threshold,
+        "reviewed_at": _iso(order.reviewed_at),
     }
+
+
+def unreviewed_results(user, now=None):
+    from app.lab.escalation import get_chain_settings
+
+    if user is None or user.role != Role.DOCTOR:
+        raise forbidden()
+    now = as_utc(now or utcnow())
+    threshold = get_chain_settings().get("unreviewed_overdue_minutes")
+    orders = LabOrder.query.order_by(LabOrder.created_at.desc()).limit(1000).all()
+    rows = []
+    from app.lab.access import audit_sensitive_delegated_view, can_act_for_order
+
+    audited = False
+    for order in orders:
+        row = _unreviewed_row(order, user, now, threshold)
+        if row is not None:
+            rows.append(row)
+            if can_act_for_order(user, order, "sensitive", now=now) and any(
+                item.is_sensitive
+                and item.status in (ItemStatus.VERIFIED, ItemStatus.AMENDED)
+                and item.released_at is not None
+                for item in order.items
+            ):
+                if audit_sensitive_delegated_view(user, order) is not None:
+                    audited = True
+    if audited:
+        db.session.commit()
+    rows.sort(key=lambda row: (row["age_minutes"] * -1, row["order_reference"]))
+    return {"items": rows, "overdue_threshold_minutes": threshold}
+
+
+def overdue_unreviewed_results(user, now=None):
+    from app.lab.escalation import get_chain_settings
+
+    if user is None or user.role not in (Role.ADMIN, Role.LAB_MANAGER):
+        raise forbidden()
+    now = as_utc(now or utcnow())
+    threshold = get_chain_settings().get("unreviewed_overdue_minutes")
+    if threshold is None:
+        return {"items": [], "overdue_threshold_minutes": None}
+    orders = LabOrder.query.order_by(LabOrder.created_at.desc()).limit(1000).all()
+    rows = []
+    for order in orders:
+        released_items = [
+            item
+            for item in order.items
+            if item.status in (ItemStatus.VERIFIED, ItemStatus.AMENDED)
+            and item.released_at is not None
+        ]
+        if not released_items:
+            continue
+        latest_released = max(as_utc(item.released_at) for item in released_items)
+        if order.reviewed_at is not None and as_utc(order.reviewed_at) >= latest_released:
+            continue
+        age_minutes = max(int((now - latest_released).total_seconds() // 60), 0)
+        if age_minutes < int(threshold):
+            continue
+        patient = order.patient
+        ordering_user_id = order.doctor.user_id if order.doctor is not None else None
+        show = can_see_sensitive(order, user)
+        rows.append(
+            {
+                "order_id": str(order.id),
+                "order_reference": str(order.id)[:8].upper(),
+                "patient_id": str(order.patient_id),
+                "patient_name": f"{patient.first_name} {patient.last_name}".strip(),
+                "patient_number": patient.patient_number,
+                "ordering_doctor": _user_name(ordering_user_id),
+                "ordering_doctor_id": str(ordering_user_id) if ordering_user_id else None,
+                "tests": [
+                    RESTRICTED_NAME if item.is_sensitive and not show else item.name
+                    for item in released_items
+                ],
+                "released_at": _iso(latest_released),
+                "age_minutes": age_minutes,
+                "age_hours": round(age_minutes / 60, 1),
+                "overdue_threshold_minutes": threshold,
+            }
+        )
+    rows.sort(key=lambda row: -row["age_minutes"])
+    return {"items": rows, "overdue_threshold_minutes": threshold}
+
+
+def review_order(order_id, data, actor):
+    from app.common.locking import lock_row
+    from app.lab.access import delegation_acting_for
+    from app.lab.order_models import LabOrder
+
+    if actor is None or actor.role != Role.DOCTOR:
+        raise forbidden()
+    order = get_order_for(order_id, actor, "review")
+    lock_row(LabOrder, order.id)
+    db.session.refresh(order)
+    note = _text(data.get("note"), 1000)
+    now = utcnow()
+    delegation = delegation_acting_for(actor, order, "review")
+    order.reviewed_at = now
+    order.reviewed_by_id = actor.id
+    order.reviewed_on_behalf_of_id = delegation.delegator_id if delegation else None
+    order.review_note = note
+    record_audit(
+        "lab.result_reviewed",
+        "lab_order",
+        order.id,
+        actor=actor,
+        after={
+            "reviewed_at": _iso(now),
+            "review_note": note,
+            "on_behalf_of": str(delegation.delegator_id) if delegation else None,
+            "delegation_id": str(delegation.id) if delegation else None,
+        },
+    )
+    db.session.commit()
+    return order
 
 
 FLAG_GROUPS = (
@@ -1755,34 +2009,35 @@ def _flag_summary(snapshots):
 
 
 def recent_released(user, limit=8):
-    """The doctor dashboard's "Lab results": released results of the doctor's own
-    orders, one row per order, newest release first. Released values only (the
-    release snapshots, as on the consultation page); never anything unreleased."""
-    from app.lab.orders import doctor_for
+    """Released results visible to a doctor: own and actively covered orders."""
+    from app.lab.access import can_act_for_order
 
-    doctor = doctor_for(user)
-    if doctor is None:
+    if user.role != Role.DOCTOR:
         return []
-    items = (
+    rows_all = (
         LabOrderItem.query.join(LabOrder, LabOrderItem.order_id == LabOrder.id)
         .filter(
-            LabOrder.ordering_doctor_id == doctor.id,
             LabOrderItem.status.in_([ItemStatus.VERIFIED, ItemStatus.AMENDED]),
             LabOrderItem.released_at.isnot(None),
         )
         .order_by(LabOrderItem.released_at.desc())
-        .limit(200)
+        .limit(500)
         .all()
     )
     by_order = {}
-    for item in items:
+    for item in rows_all:
+        order = item.order
+        if not can_act_for_order(user, order, "view"):
+            continue
         if item.order_id not in by_order and len(by_order) >= limit:
             continue
         by_order.setdefault(item.order_id, []).append(item)
     alerts = {
         alert.item_id: alert
         for alert in LabCriticalAlert.query.filter(
-            LabCriticalAlert.item_id.in_([item.id for item in items] or [None]),
+            LabCriticalAlert.item_id.in_(
+                [i.id for items in by_order.values() for i in items] or [None]
+            ),
             LabCriticalAlert.acknowledged_at.is_(None),
         ).order_by(LabCriticalAlert.created_at)
     }
@@ -1791,12 +2046,16 @@ def recent_released(user, limit=8):
         order = order_items[0].order
         patient = order.patient
         show = can_see_sensitive(order, user)
-        snapshots = [
-            snapshot
-            for item in order_items
-            if show or not item.is_sensitive
-            for snapshot in released_results(item)
-        ]
+        visible_items = [item for item in order_items if show or not item.is_sensitive]
+        if any(item.is_sensitive for item in visible_items):
+            from app.lab.access import audit_sensitive_delegated_view
+
+            audit_sensitive_delegated_view(user, order, commit=True)
+        snapshots = [snapshot for item in visible_items for snapshot in released_results(item)]
+        ordering_user_id = order.doctor.user_id if order.doctor is not None else None
+        covering_for = None
+        if ordering_user_id and ordering_user_id != user.id:
+            covering_for = _user_name(ordering_user_id)
         rows.append(
             {
                 "order_id": str(order.id),
@@ -1813,20 +2072,174 @@ def recent_released(user, limit=8):
                 "released_at": _iso(max(as_utc(item.released_at) for item in order_items)),
                 "unacknowledged_critical": any(
                     item.id in alerts and alerts[item.id].acknowledged_at is None
-                    for item in order_items
+                    for item in visible_items
                 ),
+                "covering_for": covering_for,
+                "is_covering": covering_for is not None,
             }
         )
     return rows
 
 
-def list_alerts(user, include_acknowledged=False):
+def _escalation_history(alert):
+    from app.lab.delegation_models import LabCriticalAlertEscalation
+
+    rows = (
+        LabCriticalAlertEscalation.query.filter_by(alert_id=alert.id)
+        .order_by(LabCriticalAlertEscalation.created_at, LabCriticalAlertEscalation.id)
+        .all()
+    )
+    return [
+        {
+            "id": str(row.id),
+            "level": row.level,
+            "recipient_user_id": str(row.recipient_user_id) if row.recipient_user_id else None,
+            "recipient_name": _user_name(row.recipient_user_id),
+            "recipient_rule": row.recipient_rule,
+            "channels": row.channels or [],
+            "notified_at": _iso(row.notified_at),
+            "outcome": row.outcome,
+            "error": row.error,
+        }
+        for row in rows
+    ]
+
+
+def _can_access_alert(alert, user, now=None):
+    from app.lab.access import can_act_for_order
+    from app.lab.delegation_models import LabCriticalAlertEscalation
+
+    if user is None:
+        return False
+    if user.role == Role.ADMIN or user.role in (
+        Role.LAB_TECHNICIAN,
+        Role.SENIOR_LAB_TECHNOLOGIST,
+        Role.LAB_MANAGER,
+    ):
+        return True
+    if user.role != Role.DOCTOR:
+        return False
+    order = db.session.get(LabOrder, alert.order_id)
+    item = db.session.get(LabOrderItem, alert.item_id)
+    if order is None:
+        return False
+    action = "sensitive" if item is not None and item.is_sensitive else "view"
+    if can_act_for_order(user, order, action, now=now):
+        return True
+    # Configured chain recipients (department head/user rule) can act on alerts
+    # they were notified about at the current level, without inheriting delegation.
+    rows = LabCriticalAlertEscalation.query.filter_by(
+        alert_id=alert.id, level=alert.current_level, recipient_user_id=user.id
+    ).all()
+    return any(row.recipient_rule not in ("ordering_doctor", "covering_doctor") for row in rows)
+
+
+def serialize_alert(alert, user):
+    item = db.session.get(LabOrderItem, alert.item_id)
+    order = item.order
+    patient = order.patient
+    from app.lab.access import delegation_acting_for
+
+    show = can_see_sensitive(order, user)
+    now = utcnow()
+    delegator_name = None
+    if alert.acknowledged_on_behalf_of:
+        delegator_name = _user_name(alert.acknowledged_on_behalf_of)
+    action = "sensitive" if item is not None and item.is_sensitive else "view"
+    delegation = (
+        delegation_acting_for(user, order, action, now=now)
+        if user is not None and user.role == Role.DOCTOR
+        else None
+    )
+    covering_for = _user_name(delegation.delegator_id) if delegation else None
+    return {
+        "id": str(alert.id),
+        "item_id": str(item.id),
+        "order_id": str(order.id),
+        "visit_id": str(order.visit_id),
+        "order_reference": str(order.id)[:8].upper(),
+        "test_name": RESTRICTED_NAME if item.is_sensitive and not show else item.name,
+        "is_sensitive": bool(item.is_sensitive),
+        "patient_name": f"{patient.first_name} {patient.last_name}".strip(),
+        "patient_number": patient.patient_number,
+        "ordering_doctor": _user_name(alert.doctor_user_id),
+        "ordering_doctor_id": str(alert.doctor_user_id) if alert.doctor_user_id else None,
+        "covering_for": covering_for,
+        "is_covering": covering_for is not None,
+        "released_at": _iso(alert.released_at),
+        "age_minutes": int((now - as_utc(alert.released_at)).total_seconds() // 60),
+        "current_level": alert.current_level or 1,
+        "current_recipient_id": str(alert.current_recipient_id)
+        if alert.current_recipient_id
+        else None,
+        "current_recipient": _user_name(alert.current_recipient_id),
+        "delivery_state": alert.delivery_state or "pending",
+        "last_notified_at": _iso(alert.last_notified_at),
+        "escalated_at": _iso(alert.escalated_at),
+        "escalated_to": [str(value) for value in (alert.escalated_to or [])],
+        "acknowledged_at": _iso(alert.acknowledged_at),
+        "acknowledged_by": _user_name(alert.acknowledged_by_id),
+        "acknowledged_by_id": str(alert.acknowledged_by_id) if alert.acknowledged_by_id else None,
+        "acknowledged_on_behalf": alert.acknowledged_on_behalf,
+        "acknowledged_on_behalf_of": str(alert.acknowledged_on_behalf_of)
+        if alert.acknowledged_on_behalf_of
+        else None,
+        "acknowledged_on_behalf_of_name": delegator_name,
+        "action_taken": alert.action_taken,
+        "acknowledgment_note": alert.acknowledgment_note,
+        "previous_alert_id": str(alert.previous_alert_id) if alert.previous_alert_id else None,
+        "escalation_history": _escalation_history(alert),
+    }
+
+
+def list_alerts(user, include_acknowledged=False, filter_name=None, delivery_state=None):
+
     query = LabCriticalAlert.query
-    if not include_acknowledged:
+    now = utcnow()
+    if filter_name == "admin_closures":
+        query = query.filter(LabCriticalAlert.acknowledged_at.isnot(None))
+    elif not include_acknowledged:
         query = query.filter(LabCriticalAlert.acknowledged_at.is_(None))
-    if user.role == Role.DOCTOR:
-        query = query.filter(LabCriticalAlert.doctor_user_id == user.id)
-    alerts = query.order_by(LabCriticalAlert.released_at).limit(200).all()
+    if filter_name == "not_reached" or delivery_state == "not_reached":
+        query = query.filter(LabCriticalAlert.delivery_state == "not_reached")
+    if delivery_state and delivery_state != "not_reached":
+        query = query.filter(LabCriticalAlert.delivery_state == delivery_state)
+    alerts = query.order_by(LabCriticalAlert.released_at).limit(500).all()
+    alerts = [alert for alert in alerts if _can_access_alert(alert, user, now=now)]
+    if filter_name == "admin_closures":
+        from app.auth.models import User
+
+        closures = []
+        for alert in alerts:
+            if not alert.acknowledged_by_id:
+                continue
+            actor = db.session.get(User, alert.acknowledged_by_id)
+            if actor is not None and actor.role == Role.ADMIN:
+                closures.append(alert)
+        alerts = closures
+    audited = False
+    if user is not None and user.role == Role.DOCTOR:
+        from app.lab.access import audit_sensitive_delegated_view
+
+        for alert in alerts:
+            item = db.session.get(LabOrderItem, alert.item_id)
+            order = db.session.get(LabOrder, alert.order_id)
+            if item is not None and item.is_sensitive and order is not None:
+                if (
+                    audit_sensitive_delegated_view(
+                        user, order, entity_type="lab_critical_alert", entity_id=alert.id
+                    )
+                    is not None
+                ):
+                    audited = True
+        if audited:
+            db.session.commit()
+    alerts.sort(
+        key=lambda alert: (
+            0 if alert.delivery_state == "not_reached" else 1,
+            as_utc(alert.released_at),
+        )
+    )
     return [serialize_alert(alert, user) for alert in alerts]
 
 
@@ -1834,6 +2247,8 @@ def list_alerts(user, include_acknowledged=False):
 
 
 def _notify_released(items):
+    from app.lab.access import active_delegates_for_order
+
     by_order = {}
     for item in items:
         by_order.setdefault(item.order_id, []).append(item)
@@ -1841,6 +2256,9 @@ def _notify_released(items):
         order = order_items[0].order
         if order.doctor is None or order.doctor.user_id is None:
             continue
+        recipients = [str(order.doctor.user_id)]
+        action = "sensitive" if any(item.is_sensitive for item in order_items) else "view"
+        recipients.extend(str(user.id) for user in active_delegates_for_order(order, action))
         key = ",".join(sorted(str(item.id) for item in order_items))
         _safe_notify(
             "lab.results_released",
@@ -1850,7 +2268,7 @@ def _notify_released(items):
                 "entity_id": str(order.id),
                 "patient_id": str(order.patient_id),
                 "order_reference": str(order.id)[:8].upper(),
-                "recipient_user_ids": [str(order.doctor.user_id)],
+                "recipient_user_ids": sorted(set(recipients)),
                 "staff_external": True,
                 "dedupe_key": "lab.results_released:"
                 + hashlib.sha256(key.encode()).hexdigest()[:32],
@@ -1859,20 +2277,12 @@ def _notify_released(items):
 
 
 def _notify_critical(alert):
-    order = db.session.get(LabOrder, alert.order_id)
-    if alert.doctor_user_id is None:
-        return
-    _safe_notify(
-        "lab.critical_result",
-        order,
-        {
-            **_alert_context(alert, order),
-            "recipient_user_ids": [str(alert.doctor_user_id)],
-            "staff_external": True,
-            "severity": "CRITICAL",
-            "dedupe_key": f"lab.critical_result:{alert.id}",
-        },
-    )
+    try:
+        from app.lab.escalation import start_alert_chain
+
+        start_alert_chain(alert)
+    except Exception:  # noqa: BLE001 - notification failures must not undo a release
+        db.session.rollback()
 
 
 # --- attachments (MinIO) ------------------------------------------------------------------
@@ -2282,7 +2692,7 @@ def clinician_view(item, show_sensitive):
         LabCriticalAlert.query.filter_by(item_id=item.id)
         .order_by(LabCriticalAlert.created_at.desc())
         .first()
-        if item.status in (ItemStatus.VERIFIED, ItemStatus.AMENDED)
+        if not hidden and item.status in (ItemStatus.VERIFIED, ItemStatus.AMENDED)
         else None
     )
     return {

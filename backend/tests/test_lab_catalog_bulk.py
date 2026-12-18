@@ -1138,7 +1138,7 @@ def test_catalog_bulk_migration_columns_round_trip(tmp_path):
     with engine.connect() as connection:
         assert (
             connection.execute(sa.text("SELECT version_num FROM alembic_version")).scalar()
-            == "0021_lab_catalog_bulk"
+            == "0022_covering_doctor_escalation"
         )
     down = runner.invoke(args=["db", "downgrade", "0020_panel_superseded"])
     assert down.exit_code == 0, down.output

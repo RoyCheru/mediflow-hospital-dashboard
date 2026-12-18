@@ -352,17 +352,22 @@ def _scheduled_for_quiet_hours(rule):
     return datetime.combine(target_date, end, tzinfo=hospital_tz()).astimezone(timezone.utc)
 
 
-def _external_channels(rule):
+def _external_channels(rule, context=None):
+    channels = [
+        NotificationChannel.WHATSAPP,
+        NotificationChannel.SMS,
+        NotificationChannel.EMAIL,
+    ]
+    override = (context or {}).get("channels_override")
+    if override is not None:
+        wanted = {str(value).lower() for value in override}
+        candidates = [channel for channel in channels if channel.value.lower() in wanted]
+    else:
+        candidates = [channel for channel in channels if channel.value in (rule.channels or [])]
     return [
         channel
-        for channel in (
-            NotificationChannel.WHATSAPP,
-            NotificationChannel.SMS,
-            NotificationChannel.EMAIL,
-        )
-        if channel.value in (rule.channels or [])
-        and get_channel_config(channel)
-        and get_channel_config(channel).enabled
+        for channel in candidates
+        if get_channel_config(channel) and get_channel_config(channel).enabled
     ]
 
 
@@ -380,10 +385,10 @@ def _consent_for(patient_id, channel):
 
 
 def _queue_patient_deliveries(event_type, rule, patient, context, notification):
-    if patient is None or not _external_channels(rule):
+    if patient is None or not _external_channels(rule, context):
         return []
     available = []
-    for channel in _external_channels(rule):
+    for channel in _external_channels(rule, context):
         address = _address_for(patient, channel)
         if address and _consent_for(patient.id, channel):
             available.append((channel, address))
@@ -425,7 +430,7 @@ def _queue_staff_deliveries(event_type, rule, users, context):
     """WhatsApp, SMS or email to staff recipients (opted in by the event's
     ``staff_external`` context and the rule's channels, which the admin sets).
     The payload is the event context: callers keep clinical detail out of it."""
-    channels = _external_channels(rule)
+    channels = _external_channels(rule, context)
     if not channels:
         return []
     created = []

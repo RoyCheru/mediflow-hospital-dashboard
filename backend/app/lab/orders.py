@@ -25,7 +25,6 @@ from app.common.sequences import next_sequence_value
 from app.common.time import hospital_today, hospital_tz
 from app.extensions import db
 from app.lab import engine
-from app.lab import permissions as P
 from app.lab.models import LabPanel, LabSpecimenType, LabTest
 from app.lab.order_models import (
     REJECTION_CODES,
@@ -113,12 +112,17 @@ def doctor_for(user):
 
 
 def _is_own(order, user):
-    doctor = doctor_for(user)
-    return doctor is not None and order.ordering_doctor_id == doctor.id
+    from app.lab.access import can_act_for_order
+
+    return (
+        user is not None and user.role == Role.DOCTOR and can_act_for_order(user, order, "manage")
+    )
 
 
 def can_see_sensitive(order, user):
-    return user is not None and (user.role in P.SENSITIVE_VIEW or _is_own(order, user))
+    from app.lab.access import can_act_for_order
+
+    return can_act_for_order(user, order, "sensitive")
 
 
 def get_order_or_404(order_id):
@@ -128,11 +132,28 @@ def get_order_or_404(order_id):
     return order
 
 
-def get_order_for(order_id, user):
-    """The order, if this user may see it (doctors: their own orders only)."""
+def get_order_for(order_id, user, action="view"):
+    """The order, if this user may see/act on it (including active delegates)."""
+    from app.common.audit import record_audit
+    from app.lab.access import can_act_for_order, delegation_acting_for
+
     order = get_order_or_404(order_id)
-    if user.role == Role.DOCTOR and not _is_own(order, user):
+    if not can_act_for_order(user, order, action):
         raise not_found("Lab order not found")
+    if user.role == Role.DOCTOR and action in {"view", "review", "share", "unshare"}:
+        delegation = delegation_acting_for(user, order, "sensitive")
+        if delegation is not None and any(item.is_sensitive for item in order.items):
+            record_audit(
+                "lab.sensitive_result_view",
+                "lab_order",
+                order.id,
+                actor=user,
+                after={
+                    "on_behalf_of": str(delegation.delegator_id),
+                    "delegation_id": str(delegation.id),
+                },
+            )
+            db.session.commit()
     return order
 
 
@@ -1222,12 +1243,19 @@ def _lock_reason(order):
 
 def serialize_order(order, user):
     from app.lab import reports
+    from app.lab.access import delegation_acting_for
 
     show = can_see_sensitive(order, user)
     patient = order.patient
     doctor_user = order.doctor.user if order.doctor is not None else None
     invoice = order_invoice(order) if order.status != OrderStatus.DRAFT else None
     latest_report = reports.latest_report(order.id)
+    delegation = (
+        delegation_acting_for(user, order, "view")
+        if user is not None and user.role == Role.DOCTOR
+        else None
+    )
+    covering_for = _user_name(delegation.delegator_id) if delegation else None
     return {
         "id": str(order.id),
         "reference": str(order.id)[:8].upper(),
@@ -1237,6 +1265,14 @@ def serialize_order(order, user):
         "patient_number": patient.patient_number if patient else None,
         "ordering_doctor_id": str(order.ordering_doctor_id),
         "ordering_doctor": doctor_user.full_name if doctor_user else None,
+        "covering_for": covering_for,
+        "covers_delegator_id": str(delegation.delegator_id) if delegation else None,
+        "reviewed_at": _iso(order.reviewed_at),
+        "reviewed_by": _user_name(order.reviewed_by_id),
+        "reviewed_on_behalf_of_id": str(order.reviewed_on_behalf_of_id)
+        if order.reviewed_on_behalf_of_id
+        else None,
+        "review_note": order.review_note,
         "priority": order.priority,
         "status": order.status,
         "clinical_notes": order.clinical_notes,
@@ -1276,17 +1312,26 @@ def serialize_order(order, user):
 
 
 def list_orders(user, visit_id=None, patient_id=None):
+    from app.lab.access import audit_sensitive_delegated_view, can_act_for_order
+
     query = LabOrder.query
-    if user.role == Role.DOCTOR:
-        doctor = doctor_for(user)
-        if doctor is None:
-            return []
-        query = query.filter(LabOrder.ordering_doctor_id == doctor.id)
     if visit_id:
         query = query.filter(LabOrder.visit_id == _uuid(visit_id, "visit_id"))
     if patient_id:
         query = query.filter(LabOrder.patient_id == _uuid(patient_id, "patient_id"))
-    return query.order_by(LabOrder.created_at.desc()).limit(200).all()
+    rows = query.order_by(LabOrder.created_at.desc()).limit(500).all()
+    if user.role == Role.DOCTOR:
+        rows = [order for order in rows if can_act_for_order(user, order, "view")]
+        audited = False
+        for order in rows:
+            if can_act_for_order(user, order, "sensitive") and any(
+                item.is_sensitive for item in order.items
+            ):
+                if audit_sensitive_delegated_view(user, order) is not None:
+                    audited = True
+        if audited:
+            db.session.commit()
+    return rows[:200]
 
 
 # --- worklist (LAB-18) ----------------------------------------------------------------
@@ -1485,9 +1530,14 @@ def _notify_override(order, actor):
 
 
 def _notify_rejected(specimen):
+    from app.lab.access import active_delegates_for_order
+
     order = specimen.order
     if order.doctor is None or order.doctor.user_id is None:
         return
+    recipients = [str(order.doctor.user_id)] + [
+        str(user.id) for user in active_delegates_for_order(order, "view")
+    ]
     _safe_notify(
         "lab.sample_rejected",
         order,
@@ -1496,7 +1546,7 @@ def _notify_rejected(specimen):
             "accession_id": specimen.accession_id,
             "specimen_type": specimen.specimen_type_name,
             "rejection_reason": REJECTION_CODES.get(specimen.rejection_code, "Other"),
-            "recipient_user_ids": [str(order.doctor.user_id)],
+            "recipient_user_ids": sorted(set(recipients)),
             "severity": "WARNING",
             "dedupe_key": f"lab.sample_rejected:{specimen.id}",
         },

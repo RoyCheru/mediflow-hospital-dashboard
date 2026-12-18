@@ -42,6 +42,7 @@ from app.lab.models import (
     LoincTerm,
 )
 from app.lab.order_models import LabOrder, LabOrderItem, Specimen
+from app.lab.delegation_models import DoctorDelegation, LabCriticalAlertEscalation
 from app.lab.report_models import (
     LabReport,
     LabReportShare,
@@ -166,6 +167,8 @@ __all__ = [
     "LabOrder",
     "LabOrderItem",
     "Specimen",
+    "DoctorDelegation",
+    "LabCriticalAlertEscalation",
     "LabReport",
     "LabReportShare",
     "LabResult",

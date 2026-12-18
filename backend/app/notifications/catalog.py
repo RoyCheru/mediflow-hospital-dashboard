@@ -203,13 +203,41 @@ DEFAULT_TEMPLATES = [
         "lab_critical_result",
         "Critical lab result",
         "Critical lab result awaiting your acknowledgment for {patient_name} "
-        "(order {order_reference}).",
+        "(order {order_reference}).{covering_for_text}",
     ),
     (
         "lab_critical_escalated",
         "Critical lab result not acknowledged",
         "A critical lab result for {patient_name} (order {order_reference}) has not been "
-        "acknowledged by {doctor_name} after {minutes} minutes.",
+        "acknowledged by {doctor_name} after {minutes} minutes.{covering_for_text}",
+    ),
+    (
+        "lab_critical_not_reached",
+        "Critical lab result not reached",
+        "Critical lab result for {patient_name} (order {order_reference}) has not reached "
+        "any clinician or administrator.",
+    ),
+    (
+        "lab_delegation_created",
+        "Covering doctor delegation",
+        "{actor_name} delegated lab results and critical alerts from {delegator_name} to "
+        "{delegate_name} from {start_at} until {end_at}.",
+    ),
+    (
+        "lab_delegation_revoked",
+        "Covering doctor delegation ended",
+        "The lab results delegation from {delegator_name} to {delegate_name} was revoked.",
+    ),
+    (
+        "lab_delegation_expired",
+        "Covering doctor delegation ended",
+        "The lab results delegation from {delegator_name} to {delegate_name} ended at {end_at}.",
+    ),
+    (
+        "lab_critical_alert_closed",
+        "Critical lab alert closed",
+        "The critical lab alert for order {order_reference} was closed because the "
+        "amended result is no longer critical.",
     ),
     (
         "lab_report_shared",
@@ -477,6 +505,51 @@ DEFAULT_RULES = [
         "channels": [IN_APP],
         "template_key": "lab_critical_escalated",
         "severity": "CRITICAL",
+        "quiet_hours_exempt": True,
+    },
+    {
+        "event_type": "lab.critical_not_reached",
+        "name": "Critical lab result not reached",
+        "recipient_roles": [Role.LAB_MANAGER.value],
+        "channels": [IN_APP],
+        "template_key": "lab_critical_not_reached",
+        "severity": "CRITICAL",
+        "quiet_hours_exempt": True,
+    },
+    {
+        "event_type": "lab.delegation_created",
+        "name": "Covering doctor delegation created",
+        "recipient_roles": [Role.DOCTOR.value],
+        "channels": [IN_APP, EMAIL],
+        "template_key": "lab_delegation_created",
+        "severity": "INFO",
+        "quiet_hours_exempt": True,
+    },
+    {
+        "event_type": "lab.delegation_revoked",
+        "name": "Covering doctor delegation revoked",
+        "recipient_roles": [Role.DOCTOR.value],
+        "channels": [IN_APP, EMAIL],
+        "template_key": "lab_delegation_revoked",
+        "severity": "INFO",
+        "quiet_hours_exempt": True,
+    },
+    {
+        "event_type": "lab.delegation_expired",
+        "name": "Covering doctor delegation ended",
+        "recipient_roles": [Role.DOCTOR.value],
+        "channels": [IN_APP, EMAIL],
+        "template_key": "lab_delegation_expired",
+        "severity": "INFO",
+        "quiet_hours_exempt": True,
+    },
+    {
+        "event_type": "lab.critical_alert_closed",
+        "name": "Critical lab alert closed after amendment",
+        "recipient_roles": [Role.DOCTOR.value],
+        "channels": [IN_APP],
+        "template_key": "lab_critical_alert_closed",
+        "severity": "INFO",
         "quiet_hours_exempt": True,
     },
     {

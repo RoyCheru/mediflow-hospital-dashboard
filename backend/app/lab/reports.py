@@ -452,18 +452,22 @@ def _active_share_for_patient(order_id, patient_id):
     )
 
 
-def _can_manage_order(order, user):
-    doctor = _doctor_for(user)
-    return user.role == Role.ADMIN or (doctor is not None and order.ordering_doctor_id == doctor.id)
+def _can_manage_order(order, user, action="share"):
+    from app.lab.access import can_act_for_order
+
+    return can_act_for_order(user, order, action)
 
 
 def share_order(order, data, actor):
+    from app.lab.access import delegation_acting_for
+
     if actor.role not in (Role.DOCTOR, Role.ADMIN):
         raise forbidden("Only a doctor or an administrator can share a lab report")
-    if actor.role == Role.DOCTOR and not _can_manage_order(order, actor):
+    if actor.role == Role.DOCTOR and not _can_manage_order(order, actor, "share"):
         raise not_found("Lab order not found")
-    if actor.role == Role.ADMIN and not _can_manage_order(order, actor):
+    if actor.role == Role.ADMIN and not _can_manage_order(order, actor, "share"):
         raise forbidden()
+    delegation = delegation_acting_for(actor, order, "share") if actor.role == Role.DOCTOR else None
     if order.status not in (ItemStatus.VERIFIED, ItemStatus.AMENDED) and not _released_items(order):
         raise conflict("Release the result before sharing it", {"code": "LAB_NOT_RELEASED"})
     report = latest_report(order.id) or generate_for_order(order, actor)
@@ -474,6 +478,11 @@ def share_order(order, data, actor):
         raise forbidden(
             "Admins cannot share a report containing a restricted test; "
             "the ordering doctor must share it"
+        )
+    if sensitive and actor.role == Role.DOCTOR and not _can_manage_order(order, actor, "sensitive"):
+        raise forbidden(
+            "This report contains a restricted test; "
+            "the delegation does not include sensitive results"
         )
     confirmed = {str(value) for value in (data.get("sensitive_item_ids") or [])}
     if sensitive and confirmed != sensitive:
@@ -507,6 +516,9 @@ def share_order(order, data, actor):
         previous.revoked_by_id = actor.id
         previous.revoke_reason = "Re-shared"
     doctor = order.doctor
+    on_behalf = actor.role == Role.ADMIN or (
+        actor.role == Role.DOCTOR and actor.id != order.doctor.user_id
+    )
     share = LabReportShare(
         order_id=order.id,
         report_id=report.id,
@@ -515,7 +527,7 @@ def share_order(order, data, actor):
         shared_by_id=actor.id,
         shared_at=now,
         comment=comment,
-        on_behalf=actor.role == Role.ADMIN,
+        on_behalf=on_behalf,
         reason=reason,
         sensitive_item_ids=sorted(sensitive),
         critical_confirmed=bool(critical),
@@ -531,6 +543,8 @@ def share_order(order, data, actor):
             "order_id": str(order.id),
             "report_id": str(report.id),
             "on_behalf": share.on_behalf,
+            "on_behalf_of": str(delegation.delegator_id) if delegation else None,
+            "delegation_id": str(delegation.id) if delegation else None,
             "reason": reason,
             "sensitive_items": sorted(sensitive),
             "critical_confirmed": bool(critical),
@@ -543,8 +557,16 @@ def share_order(order, data, actor):
 
 
 def unshare_order(order, data, actor):
-    if not _can_manage_order(order, actor):
-        raise forbidden("Only the ordering doctor or an administrator can unshare this report")
+    from app.lab.access import delegation_acting_for
+
+    if not _can_manage_order(order, actor, "unshare"):
+        raise forbidden(
+            "Only the ordering doctor, an administrator or a covering doctor "
+            "can unshare this report"
+        )
+    delegation = (
+        delegation_acting_for(actor, order, "unshare") if actor.role == Role.DOCTOR else None
+    )
     reason = (data.get("reason") or "").strip()
     if len(reason) < MIN_REASON:
         raise unprocessable(
@@ -564,7 +586,12 @@ def unshare_order(order, data, actor):
         "lab_order",
         order.id,
         actor=actor,
-        after={"reason": reason, "shares": [str(share.id) for share in shares]},
+        after={
+            "reason": reason,
+            "shares": [str(share.id) for share in shares],
+            "on_behalf_of": str(delegation.delegator_id) if delegation else None,
+            "delegation_id": str(delegation.id) if delegation else None,
+        },
     )
     db.session.commit()
     return {"revoked": len(shares)}
@@ -670,8 +697,27 @@ def report_for_download(report_id, user):
             raise forbidden("This report has not been shared with you")
         return report
     if user.role == Role.DOCTOR:
-        if order.ordering_doctor_id != getattr(_doctor_for(user), "id", None):
+        from app.lab.access import can_act_for_order, delegation_acting_for
+
+        if not can_act_for_order(user, order, "view"):
             raise not_found("Lab report not found")
+        if report.has_sensitive and not can_act_for_order(user, order, "sensitive"):
+            raise forbidden("This report contains restricted tests")
+        delegation = (
+            delegation_acting_for(user, order, "sensitive") if report.has_sensitive else None
+        )
+        if delegation is not None:
+            record_audit(
+                "lab.sensitive_result_view",
+                "lab_report",
+                report.id,
+                actor=user,
+                after={
+                    "on_behalf_of": str(delegation.delegator_id),
+                    "delegation_id": str(delegation.id),
+                },
+            )
+            db.session.commit()
         return report
     if user.role in (Role.LAB_TECHNICIAN, Role.SENIOR_LAB_TECHNOLOGIST, Role.LAB_MANAGER):
         return report

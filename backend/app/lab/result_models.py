@@ -245,9 +245,22 @@ class LabCriticalAlert(BaseModel, TimestampMixin):
         db.Uuid(as_uuid=True), db.ForeignKey("users.id", **RESTRICT), nullable=True
     )
     acknowledged_on_behalf = db.Column(db.Boolean, nullable=False, default=False)
+    acknowledged_on_behalf_of = db.Column(
+        db.Uuid(as_uuid=True), db.ForeignKey("users.id", **RESTRICT), nullable=True
+    )
     acknowledgment_note = db.Column(db.Text, nullable=True)
+    action_taken = db.Column(db.Text, nullable=True)
+    current_level = db.Column(db.Integer, nullable=False, default=1)
+    current_recipient_id = db.Column(
+        db.Uuid(as_uuid=True), db.ForeignKey("users.id", **RESTRICT), nullable=True
+    )
+    delivery_state = db.Column(db.String(16), nullable=False, default="pending")
+    last_notified_at = db.Column(db.DateTime(timezone=True), nullable=True)
     escalated_at = db.Column(db.DateTime(timezone=True), nullable=True)
     escalated_to = db.Column(db.JSON, nullable=True)
+    previous_alert_id = db.Column(
+        db.Uuid(as_uuid=True), db.ForeignKey("lab_critical_alerts.id", **RESTRICT), nullable=True
+    )
 
     __init__ = _uuid_init
 

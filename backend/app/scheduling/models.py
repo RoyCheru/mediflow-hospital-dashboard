@@ -20,6 +20,9 @@ class Department(BaseModel, TimestampMixin):
     code = db.Column(db.String(32), nullable=False, unique=True)
     description = db.Column(db.Text, nullable=True)
     is_active = db.Column(db.Boolean, nullable=False, default=True)
+    head_user_id = db.Column(
+        db.Uuid(as_uuid=True), db.ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
 
     services = db.relationship("Service", back_populates="department", lazy="dynamic")
 

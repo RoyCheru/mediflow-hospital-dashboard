@@ -233,7 +233,18 @@ def recent_results():
 @auth_required(*P.RESULT_VIEW)
 def list_critical_alerts():
     include = request.args.get("include_acknowledged") in ("1", "true")
-    return ok({"items": results.list_alerts(current_user(), include)})
+    filter_name = request.args.get("filter") or request.args.get("state")
+    delivery_state = request.args.get("delivery_state")
+    return ok(
+        {
+            "items": results.list_alerts(
+                current_user(),
+                include_acknowledged=include,
+                filter_name=filter_name,
+                delivery_state=delivery_state,
+            )
+        }
+    )
 
 
 @bp.post("/lab/critical-alerts/<uuid:alert_id>/acknowledge")

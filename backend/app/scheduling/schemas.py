@@ -16,6 +16,7 @@ class DepartmentSchema(Schema):
     code = fields.String(required=True)
     description = fields.String(required=False, allow_none=True)
     is_active = fields.Boolean(load_default=True)
+    head_user_id = fields.UUID(required=False, allow_none=True)
 
 
 class DepartmentUpdateSchema(Schema):
@@ -25,6 +26,7 @@ class DepartmentUpdateSchema(Schema):
     name = fields.String(required=False)
     description = fields.String(required=False, allow_none=True)
     is_active = fields.Boolean(required=False)
+    head_user_id = fields.UUID(required=False, allow_none=True)
 
 
 class ServiceSchema(Schema):

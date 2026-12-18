@@ -72,12 +72,22 @@ def _iso(value):
 
 
 def serialize_department(department):
+    head = None
+    if getattr(department, "head_user_id", None):
+        from app.auth.models import User
+
+        user = db.session.get(User, department.head_user_id)
+        head = user.full_name if user else None
     return {
         "id": str(department.id),
         "name": department.name,
         "code": department.code,
         "description": department.description,
         "is_active": department.is_active,
+        "head_user_id": str(department.head_user_id)
+        if getattr(department, "head_user_id", None)
+        else None,
+        "head_name": head,
     }
 
 
@@ -243,6 +253,7 @@ def create_department(data, actor):
         code=data["code"],
         description=data.get("description"),
         is_active=data.get("is_active", True),
+        head_user_id=data.get("head_user_id"),
     )
     db.session.add(department)
     record_audit("department.create", "department", department.id, actor=actor)
@@ -251,7 +262,7 @@ def create_department(data, actor):
 
 
 def update_department(department, data, actor):
-    for field in ("name", "description", "is_active"):
+    for field in ("name", "description", "is_active", "head_user_id"):
         if field in data:
             setattr(department, field, data[field])
     record_audit(
