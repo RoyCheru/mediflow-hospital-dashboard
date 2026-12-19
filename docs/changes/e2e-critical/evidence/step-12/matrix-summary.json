@@ -1,0 +1,237 @@
+{
+  "total_endpoints": 35,
+  "total_calls": 525,
+  "mismatches": 0,
+  "phases": {
+    "before": 35,
+    "during": 455,
+    "after": 35
+  },
+  "categories": {
+    "Delegation": 10,
+    "Chain settings": 4,
+    "Critical queue": 3,
+    "Unreviewed": 4,
+    "Share/Report": 6,
+    "Amendments": 8
+  },
+  "endpoints": [
+    {
+      "endpoint_id": "delegation.list",
+      "name": "GET /lab/delegations",
+      "category": "Delegation"
+    },
+    {
+      "endpoint_id": "delegation.list_alias",
+      "name": "GET /doctor/delegations",
+      "category": "Delegation"
+    },
+    {
+      "endpoint_id": "delegation.create",
+      "name": "POST /lab/delegations",
+      "category": "Delegation"
+    },
+    {
+      "endpoint_id": "delegation.create_alias",
+      "name": "POST /doctor/delegations",
+      "category": "Delegation"
+    },
+    {
+      "endpoint_id": "delegation.revoke",
+      "name": "POST /lab/delegations/{delegation_id}/revoke",
+      "category": "Delegation"
+    },
+    {
+      "endpoint_id": "delegation.revoke_alias",
+      "name": "POST /doctor/delegations/{delegation_id}/revoke",
+      "category": "Delegation"
+    },
+    {
+      "endpoint_id": "delegation.candidates",
+      "name": "GET /lab/delegation-candidates",
+      "category": "Delegation"
+    },
+    {
+      "endpoint_id": "delegation.candidates_alias",
+      "name": "GET /doctor/delegation-candidates",
+      "category": "Delegation"
+    },
+    {
+      "endpoint_id": "delegation.covering",
+      "name": "GET /lab/delegations/covering",
+      "category": "Delegation"
+    },
+    {
+      "endpoint_id": "delegation.covering_alias",
+      "name": "GET /doctor/covering",
+      "category": "Delegation"
+    },
+    {
+      "endpoint_id": "settings.get",
+      "name": "GET /lab/escalation-settings",
+      "category": "Chain settings"
+    },
+    {
+      "endpoint_id": "settings.patch",
+      "name": "PATCH /lab/escalation-settings",
+      "category": "Chain settings"
+    },
+    {
+      "endpoint_id": "settings.get_admin_alias",
+      "name": "GET /admin/lab-escalation-settings",
+      "category": "Chain settings"
+    },
+    {
+      "endpoint_id": "settings.patch_admin_alias",
+      "name": "PATCH /admin/lab-escalation-settings",
+      "category": "Chain settings"
+    },
+    {
+      "endpoint_id": "critical.queue",
+      "name": "GET /lab/critical-alerts",
+      "category": "Critical queue"
+    },
+    {
+      "endpoint_id": "critical.acknowledge",
+      "name": "POST /lab/critical-alerts/{alert_id}/acknowledge",
+      "category": "Critical queue"
+    },
+    {
+      "endpoint_id": "critical.admin_closures",
+      "name": "GET /lab/critical-alerts/admin-closures",
+      "category": "Critical queue"
+    },
+    {
+      "endpoint_id": "unreviewed.awaiting",
+      "name": "GET /lab/results/awaiting-review",
+      "category": "Unreviewed"
+    },
+    {
+      "endpoint_id": "unreviewed.overdue",
+      "name": "GET /lab/results/overdue-review",
+      "category": "Unreviewed"
+    },
+    {
+      "endpoint_id": "review.create",
+      "name": "POST /lab/orders/{order_id}/review",
+      "category": "Unreviewed"
+    },
+    {
+      "endpoint_id": "review.create_alias",
+      "name": "POST /lab/results/{order_id}/review",
+      "category": "Unreviewed"
+    },
+    {
+      "endpoint_id": "share.critical_gate",
+      "name": "POST /lab/orders/{order_id}/share",
+      "category": "Share/Report"
+    },
+    {
+      "endpoint_id": "share.unshare",
+      "name": "POST /lab/orders/{order_id}/unshare",
+      "category": "Share/Report"
+    },
+    {
+      "endpoint_id": "report.order_report",
+      "name": "GET /lab/orders/{order_id}/report/pdf",
+      "category": "Share/Report"
+    },
+    {
+      "endpoint_id": "report.report_metadata",
+      "name": "GET /lab/reports/{report_id}",
+      "category": "Share/Report"
+    },
+    {
+      "endpoint_id": "report.report_pdf",
+      "name": "GET /lab/reports/{report_id}/pdf",
+      "category": "Share/Report"
+    },
+    {
+      "endpoint_id": "amend.list",
+      "name": "GET /lab/items/{item_id}/amendments",
+      "category": "Amendments"
+    },
+    {
+      "endpoint_id": "amend.start",
+      "name": "POST /lab/items/{item_id}/amendments",
+      "category": "Amendments"
+    },
+    {
+      "endpoint_id": "amend.worksheet",
+      "name": "GET /lab/amendments/{amendment_id}/worksheet",
+      "category": "Amendments"
+    },
+    {
+      "endpoint_id": "amend.save",
+      "name": "PUT /lab/amendments/{amendment_id}/results",
+      "category": "Amendments"
+    },
+    {
+      "endpoint_id": "amend.submit",
+      "name": "POST /lab/amendments/{amendment_id}/submit",
+      "category": "Amendments"
+    },
+    {
+      "endpoint_id": "amend.communications",
+      "name": "POST /lab/amendments/{amendment_id}/communications",
+      "category": "Amendments"
+    },
+    {
+      "endpoint_id": "amend.verify",
+      "name": "POST /lab/amendments/{amendment_id}/verify",
+      "category": "Amendments"
+    },
+    {
+      "endpoint_id": "amend.cancel",
+      "name": "POST /lab/amendments/{amendment_id}/cancel",
+      "category": "Amendments"
+    },
+    {
+      "endpoint_id": "share.resend",
+      "name": "POST /lab/orders/{order_id}/report/resend",
+      "category": "Share/Report"
+    }
+  ],
+  "gate_checks": [
+    {
+      "label": "dr_a_missing_confirm",
+      "caller": "dr_a",
+      "body": {},
+      "expected": 422,
+      "actual": 422,
+      "error_code": "LAB_CRITICAL_CONTACT_CONFIRM_REQUIRED",
+      "match": true
+    },
+    {
+      "label": "dr_a_string_confirm",
+      "caller": "dr_a",
+      "body": {
+        "critical_contact_confirmed": "true"
+      },
+      "expected": 422,
+      "actual": 422,
+      "error_code": "LAB_CRITICAL_CONTACT_CONFIRM_REQUIRED",
+      "match": true
+    },
+    {
+      "label": "dr_b_during_missing_confirm",
+      "caller": "dr_b_during",
+      "body": {},
+      "expected": 422,
+      "actual": 422,
+      "error_code": "LAB_CRITICAL_CONTACT_CONFIRM_REQUIRED",
+      "match": true
+    },
+    {
+      "label": "admin_missing_reason",
+      "caller": "admin",
+      "body": {
+        "critical_contact_confirmed": true
+      },
+      "expected": 422,
+      "actual": 422,
+      "error_code": null,
+      "match": true
+    }
+  ]
+}

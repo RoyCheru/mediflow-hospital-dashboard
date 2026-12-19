@@ -1,0 +1,1256 @@
+{
+  "sensitive_delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963",
+  "order": {
+    "order_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+    "order_reference": "6CE5034F",
+    "item_id": "9399d39b-1545-4ab9-a601-d7e2b265dc77",
+    "specimen_id": "56781425-9df4-449a-983d-f667e3be99f2",
+    "invoice_id": "70ba314d-59b4-41fb-83d1-054a0762fef0",
+    "report_id": "293ec350-9c9f-4307-b4ce-077025be84c6",
+    "report_reference": "LAB-RPT-2026-000403",
+    "alert_id": "d2d05a9f-a745-4cad-a879-3a519272b488",
+    "alert_ids": [
+      "d2d05a9f-a745-4cad-a879-3a519272b488"
+    ],
+    "value": 1.9,
+    "label": "Step 12 sensitive audit order",
+    "test_id": "6edf1767-e7e6-419b-8bfb-458993a27a51",
+    "test_name": "E2E SENSITIVE TEST – NOT CLINICAL",
+    "is_sensitive": true,
+    "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e",
+    "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e"
+  },
+  "delegation_state": {
+    "id": "05958acd-e32f-47c2-b0a3-7b96672a8963",
+    "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+    "start_at": "2026-12-23T12:15:00+00:00",
+    "end_at": "2026-12-23T12:45:00+00:00",
+    "status": "scheduled",
+    "stored_status": "active",
+    "revoked_at": null,
+    "revoked_by_id": null,
+    "revoke_reason": null,
+    "include_sensitive_results": true,
+    "lab_results_and_alerts": true,
+    "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "reason": "Step 12 sensitive delegation audit coverage"
+  },
+  "alert_at_release": {
+    "id": "d2d05a9f-a745-4cad-a879-3a519272b488",
+    "item_id": "9399d39b-1545-4ab9-a601-d7e2b265dc77",
+    "order_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+    "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "amendment_id": null,
+    "previous_alert_id": null,
+    "released_at": "2026-12-23T12:20:00+00:00",
+    "current_level": 1,
+    "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "delivery_state": "delivered",
+    "last_notified_at": "2026-12-23T12:20:00+00:00",
+    "escalated_at": null,
+    "acknowledged_at": null,
+    "acknowledged_by_id": null,
+    "acknowledged_on_behalf": false,
+    "acknowledged_on_behalf_of": null,
+    "action_taken": null,
+    "acknowledgment_note": null,
+    "escalation_history": [
+      {
+        "id": "759b5f87-5812-44a3-aebb-101dc8102397",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-23T12:20:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "eee8b3eb-deb5-4c66-a86b-6b6044d0220a",
+        "level": 1,
+        "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-23T12:20:00+00:00",
+        "outcome": "notified",
+        "error": null
+      }
+    ]
+  },
+  "item_sensitive": true,
+  "test_name": "E2E SENSITIVE TEST – NOT CLINICAL",
+  "steps": [
+    {
+      "label": "GET order detail",
+      "method": "GET",
+      "path": "/lab/orders/6ce5034f-986d-478a-8352-2c3c27052609",
+      "status": 200,
+      "error_code": null,
+      "sensitive_view_audits_created": 1,
+      "audits": [
+        {
+          "id": "9953abb7-6840-4da8-b663-9166a2bb0077",
+          "entity_type": "lab_order",
+          "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        }
+      ],
+      "all_audits_have_both_identities": true,
+      "response_contains_sensitive_test_name": true,
+      "response_contains_value_1_9": true,
+      "response_body_preview": "{\"data\": {\"cancel_reason\": null, \"cancelled_at\": null, \"clearance\": \"cleared\", \"clearance_reason\": \"Invoice paid in full\", \"cleared_at\": \"2026-12-23T12:20:00+00:00\", \"clinical_notes\": null, \"covering_for\": \"Amina Ordering\", \"covers_delegator_id\": \"d4a4cb48-aabf-4206-8081-bbb1a35e06c6\", \"created_at\": \"2026-12-19T13:36:53.840530+00:00\", \"id\": \"6ce5034f-986d-478a-8352-2c3c27052609\", \"invoice\": {\"balance_minor\": 0, \"currency\": \"KES\", \"id\": \"70ba314d-59b4-41fb-83d1-054a0762fef0\", \"invoice_number\": \"I"
+    },
+    {
+      "label": "GET orders list",
+      "method": "GET",
+      "path": "/lab/orders?patient_id=3a3c7821-c235-4468-828b-c18606cbbe1e",
+      "status": 200,
+      "error_code": null,
+      "sensitive_view_audits_created": 3,
+      "audits": [
+        {
+          "id": "8e0063c6-224b-4667-80f6-4845bda9df2b",
+          "entity_type": "lab_order",
+          "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        },
+        {
+          "id": "a4377cd5-6582-4395-b1ee-6ff815fd0b5c",
+          "entity_type": "lab_order",
+          "entity_id": "a3bcd003-7fce-4e9a-83ff-95e963cb2ea7",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        },
+        {
+          "id": "e389ef0b-8df5-429b-b9dc-1b4cb13132bf",
+          "entity_type": "lab_order",
+          "entity_id": "a680bf58-8d89-4d74-9cd5-5d105751c3c0",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        }
+      ],
+      "all_audits_have_both_identities": true,
+      "response_contains_sensitive_test_name": true,
+      "response_contains_value_1_9": true,
+      "response_body_preview": "{\"data\": {\"items\": [{\"cancel_reason\": null, \"cancelled_at\": null, \"clearance\": \"cleared\", \"clearance_reason\": \"Invoice paid in full\", \"cleared_at\": \"2026-12-23T12:20:00+00:00\", \"clinical_notes\": null, \"covering_for\": \"Amina Ordering\", \"covers_delegator_id\": \"d4a4cb48-aabf-4206-8081-bbb1a35e06c6\", \"created_at\": \"2026-12-19T13:36:53.840530+00:00\", \"id\": \"6ce5034f-986d-478a-8352-2c3c27052609\", \"invoice\": {\"balance_minor\": 0, \"currency\": \"KES\", \"id\": \"70ba314d-59b4-41fb-83d1-054a0762fef0\", \"invoice_"
+    },
+    {
+      "label": "GET recent results",
+      "method": "GET",
+      "path": "/lab/results/recent",
+      "status": 200,
+      "error_code": null,
+      "sensitive_view_audits_created": 1,
+      "audits": [
+        {
+          "id": "7e003a70-8956-4481-9f20-a0fb6d5d682e",
+          "entity_type": "lab_order",
+          "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        }
+      ],
+      "all_audits_have_both_identities": true,
+      "response_contains_sensitive_test_name": true,
+      "response_contains_value_1_9": false,
+      "response_body_preview": "{\"data\": {\"items\": [{\"covering_for\": \"Amina Ordering\", \"flags\": {\"critical\": 1}, \"is_covering\": true, \"order_id\": \"6ce5034f-986d-478a-8352-2c3c27052609\", \"order_reference\": \"6CE5034F\", \"patient_id\": \"3a3c7821-c235-4468-828b-c18606cbbe1e\", \"patient_name\": \"C2 Critical\", \"patient_number\": \"MF-2026-000002\", \"released_at\": \"2026-12-23T12:20:00+00:00\", \"tests\": [\"E2E SENSITIVE TEST – NOT CLINICAL\"], \"unacknowledged_critical\": true, \"visit_id\": \"41ebab82-eac9-48ff-872d-5f40aa71881e\"}, {\"covering_for\":"
+    },
+    {
+      "label": "GET awaiting-review",
+      "method": "GET",
+      "path": "/lab/results/awaiting-review",
+      "status": 200,
+      "error_code": null,
+      "sensitive_view_audits_created": 2,
+      "audits": [
+        {
+          "id": "717704bb-0631-485b-acb9-ca07c388063e",
+          "entity_type": "lab_order",
+          "entity_id": "a3bcd003-7fce-4e9a-83ff-95e963cb2ea7",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        },
+        {
+          "id": "d271ac2c-6e27-4c3a-af1d-1b7f26554dee",
+          "entity_type": "lab_order",
+          "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        }
+      ],
+      "all_audits_have_both_identities": true,
+      "response_contains_sensitive_test_name": true,
+      "response_contains_value_1_9": false,
+      "response_body_preview": "{\"data\": {\"items\": [{\"age_hours\": 43.3, \"age_minutes\": 2600, \"covering_for\": \"Amina Ordering\", \"flags\": {\"normal\": 1}, \"is_covering\": true, \"order_id\": \"95583685-3114-466b-bf82-1aeec611413d\", \"order_reference\": \"95583685\", \"ordering_doctor\": \"Amina Ordering\", \"ordering_doctor_id\": \"d4a4cb48-aabf-4206-8081-bbb1a35e06c6\", \"overdue\": false, \"overdue_threshold_minutes\": null, \"patient_id\": \"3a3c7821-c235-4468-828b-c18606cbbe1e\", \"patient_name\": \"C2 Critical\", \"patient_number\": \"MF-2026-000002\", \"rel"
+    },
+    {
+      "label": "GET critical alerts open",
+      "method": "GET",
+      "path": "/lab/critical-alerts",
+      "status": 200,
+      "error_code": null,
+      "sensitive_view_audits_created": 1,
+      "audits": [
+        {
+          "id": "e7ae365e-da5f-4cfc-b859-839c9cb9df6b",
+          "entity_type": "lab_critical_alert",
+          "entity_id": "d2d05a9f-a745-4cad-a879-3a519272b488",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        }
+      ],
+      "all_audits_have_both_identities": true,
+      "response_contains_sensitive_test_name": true,
+      "response_contains_value_1_9": false,
+      "response_body_preview": "{\"data\": {\"items\": [{\"acknowledged_at\": null, \"acknowledged_by\": null, \"acknowledged_by_id\": null, \"acknowledged_on_behalf\": false, \"acknowledged_on_behalf_of\": null, \"acknowledged_on_behalf_of_name\": null, \"acknowledgment_note\": null, \"action_taken\": null, \"age_minutes\": 200, \"covering_for\": \"Amina Ordering\", \"current_level\": 3, \"current_recipient\": \"E2E Admin\", \"current_recipient_id\": \"bba309a1-5e13-4e4a-9310-3eee3d696af9\", \"delivery_state\": \"delivered\", \"escalated_at\": \"2026-12-23T12:12:00+00"
+    },
+    {
+      "label": "GET critical alerts include acknowledged",
+      "method": "GET",
+      "path": "/lab/critical-alerts?include_acknowledged=1",
+      "status": 200,
+      "error_code": null,
+      "sensitive_view_audits_created": 4,
+      "audits": [
+        {
+          "id": "768a5b0a-048e-4ff8-bc70-d40283a10da3",
+          "entity_type": "lab_critical_alert",
+          "entity_id": "0fe9e4e7-ab4b-4ed2-ba2e-5a903a7e2223",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        },
+        {
+          "id": "7926fc8a-cde2-458e-9714-635f30e4e332",
+          "entity_type": "lab_critical_alert",
+          "entity_id": "9baf599a-82b0-4b70-9903-b951f384b78e",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        },
+        {
+          "id": "a89baf9f-f446-4280-9107-8ba363ab6521",
+          "entity_type": "lab_critical_alert",
+          "entity_id": "d2d05a9f-a745-4cad-a879-3a519272b488",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        },
+        {
+          "id": "e3885fad-1806-4a34-8829-776f4307b08c",
+          "entity_type": "lab_critical_alert",
+          "entity_id": "88233cce-6cb5-4b29-9a6b-f1a05f7183ee",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        }
+      ],
+      "all_audits_have_both_identities": true,
+      "response_contains_sensitive_test_name": true,
+      "response_contains_value_1_9": false,
+      "response_body_preview": "{\"data\": {\"items\": [{\"acknowledged_at\": \"2026-12-18T14:43:44.755203+00:00\", \"acknowledged_by\": \"Amina Ordering\", \"acknowledged_by_id\": \"d4a4cb48-aabf-4206-8081-bbb1a35e06c6\", \"acknowledged_on_behalf\": false, \"acknowledged_on_behalf_of\": null, \"acknowledged_on_behalf_of_name\": null, \"acknowledgment_note\": \"Called ward and reviewed the critical potassium result.\", \"action_taken\": \"Called ward and reviewed the critical potassium result.\", \"age_minutes\": 7063, \"covering_for\": \"Amina Ordering\", \"curr"
+    },
+    {
+      "label": "GET order reports metadata",
+      "method": "GET",
+      "path": "/lab/orders/6ce5034f-986d-478a-8352-2c3c27052609/reports",
+      "status": 200,
+      "error_code": null,
+      "sensitive_view_audits_created": 1,
+      "audits": [
+        {
+          "id": "55589daf-5eac-425b-a758-0ef0b9e62b56",
+          "entity_type": "lab_order",
+          "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        }
+      ],
+      "all_audits_have_both_identities": true,
+      "response_contains_sensitive_test_name": false,
+      "response_contains_value_1_9": false,
+      "response_body_preview": "{\"data\": {\"items\": [{\"amended\": false, \"byte_size\": 7412, \"generated_at\": \"2026-12-23T12:20:00+00:00\", \"has_sensitive\": true, \"id\": \"293ec350-9c9f-4307-b4ce-077025be84c6\", \"kind\": \"original\", \"order_id\": \"6ce5034f-986d-478a-8352-2c3c27052609\", \"page_count\": 1, \"patient_id\": \"3a3c7821-c235-4468-828b-c18606cbbe1e\", \"reference\": \"LAB-RPT-2026-000403\", \"released_at\": \"2026-12-23T12:20:00+00:00\", \"sha256\": \"725d912f823308e0be9b4a9767bf17af6028f55cedbde985fa44bdd9ce4ccf5b\", \"supersedes\": null, \"verifi"
+    },
+    {
+      "label": "GET order report metadata",
+      "method": "GET",
+      "path": "/lab/orders/6ce5034f-986d-478a-8352-2c3c27052609/report",
+      "status": 200,
+      "error_code": null,
+      "sensitive_view_audits_created": 1,
+      "audits": [
+        {
+          "id": "7907a825-5daa-4e82-928b-463acd2138c8",
+          "entity_type": "lab_order",
+          "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        }
+      ],
+      "all_audits_have_both_identities": true,
+      "response_contains_sensitive_test_name": false,
+      "response_contains_value_1_9": false,
+      "response_body_preview": "{\"data\": {\"amended\": false, \"byte_size\": 7412, \"generated_at\": \"2026-12-23T12:20:00+00:00\", \"has_sensitive\": true, \"id\": \"293ec350-9c9f-4307-b4ce-077025be84c6\", \"kind\": \"original\", \"order_id\": \"6ce5034f-986d-478a-8352-2c3c27052609\", \"page_count\": 1, \"patient_id\": \"3a3c7821-c235-4468-828b-c18606cbbe1e\", \"reference\": \"LAB-RPT-2026-000403\", \"released_at\": \"2026-12-23T12:20:00+00:00\", \"sha256\": \"725d912f823308e0be9b4a9767bf17af6028f55cedbde985fa44bdd9ce4ccf5b\", \"supersedes\": null, \"verification_code"
+    },
+    {
+      "label": "GET order report PDF",
+      "method": "GET",
+      "path": "/lab/orders/6ce5034f-986d-478a-8352-2c3c27052609/report/pdf",
+      "status": 200,
+      "error_code": null,
+      "sensitive_view_audits_created": 2,
+      "audits": [
+        {
+          "id": "2e45901e-b282-49f5-a1ce-d4bd168be0b2",
+          "entity_type": "lab_report",
+          "entity_id": "293ec350-9c9f-4307-b4ce-077025be84c6",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        },
+        {
+          "id": "603e46f0-7630-4e79-80ed-58bfd6ced81c",
+          "entity_type": "lab_order",
+          "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        }
+      ],
+      "all_audits_have_both_identities": true,
+      "response_contains_sensitive_test_name": false,
+      "response_contains_value_1_9": false,
+      "response_body_preview": "{\"content_type\": \"application/pdf\", \"bytes\": 7412, \"sha256_prefix\": \"725d912f823308e0\", \"preview\": null}"
+    },
+    {
+      "label": "GET report metadata by id",
+      "method": "GET",
+      "path": "/lab/reports/293ec350-9c9f-4307-b4ce-077025be84c6",
+      "status": 200,
+      "error_code": null,
+      "sensitive_view_audits_created": 1,
+      "audits": [
+        {
+          "id": "662b23ec-cdf1-47cf-9059-d5fcf91230ec",
+          "entity_type": "lab_report",
+          "entity_id": "293ec350-9c9f-4307-b4ce-077025be84c6",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        }
+      ],
+      "all_audits_have_both_identities": true,
+      "response_contains_sensitive_test_name": false,
+      "response_contains_value_1_9": false,
+      "response_body_preview": "{\"data\": {\"amended\": false, \"byte_size\": 7412, \"generated_at\": \"2026-12-23T12:20:00+00:00\", \"has_sensitive\": true, \"id\": \"293ec350-9c9f-4307-b4ce-077025be84c6\", \"kind\": \"original\", \"order_id\": \"6ce5034f-986d-478a-8352-2c3c27052609\", \"page_count\": 1, \"patient_id\": \"3a3c7821-c235-4468-828b-c18606cbbe1e\", \"reference\": \"LAB-RPT-2026-000403\", \"released_at\": \"2026-12-23T12:20:00+00:00\", \"sha256\": \"725d912f823308e0be9b4a9767bf17af6028f55cedbde985fa44bdd9ce4ccf5b\", \"supersedes\": null, \"verification_code"
+    },
+    {
+      "label": "GET report PDF by id",
+      "method": "GET",
+      "path": "/lab/reports/293ec350-9c9f-4307-b4ce-077025be84c6/pdf",
+      "status": 200,
+      "error_code": null,
+      "sensitive_view_audits_created": 1,
+      "audits": [
+        {
+          "id": "9a680fb4-0165-44e1-b731-49adef258655",
+          "entity_type": "lab_report",
+          "entity_id": "293ec350-9c9f-4307-b4ce-077025be84c6",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        }
+      ],
+      "all_audits_have_both_identities": true,
+      "response_contains_sensitive_test_name": false,
+      "response_contains_value_1_9": false,
+      "response_body_preview": "{\"content_type\": \"application/pdf\", \"bytes\": 7412, \"sha256_prefix\": \"725d912f823308e0\", \"preview\": null}"
+    },
+    {
+      "label": "POST share sensitive report as delegate",
+      "method": "POST",
+      "path": "/lab/orders/6ce5034f-986d-478a-8352-2c3c27052609/share",
+      "status": 200,
+      "error_code": null,
+      "sensitive_view_audits_created": 1,
+      "audits": [
+        {
+          "id": "2b27f9c9-6b47-466b-874f-e3d243b579ed",
+          "entity_type": "lab_order",
+          "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        }
+      ],
+      "all_audits_have_both_identities": true,
+      "response_contains_sensitive_test_name": false,
+      "response_contains_value_1_9": false,
+      "response_body_preview": "{\"data\": {\"auto_amendment\": false, \"comment\": \"Step 12 Dr B sensitive delegate share\", \"critical_confirmed\": true, \"id\": \"bac0eed9-967c-423e-917f-5d1989327d2a\", \"on_behalf\": true, \"reason\": null, \"report_id\": \"293ec350-9c9f-4307-b4ce-077025be84c6\", \"sensitive_item_ids\": [\"9399d39b-1545-4ab9-a601-d7e2b265dc77\"], \"shared_at\": \"2026-12-23T12:20:00+00:00\", \"shared_by\": \"Brian Delegate\"}}"
+    },
+    {
+      "label": "POST unshare sensitive report as delegate",
+      "method": "POST",
+      "path": "/lab/orders/6ce5034f-986d-478a-8352-2c3c27052609/unshare",
+      "status": 200,
+      "error_code": null,
+      "sensitive_view_audits_created": 1,
+      "audits": [
+        {
+          "id": "bbcbda93-6a92-4ace-af78-66d32e3b4b21",
+          "entity_type": "lab_order",
+          "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        }
+      ],
+      "all_audits_have_both_identities": true,
+      "response_contains_sensitive_test_name": false,
+      "response_contains_value_1_9": false,
+      "response_body_preview": "{\"data\": {\"revoked\": 1}}"
+    },
+    {
+      "label": "POST review sensitive order as delegate",
+      "method": "POST",
+      "path": "/lab/orders/6ce5034f-986d-478a-8352-2c3c27052609/review",
+      "status": 200,
+      "error_code": null,
+      "sensitive_view_audits_created": 1,
+      "audits": [
+        {
+          "id": "25ba297f-ec58-4b94-bab1-ffe807769b51",
+          "entity_type": "lab_order",
+          "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+          "after": {
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+          },
+          "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "actor_role": "DOCTOR",
+          "created_at": "2026-12-23T12:20:00+00:00"
+        }
+      ],
+      "all_audits_have_both_identities": true,
+      "response_contains_sensitive_test_name": true,
+      "response_contains_value_1_9": true,
+      "response_body_preview": "{\"data\": {\"cancel_reason\": null, \"cancelled_at\": null, \"clearance\": \"cleared\", \"clearance_reason\": \"Invoice paid in full\", \"cleared_at\": \"2026-12-23T12:20:00+00:00\", \"clinical_notes\": null, \"covering_for\": \"Amina Ordering\", \"covers_delegator_id\": \"d4a4cb48-aabf-4206-8081-bbb1a35e06c6\", \"created_at\": \"2026-12-19T13:36:53.840530+00:00\", \"id\": \"6ce5034f-986d-478a-8352-2c3c27052609\", \"invoice\": {\"balance_minor\": 0, \"currency\": \"KES\", \"id\": \"70ba314d-59b4-41fb-83d1-054a0762fef0\", \"invoice_number\": \"I"
+    },
+    {
+      "label": "POST acknowledge sensitive alert as delegate",
+      "method": "POST",
+      "path": "/lab/critical-alerts/d2d05a9f-a745-4cad-a879-3a519272b488/acknowledge",
+      "status": 200,
+      "error_code": null,
+      "sensitive_view_audits_created": 0,
+      "audits": [],
+      "all_audits_have_both_identities": true,
+      "response_contains_sensitive_test_name": true,
+      "response_contains_value_1_9": false,
+      "response_body_preview": "{\"data\": {\"acknowledged_at\": \"2026-12-23T12:20:00+00:00\", \"acknowledged_by\": \"Brian Delegate\", \"acknowledged_by_id\": \"f7421485-0d54-48bc-908f-bae049fe1cb3\", \"acknowledged_on_behalf\": true, \"acknowledged_on_behalf_of\": \"d4a4cb48-aabf-4206-8081-bbb1a35e06c6\", \"acknowledged_on_behalf_of_name\": \"Amina Ordering\", \"acknowledgment_note\": null, \"action_taken\": \"Step 12 Dr B sensitive delegated acknowledgement\", \"age_minutes\": 0, \"covering_for\": \"Amina Ordering\", \"current_level\": 1, \"current_recipient\": "
+    }
+  ],
+  "trends_as_delegate": {
+    "status": 403,
+    "error_code": null,
+    "sensitive_audits_added": 0
+  },
+  "all_sensitive_view_audits_related": [
+    {
+      "id": "25ba297f-ec58-4b94-bab1-ffe807769b51",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "created_at": "2026-12-23T12:20:00+00:00"
+    },
+    {
+      "id": "2b27f9c9-6b47-466b-874f-e3d243b579ed",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "created_at": "2026-12-23T12:20:00+00:00"
+    },
+    {
+      "id": "2e45901e-b282-49f5-a1ce-d4bd168be0b2",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_report",
+      "entity_id": "293ec350-9c9f-4307-b4ce-077025be84c6",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "created_at": "2026-12-23T12:20:00+00:00"
+    },
+    {
+      "id": "55589daf-5eac-425b-a758-0ef0b9e62b56",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "created_at": "2026-12-23T12:20:00+00:00"
+    },
+    {
+      "id": "603e46f0-7630-4e79-80ed-58bfd6ced81c",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "created_at": "2026-12-23T12:20:00+00:00"
+    },
+    {
+      "id": "662b23ec-cdf1-47cf-9059-d5fcf91230ec",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_report",
+      "entity_id": "293ec350-9c9f-4307-b4ce-077025be84c6",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "created_at": "2026-12-23T12:20:00+00:00"
+    },
+    {
+      "id": "7907a825-5daa-4e82-928b-463acd2138c8",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "created_at": "2026-12-23T12:20:00+00:00"
+    },
+    {
+      "id": "7e003a70-8956-4481-9f20-a0fb6d5d682e",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "created_at": "2026-12-23T12:20:00+00:00"
+    },
+    {
+      "id": "8e0063c6-224b-4667-80f6-4845bda9df2b",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "created_at": "2026-12-23T12:20:00+00:00"
+    },
+    {
+      "id": "9953abb7-6840-4da8-b663-9166a2bb0077",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "created_at": "2026-12-23T12:20:00+00:00"
+    },
+    {
+      "id": "9a680fb4-0165-44e1-b731-49adef258655",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_report",
+      "entity_id": "293ec350-9c9f-4307-b4ce-077025be84c6",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "created_at": "2026-12-23T12:20:00+00:00"
+    },
+    {
+      "id": "a89baf9f-f446-4280-9107-8ba363ab6521",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_critical_alert",
+      "entity_id": "d2d05a9f-a745-4cad-a879-3a519272b488",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "created_at": "2026-12-23T12:20:00+00:00"
+    },
+    {
+      "id": "bbcbda93-6a92-4ace-af78-66d32e3b4b21",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "created_at": "2026-12-23T12:20:00+00:00"
+    },
+    {
+      "id": "d271ac2c-6e27-4c3a-af1d-1b7f26554dee",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "created_at": "2026-12-23T12:20:00+00:00"
+    },
+    {
+      "id": "e7ae365e-da5f-4cfc-b859-839c9cb9df6b",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_critical_alert",
+      "entity_id": "d2d05a9f-a745-4cad-a879-3a519272b488",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "created_at": "2026-12-23T12:20:00+00:00"
+    }
+  ],
+  "sensitive_audit_summary": {
+    "total_related": 15,
+    "all_have_on_behalf_of_and_delegation": true,
+    "entity_types": [
+      "lab_critical_alert",
+      "lab_order",
+      "lab_report"
+    ],
+    "by_step": {
+      "GET order detail": 1,
+      "GET orders list": 3,
+      "GET recent results": 1,
+      "GET awaiting-review": 2,
+      "GET critical alerts open": 1,
+      "GET critical alerts include acknowledged": 4,
+      "GET order reports metadata": 1,
+      "GET order report metadata": 1,
+      "GET order report PDF": 2,
+      "GET report metadata by id": 1,
+      "GET report PDF by id": 1,
+      "POST share sensitive report as delegate": 1,
+      "POST unshare sensitive report as delegate": 1,
+      "POST review sensitive order as delegate": 1,
+      "POST acknowledge sensitive alert as delegate": 0
+    }
+  },
+  "review_audits": [
+    {
+      "id": "b33e9c8a-074c-4807-959c-7942d6441ffb",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.result_reviewed",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "before": null,
+      "after": {
+        "reviewed_at": "2026-12-23T12:20:00+00:00",
+        "review_note": "Step 12 Dr B sensitive delegated review",
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    }
+  ],
+  "ack_audits": [
+    {
+      "id": "6ed4d4c5-9d05-423c-836f-3b0ee2da3abc",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+      "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+      "action": "lab.critical_alert_raised",
+      "entity_type": "lab_critical_alert",
+      "entity_id": "d2d05a9f-a745-4cad-a879-3a519272b488",
+      "before": null,
+      "after": {
+        "item_id": "9399d39b-1545-4ab9-a601-d7e2b265dc77",
+        "released_at": "2026-12-23T12:20:00+00:00",
+        "previous_alert_id": null
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "a89baf9f-f446-4280-9107-8ba363ab6521",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_critical_alert",
+      "entity_id": "d2d05a9f-a745-4cad-a879-3a519272b488",
+      "before": null,
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "d15ad736-a526-4039-b9df-f29c618589a5",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.critical_acknowledged_on_behalf",
+      "entity_type": "lab_critical_alert",
+      "entity_id": "d2d05a9f-a745-4cad-a879-3a519272b488",
+      "before": null,
+      "after": {
+        "acknowledged_at": "2026-12-23T12:20:00+00:00",
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "on_behalf_of_name": "Amina Ordering",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963",
+        "admin_closure": false,
+        "current_level": 1,
+        "action_taken": "Step 12 Dr B sensitive delegated acknowledgement",
+        "note": null,
+        "acknowledged_on_behalf": true
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "e7ae365e-da5f-4cfc-b859-839c9cb9df6b",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_critical_alert",
+      "entity_id": "d2d05a9f-a745-4cad-a879-3a519272b488",
+      "before": null,
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    }
+  ],
+  "order_audits_all": [
+    {
+      "id": "1d63378b-6e33-431e-82b8-93f984379576",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "4a6a33be-e06a-48a2-869e-66b6a922c4ed",
+      "actor_role": "CASHIER",
+      "action": "lab.clearance",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "before": {
+        "clearance": "not_cleared"
+      },
+      "after": {
+        "clearance": "cleared",
+        "reason": "Invoice paid in full",
+        "at": "2026-12-23T12:20:00+00:00",
+        "triggered_by": {
+          "type": "payment",
+          "id": "bd905f0c-08e7-4973-b9e8-3b8200ec4ffe",
+          "reference": "CASH-91C37C4DB8BD40BA"
+        }
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "25ba297f-ec58-4b94-bab1-ffe807769b51",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "before": null,
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "2b27f9c9-6b47-466b-874f-e3d243b579ed",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "before": null,
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "438f6879-dd4a-41a0-ad94-e73ad9202777",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "actor_role": "DOCTOR",
+      "action": "lab.order_signed",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "before": null,
+      "after": {
+        "priority": "routine",
+        "items": [
+          {
+            "test_id": "6edf1767-e7e6-419b-8bfb-458993a27a51",
+            "version": 1
+          }
+        ],
+        "invoice_id": "70ba314d-59b4-41fb-83d1-054a0762fef0",
+        "invoice_number": "INV-2026-000401",
+        "total_minor": 60000,
+        "pregnancy_status": "not_applicable"
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "55589daf-5eac-425b-a758-0ef0b9e62b56",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "before": null,
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "603e46f0-7630-4e79-80ed-58bfd6ced81c",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "before": null,
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "6a6ffa8f-6687-4a8e-881b-792599af57a9",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "actor_role": "DOCTOR",
+      "action": "lab.order_draft",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "before": null,
+      "after": {
+        "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e",
+        "priority": "routine",
+        "pregnancy_status": null
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "7907a825-5daa-4e82-928b-463acd2138c8",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "before": null,
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "7e003a70-8956-4481-9f20-a0fb6d5d682e",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "before": null,
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "8e0063c6-224b-4667-80f6-4845bda9df2b",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "before": null,
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "9953abb7-6840-4da8-b663-9166a2bb0077",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "before": null,
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "a1dfe2f9-9119-4a27-831c-85b69fdc75a5",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.report_unshared",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "before": null,
+      "after": {
+        "reason": "Step 12 Dr B sensitive delegate unshare cleanup",
+        "shares": [
+          "bac0eed9-967c-423e-917f-5d1989327d2a"
+        ],
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "b33e9c8a-074c-4807-959c-7942d6441ffb",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.result_reviewed",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "before": null,
+      "after": {
+        "reviewed_at": "2026-12-23T12:20:00+00:00",
+        "review_note": "Step 12 Dr B sensitive delegated review",
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "bbcbda93-6a92-4ace-af78-66d32e3b4b21",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "before": null,
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "d271ac2c-6e27-4c3a-af1d-1b7f26554dee",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_order",
+      "entity_id": "6ce5034f-986d-478a-8352-2c3c27052609",
+      "before": null,
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    }
+  ],
+  "alert_audits_all": [
+    {
+      "id": "6ed4d4c5-9d05-423c-836f-3b0ee2da3abc",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+      "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+      "action": "lab.critical_alert_raised",
+      "entity_type": "lab_critical_alert",
+      "entity_id": "d2d05a9f-a745-4cad-a879-3a519272b488",
+      "before": null,
+      "after": {
+        "item_id": "9399d39b-1545-4ab9-a601-d7e2b265dc77",
+        "released_at": "2026-12-23T12:20:00+00:00",
+        "previous_alert_id": null
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "a89baf9f-f446-4280-9107-8ba363ab6521",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_critical_alert",
+      "entity_id": "d2d05a9f-a745-4cad-a879-3a519272b488",
+      "before": null,
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "d15ad736-a526-4039-b9df-f29c618589a5",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.critical_acknowledged_on_behalf",
+      "entity_type": "lab_critical_alert",
+      "entity_id": "d2d05a9f-a745-4cad-a879-3a519272b488",
+      "before": null,
+      "after": {
+        "acknowledged_at": "2026-12-23T12:20:00+00:00",
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "on_behalf_of_name": "Amina Ordering",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963",
+        "admin_closure": false,
+        "current_level": 1,
+        "action_taken": "Step 12 Dr B sensitive delegated acknowledgement",
+        "note": null,
+        "acknowledged_on_behalf": true
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    },
+    {
+      "id": "e7ae365e-da5f-4cfc-b859-839c9cb9df6b",
+      "created_at": "2026-12-23T12:20:00+00:00",
+      "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "actor_role": "DOCTOR",
+      "action": "lab.sensitive_result_view",
+      "entity_type": "lab_critical_alert",
+      "entity_id": "d2d05a9f-a745-4cad-a879-3a519272b488",
+      "before": null,
+      "after": {
+        "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegation_id": "05958acd-e32f-47c2-b0a3-7b96672a8963"
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    }
+  ],
+  "revoke_sensitive_delegation": {
+    "status": 200,
+    "body": {
+      "data": {
+        "active": false,
+        "created_at": "2026-12-19T13:36:52.529539+00:00",
+        "created_by": "Amina Ordering",
+        "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "delegate_name": "Brian Delegate",
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegator_name": "Amina Ordering",
+        "end_at": "2026-12-23T12:45:00+00:00",
+        "id": "05958acd-e32f-47c2-b0a3-7b96672a8963",
+        "include_sensitive_results": true,
+        "lab_results_and_alerts": true,
+        "reason": "Step 12 sensitive delegation audit coverage",
+        "revoke_reason": "Step 12 sensitive audit scenario complete",
+        "revoked_at": "2026-12-23T12:20:00+00:00",
+        "revoked_by": "Amina Ordering",
+        "revoked_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "start_at": "2026-12-23T12:15:00+00:00",
+        "status": "revoked"
+      }
+    }
+  },
+  "delegation_final": {
+    "id": "05958acd-e32f-47c2-b0a3-7b96672a8963",
+    "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+    "start_at": "2026-12-23T12:15:00+00:00",
+    "end_at": "2026-12-23T12:45:00+00:00",
+    "status": "revoked",
+    "stored_status": "revoked",
+    "revoked_at": "2026-12-23T12:20:00+00:00",
+    "revoked_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "revoke_reason": "Step 12 sensitive audit scenario complete",
+    "include_sensitive_results": true,
+    "lab_results_and_alerts": true,
+    "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "reason": "Step 12 sensitive delegation audit coverage"
+  }
+}

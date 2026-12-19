@@ -1,0 +1,20 @@
+=== services ===
+health {"service": "mediflow-api", "status": "ok", "version": "1"}
+=== sandbox config ===
+admin GET /admin/notification-channels [{"channel": "EMAIL", "provider": "console", "enabled": true, "configured": true}, {"channel": "SMS", "provider": "console", "enabled": true, "configured": true}, {"channel": "WHATSAPP", "provider": "console", "enabled": true, "configured": true}]
+DB channels [{"channel": "EMAIL", "provider": "console", "enabled": true}, {"channel": "SMS", "provider": "console", "enabled": true}, {"channel": "WHATSAPP", "provider": "console", "enabled": true}]
+=== final state after Step 12 (clock restored to real UTC) ===
+open_alerts 0
+chain [{"level": 1, "recipient_rule": "ordering_doctor", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}, {"level": 2, "recipient_rule": "department_head", "timeout_minutes": 15, "channels": ["whatsapp"]}, {"level": 3, "recipient_rule": "role:admin", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}]
+chain_settings {"lab.critical_require_action_note": false, "lab.critical_chain_repeat_minutes": null, "lab.unreviewed_overdue_minutes": null, "retry_max_attempts": 1, "retry_backoff_seconds": 0, "quiet_hours_start": "00:00", "quiet_hours_end": "00:00"}
+escalation_settings_api {"critical_escalation_minutes": 30, "is_default": false, "levels": [{"channels": ["in_app", "whatsapp"], "level": 1, "recipient_rule": "ordering_doctor", "timeout_minutes": 15}, {"channels": ["whatsapp"], "level": 2, "recipient_rule": "department_head", "timeout_minutes": 15}, {"channels": ["in_app", "whatsapp"], "level": 3, "recipient_rule": "role:admin", "timeout_minutes": 15}], "repeat_interval_minutes": null, "require_action_note": false, "unreviewed_overdue_minutes": null, "warning": null}
+active_delegations_nonrevoked []
+active_delegations_at_real_clock []
+senior2_status INACTIVE
+C2_portal_user_id 8c1a0d82-9c5b-44c8-94f6-1199b3ce5ade
+active_patient_shares_count 3
+active_patient_shares [{"id": "d953541b-4aff-483c-aca9-17456b8221ec", "order_id": "e05e254b-720c-4815-9a6c-6cc476c2ee97", "shared_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "on_behalf": false}, {"id": "7a2a83c8-a6bf-4791-9c20-1d76003bbb51", "order_id": "46817b68-6c2e-4a4a-bb96-e2168a8d599c", "shared_by_id": "f7421485-0d54-48bc-908f-bae049fe1cb3", "on_behalf": true}, {"id": "aaa71471-75b3-478a-84d1-adc2d8c0575c", "order_id": "9ce67249-7342-4918-a18c-f6f1f70e254f", "shared_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9", "on_behalf": true}]
+step12_orders_remaining 17
+step12_alerts_total 10 step12_alerts_acked 10
+departments_head [["E2E-CLINIC", "8b51580f-71aa-4bbd-8e0a-8a5edef49209"]]
+Clock restored to real system UTC.

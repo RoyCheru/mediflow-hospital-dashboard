@@ -1,0 +1,77 @@
+=== Application log scan (whole test run) ===
+clock_at_scan 2026-12-19T13:47:23+00:00
+file /tmp/opencode/mediflow-critical-e2e/backend-step4.log bytes=1236308 lines=8220 sha256=2dd0dc03ee8c1146
+file /tmp/opencode/mediflow-critical-e2e/beat-step4.log bytes=164639 lines=1342 sha256=ad0442ded9234f9d
+file /tmp/opencode/mediflow-critical-e2e/frontend-step4.log bytes=1467 lines=34 sha256=f0c27dbe66fc1f4e
+file /tmp/opencode/mediflow-critical-e2e/frontend-step4b.log bytes=7151 lines=174 sha256=832a49b44dd83a88
+file /tmp/opencode/mediflow-critical-e2e/worker-step4.log bytes=440629 lines=2696 sha256=40c9e017a72dddf8
+terms result_values=1.8,1.80,1.9,1.90,2.0,2.00,2.05,2.1,2.10,2.11,2.12,2.13,2.14,2.15,2.16,2.18,2.2,2.20,2.22,2.24,2.25,2.26,2.28,2.3,2.30,2.4,2.40,2.5,2.50,2.6,2.60,4.1,4.10,4.2,4.20,4.3,4.30,4.4,4.40,4.5,4.50,4.6,4.60,6.8,6.80
+terms test_terms=E2E SENSITIVE TEST – NOT CLINICAL,E2E TEST – NOT CLINICAL,E2EORD,E2ESENS,Potassium,mmol/L
+terms patient_names=C1 Normal,C2 Critical,C3 Sensitive,C4 Amend
+terms full_phones_count=15
+total_hit_lines 61
+counts_by_category {"patient_name": 60, "result_value": 1}
+counts_by_file {"backend-step4.log": 16, "worker-step4.log": 45}
+counts_by_term {"patient_name:C2 Critical": 46, "patient_name:C3 Sensitive": 11, "patient_name:C4 Amend": 3, "result_value:1.9": 1}
+=== all hits ===
+backend-step4.log:91 categories=result_value matches={"result_value": ["1.9"]}
+backend-step4.log:675 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+backend-step4.log:688 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+backend-step4.log:701 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+backend-step4.log:879 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+backend-step4.log:892 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+backend-step4.log:905 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+backend-step4.log:943 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+backend-step4.log:945 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+backend-step4.log:1340 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+backend-step4.log:1416 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+backend-step4.log:1436 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+backend-step4.log:1439 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+backend-step4.log:1522 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+backend-step4.log:3617 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+backend-step4.log:3619 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:177 categories=patient_name matches={"patient_name": ["C3 Sensitive"]}
+worker-step4.log:522 categories=patient_name matches={"patient_name": ["C3 Sensitive"]}
+worker-step4.log:523 categories=patient_name matches={"patient_name": ["C3 Sensitive"]}
+worker-step4.log:524 categories=patient_name matches={"patient_name": ["C3 Sensitive"]}
+worker-step4.log:525 categories=patient_name matches={"patient_name": ["C3 Sensitive"]}
+worker-step4.log:526 categories=patient_name matches={"patient_name": ["C3 Sensitive"]}
+worker-step4.log:527 categories=patient_name matches={"patient_name": ["C3 Sensitive"]}
+worker-step4.log:528 categories=patient_name matches={"patient_name": ["C3 Sensitive"]}
+worker-step4.log:529 categories=patient_name matches={"patient_name": ["C3 Sensitive"]}
+worker-step4.log:530 categories=patient_name matches={"patient_name": ["C3 Sensitive"]}
+worker-step4.log:575 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:576 categories=patient_name matches={"patient_name": ["C3 Sensitive"]}
+worker-step4.log:613 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:704 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:724 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:738 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:1033 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:1180 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:1181 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:1182 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:1486 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:1602 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:1603 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:1604 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:1761 categories=patient_name matches={"patient_name": ["C4 Amend"]}
+worker-step4.log:1784 categories=patient_name matches={"patient_name": ["C4 Amend"]}
+worker-step4.log:1785 categories=patient_name matches={"patient_name": ["C4 Amend"]}
+worker-step4.log:2078 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:2079 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:2080 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:2393 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:2394 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:2395 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:2630 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:2631 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:2632 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:2633 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:2634 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:2635 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:2636 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:2637 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:2638 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:2639 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:2640 categories=patient_name matches={"patient_name": ["C2 Critical"]}
+worker-step4.log:2641 categories=patient_name matches={"patient_name": ["C2 Critical"]}

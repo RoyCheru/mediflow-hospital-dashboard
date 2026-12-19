@@ -1,0 +1,485 @@
+{
+  "start": {
+    "health": {
+      "service": "mediflow-api",
+      "status": "ok",
+      "version": "1"
+    },
+    "channels": [
+      {
+        "channel": "EMAIL",
+        "provider": "console",
+        "enabled": true,
+        "configured": true
+      },
+      {
+        "channel": "SMS",
+        "provider": "console",
+        "enabled": true,
+        "configured": true
+      },
+      {
+        "channel": "WHATSAPP",
+        "provider": "console",
+        "enabled": true,
+        "configured": true
+      }
+    ],
+    "open_alerts": 0,
+    "settings": {
+      "lab.unreviewed_overdue_minutes": null,
+      "lab.critical_require_action_note": false,
+      "lab.critical_chain_repeat_minutes": null,
+      "quiet_hours_start": "00:00",
+      "quiet_hours_end": "00:00",
+      "retry_max_attempts": 1,
+      "retry_backoff_seconds": 0,
+      "lab.critical_escalation_chain": [
+        {
+          "level": 1,
+          "recipient_rule": "ordering_doctor",
+          "timeout_minutes": 15,
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ]
+        },
+        {
+          "level": 2,
+          "recipient_rule": "department_head",
+          "timeout_minutes": 15,
+          "channels": [
+            "whatsapp"
+          ]
+        },
+        {
+          "level": 3,
+          "recipient_rule": "role:admin",
+          "timeout_minutes": 15,
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ]
+        }
+      ]
+    },
+    "audit_count": 9032,
+    "clock": "2026-12-23T09:00:00+00:00"
+  },
+  "senior2_activate": {
+    "status": 200,
+    "body": {
+      "data": {
+        "doctor_id": null,
+        "email": "e2***@e2e.test",
+        "email_verified": true,
+        "first_name": "Second",
+        "full_name": "Second Verifier",
+        "id": "a3c2f09a-ec87-40b4-8fff-bba42a9df60e",
+        "last_name": "Verifier",
+        "patient_id": null,
+        "phone": null,
+        "phone_verified": false,
+        "role": "SENIOR_LAB_TECHNOLOGIST",
+        "status": "ACTIVE"
+      }
+    }
+  },
+  "main_delegation_create": {
+    "status": 201,
+    "body": {
+      "data": {
+        "active": false,
+        "created_at": "2026-12-19T13:23:17.382254+00:00",
+        "created_by": "Amina Ordering",
+        "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "delegate_name": "Brian Delegate",
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegator_name": "Amina Ordering",
+        "end_at": "2026-12-23T10:00:00+00:00",
+        "id": "66579b39-e181-4da0-a6bd-4e96bd2ec81b",
+        "include_sensitive_results": false,
+        "lab_results_and_alerts": true,
+        "reason": "Step 12 authorization and audit E2E coverage",
+        "revoke_reason": null,
+        "revoked_at": null,
+        "revoked_by": null,
+        "revoked_by_id": null,
+        "start_at": "2026-12-23T09:30:00+00:00",
+        "status": "scheduled"
+      }
+    }
+  },
+  "amendments_setup": [
+    {
+      "item_id": "e5c19b59-b2b3-48f4-8c83-7c56b95f0be3",
+      "status": 201,
+      "body": {
+        "data": {
+          "cancel_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "from_version": 1,
+          "id": "d577c733-72d2-4291-b5ec-056dc0000e57",
+          "item_id": "e5c19b59-b2b3-48f4-8c83-7c56b95f0be3",
+          "patient_name": "C2 Critical",
+          "reason": "Step 12 amendment test reason",
+          "reason_code": "analyzer_rerun",
+          "reason_label": "Analyzer re-run",
+          "started_at": "2026-12-23T09:00:00+00:00",
+          "started_by": "Second Verifier",
+          "status": "draft",
+          "submitted_at": null,
+          "submitted_by": null,
+          "test_name": "E2E TEST – NOT CLINICAL",
+          "to_version": 2,
+          "verified_at": null,
+          "verified_by": null
+        }
+      }
+    },
+    {
+      "item_id": "54c5f316-5861-4b3c-9d56-89e30abbf05c",
+      "status": 201,
+      "body": {
+        "data": {
+          "cancel_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "from_version": 1,
+          "id": "fecf5882-633c-4bcc-9fa6-30940b3b17cf",
+          "item_id": "54c5f316-5861-4b3c-9d56-89e30abbf05c",
+          "patient_name": "C2 Critical",
+          "reason": "Step 12 amendment test reason",
+          "reason_code": "analyzer_rerun",
+          "reason_label": "Analyzer re-run",
+          "started_at": "2026-12-23T09:00:00+00:00",
+          "started_by": "Second Verifier",
+          "status": "draft",
+          "submitted_at": null,
+          "submitted_by": null,
+          "test_name": "E2E TEST – NOT CLINICAL",
+          "to_version": 2,
+          "verified_at": null,
+          "verified_by": null
+        }
+      }
+    },
+    {
+      "item_id": "4b3daa88-1cd1-4d20-964e-d787010f22c3",
+      "status": 201,
+      "body": {
+        "data": {
+          "cancel_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "from_version": 1,
+          "id": "459a8be3-8c3a-4f2b-b3eb-c514442b4c1b",
+          "item_id": "4b3daa88-1cd1-4d20-964e-d787010f22c3",
+          "patient_name": "C2 Critical",
+          "reason": "Step 12 amendment test reason",
+          "reason_code": "analyzer_rerun",
+          "reason_label": "Analyzer re-run",
+          "started_at": "2026-12-23T09:00:00+00:00",
+          "started_by": "Second Verifier",
+          "status": "draft",
+          "submitted_at": null,
+          "submitted_by": null,
+          "test_name": "E2E TEST – NOT CLINICAL",
+          "to_version": 2,
+          "verified_at": null,
+          "verified_by": null
+        }
+      }
+    },
+    {
+      "item_id": "c2b81bc8-72c3-4c0b-af35-fd81dbab26ef",
+      "status": 201,
+      "body": {
+        "data": {
+          "cancel_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "from_version": 1,
+          "id": "f85d4d5b-4e16-4814-b3b6-68977c2db0d3",
+          "item_id": "c2b81bc8-72c3-4c0b-af35-fd81dbab26ef",
+          "patient_name": "C2 Critical",
+          "reason": "Step 12 critical amendment alert test",
+          "reason_code": "analyzer_rerun",
+          "reason_label": "Analyzer re-run",
+          "started_at": "2026-12-23T09:00:00+00:00",
+          "started_by": "Second Verifier",
+          "status": "draft",
+          "submitted_at": null,
+          "submitted_by": null,
+          "test_name": "E2E TEST – NOT CLINICAL",
+          "to_version": 2,
+          "verified_at": null,
+          "verified_by": null
+        }
+      }
+    }
+  ],
+  "amend_crit_save": {
+    "status": 200,
+    "flags": {
+      "abnormal": true,
+      "critical": true,
+      "delta": false,
+      "plausibility": false,
+      "resubmitted": false
+    },
+    "communication_required": true
+  },
+  "amend_crit_submit": {
+    "status": 200,
+    "data": {
+      "cancel_reason": null,
+      "cancelled_at": null,
+      "cancelled_by": null,
+      "from_version": 1,
+      "id": "f85d4d5b-4e16-4814-b3b6-68977c2db0d3",
+      "item_id": "c2b81bc8-72c3-4c0b-af35-fd81dbab26ef",
+      "patient_name": "C2 Critical",
+      "reason": "Step 12 critical amendment alert test",
+      "reason_code": "analyzer_rerun",
+      "reason_label": "Analyzer re-run",
+      "started_at": "2026-12-23T09:00:00+00:00",
+      "started_by": "Second Verifier",
+      "status": "submitted",
+      "submitted_at": "2026-12-23T09:00:00+00:00",
+      "submitted_by": "Faith Technician",
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "to_version": 2,
+      "verified_at": null,
+      "verified_by": null
+    }
+  },
+  "amend_crit_comm": {
+    "status": 201,
+    "body": {
+      "data": {
+        "amendment_id": "f85d4d5b-4e16-4814-b3b6-68977c2db0d3",
+        "created_at": "2026-12-19T13:24:01.704943+00:00",
+        "id": "c23b1941-a77c-4749-83bb-e5c53c6e1690",
+        "method": "phone",
+        "note": "Step 12 setup critical amendment communication",
+        "notified_at": "2026-12-23T08:59:00+00:00",
+        "notified_name": "Dr A",
+        "notified_role": "Ordering doctor",
+        "read_back_confirmed": true,
+        "recorded_by": "Faith Technician"
+      }
+    }
+  },
+  "orders_summary": {
+    "ordinary_target": {
+      "order_id": "ae486609-5315-43cf-9d4f-7e595aafbe03",
+      "order_reference": "AE486609",
+      "item_id": "37062650-f5c9-4e33-8ca6-12dd85932173",
+      "report_id": "662eabf7-bf27-4a2a-89df-2bbb2638f2d4",
+      "alert_id": null,
+      "value": 4.2,
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false
+    },
+    "review_A": {
+      "order_id": "cb5646bf-9754-4689-ad8c-6f51bcd87d6a",
+      "order_reference": "CB5646BF",
+      "item_id": "b21c0dda-3772-4d99-bd3b-51fda28232c3",
+      "report_id": "96c7f792-294a-435a-8b80-102fa50255c7",
+      "alert_id": null,
+      "value": 4.3,
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false
+    },
+    "review_B": {
+      "order_id": "257794ae-6e26-4fdf-a83e-660c0db819e2",
+      "order_reference": "257794AE",
+      "item_id": "38af8688-e886-4bd8-8bd9-0477839e4a0d",
+      "report_id": "e3f0a579-55cc-4505-9c63-54f187f1a892",
+      "alert_id": null,
+      "value": 4.4,
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false
+    },
+    "review_alias": {
+      "order_id": "af6ef87a-f4a7-452f-ab6f-8392523f5388",
+      "order_reference": "AF6EF87A",
+      "item_id": "96e79f68-4bb1-44f1-b30f-7674f532d442",
+      "report_id": "7a70a48e-476e-4d79-adc9-4b0ecf41d490",
+      "alert_id": null,
+      "value": 4.5,
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false
+    },
+    "critical_target": {
+      "order_id": "7c415e62-a0b7-4f53-a27a-7dd5e59ae50b",
+      "order_reference": "7C415E62",
+      "item_id": "cac81a13-6cd8-47de-bdcd-2a139a4f9547",
+      "report_id": "0cf5ffdf-e0fd-4507-8414-49ba5fbfa960",
+      "alert_id": "d05d85ec-6977-48c4-8182-ea71dce4a899",
+      "value": 2.1,
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false
+    },
+    "critical_ack_A": {
+      "order_id": "2f3caf24-d617-4e59-84eb-8c72b257608a",
+      "order_reference": "2F3CAF24",
+      "item_id": "b3061ce7-d148-4c7f-907a-ae80c9c72042",
+      "report_id": "2e504025-cdab-475c-bcb7-c9899e3053ce",
+      "alert_id": "027da61c-945c-482c-8a49-49fb83a3e465",
+      "value": 2.2,
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false
+    },
+    "critical_ack_B": {
+      "order_id": "7c38d112-bf11-4022-ad77-fd57c8e8e667",
+      "order_reference": "7C38D112",
+      "item_id": "115bfe35-bcac-47eb-8460-776d6abb22c7",
+      "report_id": "b451b564-fbe5-41eb-8cce-777d053bcf83",
+      "alert_id": "be6daf42-e2d6-4077-8fab-991dd1fee1c2",
+      "value": 2.3,
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false
+    },
+    "critical_closure": {
+      "order_id": "d9c63a05-4c25-4d57-bd00-fe4e33462bba",
+      "order_reference": "D9C63A05",
+      "item_id": "5e92b988-d92d-4673-9cd1-730097af5339",
+      "report_id": "1fbd1983-3f06-445c-a6a0-b1d8c2bab5fe",
+      "alert_id": "22831639-9796-4000-a203-6b24e34f5bd7",
+      "value": 2.4,
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false
+    },
+    "critical_share": {
+      "order_id": "6e1fbe27-ed68-4787-9808-1d84d2d06517",
+      "order_reference": "6E1FBE27",
+      "item_id": "756be89e-6fef-4da5-b2c3-70e9c3798037",
+      "report_id": "fd0bee1f-f8df-4f21-b31c-397abdbd6ea1",
+      "alert_id": "f49f5c99-f209-4418-a52f-47b7b1f27015",
+      "value": 2.0,
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false
+    },
+    "critical_escalation": {
+      "order_id": "ae1d889b-319d-476e-96a5-f0b5f07bd9b8",
+      "order_reference": "AE1D889B",
+      "item_id": "65ea78f2-3c14-4893-a78f-42716607f72b",
+      "report_id": "fd7b6699-0dd5-4273-8b31-45c61a926994",
+      "alert_id": "80775c21-8e8c-4e1a-a2f8-a32f126f0bd6",
+      "value": 1.9,
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false
+    },
+    "critical_amend": {
+      "order_id": "dcc18702-8bb3-4c95-81c2-389c80989bd3",
+      "order_reference": "DCC18702",
+      "item_id": "c2b81bc8-72c3-4c0b-af35-fd81dbab26ef",
+      "report_id": "284ee49e-dd1a-4f7b-91ee-0012689de288",
+      "alert_id": "c9438940-5821-480a-b977-484f1e969d41",
+      "value": 2.4,
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false
+    },
+    "amend_start_item": {
+      "order_id": "7061f878-5af5-4d47-86cb-2787d71f3ed8",
+      "order_reference": "7061F878",
+      "item_id": "2d11d301-51a6-4924-804a-f1dd755798c2",
+      "report_id": "98231d60-d590-438e-93d4-d22a34b3af29",
+      "alert_id": null,
+      "value": 4.2,
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false
+    },
+    "amend_draft_labtech": {
+      "order_id": "a4bfdb1e-d1cf-415d-aa4b-e2107297230d",
+      "order_reference": "A4BFDB1E",
+      "item_id": "e5c19b59-b2b3-48f4-8c83-7c56b95f0be3",
+      "report_id": "540a56b4-029f-4fc8-ae4a-29c97a52d9ac",
+      "alert_id": null,
+      "value": 4.3,
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false
+    },
+    "amend_draft_senior": {
+      "order_id": "a0b9cd8b-b514-48e0-99be-dec6521375b2",
+      "order_reference": "A0B9CD8B",
+      "item_id": "54c5f316-5861-4b3c-9d56-89e30abbf05c",
+      "report_id": "d310747c-85c5-4720-b062-e7b0d4062a70",
+      "alert_id": null,
+      "value": 4.4,
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false
+    },
+    "amend_draft_cancel": {
+      "order_id": "c8206170-f1ee-4817-8204-a345f38b98b3",
+      "order_reference": "C8206170",
+      "item_id": "4b3daa88-1cd1-4d20-964e-d787010f22c3",
+      "report_id": "f1abd9c4-1f84-420c-be88-7532eb47453f",
+      "alert_id": null,
+      "value": 4.5,
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false
+    }
+  },
+  "amendments": {
+    "draft_labtech": "d577c733-72d2-4291-b5ec-056dc0000e57",
+    "draft_senior": "fecf5882-633c-4bcc-9fa6-30940b3b17cf",
+    "draft_cancel": "459a8be3-8c3a-4f2b-b3eb-c514442b4c1b",
+    "critical_submitted": "f85d4d5b-4e16-4814-b3b6-68977c2db0d3"
+  },
+  "delegation_state": {
+    "id": "66579b39-e181-4da0-a6bd-4e96bd2ec81b",
+    "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+    "start_at": "2026-12-23T09:30:00+00:00",
+    "end_at": "2026-12-23T10:00:00+00:00",
+    "status": "scheduled",
+    "stored_status": "scheduled",
+    "revoked_at": null,
+    "revoked_by_id": null,
+    "revoke_reason": null,
+    "include_sensitive_results": false,
+    "lab_results_and_alerts": true,
+    "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "reason": "Step 12 authorization and audit E2E coverage"
+  },
+  "audit_delegation_create": [
+    {
+      "id": "5e2d8a66-6363-46bb-80ba-928dbd03f5ea",
+      "created_at": "2026-12-23T09:00:00+00:00",
+      "actor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "actor_role": "DOCTOR",
+      "action": "delegation.create",
+      "entity_type": "doctor_delegation",
+      "entity_id": "66579b39-e181-4da0-a6bd-4e96bd2ec81b",
+      "before": null,
+      "after": {
+        "id": "66579b39-e181-4da0-a6bd-4e96bd2ec81b",
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegator_name": "Amina Ordering",
+        "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "delegate_name": "Brian Delegate",
+        "start_at": "2026-12-23T09:30:00+00:00",
+        "end_at": "2026-12-23T10:00:00+00:00",
+        "reason": "Step 12 authorization and audit E2E coverage",
+        "lab_results_and_alerts": true,
+        "include_sensitive_results": false,
+        "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "created_by": "Amina Ordering",
+        "created_at": "2026-12-19T13:23:17.382254+00:00",
+        "status": "scheduled",
+        "active": false,
+        "revoked_by_id": null,
+        "revoked_by": null,
+        "revoked_at": null,
+        "revoke_reason": null
+      },
+      "request_id": null,
+      "ip_address": "127.0.0.1"
+    }
+  ]
+}

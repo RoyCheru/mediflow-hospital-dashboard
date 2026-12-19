@@ -1,0 +1,921 @@
+{
+  "summary": {
+    "scanned_at_clock": "2026-12-19T13:47:23+00:00",
+    "files": [
+      {
+        "file": "/tmp/opencode/mediflow-critical-e2e/backend-step4.log",
+        "bytes": 1236308,
+        "lines": 8220,
+        "mtime": 1797688043.0289583,
+        "sha256": "2dd0dc03ee8c1146a915b2d93b790cf73803a49c1a479b2bc97a04b3d1673ea9"
+      },
+      {
+        "file": "/tmp/opencode/mediflow-critical-e2e/beat-step4.log",
+        "bytes": 164639,
+        "lines": 1342,
+        "mtime": 1797688025.5609474,
+        "sha256": "ad0442ded9234f9dd3a122adf240188c9c79d33b05010cc9360b09a1edfc171a"
+      },
+      {
+        "file": "/tmp/opencode/mediflow-critical-e2e/frontend-step4.log",
+        "bytes": 1467,
+        "lines": 34,
+        "mtime": 1797673027.300955,
+        "sha256": "f0c27dbe66fc1f4ed1335dd2c6ed8a506c489027181f0fb04a5041fdcb3ecf63"
+      },
+      {
+        "file": "/tmp/opencode/mediflow-critical-e2e/frontend-step4b.log",
+        "bytes": 7151,
+        "lines": 174,
+        "mtime": 1797673129.844969,
+        "sha256": "832a49b44dd83a88506c2ffa7c2b65c2f9e4e7269eec238f9a92a03976f2e9b9"
+      },
+      {
+        "file": "/tmp/opencode/mediflow-critical-e2e/worker-step4.log",
+        "bytes": 440629,
+        "lines": 2696,
+        "mtime": 1797688026.2209477,
+        "sha256": "40c9e017a72dddf81632df79631c16703d338b56e724dfe085eba0a6e6549950"
+      }
+    ],
+    "scan_terms": {
+      "result_values": [
+        "1.8",
+        "1.80",
+        "1.9",
+        "1.90",
+        "2.0",
+        "2.00",
+        "2.05",
+        "2.1",
+        "2.10",
+        "2.11",
+        "2.12",
+        "2.13",
+        "2.14",
+        "2.15",
+        "2.16",
+        "2.18",
+        "2.2",
+        "2.20",
+        "2.22",
+        "2.24",
+        "2.25",
+        "2.26",
+        "2.28",
+        "2.3",
+        "2.30",
+        "2.4",
+        "2.40",
+        "2.5",
+        "2.50",
+        "2.6",
+        "2.60",
+        "4.1",
+        "4.10",
+        "4.2",
+        "4.20",
+        "4.3",
+        "4.30",
+        "4.4",
+        "4.40",
+        "4.5",
+        "4.50",
+        "4.6",
+        "4.60",
+        "6.8",
+        "6.80"
+      ],
+      "test_terms": [
+        "E2E SENSITIVE TEST – NOT CLINICAL",
+        "E2E TEST – NOT CLINICAL",
+        "E2EORD",
+        "E2ESENS",
+        "Potassium",
+        "mmol/L"
+      ],
+      "full_phones_count": 15,
+      "patient_names": [
+        "C1 Normal",
+        "C2 Critical",
+        "C3 Sensitive",
+        "C4 Amend"
+      ],
+      "patterns": [
+        "JWT eyJ...",
+        "Bearer/token/secret/api_key/password assignments",
+        "full E.164 +2547... or +<10-15 digits>"
+      ]
+    },
+    "total_hit_lines": 61,
+    "counts_by_category": {
+      "result_value": 1,
+      "patient_name": 60
+    },
+    "counts_by_file": {
+      "backend-step4.log": 16,
+      "worker-step4.log": 45
+    },
+    "counts_by_term": {
+      "result_value:1.9": 1,
+      "patient_name:C2 Critical": 46,
+      "patient_name:C3 Sensitive": 11,
+      "patient_name:C4 Amend": 3
+    }
+  },
+  "hits": [
+    {
+      "file": "backend-step4.log",
+      "line": 91,
+      "categories": [
+        "result_value"
+      ],
+      "matches": {
+        "result_value": [
+          "1.9"
+        ]
+      },
+      "excerpt": "2026-12-19 12:32:02,408 INFO werkzeug 127.0.0.1 - - [19/Dec/2026 12:32:02] \"GET /api/v1/lab/search?q=1.9 HTTP/1.1\" 200 -"
+    },
+    {
+      "file": "backend-step4.log",
+      "line": 675,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "2026-12-19 13:06:23,603 INFO app Simulated WhatsApp to=+2*********01 template=lab_critical_result params={'entity_type': 'lab_critical_alert', 'entity_id': '0c130ba9-6378-48c0-b0e3-eb2ab5fa0e1c', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'DEA95971', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'severity': 'CRITICAL', 'channe"
+    },
+    {
+      "file": "backend-step4.log",
+      "line": 688,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "2026-12-19 13:06:29,720 INFO app Simulated WhatsApp to=+2*********04 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': '0c130ba9-6378-48c0-b0e3-eb2ab5fa0e1c', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'DEA95971', 'recipient_user_ids': ['8b51580f-71aa-4bbd-8e0a-8a5edef49209'], 'staff_external': True, 'severity': 'CRITICAL', 'cha"
+    },
+    {
+      "file": "backend-step4.log",
+      "line": 701,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "2026-12-19 13:06:38,690 INFO app Simulated WhatsApp to=+2*********00 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': '0c130ba9-6378-48c0-b0e3-eb2ab5fa0e1c', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'DEA95971', 'recipient_user_ids': ['bba309a1-5e13-4e4a-9310-3eee3d696af9'], 'staff_external': True, 'severity': 'CRITICAL', 'cha"
+    },
+    {
+      "file": "backend-step4.log",
+      "line": 879,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "2026-12-19 13:13:27,319 INFO app Simulated WhatsApp to=+2*********01 template=lab_critical_result params={'entity_type': 'lab_critical_alert', 'entity_id': 'd0beeaa5-eeb0-4073-950b-b479dcdbfff2', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'B5F4380D', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'severity': 'CRITICAL', 'channe"
+    },
+    {
+      "file": "backend-step4.log",
+      "line": 892,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "2026-12-19 13:13:34,807 INFO app Simulated WhatsApp to=+2*********04 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': 'd0beeaa5-eeb0-4073-950b-b479dcdbfff2', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'B5F4380D', 'recipient_user_ids': ['8b51580f-71aa-4bbd-8e0a-8a5edef49209'], 'staff_external': True, 'severity': 'CRITICAL', 'cha"
+    },
+    {
+      "file": "backend-step4.log",
+      "line": 905,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "2026-12-19 13:13:42,753 INFO app Simulated WhatsApp to=+2*********00 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': 'd0beeaa5-eeb0-4073-950b-b479dcdbfff2', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'B5F4380D', 'recipient_user_ids': ['bba309a1-5e13-4e4a-9310-3eee3d696af9'], 'staff_external': True, 'severity': 'CRITICAL', 'cha"
+    },
+    {
+      "file": "backend-step4.log",
+      "line": 943,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "2026-12-19 13:14:30,609 INFO app Simulated WhatsApp to=+2*********01 template=lab_critical_result params={'entity_type': 'lab_critical_alert', 'entity_id': 'f622e60e-8618-4351-8783-a0f054f8aab6', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '5B78D923', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'severity': 'CRITICAL', 'channe"
+    },
+    {
+      "file": "backend-step4.log",
+      "line": 945,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "2026-12-19 13:14:31,253 INFO app Simulated WhatsApp to=+2*********02 template=lab_critical_result params={'entity_type': 'lab_critical_alert', 'entity_id': 'f622e60e-8618-4351-8783-a0f054f8aab6', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '5B78D923', 'recipient_user_ids': ['f7421485-0d54-48bc-908f-bae049fe1cb3'], 'staff_external': True, 'severity': 'CRITICAL', 'channe"
+    },
+    {
+      "file": "backend-step4.log",
+      "line": 1340,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "2026-12-19 13:42:51,765 INFO app Simulated WhatsApp to=+2*********01 template=lab_critical_result params={'entity_type': 'lab_critical_alert', 'entity_id': '5e2711a7-b5cc-40ec-8c91-a11c28c95103', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '013B338D', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'severity': 'CRITICAL', 'channe"
+    },
+    {
+      "file": "backend-step4.log",
+      "line": 1416,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "2026-12-19 13:50:11,332 INFO app Simulated WhatsApp to=+2*********01 template=lab_critical_result params={'entity_type': 'lab_critical_alert', 'entity_id': '430b555e-255b-4421-90f3-6fb56acde22d', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '99B7E2DF', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'severity': 'CRITICAL', 'channe"
+    },
+    {
+      "file": "backend-step4.log",
+      "line": 1436,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "2026-12-19 13:50:38,906 INFO app Simulated WhatsApp to=+2*********01 template=lab_critical_result params={'entity_type': 'lab_critical_alert', 'entity_id': 'abf05631-4f76-437f-afc2-fd9faa2905d3', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'AAD658B2', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'severity': 'CRITICAL', 'channe"
+    },
+    {
+      "file": "backend-step4.log",
+      "line": 1439,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "2026-12-19 13:50:43,188 INFO app Simulated WhatsApp to=+2*********04 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': 'abf05631-4f76-437f-afc2-fd9faa2905d3', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'AAD658B2', 'recipient_user_ids': ['8b51580f-71aa-4bbd-8e0a-8a5edef49209'], 'staff_external': True, 'severity': 'CRITICAL', 'cha"
+    },
+    {
+      "file": "backend-step4.log",
+      "line": 1522,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "2026-12-19 13:54:21,725 INFO app Simulated WhatsApp to=+2*********01 template=lab_critical_result params={'entity_type': 'lab_critical_alert', 'entity_id': '778da028-ffe9-4de5-b069-d7957915df0c', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '8C4A18DB', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'severity': 'CRITICAL', 'channe"
+    },
+    {
+      "file": "backend-step4.log",
+      "line": 3617,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "2026-12-19 15:30:31,138 INFO app Simulated WhatsApp to=+2*********01 template=lab_critical_result params={'entity_type': 'lab_critical_alert', 'entity_id': '2c57be9f-1769-43cb-960a-e8176e53a1f8', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'E05E254B', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'severity': 'CRITICAL', 'channe"
+    },
+    {
+      "file": "backend-step4.log",
+      "line": 3619,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "2026-12-19 15:30:31,867 INFO app Simulated WhatsApp to=+2*********02 template=lab_report_shared params={'entity_type': 'lab_report', 'entity_id': '56e44386-830c-489c-82a0-622ed27949cb', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'report_reference': 'LAB-RPT-2026-000077', 'order_reference': 'E05E254B', 'doctor_name': 'Amina Ordering', 'amended': 'no', 'patient_notify': True, 'dedupe_key'"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 177,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C3 Sensitive"
+        ]
+      },
+      "excerpt": "[2026-12-19 12:32:00,046: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********03 template=receipt params={'entity_type': 'invoice', 'entity_id': '507ea990-8e07-4694-93db-f74812329e23', 'patient_id': '4cdfba2b-7983-4cf8-b31b-52c04047528d', 'patient_name': 'C3 Sensitive', 'patient_number': 'MF-2026-000003', 'invoice_number': 'INV-2026-000006', 'amount': '600.00', 'method': 'CASH', 'reference': '"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 522,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C3 Sensitive"
+        ]
+      },
+      "excerpt": "[2026-12-19 13:05:04,614: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********03 template=lab_report_shared params={'entity_type': 'lab_report', 'entity_id': '0cb74b95-4656-47b7-9abe-916f9e33d515', 'patient_id': '4cdfba2b-7983-4cf8-b31b-52c04047528d', 'report_reference': 'LAB-RPT-2026-000006', 'order_reference': '3FCBACFB', 'doctor_name': 'Amina Ordering', 'amended': 'no', 'patient_notify': Tr"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 523,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C3 Sensitive"
+        ]
+      },
+      "excerpt": "[2026-12-19 13:05:04,813: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********01 template=lab_results_released params={'entity_type': 'lab_order', 'entity_id': 'ecc107ac-0f52-43e5-8b07-dd005700c978', 'patient_id': '4cdfba2b-7983-4cf8-b31b-52c04047528d', 'order_reference': 'ECC107AC', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'dedupe_key': 'lab.resu"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 524,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C3 Sensitive"
+        ]
+      },
+      "excerpt": "[2026-12-19 13:05:04,907: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********03 template=receipt params={'entity_type': 'invoice', 'entity_id': '1d865c74-ea22-4a2c-89e0-2f41b39b8fec', 'patient_id': '4cdfba2b-7983-4cf8-b31b-52c04047528d', 'patient_name': 'C3 Sensitive', 'patient_number': 'MF-2026-000003', 'invoice_number': 'INV-2026-000008', 'amount': '600.00', 'method': 'CASH', 'reference': '"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 525,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C3 Sensitive"
+        ]
+      },
+      "excerpt": "[2026-12-19 13:05:05,027: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********01 template=lab_results_released params={'entity_type': 'lab_order', 'entity_id': '5c650083-fa47-4284-925a-2dd9363fc509', 'patient_id': '4cdfba2b-7983-4cf8-b31b-52c04047528d', 'order_reference': '5C650083', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'dedupe_key': 'lab.resu"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 526,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C3 Sensitive"
+        ]
+      },
+      "excerpt": "[2026-12-19 13:05:05,137: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********03 template=receipt params={'entity_type': 'invoice', 'entity_id': 'b31a3076-44f5-47ab-bd07-651eb37cb559', 'patient_id': '4cdfba2b-7983-4cf8-b31b-52c04047528d', 'patient_name': 'C3 Sensitive', 'patient_number': 'MF-2026-000003', 'invoice_number': 'INV-2026-000007', 'amount': '600.00', 'method': 'CASH', 'reference': '"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 527,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C3 Sensitive"
+        ]
+      },
+      "excerpt": "[2026-12-19 13:05:05,232: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********03 template=lab_report_shared params={'entity_type': 'lab_report', 'entity_id': '0cb74b95-4656-47b7-9abe-916f9e33d515', 'patient_id': '4cdfba2b-7983-4cf8-b31b-52c04047528d', 'report_reference': 'LAB-RPT-2026-000006', 'order_reference': '3FCBACFB', 'doctor_name': 'Amina Ordering', 'amended': 'no', 'patient_notify': Tr"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 528,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C3 Sensitive"
+        ]
+      },
+      "excerpt": "[2026-12-19 13:05:05,329: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********03 template=lab_report_shared params={'entity_type': 'lab_report', 'entity_id': '0cb74b95-4656-47b7-9abe-916f9e33d515', 'patient_id': '4cdfba2b-7983-4cf8-b31b-52c04047528d', 'report_reference': 'LAB-RPT-2026-000006', 'order_reference': '3FCBACFB', 'doctor_name': 'Amina Ordering', 'amended': 'no', 'patient_notify': Tr"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 529,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C3 Sensitive"
+        ]
+      },
+      "excerpt": "[2026-12-19 13:05:05,442: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********01 template=lab_critical_result params={'entity_type': 'lab_critical_alert', 'entity_id': '9baf599a-82b0-4b70-9903-b951f384b78e', 'patient_id': '4cdfba2b-7983-4cf8-b31b-52c04047528d', 'order_reference': '3FCBACFB', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'severity': 'CR"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 530,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C3 Sensitive"
+        ]
+      },
+      "excerpt": "[2026-12-19 13:05:05,546: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********01 template=lab_results_released params={'entity_type': 'lab_order', 'entity_id': '3fcbacfb-cfe4-4cc6-8d7b-e22172acff60', 'patient_id': '4cdfba2b-7983-4cf8-b31b-52c04047528d', 'order_reference': '3FCBACFB', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'dedupe_key': 'lab.resu"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 575,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 13:09:09,420: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********04 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': 'fdd1b639-9321-419e-9911-7a05fb9312ed', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'FF9B4732', 'recipient_user_ids': ['8b51580f-71aa-4bbd-8e0a-8a5edef49209'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 576,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C3 Sensitive"
+        ]
+      },
+      "excerpt": "[2026-12-19 13:09:10,369: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********03 template=lab_report_shared params={'entity_type': 'lab_report', 'entity_id': '0cb74b95-4656-47b7-9abe-916f9e33d515', 'patient_id': '4cdfba2b-7983-4cf8-b31b-52c04047528d', 'report_reference': 'LAB-RPT-2026-000006', 'order_reference': '3FCBACFB', 'doctor_name': 'Amina Ordering', 'amended': 'no', 'patient_notify': Tr"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 613,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 13:12:08,406: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********00 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': '6eebb5a6-5206-44b8-aba9-2753d2409567', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '54190229', 'recipient_user_ids': ['bba309a1-5e13-4e4a-9310-3eee3d696af9'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 704,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 13:20:10,098: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********04 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': '80a64818-cf74-452c-8fce-40616610f536', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '2EA4FD54', 'recipient_user_ids': ['8b51580f-71aa-4bbd-8e0a-8a5edef49209'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 724,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 13:22:13,533: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********01 template=lab_critical_result params={'entity_type': 'lab_critical_alert', 'entity_id': '49218a3a-885d-483e-a9e0-78156fb3486c', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'CFF231BA', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'channels_overr"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 738,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 13:23:23,191: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********04 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': '49218a3a-885d-483e-a9e0-78156fb3486c', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'CFF231BA', 'recipient_user_ids': ['8b51580f-71aa-4bbd-8e0a-8a5edef49209'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 1033,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 13:51:26,410: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********04 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': '430b555e-255b-4421-90f3-6fb56acde22d', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '99B7E2DF', 'recipient_user_ids': ['8b51580f-71aa-4bbd-8e0a-8a5edef49209'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 1180,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 14:05:27,572: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********02 template=receipt params={'entity_type': 'invoice', 'entity_id': 'ce86b1e4-2751-445d-b94b-cc146d5ee448', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'patient_name': 'C2 Critical', 'patient_number': 'MF-2026-000002', 'invoice_number': 'INV-2026-000009', 'amount': '500.00', 'method': 'CASH', 'reference': 'C"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 1181,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 14:05:27,635: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********02 template=receipt params={'entity_type': 'invoice', 'entity_id': '9e6d7fd2-2580-4a95-883a-86ef603c3ca4', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'patient_name': 'C2 Critical', 'patient_number': 'MF-2026-000002', 'invoice_number': 'INV-2026-000010', 'amount': '500.00', 'method': 'CASH', 'reference': 'C"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 1182,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 14:05:27,695: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********01 template=lab_results_released params={'entity_type': 'lab_order', 'entity_id': 'dea95971-d911-4bc6-a47d-9e41b2376520', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'DEA95971', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'dedupe_key': 'lab.resu"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 1486,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 14:34:30,113: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********04 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': 'f3832323-ea9c-4256-9051-2000cca9881d', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '33E4E816', 'recipient_user_ids': ['8b51580f-71aa-4bbd-8e0a-8a5edef49209'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 1602,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 14:45:32,899: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********01 template=lab_critical_result params={'entity_type': 'lab_critical_alert', 'entity_id': 'fdd1b639-9321-419e-9911-7a05fb9312ed', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'FF9B4732', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'severity': 'CR"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 1603,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 14:45:32,973: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********01 template=lab_results_released params={'entity_type': 'lab_order', 'entity_id': 'ff9b4732-7537-4689-a8b8-6509a10e5216', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'FF9B4732', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'dedupe_key': 'lab.resu"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 1604,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 14:45:33,023: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********02 template=receipt params={'entity_type': 'invoice', 'entity_id': '59f1368e-68f0-46f0-95bd-03a70b9232e4', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'patient_name': 'C2 Critical', 'patient_number': 'MF-2026-000002', 'invoice_number': 'INV-2026-000011', 'amount': '500.00', 'method': 'CASH', 'reference': 'C"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 1761,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C4 Amend"
+        ]
+      },
+      "excerpt": "[2026-12-19 15:00:34,866: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********04 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': '71d83b57-204e-4684-a7c6-6b77c5b5c4f8', 'patient_id': 'ee8edc65-84f9-4ff3-9b36-6116f9f0f13f', 'order_reference': '43B24F12', 'recipient_user_ids': ['8b51580f-71aa-4bbd-8e0a-8a5edef49209'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 1784,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C4 Amend"
+        ]
+      },
+      "excerpt": "[2026-12-19 15:02:34,865: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********04 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': '9f6e3769-001d-4883-a936-7d925a92f942', 'patient_id': 'ee8edc65-84f9-4ff3-9b36-6116f9f0f13f', 'order_reference': 'FD73AA76', 'recipient_user_ids': ['8b51580f-71aa-4bbd-8e0a-8a5edef49209'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 1785,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C4 Amend"
+        ]
+      },
+      "excerpt": "[2026-12-19 15:02:34,906: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********00 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': '9f6e3769-001d-4883-a936-7d925a92f942', 'patient_id': 'ee8edc65-84f9-4ff3-9b36-6116f9f0f13f', 'order_reference': 'FD73AA76', 'recipient_user_ids': ['bba309a1-5e13-4e4a-9310-3eee3d696af9'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 2078,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 15:30:43,383: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********01 template=lab_critical_result params={'entity_type': 'lab_critical_alert', 'entity_id': '6eebb5a6-5206-44b8-aba9-2753d2409567', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '54190229', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'severity': 'CR"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 2079,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 15:30:43,446: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********01 template=lab_results_released params={'entity_type': 'lab_order', 'entity_id': '54190229-b11b-492b-8221-03968854ea75', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '54190229', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'dedupe_key': 'lab.resu"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 2080,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 15:30:43,497: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********02 template=receipt params={'entity_type': 'invoice', 'entity_id': 'bff8aeec-2f93-421b-8381-7245877519cb', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'patient_name': 'C2 Critical', 'patient_number': 'MF-2026-000002', 'invoice_number': 'INV-2026-000012', 'amount': '500.00', 'method': 'CASH', 'reference': 'C"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 2393,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 16:00:53,025: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********02 template=receipt params={'entity_type': 'invoice', 'entity_id': 'ce998604-e5fa-4ae6-b850-aeb36f7faa57', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'patient_name': 'C2 Critical', 'patient_number': 'MF-2026-000002', 'invoice_number': 'INV-2026-000013', 'amount': '500.00', 'method': 'CASH', 'reference': 'C"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 2394,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 16:00:53,494: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********01 template=lab_results_released params={'entity_type': 'lab_order', 'entity_id': '4f90e2a6-1f2e-4af5-9f71-e71aeb7346f5', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '4F90E2A6', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'dedupe_key': 'lab.resu"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 2395,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 16:00:53,919: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********01 template=lab_critical_result params={'entity_type': 'lab_critical_alert', 'entity_id': 'ff6631d4-e90f-4e77-a8ab-8f00729d78fc', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '4F90E2A6', 'recipient_user_ids': ['d4a4cb48-aabf-4206-8081-bbb1a35e06c6'], 'staff_external': True, 'severity': 'CR"
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 2630,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 16:42:06,623: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********04 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': '80775c21-8e8c-4e1a-a2f8-a32f126f0bd6', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'AE1D889B', 'recipient_user_ids': ['8b51580f-71aa-4bbd-8e0a-8a5edef49209'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 2631,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 16:42:06,687: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********04 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': 'd05d85ec-6977-48c4-8182-ea71dce4a899', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '7C415E62', 'recipient_user_ids': ['8b51580f-71aa-4bbd-8e0a-8a5edef49209'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 2632,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 16:42:06,751: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********04 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': 'c9438940-5821-480a-b977-484f1e969d41', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'DCC18702', 'recipient_user_ids': ['8b51580f-71aa-4bbd-8e0a-8a5edef49209'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 2633,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 16:42:06,824: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********04 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': 'f49f5c99-f209-4418-a52f-47b7b1f27015', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '6E1FBE27', 'recipient_user_ids': ['8b51580f-71aa-4bbd-8e0a-8a5edef49209'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 2634,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 16:42:06,865: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********04 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': '809b5ac6-eeae-4b01-8829-cfea9c25c5e9', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'DCC18702', 'recipient_user_ids': ['8b51580f-71aa-4bbd-8e0a-8a5edef49209'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 2635,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 16:42:06,906: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********04 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': '9a1db817-ca73-4fee-9d78-40527d3351ea', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '73EB65DA', 'recipient_user_ids': ['8b51580f-71aa-4bbd-8e0a-8a5edef49209'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 2636,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 16:42:06,964: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********00 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': '80775c21-8e8c-4e1a-a2f8-a32f126f0bd6', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'AE1D889B', 'recipient_user_ids': ['bba309a1-5e13-4e4a-9310-3eee3d696af9'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 2637,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 16:42:07,029: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********00 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': 'd05d85ec-6977-48c4-8182-ea71dce4a899', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '7C415E62', 'recipient_user_ids': ['bba309a1-5e13-4e4a-9310-3eee3d696af9'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 2638,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 16:42:07,077: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********00 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': 'c9438940-5821-480a-b977-484f1e969d41', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'DCC18702', 'recipient_user_ids': ['bba309a1-5e13-4e4a-9310-3eee3d696af9'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 2639,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 16:42:07,120: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********00 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': 'f49f5c99-f209-4418-a52f-47b7b1f27015', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '6E1FBE27', 'recipient_user_ids': ['bba309a1-5e13-4e4a-9310-3eee3d696af9'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 2640,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 16:42:07,166: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********00 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': '809b5ac6-eeae-4b01-8829-cfea9c25c5e9', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': 'DCC18702', 'recipient_user_ids': ['bba309a1-5e13-4e4a-9310-3eee3d696af9'], 'staff_external': True, 'severity': "
+    },
+    {
+      "file": "worker-step4.log",
+      "line": 2641,
+      "categories": [
+        "patient_name"
+      ],
+      "matches": {
+        "patient_name": [
+          "C2 Critical"
+        ]
+      },
+      "excerpt": "[2026-12-19 16:42:07,207: INFO/ForkPoolWorker-8] Simulated WhatsApp to=+2*********00 template=lab_critical_escalated params={'entity_type': 'lab_critical_alert', 'entity_id': '9a1db817-ca73-4fee-9d78-40527d3351ea', 'patient_id': '3a3c7821-c235-4468-828b-c18606cbbe1e', 'order_reference': '73EB65DA', 'recipient_user_ids': ['bba309a1-5e13-4e4a-9310-3eee3d696af9'], 'staff_external': True, 'severity': "
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "order_id": "6e1fbe27-ed68-4787-9808-1d84d2d06517",
+  "checks": [
+    {
+      "label": "dr_a_missing_confirm",
+      "caller": "dr_a",
+      "body": {},
+      "expected": 422,
+      "actual": 422,
+      "error_code": "LAB_CRITICAL_CONTACT_CONFIRM_REQUIRED",
+      "match": true
+    },
+    {
+      "label": "dr_a_string_confirm",
+      "caller": "dr_a",
+      "body": {
+        "critical_contact_confirmed": "true"
+      },
+      "expected": 422,
+      "actual": 422,
+      "error_code": "LAB_CRITICAL_CONTACT_CONFIRM_REQUIRED",
+      "match": true
+    },
+    {
+      "label": "dr_b_during_missing_confirm",
+      "caller": "dr_b_during",
+      "body": {},
+      "expected": 422,
+      "actual": 422,
+      "error_code": "LAB_CRITICAL_CONTACT_CONFIRM_REQUIRED",
+      "match": true
+    },
+    {
+      "label": "admin_missing_reason",
+      "caller": "admin",
+      "body": {
+        "critical_contact_confirmed": true
+      },
+      "expected": 422,
+      "actual": 422,
+      "error_code": null,
+      "match": true
+    }
+  ]
+}

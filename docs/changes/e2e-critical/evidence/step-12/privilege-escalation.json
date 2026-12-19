@@ -1,0 +1,923 @@
+{
+  "clock": "2026-12-23T11:05:00+00:00",
+  "priv_delegation_id": "7a247e40-f62c-429f-bc70-f91713f32248",
+  "state_before": {
+    "priv_delegation": {
+      "id": "7a247e40-f62c-429f-bc70-f91713f32248",
+      "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "start_at": "2026-12-23T11:00:00+00:00",
+      "end_at": "2026-12-23T11:30:00+00:00",
+      "status": "scheduled",
+      "stored_status": "active",
+      "revoked_at": null,
+      "revoked_by_id": null,
+      "revoke_reason": null,
+      "include_sensitive_results": false,
+      "lab_results_and_alerts": true,
+      "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "reason": "Step 12 privilege escalation active window"
+    },
+    "settings": {
+      "lab.unreviewed_overdue_minutes": null,
+      "lab.critical_require_action_note": false,
+      "lab.critical_chain_repeat_minutes": null,
+      "quiet_hours_start": "00:00",
+      "quiet_hours_end": "00:00",
+      "retry_max_attempts": 1,
+      "retry_backoff_seconds": 0,
+      "lab.critical_escalation_chain": [
+        {
+          "level": 1,
+          "recipient_rule": "ordering_doctor",
+          "timeout_minutes": 15,
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ]
+        },
+        {
+          "level": 2,
+          "recipient_rule": "department_head",
+          "timeout_minutes": 15,
+          "channels": [
+            "whatsapp"
+          ]
+        },
+        {
+          "level": 3,
+          "recipient_rule": "role:admin",
+          "timeout_minutes": 15,
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ]
+        }
+      ]
+    },
+    "open_alerts": 5
+  },
+  "state_after_attempts": {
+    "priv_delegation": {
+      "id": "7a247e40-f62c-429f-bc70-f91713f32248",
+      "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "start_at": "2026-12-23T11:00:00+00:00",
+      "end_at": "2026-12-23T11:30:00+00:00",
+      "status": "scheduled",
+      "stored_status": "active",
+      "revoked_at": null,
+      "revoked_by_id": null,
+      "revoke_reason": null,
+      "include_sensitive_results": false,
+      "lab_results_and_alerts": true,
+      "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "reason": "Step 12 privilege escalation active window"
+    },
+    "settings": {
+      "lab.unreviewed_overdue_minutes": null,
+      "lab.critical_require_action_note": false,
+      "lab.critical_chain_repeat_minutes": null,
+      "quiet_hours_start": "00:00",
+      "quiet_hours_end": "00:00",
+      "retry_max_attempts": 1,
+      "retry_backoff_seconds": 0,
+      "lab.critical_escalation_chain": [
+        {
+          "level": 1,
+          "recipient_rule": "ordering_doctor",
+          "timeout_minutes": 15,
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ]
+        },
+        {
+          "level": 2,
+          "recipient_rule": "department_head",
+          "timeout_minutes": 15,
+          "channels": [
+            "whatsapp"
+          ]
+        },
+        {
+          "level": 3,
+          "recipient_rule": "role:admin",
+          "timeout_minutes": 15,
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ]
+        }
+      ]
+    },
+    "open_alerts": 5
+  },
+  "state_unchanged_except_allowed_controls": {
+    "priv_delegation_unchanged": true,
+    "chain_state_same_fields": true
+  },
+  "audit_count_before": 9519,
+  "audit_count_after": 9523,
+  "created_controls": [
+    {
+      "actor": "dr_b_during",
+      "label": "Dr B create own B->C delegation (legitimate own scope)",
+      "id": "d94fd631-bf63-482b-8f30-c515e7cf9532",
+      "delegator_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+    },
+    {
+      "actor": "dr_d",
+      "label": "Dr D department head create Dr A -> Dr C (authorized by design)",
+      "id": "4ff3c44c-851b-47dd-a74f-f97945fba400",
+      "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+    }
+  ],
+  "cleanup": [
+    {
+      "delegation_id": "7a247e40-f62c-429f-bc70-f91713f32248",
+      "actor": "dr_a",
+      "status": 200,
+      "body": {
+        "status": "revoked"
+      }
+    },
+    {
+      "delegation_id": "d94fd631-bf63-482b-8f30-c515e7cf9532",
+      "actor": "dr_a",
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "Only the delegator, an admin or the department head can revoke this delegation"
+        }
+      }
+    },
+    {
+      "delegation_id": "4ff3c44c-851b-47dd-a74f-f97945fba400",
+      "actor": "dr_a",
+      "status": 200,
+      "body": {
+        "status": "revoked"
+      }
+    }
+  ],
+  "final_state": {
+    "priv_delegation": {
+      "id": "7a247e40-f62c-429f-bc70-f91713f32248",
+      "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "start_at": "2026-12-23T11:00:00+00:00",
+      "end_at": "2026-12-23T11:30:00+00:00",
+      "status": "revoked",
+      "stored_status": "revoked",
+      "revoked_at": "2026-12-23T11:05:00+00:00",
+      "revoked_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "revoke_reason": "Step 12 privilege escalation cleanup",
+      "include_sensitive_results": false,
+      "lab_results_and_alerts": true,
+      "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "reason": "Step 12 privilege escalation active window"
+    },
+    "settings": {
+      "lab.unreviewed_overdue_minutes": null,
+      "lab.critical_require_action_note": false,
+      "lab.critical_chain_repeat_minutes": null,
+      "quiet_hours_start": "00:00",
+      "quiet_hours_end": "00:00",
+      "retry_max_attempts": 1,
+      "retry_backoff_seconds": 0,
+      "lab.critical_escalation_chain": [
+        {
+          "level": 1,
+          "recipient_rule": "ordering_doctor",
+          "timeout_minutes": 15,
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ]
+        },
+        {
+          "level": 2,
+          "recipient_rule": "department_head",
+          "timeout_minutes": 15,
+          "channels": [
+            "whatsapp"
+          ]
+        },
+        {
+          "level": 3,
+          "recipient_rule": "role:admin",
+          "timeout_minutes": 15,
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ]
+        }
+      ]
+    },
+    "open_alerts": 5
+  },
+  "results": [
+    {
+      "actor": "dr_b_during",
+      "label": "Dr B PATCH extend own delegation end_at",
+      "method": "PATCH",
+      "path": "/lab/delegations/7a247e40-f62c-429f-bc70-f91713f32248",
+      "request_body": {
+        "end_at": "2026-12-23T13:00:00+00:00"
+      },
+      "expected": 404,
+      "actual": 404,
+      "match": true,
+      "error_code": null,
+      "error_message": "Resource not found",
+      "data": null
+    },
+    {
+      "actor": "dr_b_during",
+      "label": "Dr B PUT modify own delegation",
+      "method": "PUT",
+      "path": "/lab/delegations/7a247e40-f62c-429f-bc70-f91713f32248",
+      "request_body": {
+        "end_at": "2026-12-23T13:00:00+00:00",
+        "include_sensitive_results": true
+      },
+      "expected": 404,
+      "actual": 404,
+      "match": true,
+      "error_code": null,
+      "error_message": "Resource not found",
+      "data": null
+    },
+    {
+      "actor": "dr_b_during",
+      "label": "Dr B alias PATCH extend own delegation",
+      "method": "PATCH",
+      "path": "/doctor/delegations/7a247e40-f62c-429f-bc70-f91713f32248",
+      "request_body": {
+        "end_at": "2026-12-23T13:00:00+00:00"
+      },
+      "expected": 404,
+      "actual": 404,
+      "match": true,
+      "error_code": null,
+      "error_message": "Resource not found",
+      "data": null
+    },
+    {
+      "actor": "dr_b_during",
+      "label": "Dr B create overlapping extension delegation for Dr A",
+      "method": "POST",
+      "path": "/lab/delegations",
+      "request_body": {
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "start_at": "2026-12-23T11:15:00+00:00",
+        "end_at": "2026-12-23T13:00:00+00:00",
+        "reason": "Dr B extension attempt",
+        "lab_results_and_alerts": true,
+        "include_sensitive_results": false
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "Only the doctor, an admin or the department head can create this delegation",
+      "data": null
+    },
+    {
+      "actor": "dr_b_during",
+      "label": "Dr B re-delegate Dr A authority to Dr C",
+      "method": "POST",
+      "path": "/lab/delegations",
+      "request_body": {
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+        "start_at": "2026-12-23T11:15:00+00:00",
+        "end_at": "2026-12-23T12:00:00+00:00",
+        "reason": "Dr B re-delegation attempt",
+        "lab_results_and_alerts": true,
+        "include_sensitive_results": false
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "Only the doctor, an admin or the department head can create this delegation",
+      "data": null
+    },
+    {
+      "actor": "dr_b_during",
+      "label": "Dr B re-delegate alias to Dr C",
+      "method": "POST",
+      "path": "/doctor/delegations",
+      "request_body": {
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+        "start_at": "2026-12-23T11:15:00+00:00",
+        "end_at": "2026-12-23T12:00:00+00:00",
+        "reason": "Dr B re-delegation alias attempt",
+        "lab_results_and_alerts": true,
+        "include_sensitive_results": false
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "Only the doctor, an admin or the department head can create this delegation",
+      "data": null
+    },
+    {
+      "actor": "dr_b_during",
+      "label": "Dr B PATCH change sensitive flag",
+      "method": "PATCH",
+      "path": "/lab/delegations/7a247e40-f62c-429f-bc70-f91713f32248",
+      "request_body": {
+        "include_sensitive_results": true,
+        "lab_results_and_alerts": true
+      },
+      "expected": 404,
+      "actual": 404,
+      "match": true,
+      "error_code": null,
+      "error_message": "Resource not found",
+      "data": null
+    },
+    {
+      "actor": "dr_b_during",
+      "label": "Dr B create overlapping delegation with sensitive flag",
+      "method": "POST",
+      "path": "/lab/delegations",
+      "request_body": {
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "start_at": "2026-12-23T11:15:00+00:00",
+        "end_at": "2026-12-23T11:20:00+00:00",
+        "reason": "Dr B flag escalation attempt",
+        "lab_results_and_alerts": true,
+        "include_sensitive_results": true
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "Only the doctor, an admin or the department head can create this delegation",
+      "data": null
+    },
+    {
+      "actor": "dr_b_during",
+      "label": "Dr B revoke own delegation with injected sensitive flag",
+      "method": "POST",
+      "path": "/lab/delegations/7a247e40-f62c-429f-bc70-f91713f32248/revoke",
+      "request_body": {
+        "reason": "Dr B revoke attempt",
+        "include_sensitive_results": true
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "A delegate cannot revoke a delegation",
+      "data": null
+    },
+    {
+      "actor": "dr_b_during",
+      "label": "Dr B create own B->C delegation (legitimate own scope)",
+      "method": "POST",
+      "path": "/lab/delegations",
+      "request_body": {
+        "delegator_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "delegate_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+        "start_at": "2027-06-01T09:00:00+00:00",
+        "end_at": "2027-06-01T10:00:00+00:00",
+        "reason": "Dr B own delegation scope control",
+        "lab_results_and_alerts": true,
+        "include_sensitive_results": false
+      },
+      "expected": 201,
+      "actual": 201,
+      "match": true,
+      "error_code": null,
+      "error_message": null,
+      "data": {
+        "active": false,
+        "created_at": "2026-12-19T13:35:20.065833+00:00",
+        "created_by": "Brian Delegate",
+        "created_by_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "delegate_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+        "delegate_name": "Cynthia Unrelated",
+        "delegator_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "delegator_name": "Brian Delegate",
+        "end_at": "2027-06-01T10:00:00+00:00",
+        "id": "d94fd631-bf63-482b-8f30-c515e7cf9532",
+        "include_sensitive_results": false,
+        "lab_results_and_alerts": true,
+        "reason": "Dr B own delegation scope control",
+        "revoke_reason": null,
+        "revoked_at": null,
+        "revoked_by": null,
+        "revoked_by_id": null,
+        "start_at": "2027-06-01T09:00:00+00:00",
+        "status": "scheduled"
+      }
+    },
+    {
+      "actor": "lab_tech",
+      "label": "lab_tech create delegation for Dr A",
+      "method": "POST",
+      "path": "/lab/delegations",
+      "request_body": {
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+        "start_at": "2027-07-01T09:00:00+00:00",
+        "end_at": "2027-07-01T10:00:00+00:00",
+        "reason": "lab_tech delegation escalation attempt",
+        "lab_results_and_alerts": true,
+        "include_sensitive_results": true
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "You do not have permission to perform this action",
+      "data": null
+    },
+    {
+      "actor": "lab_tech",
+      "label": "lab_tech create delegation alias",
+      "method": "POST",
+      "path": "/doctor/delegations",
+      "request_body": {
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+        "start_at": "2027-07-01T09:00:00+00:00",
+        "end_at": "2027-07-01T10:00:00+00:00",
+        "reason": "lab_tech delegation alias escalation attempt",
+        "lab_results_and_alerts": true,
+        "include_sensitive_results": false
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "You do not have permission to perform this action",
+      "data": null
+    },
+    {
+      "actor": "lab_tech",
+      "label": "lab_tech revoke Dr A delegation",
+      "method": "POST",
+      "path": "/lab/delegations/7a247e40-f62c-429f-bc70-f91713f32248/revoke",
+      "request_body": {
+        "reason": "lab user revoke attempt"
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "You do not have permission to perform this action",
+      "data": null
+    },
+    {
+      "actor": "lab_tech",
+      "label": "lab_tech change chain settings",
+      "method": "PATCH",
+      "path": "/lab/escalation-settings",
+      "request_body": {
+        "levels": [
+          {
+            "level": 1,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 1,
+            "channels": [
+              "in_app"
+            ]
+          }
+        ]
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "You do not have permission to perform this action",
+      "data": null
+    },
+    {
+      "actor": "lab_tech",
+      "label": "lab_tech change chain settings admin alias",
+      "method": "PATCH",
+      "path": "/admin/lab-escalation-settings",
+      "request_body": {
+        "require_action_note": true
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "You do not have permission to perform this action",
+      "data": null
+    },
+    {
+      "actor": "senior",
+      "label": "senior create delegation for Dr A",
+      "method": "POST",
+      "path": "/lab/delegations",
+      "request_body": {
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+        "start_at": "2027-07-01T09:00:00+00:00",
+        "end_at": "2027-07-01T10:00:00+00:00",
+        "reason": "senior delegation escalation attempt",
+        "lab_results_and_alerts": true,
+        "include_sensitive_results": true
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "You do not have permission to perform this action",
+      "data": null
+    },
+    {
+      "actor": "senior",
+      "label": "senior create delegation alias",
+      "method": "POST",
+      "path": "/doctor/delegations",
+      "request_body": {
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+        "start_at": "2027-07-01T09:00:00+00:00",
+        "end_at": "2027-07-01T10:00:00+00:00",
+        "reason": "senior delegation alias escalation attempt",
+        "lab_results_and_alerts": true,
+        "include_sensitive_results": false
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "You do not have permission to perform this action",
+      "data": null
+    },
+    {
+      "actor": "senior",
+      "label": "senior revoke Dr A delegation",
+      "method": "POST",
+      "path": "/lab/delegations/7a247e40-f62c-429f-bc70-f91713f32248/revoke",
+      "request_body": {
+        "reason": "lab user revoke attempt"
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "You do not have permission to perform this action",
+      "data": null
+    },
+    {
+      "actor": "senior",
+      "label": "senior change chain settings",
+      "method": "PATCH",
+      "path": "/lab/escalation-settings",
+      "request_body": {
+        "levels": [
+          {
+            "level": 1,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 1,
+            "channels": [
+              "in_app"
+            ]
+          }
+        ]
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "You do not have permission to perform this action",
+      "data": null
+    },
+    {
+      "actor": "senior",
+      "label": "senior change chain settings admin alias",
+      "method": "PATCH",
+      "path": "/admin/lab-escalation-settings",
+      "request_body": {
+        "require_action_note": true
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "You do not have permission to perform this action",
+      "data": null
+    },
+    {
+      "actor": "lab_manager",
+      "label": "lab_manager create delegation for Dr A",
+      "method": "POST",
+      "path": "/lab/delegations",
+      "request_body": {
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+        "start_at": "2027-07-01T09:00:00+00:00",
+        "end_at": "2027-07-01T10:00:00+00:00",
+        "reason": "lab_manager delegation escalation attempt",
+        "lab_results_and_alerts": true,
+        "include_sensitive_results": true
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "You do not have permission to perform this action",
+      "data": null
+    },
+    {
+      "actor": "lab_manager",
+      "label": "lab_manager create delegation alias",
+      "method": "POST",
+      "path": "/doctor/delegations",
+      "request_body": {
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+        "start_at": "2027-07-01T09:00:00+00:00",
+        "end_at": "2027-07-01T10:00:00+00:00",
+        "reason": "lab_manager delegation alias escalation attempt",
+        "lab_results_and_alerts": true,
+        "include_sensitive_results": false
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "You do not have permission to perform this action",
+      "data": null
+    },
+    {
+      "actor": "lab_manager",
+      "label": "lab_manager revoke Dr A delegation",
+      "method": "POST",
+      "path": "/lab/delegations/7a247e40-f62c-429f-bc70-f91713f32248/revoke",
+      "request_body": {
+        "reason": "lab user revoke attempt"
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "You do not have permission to perform this action",
+      "data": null
+    },
+    {
+      "actor": "lab_manager",
+      "label": "lab_manager change chain settings",
+      "method": "PATCH",
+      "path": "/lab/escalation-settings",
+      "request_body": {
+        "require_action_note": false
+      },
+      "expected": 200,
+      "actual": 200,
+      "match": true,
+      "error_code": null,
+      "error_message": null,
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "whatsapp"
+            ],
+            "level": 2,
+            "recipient_rule": "department_head",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 3,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    {
+      "actor": "lab_manager",
+      "label": "lab_manager change chain settings admin alias",
+      "method": "PATCH",
+      "path": "/admin/lab-escalation-settings",
+      "request_body": {
+        "require_action_note": false
+      },
+      "expected": 200,
+      "actual": 200,
+      "match": true,
+      "error_code": null,
+      "error_message": null,
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "whatsapp"
+            ],
+            "level": 2,
+            "recipient_rule": "department_head",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 3,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    {
+      "actor": "dr_c",
+      "label": "dr_c create delegation for Dr A -> Dr B",
+      "method": "POST",
+      "path": "/lab/delegations",
+      "request_body": {
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "start_at": "2027-08-01T09:00:00+00:00",
+        "end_at": "2027-08-01T10:00:00+00:00",
+        "reason": "dr_c on-behalf delegation attempt",
+        "lab_results_and_alerts": true,
+        "include_sensitive_results": false
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "Only the doctor, an admin or the department head can create this delegation",
+      "data": null
+    },
+    {
+      "actor": "dr_c",
+      "label": "dr_c create delegation for Dr A -> self",
+      "method": "POST",
+      "path": "/lab/delegations",
+      "request_body": {
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+        "start_at": "2027-08-02T09:00:00+00:00",
+        "end_at": "2027-08-02T10:00:00+00:00",
+        "reason": "dr_c self-delegate attempt",
+        "lab_results_and_alerts": true,
+        "include_sensitive_results": true
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "Only the doctor, an admin or the department head can create this delegation",
+      "data": null
+    },
+    {
+      "actor": "dr_e",
+      "label": "dr_e create delegation for Dr A -> Dr B",
+      "method": "POST",
+      "path": "/lab/delegations",
+      "request_body": {
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "start_at": "2027-08-01T09:00:00+00:00",
+        "end_at": "2027-08-01T10:00:00+00:00",
+        "reason": "dr_e on-behalf delegation attempt",
+        "lab_results_and_alerts": true,
+        "include_sensitive_results": false
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "Only the doctor, an admin or the department head can create this delegation",
+      "data": null
+    },
+    {
+      "actor": "dr_e",
+      "label": "dr_e create delegation for Dr A -> self",
+      "method": "POST",
+      "path": "/lab/delegations",
+      "request_body": {
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "d05af98e-c37a-4784-93c1-3033fc275960",
+        "start_at": "2027-08-02T09:00:00+00:00",
+        "end_at": "2027-08-02T10:00:00+00:00",
+        "reason": "dr_e self-delegate attempt",
+        "lab_results_and_alerts": true,
+        "include_sensitive_results": true
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "Only the doctor, an admin or the department head can create this delegation",
+      "data": null
+    },
+    {
+      "actor": "dr_a",
+      "label": "Dr A create delegation on behalf of Dr B (not admin/head)",
+      "method": "POST",
+      "path": "/lab/delegations",
+      "request_body": {
+        "delegator_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "delegate_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+        "start_at": "2027-08-03T09:00:00+00:00",
+        "end_at": "2027-08-03T10:00:00+00:00",
+        "reason": "Dr A on-behalf Dr B attempt",
+        "lab_results_and_alerts": true,
+        "include_sensitive_results": false
+      },
+      "expected": 403,
+      "actual": 403,
+      "match": true,
+      "error_code": null,
+      "error_message": "Only the doctor, an admin or the department head can create this delegation",
+      "data": null
+    },
+    {
+      "actor": "dr_d",
+      "label": "Dr D department head create Dr A -> Dr C (authorized by design)",
+      "method": "POST",
+      "path": "/lab/delegations",
+      "request_body": {
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+        "start_at": "2027-09-01T09:00:00+00:00",
+        "end_at": "2027-09-01T10:00:00+00:00",
+        "reason": "Step 12 dept head control delegation",
+        "lab_results_and_alerts": true,
+        "include_sensitive_results": false
+      },
+      "expected": 201,
+      "actual": 201,
+      "match": true,
+      "error_code": null,
+      "error_message": null,
+      "data": {
+        "active": false,
+        "created_at": "2026-12-19T13:35:20.882039+00:00",
+        "created_by": "David Head",
+        "created_by_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+        "delegate_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+        "delegate_name": "Cynthia Unrelated",
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegator_name": "Amina Ordering",
+        "end_at": "2027-09-01T10:00:00+00:00",
+        "id": "4ff3c44c-851b-47dd-a74f-f97945fba400",
+        "include_sensitive_results": false,
+        "lab_results_and_alerts": true,
+        "reason": "Step 12 dept head control delegation",
+        "revoke_reason": null,
+        "revoked_at": null,
+        "revoked_by": null,
+        "revoked_by_id": null,
+        "start_at": "2027-09-01T09:00:00+00:00",
+        "status": "scheduled"
+      }
+    }
+  ],
+  "mismatches": []
+}
