@@ -1,0 +1,30 @@
+{
+  "E": {
+    "label": "E pre-escalated",
+    "order_id": "246d66cb-6827-4431-8402-3137c8631836",
+    "order_reference": "246D66CB",
+    "item_id": "c73761fc-5dd9-4376-b504-48b3d682c82e",
+    "specimen_id": "9eb05fee-6221-4a88-8b26-a7be180528e8",
+    "invoice_id": "4bb32919-972e-44df-b3d1-1e2b4203fd74",
+    "value": 2.2,
+    "alert_id": "167f8464-f327-424f-9aca-7989f28cc2ad",
+    "alert_at_release": {
+      "acknowledged_at": null,
+      "acknowledged_by": null,
+      "acknowledged_on_behalf": false,
+      "age_minutes": 0,
+      "escalated_at": null,
+      "id": "167f8464-f327-424f-9aca-7989f28cc2ad",
+      "item_id": "c73761fc-5dd9-4376-b504-48b3d682c82e",
+      "order_id": "246d66cb-6827-4431-8402-3137c8631836",
+      "order_reference": "246D66CB",
+      "ordering_doctor": "Pre Doctor",
+      "patient_name": "Pre Patient",
+      "patient_number": "MF-2026-000001",
+      "released_at": "2026-12-19T14:48:15.877605+00:00",
+      "test_name": "E2E TEST – NOT CLINICAL (pre-existing)",
+      "visit_id": "781211b3-2831-43de-82cc-91d69ec45ef3"
+    },
+    "released_at": "2026-12-19T14:48:15.877605+00:00"
+  }
+}

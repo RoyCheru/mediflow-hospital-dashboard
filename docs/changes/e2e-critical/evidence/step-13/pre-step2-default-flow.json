@@ -1,0 +1,333 @@
+{
+  "E_alert": "167f8464-f327-424f-9aca-7989f28cc2ad",
+  "U_alert": "66b06829-7c1c-46f7-9dd8-d3a52fb2c362",
+  "cleanup_old_open_alerts": [
+    {
+      "alert_id": "a78edfca-39e4-4426-9e62-93ac796aa060",
+      "order_reference": "7D6A0F0A",
+      "status": 200
+    },
+    {
+      "alert_id": "167f8464-f327-424f-9aca-7989f28cc2ad",
+      "order_reference": "246D66CB",
+      "status": 200
+    }
+  ],
+  "settings_default": {
+    "critical_escalation_minutes": 30,
+    "is_default": true,
+    "levels": [
+      {
+        "channels": [
+          "in_app",
+          "whatsapp",
+          "sms"
+        ],
+        "level": 1,
+        "recipient_rule": "ordering_doctor",
+        "timeout_minutes": 30
+      },
+      {
+        "channels": [
+          "in_app"
+        ],
+        "level": 2,
+        "recipient_rule": "role:admin",
+        "timeout_minutes": null
+      }
+    ],
+    "repeat_interval_minutes": null,
+    "require_action_note": false,
+    "unreviewed_overdue_minutes": null,
+    "warning": null
+  },
+  "chain_rows_in_db": 0,
+  "delegations_in_db": 0,
+  "open_alerts_before_step2": 0,
+  "step2_order": {
+    "order_id": "1a7475e7-5610-4da5-b821-2cc3931c89a3",
+    "order_reference": "1A7475E7",
+    "item_id": "fb95dbde-f62f-4a28-908f-077807de0e45",
+    "specimen_id": "7b10b038-cacd-4589-b55c-1af06b58e7ac",
+    "invoice_id": "ee5bf882-0462-45cd-acbe-45782cbd40da",
+    "alert_id": "9b3641f4-5074-4281-9294-3b1ba323cc88",
+    "flags": {
+      "abnormal": true,
+      "critical": true,
+      "delta": false,
+      "plausibility": false,
+      "resubmitted": false
+    },
+    "communication": {
+      "amendment_id": null,
+      "created_at": "2026-12-19T15:57:28.554604+00:00",
+      "id": "148d2b79-2c68-4b26-94cb-5bd70d17a951",
+      "method": "phone",
+      "note": null,
+      "notified_at": "2026-12-19T15:59:00+00:00",
+      "notified_name": "Pre Doctor",
+      "notified_role": "Ordering doctor",
+      "read_back_confirmed": true,
+      "recorded_by": "Pre Tech"
+    },
+    "verified": "verified"
+  },
+  "alert_at_release": {
+    "acknowledged_at": null,
+    "acknowledged_by": null,
+    "acknowledged_by_id": null,
+    "acknowledged_on_behalf": false,
+    "acknowledged_on_behalf_of": null,
+    "acknowledged_on_behalf_of_name": null,
+    "acknowledgment_note": null,
+    "action_taken": null,
+    "age_minutes": 0,
+    "covering_for": null,
+    "current_level": 1,
+    "current_recipient": "Pre Doctor",
+    "current_recipient_id": "f7143231-a84e-4e12-b31c-0e5345bf546f",
+    "delivery_state": "delivered",
+    "escalated_at": null,
+    "escalated_to": [],
+    "escalation_history": [
+      {
+        "channels": [
+          "in_app",
+          "whatsapp",
+          "sms"
+        ],
+        "error": null,
+        "id": "72a69c5a-d4df-47f4-b4b4-e68f938ba404",
+        "level": 1,
+        "notified_at": "2026-12-19T16:00:00+00:00",
+        "outcome": "notified",
+        "recipient_name": "Pre Doctor",
+        "recipient_rule": "ordering_doctor",
+        "recipient_user_id": "f7143231-a84e-4e12-b31c-0e5345bf546f"
+      }
+    ],
+    "id": "9b3641f4-5074-4281-9294-3b1ba323cc88",
+    "is_covering": false,
+    "is_sensitive": false,
+    "item_id": "fb95dbde-f62f-4a28-908f-077807de0e45",
+    "last_notified_at": "2026-12-19T16:00:00+00:00",
+    "order_id": "1a7475e7-5610-4da5-b821-2cc3931c89a3",
+    "order_reference": "1A7475E7",
+    "ordering_doctor": "Pre Doctor",
+    "ordering_doctor_id": "f7143231-a84e-4e12-b31c-0e5345bf546f",
+    "patient_name": "Pre Patient",
+    "patient_number": "MF-2026-000001",
+    "previous_alert_id": null,
+    "released_at": "2026-12-19T16:00:00+00:00",
+    "test_name": "E2E TEST – NOT CLINICAL (pre-existing)",
+    "visit_id": "781211b3-2831-43de-82cc-91d69ec45ef3"
+  },
+  "alert_db_at_release": {
+    "current_level": 1,
+    "delivery_state": "delivered",
+    "current_recipient_id": "f7143231-a84e-4e12-b31c-0e5345bf546f",
+    "last_notified_at": "2026-12-19T16:00:00+00:00",
+    "notifications": [
+      {
+        "id": "60996e14-06be-4fbf-a321-e461e4f463e3",
+        "event_type": "lab.critical_result",
+        "recipient_user_id": "f7143231-a84e-4e12-b31c-0e5345bf546f",
+        "dedupe_key": "lab.critical_result:9b3641f4-5074-4281-9294-3b1ba323cc88:f7143231-a84e-4e12-b31c-0e5345bf546f",
+        "title": "Critical lab result",
+        "body": "Critical lab result awaiting your acknowledgment for Pre Patient (order 1A7475E7).",
+        "status": "SENT",
+        "created_at": "2026-12-19T15:57:28.996401+00:00"
+      }
+    ],
+    "history": [
+      {
+        "level": 1,
+        "recipient_rule": "ordering_doctor",
+        "recipient_user_id": "f7143231-a84e-4e12-b31c-0e5345bf546f",
+        "channels": [
+          "in_app",
+          "whatsapp",
+          "sms"
+        ],
+        "outcome": "notified",
+        "notified_at": "2026-12-19T16:00:00+00:00"
+      }
+    ],
+    "deliveries_count": 0,
+    "deliveries_summary": []
+  },
+  "job_before_timeout": {
+    "escalated": 0,
+    "minutes": 30
+  },
+  "alert_after_job_1629": {
+    "current_level": 1,
+    "delivery_state": "delivered",
+    "current_recipient_id": "f7143231-a84e-4e12-b31c-0e5345bf546f",
+    "escalated_at": null,
+    "notification_count": 1
+  },
+  "job_at_timeout": {
+    "escalated": 1,
+    "minutes": 30
+  },
+  "alert_after_job_1630": {
+    "current_level": 2,
+    "delivery_state": "delivered",
+    "current_recipient_id": "a03bacbc-030f-4732-959c-87d56d17061c",
+    "last_notified_at": "2026-12-19T16:30:00+00:00",
+    "escalated_at": "2026-12-19T16:30:00+00:00",
+    "history": [
+      {
+        "level": 1,
+        "recipient_rule": "ordering_doctor",
+        "recipient_user_id": "f7143231-a84e-4e12-b31c-0e5345bf546f",
+        "channels": [
+          "in_app",
+          "whatsapp",
+          "sms"
+        ],
+        "outcome": "notified",
+        "notified_at": "2026-12-19T16:00:00+00:00"
+      },
+      {
+        "level": 2,
+        "recipient_rule": "role:admin",
+        "recipient_user_id": "a03bacbc-030f-4732-959c-87d56d17061c",
+        "channels": [
+          "in_app"
+        ],
+        "outcome": "notified",
+        "notified_at": "2026-12-19T16:30:00+00:00"
+      }
+    ],
+    "notifications": [
+      {
+        "event_type": "lab.critical_result",
+        "recipient_user_id": "f7143231-a84e-4e12-b31c-0e5345bf546f",
+        "title": "Critical lab result",
+        "body": "Critical lab result awaiting your acknowledgment for Pre Patient (order 1A7475E7).",
+        "template_key": "lab_critical_result",
+        "dedupe_key": "lab.critical_result:9b3641f4-5074-4281-9294-3b1ba323cc88:f7143231-a84e-4e12-b31c-0e5345bf546f",
+        "status": "SENT"
+      },
+      {
+        "event_type": "lab.critical_escalated",
+        "recipient_user_id": "a03bacbc-030f-4732-959c-87d56d17061c",
+        "title": "Critical lab result not acknowledged",
+        "body": "A critical lab result for Pre Patient (order 1A7475E7) has not been acknowledged by Pre Doctor after 30 minutes.",
+        "template_key": "lab_critical_escalated",
+        "dedupe_key": "lab.critical_escalated:9b3641f4-5074-4281-9294-3b1ba323cc88:level2:a03bacbc-030f-4732-959c-87d56d17061c",
+        "status": "SENT"
+      }
+    ],
+    "audits": [
+      {
+        "action": "lab.critical_escalated",
+        "actor_role": "SYSTEM",
+        "after": {
+          "level": 2,
+          "previous_level": 1,
+          "recipient_rule": "role:admin",
+          "recipients": [
+            "a03bacbc-030f-4732-959c-87d56d17061c"
+          ],
+          "channels": [
+            "in_app"
+          ],
+          "outcome": "delivered",
+          "reason": "Timeout",
+          "minutes": 30,
+          "error": null
+        },
+        "created_at": "2026-12-19T15:57:30.575878+00:00"
+      }
+    ]
+  },
+  "ack_cleanup": {
+    "status": 200,
+    "body": {
+      "data": {
+        "acknowledged_at": "2026-12-19T16:35:00+00:00",
+        "acknowledged_by": "Pre Doctor",
+        "acknowledged_by_id": "f7143231-a84e-4e12-b31c-0e5345bf546f",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "acknowledged_on_behalf_of_name": null,
+        "acknowledgment_note": null,
+        "action_taken": "Step 13 default chain flow acknowledged",
+        "age_minutes": 35,
+        "covering_for": null,
+        "current_level": 2,
+        "current_recipient": "E2E Admin",
+        "current_recipient_id": "a03bacbc-030f-4732-959c-87d56d17061c",
+        "delivery_state": "delivered",
+        "escalated_at": "2026-12-19T16:30:00+00:00",
+        "escalated_to": [
+          "a03bacbc-030f-4732-959c-87d56d17061c"
+        ],
+        "escalation_history": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp",
+              "sms"
+            ],
+            "error": null,
+            "id": "72a69c5a-d4df-47f4-b4b4-e68f938ba404",
+            "level": 1,
+            "notified_at": "2026-12-19T16:00:00+00:00",
+            "outcome": "notified",
+            "recipient_name": "Pre Doctor",
+            "recipient_rule": "ordering_doctor",
+            "recipient_user_id": "f7143231-a84e-4e12-b31c-0e5345bf546f"
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "error": null,
+            "id": "711dd3c6-f206-4484-80cf-13104e66162a",
+            "level": 2,
+            "notified_at": "2026-12-19T16:30:00+00:00",
+            "outcome": "notified",
+            "recipient_name": "E2E Admin",
+            "recipient_rule": "role:admin",
+            "recipient_user_id": "a03bacbc-030f-4732-959c-87d56d17061c"
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "error": null,
+            "id": "2e9f41f2-a48e-4ec8-84a5-f0e2988c17db",
+            "level": 2,
+            "notified_at": "2026-12-19T16:35:00+00:00",
+            "outcome": "acknowledged",
+            "recipient_name": "Pre Doctor",
+            "recipient_rule": "acknowledged",
+            "recipient_user_id": "f7143231-a84e-4e12-b31c-0e5345bf546f"
+          }
+        ],
+        "id": "9b3641f4-5074-4281-9294-3b1ba323cc88",
+        "is_covering": false,
+        "is_sensitive": false,
+        "item_id": "fb95dbde-f62f-4a28-908f-077807de0e45",
+        "last_notified_at": "2026-12-19T16:30:00+00:00",
+        "order_id": "1a7475e7-5610-4da5-b821-2cc3931c89a3",
+        "order_reference": "1A7475E7",
+        "ordering_doctor": "Pre Doctor",
+        "ordering_doctor_id": "f7143231-a84e-4e12-b31c-0e5345bf546f",
+        "patient_name": "Pre Patient",
+        "patient_number": "MF-2026-000001",
+        "previous_alert_id": null,
+        "released_at": "2026-12-19T16:00:00+00:00",
+        "test_name": "E2E TEST – NOT CLINICAL (pre-existing)",
+        "visit_id": "781211b3-2831-43de-82cc-91d69ec45ef3"
+      }
+    }
+  },
+  "open_alerts_after": 0,
+  "chain_rows_after": 0,
+  "delegations_after": 0
+}

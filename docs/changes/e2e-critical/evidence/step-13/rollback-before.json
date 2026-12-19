@@ -1,0 +1,106 @@
+{
+  "label": "before",
+  "version": "0022_covering_doctor_escalation",
+  "db_size": "29 MB",
+  "tables": {
+    "doctor_delegations": true,
+    "lab_critical_alert_escalations": true
+  },
+  "counts": {
+    "lab_orders": 401,
+    "lab_critical_alerts": 87,
+    "audit_logs": 9667,
+    "notifications": 3539,
+    "departments": 1,
+    "doctor_delegations": 34,
+    "lab_critical_alert_escalations": 243
+  },
+  "columns": {
+    "lab_orders": [
+      "cancel_reason",
+      "cancelled_at",
+      "cancelled_by_id",
+      "clearance",
+      "clearance_reason",
+      "cleared_at",
+      "clinical_notes",
+      "created_at",
+      "id",
+      "ordered_by_id",
+      "ordering_doctor_id",
+      "override_by_id",
+      "override_justification",
+      "patient_id",
+      "pregnancy_status",
+      "priority",
+      "review_note",
+      "reviewed_at",
+      "reviewed_by_id",
+      "reviewed_on_behalf_of_id",
+      "signed_at",
+      "status",
+      "updated_at",
+      "visit_id"
+    ],
+    "lab_critical_alerts": [
+      "acknowledged_at",
+      "acknowledged_by_id",
+      "acknowledged_on_behalf",
+      "acknowledged_on_behalf_of",
+      "acknowledgment_note",
+      "action_taken",
+      "amendment_id",
+      "created_at",
+      "current_level",
+      "current_recipient_id",
+      "delivery_state",
+      "doctor_user_id",
+      "escalated_at",
+      "escalated_to",
+      "id",
+      "item_id",
+      "last_notified_at",
+      "order_id",
+      "patient_id",
+      "previous_alert_id",
+      "released_at",
+      "updated_at"
+    ],
+    "departments": [
+      "code",
+      "created_at",
+      "description",
+      "head_user_id",
+      "id",
+      "is_active",
+      "name",
+      "updated_at"
+    ]
+  },
+  "new_data": {
+    "lab_orders_reviewed_at_not_null": 12,
+    "lab_orders_reviewed_by_id_not_null": 12,
+    "lab_orders_reviewed_on_behalf_of_id_not_null": 6,
+    "lab_orders_review_note_not_null": 12
+  },
+  "new_data_alert": {
+    "alerts_level_gt_1": 25,
+    "alerts_level_2_or_3": 25,
+    "alerts_delivery_state_not_delivered": 6,
+    "alerts_current_recipient_id_not_null": 78,
+    "alerts_last_notified_at_not_null": 84,
+    "alerts_action_taken_not_null": 85,
+    "alerts_ack_on_behalf_of_not_null": 25,
+    "alerts_previous_alert_id_not_null": 4,
+    "alerts_acknowledged_not_null": 87,
+    "alerts_escalated_at_not_null": 25
+  },
+  "new_data_dept": {
+    "departments_head_user_id_not_null": 1
+  },
+  "old_data": {
+    "alerts_acknowledged_at_not_null": 87,
+    "alerts_escalated_at_not_null": 25,
+    "alerts_escalated_to_not_null": 25
+  }
+}

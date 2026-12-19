@@ -1,0 +1,25 @@
+           version_num           
+---------------------------------
+ 0022_covering_doctor_escalation
+(1 row)
+
+ users 
+-------
+     8
+(1 row)
+
+ orders 
+--------
+      1
+(1 row)
+
+ alerts 
+--------
+      1
+(1 row)
+
+                  id                  | current_level | delivery_state | acknowledged_at | escalated_at | escalated_to 
+--------------------------------------+---------------+----------------+-----------------+--------------+--------------
+ a78edfca-39e4-4426-9e62-93ac796aa060 |             1 | delivered      |                 |              | 
+(1 row)
+

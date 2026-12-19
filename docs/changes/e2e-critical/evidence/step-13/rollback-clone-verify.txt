@@ -1,0 +1,30 @@
+           version_num           
+---------------------------------
+ 0022_covering_doctor_escalation
+(1 row)
+
+ orders 
+--------
+    401
+(1 row)
+
+ alerts 
+--------
+     87
+(1 row)
+
+ escalations 
+-------------
+         243
+(1 row)
+
+ delegations 
+-------------
+          34
+(1 row)
+
+ pg_size_pretty 
+----------------
+ 29 MB
+(1 row)
+

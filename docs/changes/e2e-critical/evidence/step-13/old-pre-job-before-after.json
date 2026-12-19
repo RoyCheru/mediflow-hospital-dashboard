@@ -1,0 +1,99 @@
+{
+  "before": [
+    {
+      "id": "a78edfca-39e4-4426-9e62-93ac796aa060",
+      "order_id": "7d6a0f0a-1da7-4add-9fbc-42abea46ede3",
+      "item_id": "c7c57c98-eaa8-4b00-beb8-31761e8df7e6",
+      "released_at": "2026-12-18T12:44:30.328138+00:00",
+      "acknowledged_at": null,
+      "escalated_at": null,
+      "escalated_to": [],
+      "escalated_notifications": []
+    },
+    {
+      "id": "167f8464-f327-424f-9aca-7989f28cc2ad",
+      "order_id": "246d66cb-6827-4431-8402-3137c8631836",
+      "item_id": "c73761fc-5dd9-4376-b504-48b3d682c82e",
+      "released_at": "2026-12-19T14:48:15.877605+00:00",
+      "acknowledged_at": null,
+      "escalated_at": null,
+      "escalated_to": [],
+      "escalated_notifications": []
+    }
+  ],
+  "job_time": "2026-12-19T15:19:15.877605+00:00",
+  "job_result": {
+    "escalated": 2,
+    "minutes": 30
+  },
+  "after": [
+    {
+      "id": "a78edfca-39e4-4426-9e62-93ac796aa060",
+      "order_id": "7d6a0f0a-1da7-4add-9fbc-42abea46ede3",
+      "item_id": "c7c57c98-eaa8-4b00-beb8-31761e8df7e6",
+      "released_at": "2026-12-18T12:44:30.328138+00:00",
+      "acknowledged_at": null,
+      "escalated_at": "2026-12-19T15:19:15.877605+00:00",
+      "escalated_to": [
+        "a03bacbc-030f-4732-959c-87d56d17061c"
+      ],
+      "escalated_notifications": [
+        {
+          "id": "fd042ea6-7595-4d76-8414-afc5cc8af007",
+          "event_type": "lab.critical_escalated",
+          "recipient_user_id": "a03bacbc-030f-4732-959c-87d56d17061c",
+          "status": "SENT",
+          "created_at": "2026-12-19T14:48:36.653285+00:00",
+          "body": "A critical lab result for Pre Patient (order 7D6A0F0A) has not been acknowledged by Pre Doctor after 30 minutes."
+        }
+      ]
+    },
+    {
+      "id": "167f8464-f327-424f-9aca-7989f28cc2ad",
+      "order_id": "246d66cb-6827-4431-8402-3137c8631836",
+      "item_id": "c73761fc-5dd9-4376-b504-48b3d682c82e",
+      "released_at": "2026-12-19T14:48:15.877605+00:00",
+      "acknowledged_at": null,
+      "escalated_at": "2026-12-19T15:19:15.877605+00:00",
+      "escalated_to": [
+        "a03bacbc-030f-4732-959c-87d56d17061c"
+      ],
+      "escalated_notifications": [
+        {
+          "id": "d5ee8f72-927b-497a-85d7-ac5ca789cd63",
+          "event_type": "lab.critical_escalated",
+          "recipient_user_id": "a03bacbc-030f-4732-959c-87d56d17061c",
+          "status": "SENT",
+          "created_at": "2026-12-19T14:48:36.745209+00:00",
+          "body": "A critical lab result for Pre Patient (order 246D66CB) has not been acknowledged by Pre Doctor after 30 minutes."
+        }
+      ]
+    }
+  ],
+  "audit_escalated": [
+    {
+      "entity_id": "a78edfca-39e4-4426-9e62-93ac796aa060",
+      "actor_role": null,
+      "after": {
+        "minutes": 30,
+        "doctor": "Pre Doctor",
+        "escalated_to": [
+          "a03bacbc-030f-4732-959c-87d56d17061c"
+        ]
+      },
+      "created_at": "2026-12-19T14:48:36.562384+00:00"
+    },
+    {
+      "entity_id": "167f8464-f327-424f-9aca-7989f28cc2ad",
+      "actor_role": null,
+      "after": {
+        "minutes": 30,
+        "doctor": "Pre Doctor",
+        "escalated_to": [
+          "a03bacbc-030f-4732-959c-87d56d17061c"
+        ]
+      },
+      "created_at": "2026-12-19T14:48:36.672500+00:00"
+    }
+  ]
+}

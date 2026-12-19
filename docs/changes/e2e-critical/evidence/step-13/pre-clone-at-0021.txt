@@ -1,0 +1,29 @@
+      version_num      
+-----------------------
+ 0021_lab_catalog_bulk
+(1 row)
+
+                  id                  | acknowledged_at | acknowledged_by_id | acknowledged_on_behalf | acknowledgment_note | escalated_at | escalated_to 
+--------------------------------------+-----------------+--------------------+------------------------+---------------------+--------------+--------------
+ a78edfca-39e4-4426-9e62-93ac796aa060 |                 |                    | f                      |                     |              | 
+(1 row)
+
+ column_name 
+-------------
+(0 rows)
+
+ del | esc 
+-----+-----
+     | 
+(1 row)
+
+ orders 
+--------
+      1
+(1 row)
+
+ alerts 
+--------
+      1
+(1 row)
+

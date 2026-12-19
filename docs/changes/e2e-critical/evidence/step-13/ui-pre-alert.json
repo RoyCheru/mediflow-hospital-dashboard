@@ -1,0 +1,34 @@
+{
+  "fake_now": "2026-12-19T15:30:00+00:00",
+  "expected_order_refs": [
+    "7D6A0F0A",
+    "246D66CB",
+    "264AE9F9"
+  ],
+  "checks": {
+    "banner_present": true,
+    "banner_text": "Critical lab result\nawaiting your acknowledgment for Pre Patient (MF-2026-000001) · order 7D6A0F0A · released 1 d 2 h ago · escalated\nOpen results\nAcknowledge\nCritical lab result\nawaiting your acknowledgment for Pre Patient (MF-2026-000001) · order 246D66CB · released 41 min ago · escalated\nOpen results\nAcknowledge\nCritical lab result\nawaiting your acknowledgment for Pre Patient (MF-2026-000001) · order 264AE9F9 · released 41 min ago\nOpen results\nAcknowledge",
+    "banner_order_refs_present": [
+      "7D6A0F0A",
+      "246D66CB",
+      "264AE9F9"
+    ],
+    "banner_has_escalated_word": true,
+    "banner_ack_buttons": 3,
+    "queue_kpi_text": "Critical alerts\n\n3",
+    "queue_row_count": 3,
+    "queue_rows": [
+      "Critical\nPre Patient\nMF-2026-000001 · E2E TEST – NOT CLINICAL (pre-existing) · order 7D6A0F0A · Pre Doctor\nLevel 1\nDelivered\nReleased 1 d 2 h ago\nEscalated 19 Dec 2026, 18:19\nLevel 1 · Delivered\nOpen",
+      "Critical\nPre Patient\nMF-2026-000001 · E2E TEST – NOT CLINICAL (pre-existing) · order 246D66CB · Pre Doctor\nLevel 1\nDelivered\nReleased 41 min ago\nEscalated 19 Dec 2026, 18:19\nLevel 1 · Delivered\nOpen",
+      "Critical\nPre Patient\nMF-2026-000001 · E2E TEST – NOT CLINICAL (pre-existing) · order 264AE9F9 · Pre Doctor\nLevel 1\nDelivered\nReleased 41 min ago\nLevel 1 · Delivered\nOpen"
+    ],
+    "queue_order_refs_present": [
+      "7D6A0F0A",
+      "246D66CB",
+      "264AE9F9"
+    ],
+    "queue_rows_with_level1": 3,
+    "queue_rows_with_delivered": 3,
+    "queue_rows_with_escalated": 2
+  }
+}
