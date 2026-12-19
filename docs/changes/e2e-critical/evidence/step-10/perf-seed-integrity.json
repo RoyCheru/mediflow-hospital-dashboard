@@ -1,0 +1,13 @@
+{
+  "seeded_orders": 300,
+  "found_orders": 300,
+  "unreviewed_orders": 300,
+  "ordering_doctor_ids": [
+    "7db2049a-c6d6-49ba-8ef0-a3484db4c75e"
+  ],
+  "items_verified": 300,
+  "items_with_released_at": 300,
+  "all_items_nonsensitive": true,
+  "critical_alerts_for_seeded_items": 0,
+  "error_count": 0
+}

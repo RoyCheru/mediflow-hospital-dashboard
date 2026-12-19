@@ -1,0 +1,79 @@
+{
+  "email": "d***@e2e.test",
+  "fake_now": "2026-12-21T17:35:00+00:00",
+  "target_refs": [
+    "95583685",
+    "A3A8A305",
+    "F64AA247",
+    "A3BCD003",
+    "59B0D94C"
+  ],
+  "checks": {
+    "list_present": true,
+    "row_count": 5,
+    "rows": [
+      "C2 Critical\nMF-2026-000002 · order 95583685\nOverdue\n35 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:00\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C4 Amend\nMF-2026-000004 · order A3A8A305\nOverdue\n30 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:05\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C2 Critical\nMF-2026-000002 · order F64AA247\n25 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:10\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C2 Critical\nMF-2026-000002 · order A3BCD003\n20 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:15\n\nE2E SENSITIVE TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C2 Critical\nMF-2026-000002 · order 59B0D94C\n15 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:20\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results"
+    ],
+    "target_refs_present": [
+      "95583685",
+      "A3A8A305",
+      "F64AA247",
+      "A3BCD003",
+      "59B0D94C"
+    ],
+    "target_row_texts": [
+      "C2 Critical\nMF-2026-000002 · order 95583685\nOverdue\n35 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:00\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C4 Amend\nMF-2026-000004 · order A3A8A305\nOverdue\n30 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:05\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C2 Critical\nMF-2026-000002 · order F64AA247\n25 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:10\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C2 Critical\nMF-2026-000002 · order A3BCD003\n20 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:15\n\nE2E SENSITIVE TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C2 Critical\nMF-2026-000002 · order 59B0D94C\n15 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:20\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results"
+    ],
+    "target_order_in_widget": [
+      "95583685",
+      "A3A8A305",
+      "F64AA247",
+      "A3BCD003",
+      "59B0D94C"
+    ],
+    "targets_oldest_first": true,
+    "age_badges_target": [
+      "35 Min",
+      "30 Min",
+      "25 Min",
+      "20 Min",
+      "15 Min"
+    ],
+    "overdue_badge_count": 2,
+    "overdue_badge_texts": [
+      [
+        "C2 Critical",
+        "MF-2026-000002 · order 95583685",
+        "Overdue",
+        "35 Min",
+        "",
+        "Owner: Amina Ordering · Released 21 Dec 2026, 20:00"
+      ],
+      [
+        "C4 Amend",
+        "MF-2026-000004 · order A3A8A305",
+        "Overdue",
+        "30 Min",
+        "",
+        "Owner: Amina Ordering · Released 21 Dec 2026, 20:05"
+      ]
+    ],
+    "sensitive_target_visible": true,
+    "covering_badges": [],
+    "covering_text_present": false,
+    "panel_text_sample": "Results awaiting review\n5 Awaiting\nOldest 35 min\n\nResults older than 30 minutes are flagged overdue for the lab manager and admin.\n\nC2 Critical\nMF-2026-000002 · order 95583685\nOverdue\n35 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:00\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results\nC4 Amend\nMF-2026-000004 · order A3A8A305\nOverdue\n30 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:05\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results\nC2 Critical\nMF-2026-000002 · order F64AA247\n25 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:10\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results\nC2 Critical\nMF-2026-000002 · order A3BCD003\n20 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:15\n\nE2E SENSITIVE TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results\nC2 Critical\nMF-2026-000002 · order 59B0D94C\n15 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:20\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results\nLab results\n\nC2 Critical\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nReleased 21 Dec 2026, 20:20\n\nC2 Critical\n\nE2E SENSITIVE TEST – NOT CLINICAL\n\n1 normal\n\nReleased 21 Dec 2026, 20:15\n\nC2 Critical\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nReleased 21 Dec 2026, 20:10\n\nC4 Amend\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nReleased 21 Dec 2026, 20:05\n\nC2 Critical\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nReleased 21 Dec 2026, 20:00\n\nC2 Critical\n\nE2E TEST – NOT CLINICAL\n\n1 critical\n\nReleased 20 Dec 2026, 19:00\n\nC2 Critical\n\nE2E TEST – NOT CLINICAL\n\n1 critical\n\nReleased 20 Dec 2026, 18:00\n\nC2 Critical\n\nE2E TEST – NOT CLINICAL\n\n1 critical\n\nReleased 20 Dec 2026, 17:05\n\nMonitoring due\n\nNo overdue monitoring for your patients.\n\nExternal reports and scans\nInbox\n\nNo new external reports or scans.\n\n0",
+    "oldest_header_text": [
+      "5 Awaiting",
+      "Oldest 35 min"
+    ],
+    "covering_text_present_case_insensitive": false
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "elapsed_seconds": 1.848,
+  "items": 300,
+  "total_queries": 688,
+  "query_pattern_counts": [
+    [
+      "SELECT lab_critical_alerts.item_id AS lab_critical_alerts_item_id, lab_critical_alerts.order_id AS lab_critical_alerts_order_id, lab_critical_alerts.patient_id AS lab_critical_alerts_patient_id, lab_c",
+      300
+    ],
+    [
+      "SELECT lab_results.item_id AS lab_results_item_id, lab_results.order_id AS lab_results_order_id, lab_results.specimen_id AS lab_results_specimen_id, lab_results.patient_id AS lab_results_patient_id, l",
+      300
+    ],
+    [
+      "SELECT doctor_delegations.delegator_id AS doctor_delegations_delegator_id, doctor_delegations.delegate_id AS doctor_delegations_delegate_id, doctor_delegations.start_at AS doctor_delegations_start_at,",
+      80
+    ],
+    [
+      "SELECT system_settings.key AS system_settings_key, system_settings.value AS system_settings_value, system_settings.updated_by_id AS system_settings_updated_by_id, system_settings.id AS system_settings",
+      5
+    ],
+    [
+      "SELECT lab_orders.visit_id AS lab_orders_visit_id, lab_orders.patient_id AS lab_orders_patient_id, lab_orders.ordering_doctor_id AS lab_orders_ordering_doctor_id, lab_orders.ordered_by_id AS lab_order",
+      1
+    ],
+    [
+      "SELECT lab_specimens.order_id, lab_specimens.accession_id, lab_specimens.specimen_type_code, lab_specimens.specimen_type_name, lab_specimens.container, lab_specimens.status, lab_specimens.collected_by",
+      1
+    ],
+    [
+      "SELECT lab_order_items.order_id, lab_order_items.test_id, lab_order_items.catalog_version_id, lab_order_items.version_number, lab_order_items.panel_id, lab_order_items.panel_version_id, lab_order_item",
+      1
+    ]
+  ],
+  "sample_queries": [
+    "SELECT system_settings.key AS system_settings_key, system_settings.value AS system_settings_value, system_settings.updated_by_id AS system_settings_updated_by_id, system_settings.id AS system_settings",
+    "SELECT system_settings.key AS system_settings_key, system_settings.value AS system_settings_value, system_settings.updated_by_id AS system_settings_updated_by_id, system_settings.id AS system_settings",
+    "SELECT system_settings.key AS system_settings_key, system_settings.value AS system_settings_value, system_settings.updated_by_id AS system_settings_updated_by_id, system_settings.id AS system_settings",
+    "SELECT system_settings.key AS system_settings_key, system_settings.value AS system_settings_value, system_settings.updated_by_id AS system_settings_updated_by_id, system_settings.id AS system_settings",
+    "SELECT system_settings.key AS system_settings_key, system_settings.value AS system_settings_value, system_settings.updated_by_id AS system_settings_updated_by_id, system_settings.id AS system_settings",
+    "SELECT lab_orders.visit_id AS lab_orders_visit_id, lab_orders.patient_id AS lab_orders_patient_id, lab_orders.ordering_doctor_id AS lab_orders_ordering_doctor_id, lab_orders.ordered_by_id AS lab_order",
+    "SELECT lab_specimens.order_id, lab_specimens.accession_id, lab_specimens.specimen_type_code, lab_specimens.specimen_type_name, lab_specimens.container, lab_specimens.status, lab_specimens.collected_by",
+    "SELECT lab_order_items.order_id, lab_order_items.test_id, lab_order_items.catalog_version_id, lab_order_items.version_number, lab_order_items.panel_id, lab_order_items.panel_version_id, lab_order_item",
+    "SELECT lab_critical_alerts.item_id AS lab_critical_alerts_item_id, lab_critical_alerts.order_id AS lab_critical_alerts_order_id, lab_critical_alerts.patient_id AS lab_critical_alerts_patient_id, lab_c",
+    "SELECT lab_results.item_id AS lab_results_item_id, lab_results.order_id AS lab_results_order_id, lab_results.specimen_id AS lab_results_specimen_id, lab_results.patient_id AS lab_results_patient_id, l",
+    "SELECT lab_critical_alerts.item_id AS lab_critical_alerts_item_id, lab_critical_alerts.order_id AS lab_critical_alerts_order_id, lab_critical_alerts.patient_id AS lab_critical_alerts_patient_id, lab_c",
+    "SELECT lab_results.item_id AS lab_results_item_id, lab_results.order_id AS lab_results_order_id, lab_results.specimen_id AS lab_results_specimen_id, lab_results.patient_id AS lab_results_patient_id, l",
+    "SELECT lab_critical_alerts.item_id AS lab_critical_alerts_item_id, lab_critical_alerts.order_id AS lab_critical_alerts_order_id, lab_critical_alerts.patient_id AS lab_critical_alerts_patient_id, lab_c",
+    "SELECT lab_results.item_id AS lab_results_item_id, lab_results.order_id AS lab_results_order_id, lab_results.specimen_id AS lab_results_specimen_id, lab_results.patient_id AS lab_results_patient_id, l",
+    "SELECT lab_critical_alerts.item_id AS lab_critical_alerts_item_id, lab_critical_alerts.order_id AS lab_critical_alerts_order_id, lab_critical_alerts.patient_id AS lab_critical_alerts_patient_id, lab_c"
+  ],
+  "overdue_admin_elapsed_seconds": 0.092,
+  "overdue_admin_items": 7,
+  "overdue_admin_total_queries": 8,
+  "overdue_admin_query_patterns": [
+    [
+      "SELECT system_settings.key AS system_settings_key, system_settings.value AS system_settings_value, system_settings.updated_by_id AS system_settings_updated_by_id, system_settings.id AS system_settings",
+      5
+    ],
+    [
+      "SELECT lab_orders.visit_id AS lab_orders_visit_id, lab_orders.patient_id AS lab_orders_patient_id, lab_orders.ordering_doctor_id AS lab_orders_ordering_doctor_id, lab_orders.ordered_by_id AS lab_order",
+      1
+    ],
+    [
+      "SELECT lab_specimens.order_id, lab_specimens.accession_id, lab_specimens.specimen_type_code, lab_specimens.specimen_type_name, lab_specimens.container, lab_specimens.status, lab_specimens.collected_by",
+      1
+    ],
+    [
+      "SELECT lab_order_items.order_id, lab_order_items.test_id, lab_order_items.catalog_version_id, lab_order_items.version_number, lab_order_items.panel_id, lab_order_items.panel_version_id, lab_order_item",
+      1
+    ]
+  ]
+}

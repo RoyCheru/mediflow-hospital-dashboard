@@ -1,0 +1,34 @@
+{
+  "fake_now": "2026-12-22T09:00:00+00:00",
+  "checks": {
+    "widget_cold_or_warmup": {
+      "row_count": 300,
+      "body_head": "MediFlow\n\nCLINIC\n\nDashboard\nToday's Queue\nAppointments\nMy Patients\nConsultations\nAwaiting review\nCover my results\nMonitoring review\nMy Availability\n\nINSIGHTS\n\nReports & Stats\nAI Assistant\n\nSYSTEM\n\nNotifications\nSettings\nLog out\nEN\nEsther NoPhone\nDoctor\nHabari, Esther 👋\n\n19 Dec 2026\n\nManage availability\nOpen queue\nWaiting now\n0\n—\n\nno comparison\n\nIn consultation\n1\n—\n\nno comparison\n\nCompleted today\n0\n—\n\nno comparison\n\nOpen visits\n1\n—\n\nno comparison\n\nToday's queue\nOpen queue\nCA\n\nC4 Amend\n\nCash\n\nArrived 12:00\n\nIn Consultation\nRecent consultations\nView all\n\nC4 Amend\n\nMF-2026-000004 · 22 Dec 2026, 1"
+    },
+    "widget_warm": {
+      "label": "widget",
+      "url": "http://127.0.0.1:8085/doctor",
+      "response_status": 200,
+      "response_wall_ms": 7670,
+      "visible_wall_ms": 8742,
+      "row_count": 300,
+      "api_resource_duration_ms": null,
+      "api_resource_timings": []
+    },
+    "list_warm": {
+      "label": "list",
+      "url": "http://127.0.0.1:8085/doctor/awaiting-review",
+      "response_status": 200,
+      "response_wall_ms": 4043,
+      "visible_wall_ms": 6415,
+      "row_count": 300,
+      "api_resource_duration_ms": null,
+      "api_resource_timings": []
+    },
+    "widget_spa_back": {
+      "visible_wall_ms": 11199,
+      "row_count": 300,
+      "api_resource_timings": []
+    }
+  }
+}

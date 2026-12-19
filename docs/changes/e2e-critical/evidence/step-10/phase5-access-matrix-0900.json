@@ -1,0 +1,106 @@
+{
+  "refs": [
+    "95583685",
+    "A3A8A305",
+    "F64AA247",
+    "A3BCD003",
+    "59B0D94C"
+  ],
+  "clock": "2026-12-22T09:00:00+00:00",
+  "dr_a_refs": [
+    "95583685",
+    "A3A8A305",
+    "A3BCD003"
+  ],
+  "dr_c_awaiting": {
+    "items": [],
+    "overdue_threshold_minutes": 30
+  },
+  "dr_c_target_refs": [],
+  "dr_e_item_count": 300,
+  "dr_e_any_dr_a_target": false,
+  "matrix": {
+    "admin": {
+      "status": 403,
+      "error": "FORBIDDEN"
+    },
+    "dr_c": {
+      "status": 200,
+      "error": null
+    },
+    "lab_tech": {
+      "status": 403,
+      "error": "FORBIDDEN"
+    },
+    "senior": {
+      "status": 403,
+      "error": "FORBIDDEN"
+    },
+    "lab_manager": {
+      "status": 403,
+      "error": "FORBIDDEN"
+    },
+    "reception": {
+      "status": 403,
+      "error": "FORBIDDEN"
+    },
+    "cashier": {
+      "status": 403,
+      "error": "FORBIDDEN"
+    },
+    "pharmacist": {
+      "status": 403,
+      "error": "FORBIDDEN"
+    },
+    "patient_c2": {
+      "status": 403,
+      "error": "FORBIDDEN"
+    }
+  },
+  "overdue_matrix": {
+    "admin": {
+      "status": 200,
+      "count": 73
+    },
+    "lab_manager": {
+      "status": 200,
+      "count": 73
+    },
+    "dr_a": {
+      "status": 403,
+      "count": null
+    },
+    "dr_c": {
+      "status": 403,
+      "count": null
+    },
+    "dr_e": {
+      "status": 403,
+      "count": null
+    },
+    "lab_tech": {
+      "status": 403,
+      "count": null
+    },
+    "senior": {
+      "status": 403,
+      "count": null
+    },
+    "reception": {
+      "status": 403,
+      "count": null
+    },
+    "cashier": {
+      "status": 403,
+      "count": null
+    },
+    "pharmacist": {
+      "status": 403,
+      "count": null
+    },
+    "patient_c2": {
+      "status": 403,
+      "count": null
+    }
+  }
+}

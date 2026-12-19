@@ -1,0 +1,807 @@
+{
+  "orders": [
+    {
+      "order_id": "95583685-3114-466b-bf82-1aeec611413d",
+      "order_reference": "95583685",
+      "item_id": "fd6687c9-ff6c-406b-8891-2289e19ff421",
+      "specimen_id": "5f039d6e-12ab-471f-a6f2-4a7c7730870e",
+      "invoice_id": "9a8d2807-6f97-4aad-9b21-a2d9effe3db9",
+      "value": 4.2,
+      "test_id": "5fd98567-98f6-41b3-a170-c78495204d99",
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false,
+      "report_id": "364cd786-3ec1-4521-8b2a-bb0ef0e70add",
+      "report_reference": "LAB-RPT-2026-000080",
+      "alert_id": null,
+      "note": "Step 10 R1 C2 ordinary",
+      "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e",
+      "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+      "label": "R1",
+      "released_clock": "2026-12-21T17:00:00+00:00"
+    },
+    {
+      "order_id": "a3a8a305-acf2-485a-8ca8-e6740b924193",
+      "order_reference": "A3A8A305",
+      "item_id": "4e99c778-ebba-4d4a-a48c-5060867c817f",
+      "specimen_id": "8e5515df-1558-4b7f-84e8-c52c7e80323e",
+      "invoice_id": "bf94a742-de85-402e-a87d-c8c12f05ff50",
+      "value": 4.3,
+      "test_id": "5fd98567-98f6-41b3-a170-c78495204d99",
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false,
+      "report_id": "46f634f8-5bb1-4b09-8380-9942612dedf2",
+      "report_reference": "LAB-RPT-2026-000081",
+      "alert_id": null,
+      "note": "Step 10 R2 C4 ordinary",
+      "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336",
+      "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+      "label": "R2",
+      "released_clock": "2026-12-21T17:05:00+00:00"
+    },
+    {
+      "order_id": "f64aa247-8ce2-4bc0-bc4c-72e2bc171006",
+      "order_reference": "F64AA247",
+      "item_id": "3c416778-4086-4571-a3ed-82b4f4f16f8f",
+      "specimen_id": "ec28b31a-2bfd-4c3c-a46d-cce7bd739603",
+      "invoice_id": "0a95f52c-4557-42ce-bf7b-1fd095684f10",
+      "value": 4.5,
+      "test_id": "5fd98567-98f6-41b3-a170-c78495204d99",
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false,
+      "report_id": "644dced8-52ee-406c-b1ad-a85b1f32bf3a",
+      "report_reference": "LAB-RPT-2026-000082",
+      "alert_id": null,
+      "note": "Step 10 R3 C2 ordinary (to review)",
+      "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e",
+      "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+      "label": "R3",
+      "released_clock": "2026-12-21T17:10:00+00:00"
+    },
+    {
+      "order_id": "a3bcd003-7fce-4e9a-83ff-95e963cb2ea7",
+      "order_reference": "A3BCD003",
+      "item_id": "e35c285a-c4b8-4cdd-89c1-866ea14dd319",
+      "specimen_id": "d1e65fcd-2d89-42c3-a263-e850c49f2eca",
+      "invoice_id": "7a245bf3-c327-4039-8045-16c2ca93d4fa",
+      "value": 4.6,
+      "test_id": "6edf1767-e7e6-419b-8bfb-458993a27a51",
+      "test_name": "E2E SENSITIVE TEST – NOT CLINICAL",
+      "is_sensitive": true,
+      "report_id": "189bf1e9-ff7d-4866-b118-872bd05073fe",
+      "report_reference": "LAB-RPT-2026-000083",
+      "alert_id": null,
+      "note": "Step 10 R4 C2 sensitive ordinary",
+      "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e",
+      "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+      "label": "R4",
+      "released_clock": "2026-12-21T17:15:00+00:00"
+    },
+    {
+      "order_id": "59b0d94c-7a71-4395-8ed8-673a1ecb2144",
+      "order_reference": "59B0D94C",
+      "item_id": "a9d85185-b452-4587-8f66-b2e42245b118",
+      "specimen_id": "d551b4ee-2fdd-4341-8749-436823a66f9c",
+      "invoice_id": "32deef1d-721e-4e36-8fb0-92b54df22fb5",
+      "value": 4.1,
+      "test_id": "5fd98567-98f6-41b3-a170-c78495204d99",
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "is_sensitive": false,
+      "report_id": "4d1a88ba-a99b-417c-8e70-ad21fcc786de",
+      "report_reference": "LAB-RPT-2026-000084",
+      "alert_id": null,
+      "note": "Step 10 R5 C2 ordinary",
+      "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e",
+      "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+      "label": "R5",
+      "released_clock": "2026-12-21T17:20:00+00:00"
+    }
+  ],
+  "refs": [
+    "95583685",
+    "A3A8A305",
+    "F64AA247",
+    "A3BCD003",
+    "59B0D94C"
+  ],
+  "legacy_awaiting_before_cleanup": [
+    {
+      "order_id": "a680bf58-8d89-4d74-9cd5-5d105751c3c0",
+      "order_reference": "A680BF58",
+      "patient_name": "C2 Critical",
+      "age_minutes": 4174,
+      "tests": [
+        "E2E SENSITIVE TEST – NOT CLINICAL"
+      ],
+      "is_covering": false
+    }
+  ],
+  "legacy_cleanup": [
+    {
+      "order_reference": "A680BF58",
+      "order_id": "a680bf58-8d89-4d74-9cd5-5d105751c3c0",
+      "status": 200
+    }
+  ],
+  "settings_before_threshold": {
+    "lab.unreviewed_overdue_minutes": null,
+    "lab.critical_require_action_note": false,
+    "lab.critical_chain_repeat_minutes": null,
+    "quiet_hours_start": "00:00",
+    "quiet_hours_end": "00:00"
+  },
+  "dr_a_awaiting_1725": {
+    "items": [
+      {
+        "age_hours": 0.4,
+        "age_minutes": 25,
+        "covering_for": null,
+        "flags": {
+          "normal": 1
+        },
+        "is_covering": false,
+        "order_id": "95583685-3114-466b-bf82-1aeec611413d",
+        "order_reference": "95583685",
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "overdue": false,
+        "overdue_threshold_minutes": null,
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "released_at": "2026-12-21T17:00:00+00:00",
+        "reviewed_at": null,
+        "sensitive_locked": false,
+        "tests": [
+          "E2E TEST – NOT CLINICAL"
+        ],
+        "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+      },
+      {
+        "age_hours": 0.3,
+        "age_minutes": 20,
+        "covering_for": null,
+        "flags": {
+          "normal": 1
+        },
+        "is_covering": false,
+        "order_id": "a3a8a305-acf2-485a-8ca8-e6740b924193",
+        "order_reference": "A3A8A305",
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "overdue": false,
+        "overdue_threshold_minutes": null,
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004",
+        "released_at": "2026-12-21T17:05:00+00:00",
+        "reviewed_at": null,
+        "sensitive_locked": false,
+        "tests": [
+          "E2E TEST – NOT CLINICAL"
+        ],
+        "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+      },
+      {
+        "age_hours": 0.2,
+        "age_minutes": 15,
+        "covering_for": null,
+        "flags": {
+          "normal": 1
+        },
+        "is_covering": false,
+        "order_id": "f64aa247-8ce2-4bc0-bc4c-72e2bc171006",
+        "order_reference": "F64AA247",
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "overdue": false,
+        "overdue_threshold_minutes": null,
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "released_at": "2026-12-21T17:10:00+00:00",
+        "reviewed_at": null,
+        "sensitive_locked": false,
+        "tests": [
+          "E2E TEST – NOT CLINICAL"
+        ],
+        "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+      },
+      {
+        "age_hours": 0.2,
+        "age_minutes": 10,
+        "covering_for": null,
+        "flags": {
+          "normal": 1
+        },
+        "is_covering": false,
+        "order_id": "a3bcd003-7fce-4e9a-83ff-95e963cb2ea7",
+        "order_reference": "A3BCD003",
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "overdue": false,
+        "overdue_threshold_minutes": null,
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "released_at": "2026-12-21T17:15:00+00:00",
+        "reviewed_at": null,
+        "sensitive_locked": false,
+        "tests": [
+          "E2E SENSITIVE TEST – NOT CLINICAL"
+        ],
+        "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+      },
+      {
+        "age_hours": 0.1,
+        "age_minutes": 5,
+        "covering_for": null,
+        "flags": {
+          "normal": 1
+        },
+        "is_covering": false,
+        "order_id": "59b0d94c-7a71-4395-8ed8-673a1ecb2144",
+        "order_reference": "59B0D94C",
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "overdue": false,
+        "overdue_threshold_minutes": null,
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "released_at": "2026-12-21T17:20:00+00:00",
+        "reviewed_at": null,
+        "sensitive_locked": false,
+        "tests": [
+          "E2E TEST – NOT CLINICAL"
+        ],
+        "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+      }
+    ],
+    "overdue_threshold_minutes": null
+  },
+  "dr_a_target_rows_1725": [
+    {
+      "age_hours": 0.4,
+      "age_minutes": 25,
+      "covering_for": null,
+      "flags": {
+        "normal": 1
+      },
+      "is_covering": false,
+      "order_id": "95583685-3114-466b-bf82-1aeec611413d",
+      "order_reference": "95583685",
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "overdue": false,
+      "overdue_threshold_minutes": null,
+      "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+      "patient_name": "C2 Critical",
+      "patient_number": "MF-2026-000002",
+      "released_at": "2026-12-21T17:00:00+00:00",
+      "reviewed_at": null,
+      "sensitive_locked": false,
+      "tests": [
+        "E2E TEST – NOT CLINICAL"
+      ],
+      "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+    },
+    {
+      "age_hours": 0.3,
+      "age_minutes": 20,
+      "covering_for": null,
+      "flags": {
+        "normal": 1
+      },
+      "is_covering": false,
+      "order_id": "a3a8a305-acf2-485a-8ca8-e6740b924193",
+      "order_reference": "A3A8A305",
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "overdue": false,
+      "overdue_threshold_minutes": null,
+      "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+      "patient_name": "C4 Amend",
+      "patient_number": "MF-2026-000004",
+      "released_at": "2026-12-21T17:05:00+00:00",
+      "reviewed_at": null,
+      "sensitive_locked": false,
+      "tests": [
+        "E2E TEST – NOT CLINICAL"
+      ],
+      "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+    },
+    {
+      "age_hours": 0.2,
+      "age_minutes": 15,
+      "covering_for": null,
+      "flags": {
+        "normal": 1
+      },
+      "is_covering": false,
+      "order_id": "f64aa247-8ce2-4bc0-bc4c-72e2bc171006",
+      "order_reference": "F64AA247",
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "overdue": false,
+      "overdue_threshold_minutes": null,
+      "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+      "patient_name": "C2 Critical",
+      "patient_number": "MF-2026-000002",
+      "released_at": "2026-12-21T17:10:00+00:00",
+      "reviewed_at": null,
+      "sensitive_locked": false,
+      "tests": [
+        "E2E TEST – NOT CLINICAL"
+      ],
+      "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+    },
+    {
+      "age_hours": 0.2,
+      "age_minutes": 10,
+      "covering_for": null,
+      "flags": {
+        "normal": 1
+      },
+      "is_covering": false,
+      "order_id": "a3bcd003-7fce-4e9a-83ff-95e963cb2ea7",
+      "order_reference": "A3BCD003",
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "overdue": false,
+      "overdue_threshold_minutes": null,
+      "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+      "patient_name": "C2 Critical",
+      "patient_number": "MF-2026-000002",
+      "released_at": "2026-12-21T17:15:00+00:00",
+      "reviewed_at": null,
+      "sensitive_locked": false,
+      "tests": [
+        "E2E SENSITIVE TEST – NOT CLINICAL"
+      ],
+      "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+    },
+    {
+      "age_hours": 0.1,
+      "age_minutes": 5,
+      "covering_for": null,
+      "flags": {
+        "normal": 1
+      },
+      "is_covering": false,
+      "order_id": "59b0d94c-7a71-4395-8ed8-673a1ecb2144",
+      "order_reference": "59B0D94C",
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "overdue": false,
+      "overdue_threshold_minutes": null,
+      "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+      "patient_name": "C2 Critical",
+      "patient_number": "MF-2026-000002",
+      "released_at": "2026-12-21T17:20:00+00:00",
+      "reviewed_at": null,
+      "sensitive_locked": false,
+      "tests": [
+        "E2E TEST – NOT CLINICAL"
+      ],
+      "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+    }
+  ],
+  "dr_a_awaiting_refs_order_1725": [
+    "95583685",
+    "A3A8A305",
+    "F64AA247",
+    "A3BCD003",
+    "59B0D94C"
+  ],
+  "dr_a_sorted_oldest_first": true,
+  "dr_a_targets_oldest_first_1725": [
+    "95583685",
+    "A3A8A305",
+    "F64AA247",
+    "A3BCD003",
+    "59B0D94C"
+  ],
+  "dr_a_target_count": 5,
+  "dr_a_sensitive_row": {
+    "age_hours": 0.2,
+    "age_minutes": 10,
+    "covering_for": null,
+    "flags": {
+      "normal": 1
+    },
+    "is_covering": false,
+    "order_id": "a3bcd003-7fce-4e9a-83ff-95e963cb2ea7",
+    "order_reference": "A3BCD003",
+    "ordering_doctor": "Amina Ordering",
+    "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "overdue": false,
+    "overdue_threshold_minutes": null,
+    "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+    "patient_name": "C2 Critical",
+    "patient_number": "MF-2026-000002",
+    "released_at": "2026-12-21T17:15:00+00:00",
+    "reviewed_at": null,
+    "sensitive_locked": false,
+    "tests": [
+      "E2E SENSITIVE TEST – NOT CLINICAL"
+    ],
+    "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+  },
+  "overdue_admin_null": {
+    "items": [],
+    "overdue_threshold_minutes": null
+  },
+  "overdue_lab_manager_null": {
+    "items": [],
+    "overdue_threshold_minutes": null
+  },
+  "dr_c_awaiting": {
+    "items": [],
+    "overdue_threshold_minutes": null
+  },
+  "dr_c_target_refs_present": [],
+  "awaiting_access_matrix": {
+    "dr_c": {
+      "status": 200,
+      "body": {
+        "data": {
+          "items": [],
+          "overdue_threshold_minutes": null
+        }
+      }
+    },
+    "lab_tech": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "You do not have permission to perform this action"
+        }
+      }
+    },
+    "senior": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "You do not have permission to perform this action"
+        }
+      }
+    },
+    "lab_manager": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "You do not have permission to perform this action"
+        }
+      }
+    },
+    "reception": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "You do not have permission to perform this action"
+        }
+      }
+    },
+    "cashier": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "You do not have permission to perform this action"
+        }
+      }
+    },
+    "pharmacist": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "You do not have permission to perform this action"
+        }
+      }
+    },
+    "patient_c2": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "You do not have permission to perform this action"
+        }
+      }
+    }
+  },
+  "delegation_no_sensitive_create": {
+    "status": 201,
+    "body": {
+      "data": {
+        "active": true,
+        "created_at": "2026-12-19T12:42:33.578707+00:00",
+        "created_by": "Amina Ordering",
+        "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "delegate_name": "Brian Delegate",
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegator_name": "Amina Ordering",
+        "end_at": "2026-12-21T18:30:00+00:00",
+        "id": "93f0e671-680b-4393-b1d9-5bcdcfc01f0c",
+        "include_sensitive_results": false,
+        "lab_results_and_alerts": true,
+        "reason": "Step 10 no-sensitive covering review",
+        "revoke_reason": null,
+        "revoked_at": null,
+        "revoked_by": null,
+        "revoked_by_id": null,
+        "start_at": "2026-12-21T17:20:00+00:00",
+        "status": "active"
+      }
+    }
+  },
+  "delegation_no_sensitive_id": "93f0e671-680b-4393-b1d9-5bcdcfc01f0c",
+  "dr_b_awaiting_1725": {
+    "items": [
+      {
+        "age_hours": 0.4,
+        "age_minutes": 25,
+        "covering_for": "Amina Ordering",
+        "flags": {
+          "normal": 1
+        },
+        "is_covering": true,
+        "order_id": "95583685-3114-466b-bf82-1aeec611413d",
+        "order_reference": "95583685",
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "overdue": false,
+        "overdue_threshold_minutes": null,
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "released_at": "2026-12-21T17:00:00+00:00",
+        "reviewed_at": null,
+        "sensitive_locked": false,
+        "tests": [
+          "E2E TEST – NOT CLINICAL"
+        ],
+        "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+      },
+      {
+        "age_hours": 0.3,
+        "age_minutes": 20,
+        "covering_for": "Amina Ordering",
+        "flags": {
+          "normal": 1
+        },
+        "is_covering": true,
+        "order_id": "a3a8a305-acf2-485a-8ca8-e6740b924193",
+        "order_reference": "A3A8A305",
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "overdue": false,
+        "overdue_threshold_minutes": null,
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004",
+        "released_at": "2026-12-21T17:05:00+00:00",
+        "reviewed_at": null,
+        "sensitive_locked": false,
+        "tests": [
+          "E2E TEST – NOT CLINICAL"
+        ],
+        "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+      },
+      {
+        "age_hours": 0.2,
+        "age_minutes": 15,
+        "covering_for": "Amina Ordering",
+        "flags": {
+          "normal": 1
+        },
+        "is_covering": true,
+        "order_id": "f64aa247-8ce2-4bc0-bc4c-72e2bc171006",
+        "order_reference": "F64AA247",
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "overdue": false,
+        "overdue_threshold_minutes": null,
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "released_at": "2026-12-21T17:10:00+00:00",
+        "reviewed_at": null,
+        "sensitive_locked": false,
+        "tests": [
+          "E2E TEST – NOT CLINICAL"
+        ],
+        "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+      },
+      {
+        "age_hours": 0.1,
+        "age_minutes": 5,
+        "covering_for": "Amina Ordering",
+        "flags": {
+          "normal": 1
+        },
+        "is_covering": true,
+        "order_id": "59b0d94c-7a71-4395-8ed8-673a1ecb2144",
+        "order_reference": "59B0D94C",
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "overdue": false,
+        "overdue_threshold_minutes": null,
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "released_at": "2026-12-21T17:20:00+00:00",
+        "reviewed_at": null,
+        "sensitive_locked": false,
+        "tests": [
+          "E2E TEST – NOT CLINICAL"
+        ],
+        "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+      }
+    ],
+    "overdue_threshold_minutes": null
+  },
+  "dr_b_target_rows_1725": [
+    {
+      "age_hours": 0.4,
+      "age_minutes": 25,
+      "covering_for": "Amina Ordering",
+      "flags": {
+        "normal": 1
+      },
+      "is_covering": true,
+      "order_id": "95583685-3114-466b-bf82-1aeec611413d",
+      "order_reference": "95583685",
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "overdue": false,
+      "overdue_threshold_minutes": null,
+      "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+      "patient_name": "C2 Critical",
+      "patient_number": "MF-2026-000002",
+      "released_at": "2026-12-21T17:00:00+00:00",
+      "reviewed_at": null,
+      "sensitive_locked": false,
+      "tests": [
+        "E2E TEST – NOT CLINICAL"
+      ],
+      "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+    },
+    {
+      "age_hours": 0.3,
+      "age_minutes": 20,
+      "covering_for": "Amina Ordering",
+      "flags": {
+        "normal": 1
+      },
+      "is_covering": true,
+      "order_id": "a3a8a305-acf2-485a-8ca8-e6740b924193",
+      "order_reference": "A3A8A305",
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "overdue": false,
+      "overdue_threshold_minutes": null,
+      "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+      "patient_name": "C4 Amend",
+      "patient_number": "MF-2026-000004",
+      "released_at": "2026-12-21T17:05:00+00:00",
+      "reviewed_at": null,
+      "sensitive_locked": false,
+      "tests": [
+        "E2E TEST – NOT CLINICAL"
+      ],
+      "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+    },
+    {
+      "age_hours": 0.2,
+      "age_minutes": 15,
+      "covering_for": "Amina Ordering",
+      "flags": {
+        "normal": 1
+      },
+      "is_covering": true,
+      "order_id": "f64aa247-8ce2-4bc0-bc4c-72e2bc171006",
+      "order_reference": "F64AA247",
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "overdue": false,
+      "overdue_threshold_minutes": null,
+      "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+      "patient_name": "C2 Critical",
+      "patient_number": "MF-2026-000002",
+      "released_at": "2026-12-21T17:10:00+00:00",
+      "reviewed_at": null,
+      "sensitive_locked": false,
+      "tests": [
+        "E2E TEST – NOT CLINICAL"
+      ],
+      "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+    },
+    null,
+    {
+      "age_hours": 0.1,
+      "age_minutes": 5,
+      "covering_for": "Amina Ordering",
+      "flags": {
+        "normal": 1
+      },
+      "is_covering": true,
+      "order_id": "59b0d94c-7a71-4395-8ed8-673a1ecb2144",
+      "order_reference": "59B0D94C",
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "overdue": false,
+      "overdue_threshold_minutes": null,
+      "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+      "patient_name": "C2 Critical",
+      "patient_number": "MF-2026-000002",
+      "released_at": "2026-12-21T17:20:00+00:00",
+      "reviewed_at": null,
+      "sensitive_locked": false,
+      "tests": [
+        "E2E TEST – NOT CLINICAL"
+      ],
+      "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+    }
+  ],
+  "dr_b_target_refs_1725": [
+    "95583685",
+    "A3A8A305",
+    "F64AA247",
+    "59B0D94C"
+  ],
+  "dr_b_covering_rows": [
+    {
+      "order_reference": "95583685",
+      "covering_for": "Amina Ordering",
+      "is_covering": true,
+      "tests": [
+        "E2E TEST – NOT CLINICAL"
+      ],
+      "sensitive_locked": false,
+      "age_minutes": 25
+    },
+    {
+      "order_reference": "A3A8A305",
+      "covering_for": "Amina Ordering",
+      "is_covering": true,
+      "tests": [
+        "E2E TEST – NOT CLINICAL"
+      ],
+      "sensitive_locked": false,
+      "age_minutes": 20
+    },
+    {
+      "order_reference": "F64AA247",
+      "covering_for": "Amina Ordering",
+      "is_covering": true,
+      "tests": [
+        "E2E TEST – NOT CLINICAL"
+      ],
+      "sensitive_locked": false,
+      "age_minutes": 15
+    },
+    {
+      "order_reference": "59B0D94C",
+      "covering_for": "Amina Ordering",
+      "is_covering": true,
+      "tests": [
+        "E2E TEST – NOT CLINICAL"
+      ],
+      "sensitive_locked": false,
+      "age_minutes": 5
+    }
+  ]
+}

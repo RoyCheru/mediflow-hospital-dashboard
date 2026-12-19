@@ -1,0 +1,73 @@
+{
+  "seeded_count": 300,
+  "seed_errors": [],
+  "perf_visit": {
+    "appointment_id": "8296f2ab-5e2b-4909-ab28-7a0636439ecd",
+    "visit_id": "c542809b-dd5e-4e18-9672-e1050620be7a",
+    "doctor_user_id": "d05af98e-c37a-4784-93c1-3033fc275960",
+    "doctor_profile_id": "7db2049a-c6d6-49ba-8ef0-a3484db4c75e",
+    "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f"
+  },
+  "api_runs": [
+    {
+      "run": 1,
+      "status": 200,
+      "elapsed_ms": 4449.46,
+      "item_count": 300,
+      "all_seeded_refs_present": true,
+      "missing_count": 0,
+      "response_bytes": 181552,
+      "sorted_oldest_first": true
+    },
+    {
+      "run": 2,
+      "status": 200,
+      "elapsed_ms": 3564.16,
+      "item_count": 300,
+      "all_seeded_refs_present": true,
+      "missing_count": 0,
+      "response_bytes": 181552,
+      "sorted_oldest_first": true
+    },
+    {
+      "run": 3,
+      "status": 200,
+      "elapsed_ms": 3899.48,
+      "item_count": 300,
+      "all_seeded_refs_present": true,
+      "missing_count": 0,
+      "response_bytes": 181552,
+      "sorted_oldest_first": true
+    },
+    {
+      "run": 4,
+      "status": 200,
+      "elapsed_ms": 4271.77,
+      "item_count": 300,
+      "all_seeded_refs_present": true,
+      "missing_count": 0,
+      "response_bytes": 181552,
+      "sorted_oldest_first": true
+    },
+    {
+      "run": 5,
+      "status": 200,
+      "elapsed_ms": 2491.29,
+      "item_count": 300,
+      "all_seeded_refs_present": true,
+      "missing_count": 0,
+      "response_bytes": 181552,
+      "sorted_oldest_first": true
+    }
+  ],
+  "api_summary": {
+    "min_ms": 2491.29,
+    "median_ms": 3899.48,
+    "mean_ms": 3735.23,
+    "max_ms": 4449.46,
+    "under_1s_all": false,
+    "under_1s_median": false
+  },
+  "item_count": 300,
+  "all_seeded_present": true
+}

@@ -1,0 +1,26 @@
+{
+  "fake_now": "2026-12-22T09:00:00+00:00",
+  "target_ref": "59B0D94C",
+  "note": "UI review: discussed result with patient; no change to care",
+  "checks": {
+    "rows_before": [
+      "C2 Critical\nMF-2026-000002 · order 95583685\nOverdue\n16.0 H\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:00\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C4 Amend\nMF-2026-000004 · order A3A8A305\nOverdue\n15.9 H\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:05\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C2 Critical\nMF-2026-000002 · order A3BCD003\nOverdue\n15.8 H\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:15\n\nE2E SENSITIVE TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C2 Critical\nMF-2026-000002 · order 59B0D94C\nOverdue\n15.7 H\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:20\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results"
+    ],
+    "row_count_before": 4,
+    "target_present_before": true,
+    "target_row_text_before": "C2 Critical\nMF-2026-000002 · order 59B0D94C\nOverdue\n15.7 H\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:20\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+    "dialog_label": "Mark result reviewed: C2 Critical",
+    "dialog_subtitle_text": "Mark result reviewed: C2 Critical\n\nReviewing is recorded on the order and does not change or gate release, trends or billing.\n\nReview note (optional)\nCancel\nMark reviewed",
+    "rows_after": [
+      "C2 Critical\nMF-2026-000002 · order 95583685\nOverdue\n16.0 H\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:00\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C4 Amend\nMF-2026-000004 · order A3A8A305\nOverdue\n15.9 H\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:05\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C2 Critical\nMF-2026-000002 · order A3BCD003\nOverdue\n15.8 H\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:15\n\nE2E SENSITIVE TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results"
+    ],
+    "row_count_after": 3,
+    "target_present_after": false,
+    "toast_text": []
+  }
+}

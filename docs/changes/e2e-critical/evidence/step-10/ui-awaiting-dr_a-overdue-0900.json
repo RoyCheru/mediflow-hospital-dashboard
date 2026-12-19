@@ -1,0 +1,15 @@
+{
+  "fake_now": "2026-12-22T09:00:00+00:00",
+  "checks": {
+    "rows": [
+      "C2 Critical\nMF-2026-000002 · order 95583685\nOverdue\n16.0 H\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:00\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C4 Amend\nMF-2026-000004 · order A3A8A305\nOverdue\n15.9 H\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:05\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C2 Critical\nMF-2026-000002 · order A3BCD003\nOverdue\n15.8 H\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:15\n\nE2E SENSITIVE TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results"
+    ],
+    "overdue_badge_texts": [
+      "C2 Critical\nMF-2026-000002 · order 95583685\nOverdue\n16.0 H\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:00\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C4 Amend\nMF-2026-000004 · order A3A8A305\nOverdue\n15.9 H\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:05\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C2 Critical\nMF-2026-000002 · order A3BCD003\nOverdue\n15.8 H\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:15\n\nE2E SENSITIVE TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results"
+    ]
+  }
+}
