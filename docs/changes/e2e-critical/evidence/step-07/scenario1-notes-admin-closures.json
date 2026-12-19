@@ -1,0 +1,4083 @@
+{
+  "chain_off": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 2,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 11:13:55 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "357",
+      "X-Request-Id": "b386b74f-bfc4-4cda-940a-a1cc18f48610",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "off_without_note": {
+    "order": {
+      "order_id": "3bc4a470-3c32-48e8-b158-82f5c27bd1b2",
+      "order_reference": "3BC4A470",
+      "item_id": "89aa46b9-2550-48df-9de2-a4567ed0c610",
+      "specimen_id": "df3643c3-3bf1-41e0-a0e0-e563f85c029f",
+      "invoice_id": "a3c7d429-cccc-49cb-a3f0-76ed5270c759",
+      "value": 2.1,
+      "alert_id": "354896c1-3b23-48f7-8d42-14cd4a6418ef",
+      "note": "step7 off no note"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "data": {
+          "acknowledged_at": "2026-12-19T19:00:00+00:00",
+          "acknowledged_by": "Amina Ordering",
+          "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "acknowledged_on_behalf": false,
+          "acknowledged_on_behalf_of": null,
+          "acknowledged_on_behalf_of_name": null,
+          "acknowledgment_note": null,
+          "action_taken": null,
+          "age_minutes": 0,
+          "covering_for": null,
+          "current_level": 1,
+          "current_recipient": "Amina Ordering",
+          "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "delivery_state": "delivered",
+          "escalated_at": null,
+          "escalated_to": [],
+          "escalation_history": [
+            {
+              "channels": [
+                "in_app"
+              ],
+              "error": null,
+              "id": "ba78860c-f1e8-48a3-8be4-a44b9b9a1bd0",
+              "level": 1,
+              "notified_at": "2026-12-19T19:00:00+00:00",
+              "outcome": "notified",
+              "recipient_name": "Amina Ordering",
+              "recipient_rule": "ordering_doctor",
+              "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+            },
+            {
+              "channels": [
+                "in_app"
+              ],
+              "error": null,
+              "id": "b7f260e1-b2f3-4826-bf6f-a1764c730f19",
+              "level": 1,
+              "notified_at": "2026-12-19T19:00:00+00:00",
+              "outcome": "acknowledged",
+              "recipient_name": "Amina Ordering",
+              "recipient_rule": "acknowledged",
+              "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+            }
+          ],
+          "id": "354896c1-3b23-48f7-8d42-14cd4a6418ef",
+          "is_covering": false,
+          "is_sensitive": false,
+          "item_id": "89aa46b9-2550-48df-9de2-a4567ed0c610",
+          "last_notified_at": "2026-12-19T19:00:00+00:00",
+          "order_id": "3bc4a470-3c32-48e8-b158-82f5c27bd1b2",
+          "order_reference": "3BC4A470",
+          "ordering_doctor": "Amina Ordering",
+          "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "patient_name": "C2 Critical",
+          "patient_number": "MF-2026-000002",
+          "previous_alert_id": null,
+          "released_at": "2026-12-19T19:00:00+00:00",
+          "test_name": "E2E TEST – NOT CLINICAL",
+          "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+        }
+      },
+      "headers": {
+        "Server": "Werkzeug/3.1.9 Python/3.14.4",
+        "Date": "Sat, 19 Dec 2026 11:14:03 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "1687",
+        "X-Request-Id": "2f5624ca-6a1e-449a-8258-a8dd3750e086",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "no-referrer",
+        "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+        "Vary": "Origin",
+        "Connection": "close"
+      }
+    },
+    "response_summary": {
+      "status": 200,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of_name": null,
+      "action_taken": null,
+      "acknowledgment_note": null,
+      "error": null
+    },
+    "db": {
+      "id": "354896c1-3b23-48f7-8d42-14cd4a6418ef",
+      "order_id": "3bc4a470-3c32-48e8-b158-82f5c27bd1b2",
+      "item_id": "89aa46b9-2550-48df-9de2-a4567ed0c610",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "last_notified_at": "2026-12-19T19:00:00+00:00",
+      "released_at": "2026-12-19T19:00:00+00:00",
+      "escalated_at": null,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "action_taken": null,
+      "acknowledgment_note": null,
+      "escalation_history": [
+        {
+          "id": "ba78860c-f1e8-48a3-8be4-a44b9b9a1bd0",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "ordering_doctor",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        },
+        {
+          "id": "b7f260e1-b2f3-4826-bf6f-a1764c730f19",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "acknowledged",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "acknowledged",
+          "error": null
+        }
+      ],
+      "audit_rows_for_alert": [
+        {
+          "id": "fe65b585-d5a0-4710-9d9a-afaf4e634152",
+          "action": "lab.critical_alert_raised",
+          "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+          "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+          "after": {
+            "item_id": "89aa46b9-2550-48df-9de2-a4567ed0c610",
+            "released_at": "2026-12-19T19:00:00+00:00",
+            "previous_alert_id": null
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        },
+        {
+          "id": "fed71027-bcfb-452d-a95c-795c625c5527",
+          "action": "lab.critical_acknowledged",
+          "actor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "actor_role": "DOCTOR",
+          "after": {
+            "acknowledged_at": "2026-12-19T19:00:00+00:00",
+            "on_behalf_of": null,
+            "on_behalf_of_name": null,
+            "delegation_id": null,
+            "admin_closure": false,
+            "current_level": 1,
+            "action_taken": null,
+            "note": null,
+            "acknowledged_on_behalf": false
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        }
+      ],
+      "ack_audit_count": 1,
+      "on_behalf_audit_count": 0,
+      "ack_escalation_row_count": 1
+    },
+    "notifications": [
+      {
+        "id": "1c3767c5-dde4-42f4-86b9-3cc4803fdcb1",
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "event_type": "lab.critical_result",
+        "title": "Critical lab result",
+        "body": "Critical lab result awaiting your acknowledgment for C2 Critical (order 3BC4A470).",
+        "resolved_at": "2026-12-19T19:00:00+00:00",
+        "created_at": "2026-12-19T11:14:01.536468+00:00"
+      }
+    ]
+  },
+  "off_with_note": {
+    "order": {
+      "order_id": "538a41c2-7ccb-4ebb-8443-ce46e96b9c97",
+      "order_reference": "538A41C2",
+      "item_id": "2c726215-836f-4609-a17f-ed753fee9803",
+      "specimen_id": "8a2cc073-74d8-4580-8e7e-5f720c1ff953",
+      "invoice_id": "9703aa6b-d218-453d-9b49-ef70c505e8ff",
+      "value": 2.12,
+      "alert_id": "d7101db9-b08d-46b5-b134-6d951e4cf436",
+      "note": "step7 off with note"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "data": {
+          "acknowledged_at": "2026-12-19T19:00:00+00:00",
+          "acknowledged_by": "Amina Ordering",
+          "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "acknowledged_on_behalf": false,
+          "acknowledged_on_behalf_of": null,
+          "acknowledged_on_behalf_of_name": null,
+          "acknowledgment_note": null,
+          "action_taken": "Called ward and reviewed result",
+          "age_minutes": 0,
+          "covering_for": null,
+          "current_level": 1,
+          "current_recipient": "Amina Ordering",
+          "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "delivery_state": "delivered",
+          "escalated_at": null,
+          "escalated_to": [],
+          "escalation_history": [
+            {
+              "channels": [
+                "in_app"
+              ],
+              "error": null,
+              "id": "91457845-e77e-4de3-86cb-ee6ac5295151",
+              "level": 1,
+              "notified_at": "2026-12-19T19:00:00+00:00",
+              "outcome": "notified",
+              "recipient_name": "Amina Ordering",
+              "recipient_rule": "ordering_doctor",
+              "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+            },
+            {
+              "channels": [
+                "in_app"
+              ],
+              "error": null,
+              "id": "fe5a50ff-d7ea-46d4-a728-58b9d6326eb2",
+              "level": 1,
+              "notified_at": "2026-12-19T19:00:00+00:00",
+              "outcome": "acknowledged",
+              "recipient_name": "Amina Ordering",
+              "recipient_rule": "acknowledged",
+              "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+            }
+          ],
+          "id": "d7101db9-b08d-46b5-b134-6d951e4cf436",
+          "is_covering": false,
+          "is_sensitive": false,
+          "item_id": "2c726215-836f-4609-a17f-ed753fee9803",
+          "last_notified_at": "2026-12-19T19:00:00+00:00",
+          "order_id": "538a41c2-7ccb-4ebb-8443-ce46e96b9c97",
+          "order_reference": "538A41C2",
+          "ordering_doctor": "Amina Ordering",
+          "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "patient_name": "C2 Critical",
+          "patient_number": "MF-2026-000002",
+          "previous_alert_id": null,
+          "released_at": "2026-12-19T19:00:00+00:00",
+          "test_name": "E2E TEST – NOT CLINICAL",
+          "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+        }
+      },
+      "headers": {
+        "Server": "Werkzeug/3.1.9 Python/3.14.4",
+        "Date": "Sat, 19 Dec 2026 11:14:07 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "1716",
+        "X-Request-Id": "8a404f97-8227-463e-a049-16b215d4e39d",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "no-referrer",
+        "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+        "Vary": "Origin",
+        "Connection": "close"
+      }
+    },
+    "response_summary": {
+      "status": 200,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of_name": null,
+      "action_taken": "Called ward and reviewed result",
+      "acknowledgment_note": null,
+      "error": null
+    },
+    "db": {
+      "id": "d7101db9-b08d-46b5-b134-6d951e4cf436",
+      "order_id": "538a41c2-7ccb-4ebb-8443-ce46e96b9c97",
+      "item_id": "2c726215-836f-4609-a17f-ed753fee9803",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "last_notified_at": "2026-12-19T19:00:00+00:00",
+      "released_at": "2026-12-19T19:00:00+00:00",
+      "escalated_at": null,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "action_taken": "Called ward and reviewed result",
+      "acknowledgment_note": null,
+      "escalation_history": [
+        {
+          "id": "91457845-e77e-4de3-86cb-ee6ac5295151",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "ordering_doctor",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        },
+        {
+          "id": "fe5a50ff-d7ea-46d4-a728-58b9d6326eb2",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "acknowledged",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "acknowledged",
+          "error": null
+        }
+      ],
+      "audit_rows_for_alert": [
+        {
+          "id": "40be2b49-ffdf-4ecc-bfc6-314b7e31d791",
+          "action": "lab.critical_acknowledged",
+          "actor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "actor_role": "DOCTOR",
+          "after": {
+            "acknowledged_at": "2026-12-19T19:00:00+00:00",
+            "on_behalf_of": null,
+            "on_behalf_of_name": null,
+            "delegation_id": null,
+            "admin_closure": false,
+            "current_level": 1,
+            "action_taken": "Called ward and reviewed result",
+            "note": null,
+            "acknowledged_on_behalf": false
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        },
+        {
+          "id": "67307a9d-753e-474a-832f-74221e227cb2",
+          "action": "lab.critical_alert_raised",
+          "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+          "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+          "after": {
+            "item_id": "2c726215-836f-4609-a17f-ed753fee9803",
+            "released_at": "2026-12-19T19:00:00+00:00",
+            "previous_alert_id": null
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        }
+      ],
+      "ack_audit_count": 1,
+      "on_behalf_audit_count": 0,
+      "ack_escalation_row_count": 1
+    },
+    "notifications": [
+      {
+        "id": "4bac5a88-105c-4fd1-b57f-0a4285482872",
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "event_type": "lab.critical_result",
+        "title": "Critical lab result",
+        "body": "Critical lab result awaiting your acknowledgment for C2 Critical (order 538A41C2).",
+        "resolved_at": "2026-12-19T19:00:00+00:00",
+        "created_at": "2026-12-19T11:14:06.654045+00:00"
+      }
+    ]
+  },
+  "chain_on": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 2,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": true,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 11:14:08 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "356",
+      "X-Request-Id": "30a710e3-7b8c-467e-b92d-7fa96b8506d5",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "required_note_attempts": [
+    {
+      "label": "missing",
+      "body": {},
+      "response": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "UNPROCESSABLE_ENTITY",
+            "details": {
+              "action_taken": [
+                "Required by escalation settings"
+              ]
+            },
+            "message": "Record the action taken for this critical result"
+          }
+        },
+        "headers": {
+          "Server": "Werkzeug/3.1.9 Python/3.14.4",
+          "Date": "Sat, 19 Dec 2026 11:14:10 GMT",
+          "Content-Type": "application/json",
+          "Content-Length": "166",
+          "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+          "Vary": "Origin",
+          "X-Request-Id": "b9fbf337-abed-4768-ba9b-f9c92dd2580e",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "Referrer-Policy": "no-referrer",
+          "Connection": "close"
+        }
+      },
+      "summary": {
+        "status": 422,
+        "acknowledged_at": null,
+        "acknowledged_by_id": null,
+        "acknowledged_on_behalf": null,
+        "acknowledged_on_behalf_of_name": null,
+        "action_taken": null,
+        "acknowledgment_note": null,
+        "error": {
+          "code": "UNPROCESSABLE_ENTITY",
+          "details": {
+            "action_taken": [
+              "Required by escalation settings"
+            ]
+          },
+          "message": "Record the action taken for this critical result"
+        }
+      }
+    },
+    {
+      "label": "empty",
+      "body": {
+        "action_taken": ""
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "UNPROCESSABLE_ENTITY",
+            "details": {
+              "action_taken": [
+                "Required by escalation settings"
+              ]
+            },
+            "message": "Record the action taken for this critical result"
+          }
+        },
+        "headers": {
+          "Server": "Werkzeug/3.1.9 Python/3.14.4",
+          "Date": "Sat, 19 Dec 2026 11:14:10 GMT",
+          "Content-Type": "application/json",
+          "Content-Length": "166",
+          "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+          "Vary": "Origin",
+          "X-Request-Id": "b9f43196-1c67-419b-8ca0-e1c32395da25",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "Referrer-Policy": "no-referrer",
+          "Connection": "close"
+        }
+      },
+      "summary": {
+        "status": 422,
+        "acknowledged_at": null,
+        "acknowledged_by_id": null,
+        "acknowledged_on_behalf": null,
+        "acknowledged_on_behalf_of_name": null,
+        "action_taken": null,
+        "acknowledgment_note": null,
+        "error": {
+          "code": "UNPROCESSABLE_ENTITY",
+          "details": {
+            "action_taken": [
+              "Required by escalation settings"
+            ]
+          },
+          "message": "Record the action taken for this critical result"
+        }
+      }
+    },
+    {
+      "label": "whitespace",
+      "body": {
+        "action_taken": "   \n\t  "
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "UNPROCESSABLE_ENTITY",
+            "details": {
+              "action_taken": [
+                "Required by escalation settings"
+              ]
+            },
+            "message": "Record the action taken for this critical result"
+          }
+        },
+        "headers": {
+          "Server": "Werkzeug/3.1.9 Python/3.14.4",
+          "Date": "Sat, 19 Dec 2026 11:14:10 GMT",
+          "Content-Type": "application/json",
+          "Content-Length": "166",
+          "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+          "Vary": "Origin",
+          "X-Request-Id": "98614bdd-2d5d-4c67-83f2-f48268f6989e",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "Referrer-Policy": "no-referrer",
+          "Connection": "close"
+        }
+      },
+      "summary": {
+        "status": 422,
+        "acknowledged_at": null,
+        "acknowledged_by_id": null,
+        "acknowledged_on_behalf": null,
+        "acknowledged_on_behalf_of_name": null,
+        "action_taken": null,
+        "acknowledgment_note": null,
+        "error": {
+          "code": "UNPROCESSABLE_ENTITY",
+          "details": {
+            "action_taken": [
+              "Required by escalation settings"
+            ]
+          },
+          "message": "Record the action taken for this critical result"
+        }
+      }
+    },
+    {
+      "label": "note_only",
+      "body": {
+        "note": "Only note provided"
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "UNPROCESSABLE_ENTITY",
+            "details": {
+              "action_taken": [
+                "Required by escalation settings"
+              ]
+            },
+            "message": "Record the action taken for this critical result"
+          }
+        },
+        "headers": {
+          "Server": "Werkzeug/3.1.9 Python/3.14.4",
+          "Date": "Sat, 19 Dec 2026 11:14:10 GMT",
+          "Content-Type": "application/json",
+          "Content-Length": "166",
+          "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+          "Vary": "Origin",
+          "X-Request-Id": "157ddcee-83ff-498a-a220-247a6adaf091",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "Referrer-Policy": "no-referrer",
+          "Connection": "close"
+        }
+      },
+      "summary": {
+        "status": 422,
+        "acknowledged_at": null,
+        "acknowledged_by_id": null,
+        "acknowledged_on_behalf": null,
+        "acknowledged_on_behalf_of_name": null,
+        "action_taken": null,
+        "acknowledgment_note": null,
+        "error": {
+          "code": "UNPROCESSABLE_ENTITY",
+          "details": {
+            "action_taken": [
+              "Required by escalation settings"
+            ]
+          },
+          "message": "Record the action taken for this critical result"
+        }
+      }
+    },
+    {
+      "label": "wrong_type",
+      "body": {
+        "action_taken": 123
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "UNPROCESSABLE_ENTITY",
+            "details": {
+              "text": [
+                "Must be text"
+              ]
+            },
+            "message": "Invalid text"
+          }
+        },
+        "headers": {
+          "Server": "Werkzeug/3.1.9 Python/3.14.4",
+          "Date": "Sat, 19 Dec 2026 11:14:10 GMT",
+          "Content-Type": "application/json",
+          "Content-Length": "103",
+          "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+          "Vary": "Origin",
+          "X-Request-Id": "464690fe-6ef4-4f20-9762-3fe93d73fc00",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "Referrer-Policy": "no-referrer",
+          "Connection": "close"
+        }
+      },
+      "summary": {
+        "status": 422,
+        "acknowledged_at": null,
+        "acknowledged_by_id": null,
+        "acknowledged_on_behalf": null,
+        "acknowledged_on_behalf_of_name": null,
+        "action_taken": null,
+        "acknowledgment_note": null,
+        "error": {
+          "code": "UNPROCESSABLE_ENTITY",
+          "details": {
+            "text": [
+              "Must be text"
+            ]
+          },
+          "message": "Invalid text"
+        }
+      }
+    }
+  ],
+  "required_note_after_rejections": {
+    "db": {
+      "id": "39926e14-d107-44d5-ba4c-a2a550de177a",
+      "order_id": "02fa1d3f-e7de-4278-a413-da4b2d5ad116",
+      "item_id": "f728b9a9-2a11-45ad-bf79-33f9e2280acb",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "last_notified_at": "2026-12-19T19:00:00+00:00",
+      "released_at": "2026-12-19T19:00:00+00:00",
+      "escalated_at": null,
+      "acknowledged_at": null,
+      "acknowledged_by_id": null,
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "action_taken": null,
+      "acknowledgment_note": null,
+      "escalation_history": [
+        {
+          "id": "2ab662e3-c8a6-4b87-be56-f7eb4c0a451e",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "ordering_doctor",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        }
+      ],
+      "audit_rows_for_alert": [
+        {
+          "id": "fcb4330d-0492-4bb2-bdb3-261586444c31",
+          "action": "lab.critical_alert_raised",
+          "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+          "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+          "after": {
+            "item_id": "f728b9a9-2a11-45ad-bf79-33f9e2280acb",
+            "released_at": "2026-12-19T19:00:00+00:00",
+            "previous_alert_id": null
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        }
+      ],
+      "ack_audit_count": 0,
+      "on_behalf_audit_count": 0,
+      "ack_escalation_row_count": 0
+    },
+    "notifications": [
+      {
+        "id": "e8689aa9-92a0-4e76-8a12-0305105630b8",
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "event_type": "lab.critical_result",
+        "title": "Critical lab result",
+        "body": "Critical lab result awaiting your acknowledgment for C2 Critical (order 02FA1D3F).",
+        "resolved_at": null,
+        "created_at": "2026-12-19T11:14:09.911214+00:00"
+      }
+    ]
+  },
+  "required_note_valid": {
+    "response": {
+      "status": 200,
+      "body": {
+        "data": {
+          "acknowledged_at": "2026-12-19T19:00:00+00:00",
+          "acknowledged_by": "Amina Ordering",
+          "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "acknowledged_on_behalf": false,
+          "acknowledged_on_behalf_of": null,
+          "acknowledged_on_behalf_of_name": null,
+          "acknowledgment_note": null,
+          "action_taken": "Reviewed and called ward",
+          "age_minutes": 0,
+          "covering_for": null,
+          "current_level": 1,
+          "current_recipient": "Amina Ordering",
+          "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "delivery_state": "delivered",
+          "escalated_at": null,
+          "escalated_to": [],
+          "escalation_history": [
+            {
+              "channels": [
+                "in_app"
+              ],
+              "error": null,
+              "id": "2ab662e3-c8a6-4b87-be56-f7eb4c0a451e",
+              "level": 1,
+              "notified_at": "2026-12-19T19:00:00+00:00",
+              "outcome": "notified",
+              "recipient_name": "Amina Ordering",
+              "recipient_rule": "ordering_doctor",
+              "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+            },
+            {
+              "channels": [
+                "in_app"
+              ],
+              "error": null,
+              "id": "01e9fa76-4fb0-437d-ac0b-7156e56f8b4d",
+              "level": 1,
+              "notified_at": "2026-12-19T19:00:00+00:00",
+              "outcome": "acknowledged",
+              "recipient_name": "Amina Ordering",
+              "recipient_rule": "acknowledged",
+              "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+            }
+          ],
+          "id": "39926e14-d107-44d5-ba4c-a2a550de177a",
+          "is_covering": false,
+          "is_sensitive": false,
+          "item_id": "f728b9a9-2a11-45ad-bf79-33f9e2280acb",
+          "last_notified_at": "2026-12-19T19:00:00+00:00",
+          "order_id": "02fa1d3f-e7de-4278-a413-da4b2d5ad116",
+          "order_reference": "02FA1D3F",
+          "ordering_doctor": "Amina Ordering",
+          "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "patient_name": "C2 Critical",
+          "patient_number": "MF-2026-000002",
+          "previous_alert_id": null,
+          "released_at": "2026-12-19T19:00:00+00:00",
+          "test_name": "E2E TEST – NOT CLINICAL",
+          "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+        }
+      },
+      "headers": {
+        "Server": "Werkzeug/3.1.9 Python/3.14.4",
+        "Date": "Sat, 19 Dec 2026 11:14:12 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "1709",
+        "X-Request-Id": "1d1d134c-af9d-46e3-9c30-6ce929509bbf",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "no-referrer",
+        "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+        "Vary": "Origin",
+        "Connection": "close"
+      }
+    },
+    "summary": {
+      "status": 200,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of_name": null,
+      "action_taken": "Reviewed and called ward",
+      "acknowledgment_note": null,
+      "error": null
+    },
+    "db": {
+      "id": "39926e14-d107-44d5-ba4c-a2a550de177a",
+      "order_id": "02fa1d3f-e7de-4278-a413-da4b2d5ad116",
+      "item_id": "f728b9a9-2a11-45ad-bf79-33f9e2280acb",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "last_notified_at": "2026-12-19T19:00:00+00:00",
+      "released_at": "2026-12-19T19:00:00+00:00",
+      "escalated_at": null,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "action_taken": "Reviewed and called ward",
+      "acknowledgment_note": null,
+      "escalation_history": [
+        {
+          "id": "2ab662e3-c8a6-4b87-be56-f7eb4c0a451e",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "ordering_doctor",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        },
+        {
+          "id": "01e9fa76-4fb0-437d-ac0b-7156e56f8b4d",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "acknowledged",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "acknowledged",
+          "error": null
+        }
+      ],
+      "audit_rows_for_alert": [
+        {
+          "id": "2801d6db-ea28-4660-85fb-5a56e13df4c8",
+          "action": "lab.critical_acknowledged",
+          "actor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "actor_role": "DOCTOR",
+          "after": {
+            "acknowledged_at": "2026-12-19T19:00:00+00:00",
+            "on_behalf_of": null,
+            "on_behalf_of_name": null,
+            "delegation_id": null,
+            "admin_closure": false,
+            "current_level": 1,
+            "action_taken": "Reviewed and called ward",
+            "note": null,
+            "acknowledged_on_behalf": false
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        },
+        {
+          "id": "fcb4330d-0492-4bb2-bdb3-261586444c31",
+          "action": "lab.critical_alert_raised",
+          "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+          "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+          "after": {
+            "item_id": "f728b9a9-2a11-45ad-bf79-33f9e2280acb",
+            "released_at": "2026-12-19T19:00:00+00:00",
+            "previous_alert_id": null
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        }
+      ],
+      "ack_audit_count": 1,
+      "on_behalf_audit_count": 0,
+      "ack_escalation_row_count": 1
+    },
+    "notifications": [
+      {
+        "id": "e8689aa9-92a0-4e76-8a12-0305105630b8",
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "event_type": "lab.critical_result",
+        "title": "Critical lab result",
+        "body": "Critical lab result awaiting your acknowledgment for C2 Critical (order 02FA1D3F).",
+        "resolved_at": "2026-12-19T19:00:00+00:00",
+        "created_at": "2026-12-19T11:14:09.911214+00:00"
+      }
+    ]
+  },
+  "chain_off_again": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 2,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 11:14:12 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "357",
+      "X-Request-Id": "e6e017f7-537c-4db0-8d90-fe1cd63ff384",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "len_2000": {
+    "order": {
+      "order_id": "07bb1c14-8be2-4f30-b361-b307811d0c80",
+      "order_reference": "07BB1C14",
+      "item_id": "4b996db3-ac66-4732-80a9-0a04bb29ca09",
+      "specimen_id": "74e259ee-e592-4f31-bcaa-c3c3085d15d3",
+      "invoice_id": "c86f98ef-b2f1-47cf-987f-70c21f049cae",
+      "value": 2.16,
+      "alert_id": "b5cc9c5c-f95e-49be-88d3-1f3339d69152",
+      "note": "step7 len 2000"
+    },
+    "request_len": 2000,
+    "response_summary": {
+      "status": 200,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of_name": null,
+      "action_taken": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "acknowledgment_note": null,
+      "error": null
+    },
+    "db": {
+      "id": "b5cc9c5c-f95e-49be-88d3-1f3339d69152",
+      "order_id": "07bb1c14-8be2-4f30-b361-b307811d0c80",
+      "item_id": "4b996db3-ac66-4732-80a9-0a04bb29ca09",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "last_notified_at": "2026-12-19T19:00:00+00:00",
+      "released_at": "2026-12-19T19:00:00+00:00",
+      "escalated_at": null,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "action_taken": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "acknowledgment_note": null,
+      "escalation_history": [
+        {
+          "id": "5ffb7d5e-7439-49f3-a5ac-bf135e3994bd",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "ordering_doctor",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        },
+        {
+          "id": "cf47e70f-6345-4a74-a232-3996975a8b47",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "acknowledged",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "acknowledged",
+          "error": null
+        }
+      ],
+      "audit_rows_for_alert": [
+        {
+          "id": "0a817c84-9e20-4122-b56a-94b86e0881b3",
+          "action": "lab.critical_alert_raised",
+          "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+          "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+          "after": {
+            "item_id": "4b996db3-ac66-4732-80a9-0a04bb29ca09",
+            "released_at": "2026-12-19T19:00:00+00:00",
+            "previous_alert_id": null
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        },
+        {
+          "id": "4af603ce-431f-4ef6-a827-1bdc855e5c1c",
+          "action": "lab.critical_acknowledged",
+          "actor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "actor_role": "DOCTOR",
+          "after": {
+            "acknowledged_at": "2026-12-19T19:00:00+00:00",
+            "on_behalf_of": null,
+            "on_behalf_of_name": null,
+            "delegation_id": null,
+            "admin_closure": false,
+            "current_level": 1,
+            "action_taken": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            "note": null,
+            "acknowledged_on_behalf": false
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        }
+      ],
+      "ack_audit_count": 1,
+      "on_behalf_audit_count": 0,
+      "ack_escalation_row_count": 1
+    }
+  },
+  "len_2001": {
+    "order": {
+      "order_id": "48ec825d-43d0-4941-9c70-46b3f9671b23",
+      "order_reference": "48EC825D",
+      "item_id": "65cc968f-a5e9-4649-b5bc-ec23da2215c3",
+      "specimen_id": "a83e6534-f13e-4d26-961c-e69fe713dddd",
+      "invoice_id": "d916f436-c11f-4001-8f45-cdfc94f2ffea",
+      "value": 2.18,
+      "alert_id": "9e510379-9872-4022-b135-6586b141725f",
+      "note": "step7 len 2001"
+    },
+    "request_len": 2001,
+    "response_summary": {
+      "status": 200,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of_name": null,
+      "action_taken": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "acknowledgment_note": null,
+      "error": null
+    },
+    "db": {
+      "id": "9e510379-9872-4022-b135-6586b141725f",
+      "order_id": "48ec825d-43d0-4941-9c70-46b3f9671b23",
+      "item_id": "65cc968f-a5e9-4649-b5bc-ec23da2215c3",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "last_notified_at": "2026-12-19T19:00:00+00:00",
+      "released_at": "2026-12-19T19:00:00+00:00",
+      "escalated_at": null,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "action_taken": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "acknowledgment_note": null,
+      "escalation_history": [
+        {
+          "id": "d7acbf89-7f78-4d8e-948c-dbbe53da292a",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "ordering_doctor",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        },
+        {
+          "id": "dd40f538-81e5-4106-bbb6-9448ae37d265",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "acknowledged",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "acknowledged",
+          "error": null
+        }
+      ],
+      "audit_rows_for_alert": [
+        {
+          "id": "463849cd-673d-4958-b9dc-8b67167b936e",
+          "action": "lab.critical_alert_raised",
+          "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+          "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+          "after": {
+            "item_id": "65cc968f-a5e9-4649-b5bc-ec23da2215c3",
+            "released_at": "2026-12-19T19:00:00+00:00",
+            "previous_alert_id": null
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        },
+        {
+          "id": "857b814e-b4f1-40c1-a3e2-602f2ed6751c",
+          "action": "lab.critical_acknowledged",
+          "actor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "actor_role": "DOCTOR",
+          "after": {
+            "acknowledged_at": "2026-12-19T19:00:00+00:00",
+            "on_behalf_of": null,
+            "on_behalf_of_name": null,
+            "delegation_id": null,
+            "admin_closure": false,
+            "current_level": 1,
+            "action_taken": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+            "note": null,
+            "acknowledged_on_behalf": false
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        }
+      ],
+      "ack_audit_count": 1,
+      "on_behalf_audit_count": 0,
+      "ack_escalation_row_count": 1
+    }
+  },
+  "doctor_xss": {
+    "order": {
+      "order_id": "abf44905-7ca0-4a15-b2b0-5d4d6eac2b69",
+      "order_reference": "ABF44905",
+      "item_id": "b4fcf7e3-804d-46d6-9638-ba80bececf8d",
+      "specimen_id": "3aa81c44-73d2-40e4-8460-6ff188de4970",
+      "invoice_id": "0fa4a602-3a5e-4b9c-ab27-eef4f9f5e077",
+      "value": 2.2,
+      "alert_id": "1364988a-8187-47ac-85d6-9f54823cf48a",
+      "note": "step7 doctor xss"
+    },
+    "payload": "Doctor action <script>window.__xssDoctor=1</script><img src=x onerror=\"window.__xssDoctor=2\">",
+    "response_summary": {
+      "status": 200,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of_name": null,
+      "action_taken": "Doctor action <script>window.__xssDoctor=1</script><img src=x onerror=\"window.__xssDoctor=2\">",
+      "acknowledgment_note": null,
+      "error": null
+    },
+    "db": {
+      "id": "1364988a-8187-47ac-85d6-9f54823cf48a",
+      "order_id": "abf44905-7ca0-4a15-b2b0-5d4d6eac2b69",
+      "item_id": "b4fcf7e3-804d-46d6-9638-ba80bececf8d",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "last_notified_at": "2026-12-19T19:00:00+00:00",
+      "released_at": "2026-12-19T19:00:00+00:00",
+      "escalated_at": null,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "action_taken": "Doctor action <script>window.__xssDoctor=1</script><img src=x onerror=\"window.__xssDoctor=2\">",
+      "acknowledgment_note": null,
+      "escalation_history": [
+        {
+          "id": "0abe32a6-5566-402a-bba8-e7010d5e9345",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "ordering_doctor",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        },
+        {
+          "id": "1bdb4f69-5234-484c-855e-bbbefb086081",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "acknowledged",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "acknowledged",
+          "error": null
+        }
+      ],
+      "audit_rows_for_alert": [
+        {
+          "id": "6bc2fdce-0593-4ef7-812a-4c02bc9d3ee0",
+          "action": "lab.critical_alert_raised",
+          "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+          "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+          "after": {
+            "item_id": "b4fcf7e3-804d-46d6-9638-ba80bececf8d",
+            "released_at": "2026-12-19T19:00:00+00:00",
+            "previous_alert_id": null
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        },
+        {
+          "id": "fa603ddd-ac7c-427e-9f68-d213124137c2",
+          "action": "lab.critical_acknowledged",
+          "actor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "actor_role": "DOCTOR",
+          "after": {
+            "acknowledged_at": "2026-12-19T19:00:00+00:00",
+            "on_behalf_of": null,
+            "on_behalf_of_name": null,
+            "delegation_id": null,
+            "admin_closure": false,
+            "current_level": 1,
+            "action_taken": "Doctor action <script>window.__xssDoctor=1</script><img src=x onerror=\"window.__xssDoctor=2\">",
+            "note": null,
+            "acknowledged_on_behalf": false
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        }
+      ],
+      "ack_audit_count": 1,
+      "on_behalf_audit_count": 0,
+      "ack_escalation_row_count": 1
+    },
+    "notifications": [
+      {
+        "id": "822b31a5-6460-45a9-82bf-94f522cb5aba",
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "event_type": "lab.critical_result",
+        "title": "Critical lab result",
+        "body": "Critical lab result awaiting your acknowledgment for C2 Critical (order ABF44905).",
+        "resolved_at": "2026-12-19T19:00:00+00:00",
+        "created_at": "2026-12-19T11:14:21.673164+00:00"
+      }
+    ]
+  },
+  "admin_note_attempts": [
+    {
+      "label": "missing",
+      "body": {},
+      "response": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "UNPROCESSABLE_ENTITY",
+            "details": {
+              "note": [
+                "Write at least 5 characters"
+              ]
+            },
+            "message": "A note is required"
+          }
+        },
+        "headers": {
+          "Server": "Werkzeug/3.1.9 Python/3.14.4",
+          "Date": "Sat, 19 Dec 2026 11:14:25 GMT",
+          "Content-Type": "application/json",
+          "Content-Length": "124",
+          "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+          "Vary": "Origin",
+          "X-Request-Id": "89f4e160-31c6-4f63-a680-cc5ea76c4767",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "Referrer-Policy": "no-referrer",
+          "Connection": "close"
+        }
+      },
+      "summary": {
+        "status": 422,
+        "acknowledged_at": null,
+        "acknowledged_by_id": null,
+        "acknowledged_on_behalf": null,
+        "acknowledged_on_behalf_of_name": null,
+        "action_taken": null,
+        "acknowledgment_note": null,
+        "error": {
+          "code": "UNPROCESSABLE_ENTITY",
+          "details": {
+            "note": [
+              "Write at least 5 characters"
+            ]
+          },
+          "message": "A note is required"
+        }
+      }
+    },
+    {
+      "label": "empty",
+      "body": {
+        "note": ""
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "UNPROCESSABLE_ENTITY",
+            "details": {
+              "note": [
+                "Write at least 5 characters"
+              ]
+            },
+            "message": "A note is required"
+          }
+        },
+        "headers": {
+          "Server": "Werkzeug/3.1.9 Python/3.14.4",
+          "Date": "Sat, 19 Dec 2026 11:14:25 GMT",
+          "Content-Type": "application/json",
+          "Content-Length": "124",
+          "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+          "Vary": "Origin",
+          "X-Request-Id": "0a71aea5-ae49-4824-8dd9-9d527e50b7e6",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "Referrer-Policy": "no-referrer",
+          "Connection": "close"
+        }
+      },
+      "summary": {
+        "status": 422,
+        "acknowledged_at": null,
+        "acknowledged_by_id": null,
+        "acknowledged_on_behalf": null,
+        "acknowledged_on_behalf_of_name": null,
+        "action_taken": null,
+        "acknowledgment_note": null,
+        "error": {
+          "code": "UNPROCESSABLE_ENTITY",
+          "details": {
+            "note": [
+              "Write at least 5 characters"
+            ]
+          },
+          "message": "A note is required"
+        }
+      }
+    },
+    {
+      "label": "whitespace",
+      "body": {
+        "note": "   \n "
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "UNPROCESSABLE_ENTITY",
+            "details": {
+              "note": [
+                "Write at least 5 characters"
+              ]
+            },
+            "message": "A note is required"
+          }
+        },
+        "headers": {
+          "Server": "Werkzeug/3.1.9 Python/3.14.4",
+          "Date": "Sat, 19 Dec 2026 11:14:25 GMT",
+          "Content-Type": "application/json",
+          "Content-Length": "124",
+          "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+          "Vary": "Origin",
+          "X-Request-Id": "c3bca361-804c-4838-94dd-80917b0fadf0",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "Referrer-Policy": "no-referrer",
+          "Connection": "close"
+        }
+      },
+      "summary": {
+        "status": 422,
+        "acknowledged_at": null,
+        "acknowledged_by_id": null,
+        "acknowledged_on_behalf": null,
+        "acknowledged_on_behalf_of_name": null,
+        "action_taken": null,
+        "acknowledgment_note": null,
+        "error": {
+          "code": "UNPROCESSABLE_ENTITY",
+          "details": {
+            "note": [
+              "Write at least 5 characters"
+            ]
+          },
+          "message": "A note is required"
+        }
+      }
+    },
+    {
+      "label": "too_short",
+      "body": {
+        "note": "abcd"
+      },
+      "response": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "UNPROCESSABLE_ENTITY",
+            "details": {
+              "note": [
+                "Write at least 5 characters"
+              ]
+            },
+            "message": "A note is required"
+          }
+        },
+        "headers": {
+          "Server": "Werkzeug/3.1.9 Python/3.14.4",
+          "Date": "Sat, 19 Dec 2026 11:14:25 GMT",
+          "Content-Type": "application/json",
+          "Content-Length": "124",
+          "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+          "Vary": "Origin",
+          "X-Request-Id": "169a3857-04a7-41c6-a918-9d0a3b5896e3",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "Referrer-Policy": "no-referrer",
+          "Connection": "close"
+        }
+      },
+      "summary": {
+        "status": 422,
+        "acknowledged_at": null,
+        "acknowledged_by_id": null,
+        "acknowledged_on_behalf": null,
+        "acknowledged_on_behalf_of_name": null,
+        "action_taken": null,
+        "acknowledgment_note": null,
+        "error": {
+          "code": "UNPROCESSABLE_ENTITY",
+          "details": {
+            "note": [
+              "Write at least 5 characters"
+            ]
+          },
+          "message": "A note is required"
+        }
+      }
+    }
+  ],
+  "admin_validation_after_rejections": {
+    "db": {
+      "id": "7b6f785e-f257-4e52-98b1-2819d055e898",
+      "order_id": "da8c052f-1a30-43c3-a846-472b6b567fb9",
+      "item_id": "2b7ac8d3-fae1-4da3-81b2-f936fd09d8e3",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "last_notified_at": "2026-12-19T19:00:00+00:00",
+      "released_at": "2026-12-19T19:00:00+00:00",
+      "escalated_at": null,
+      "acknowledged_at": null,
+      "acknowledged_by_id": null,
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "action_taken": null,
+      "acknowledgment_note": null,
+      "escalation_history": [
+        {
+          "id": "a0f216bb-23bf-43c4-a607-c6139d760fbc",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "ordering_doctor",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        }
+      ],
+      "audit_rows_for_alert": [
+        {
+          "id": "a6c08cf4-b883-47b6-b486-3d40363042d6",
+          "action": "lab.critical_alert_raised",
+          "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+          "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+          "after": {
+            "item_id": "2b7ac8d3-fae1-4da3-81b2-f936fd09d8e3",
+            "released_at": "2026-12-19T19:00:00+00:00",
+            "previous_alert_id": null
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        }
+      ],
+      "ack_audit_count": 0,
+      "on_behalf_audit_count": 0,
+      "ack_escalation_row_count": 0
+    },
+    "notifications": [
+      {
+        "id": "95eeda13-12e1-40b8-bae1-8539af110713",
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "event_type": "lab.critical_result",
+        "title": "Critical lab result",
+        "body": "Critical lab result awaiting your acknowledgment for C2 Critical (order DA8C052F).",
+        "resolved_at": null,
+        "created_at": "2026-12-19T11:14:25.261223+00:00"
+      }
+    ]
+  },
+  "admin_validation_valid": {
+    "order": {
+      "order_id": "da8c052f-1a30-43c3-a846-472b6b567fb9",
+      "order_reference": "DA8C052F",
+      "item_id": "2b7ac8d3-fae1-4da3-81b2-f936fd09d8e3",
+      "specimen_id": "acf07a08-d7d1-4b69-b613-c55b599cd07d",
+      "invoice_id": "83f72527-1342-4605-a116-b2c9ebd86d28",
+      "value": 2.22,
+      "alert_id": "7b6f785e-f257-4e52-98b1-2819d055e898",
+      "note": "step7 admin note validation"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "data": {
+          "acknowledged_at": "2026-12-19T19:00:00+00:00",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "acknowledgment_note": "Admin closure verified",
+          "action_taken": "Admin closure verified",
+          "age_minutes": 0,
+          "covering_for": null,
+          "current_level": 1,
+          "current_recipient": "Amina Ordering",
+          "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "delivery_state": "delivered",
+          "escalated_at": null,
+          "escalated_to": [],
+          "escalation_history": [
+            {
+              "channels": [
+                "in_app"
+              ],
+              "error": null,
+              "id": "a0f216bb-23bf-43c4-a607-c6139d760fbc",
+              "level": 1,
+              "notified_at": "2026-12-19T19:00:00+00:00",
+              "outcome": "notified",
+              "recipient_name": "Amina Ordering",
+              "recipient_rule": "ordering_doctor",
+              "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+            },
+            {
+              "channels": [
+                "in_app"
+              ],
+              "error": null,
+              "id": "aaf1d652-5d7d-42ce-b084-c68ed18096bc",
+              "level": 1,
+              "notified_at": "2026-12-19T19:00:00+00:00",
+              "outcome": "acknowledged",
+              "recipient_name": "E2E Admin",
+              "recipient_rule": "acknowledged",
+              "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+            }
+          ],
+          "id": "7b6f785e-f257-4e52-98b1-2819d055e898",
+          "is_covering": false,
+          "is_sensitive": false,
+          "item_id": "2b7ac8d3-fae1-4da3-81b2-f936fd09d8e3",
+          "last_notified_at": "2026-12-19T19:00:00+00:00",
+          "order_id": "da8c052f-1a30-43c3-a846-472b6b567fb9",
+          "order_reference": "DA8C052F",
+          "ordering_doctor": "Amina Ordering",
+          "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "patient_name": "C2 Critical",
+          "patient_number": "MF-2026-000002",
+          "previous_alert_id": null,
+          "released_at": "2026-12-19T19:00:00+00:00",
+          "test_name": "E2E TEST – NOT CLINICAL",
+          "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+        }
+      },
+      "headers": {
+        "Server": "Werkzeug/3.1.9 Python/3.14.4",
+        "Date": "Sat, 19 Dec 2026 11:14:27 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "1762",
+        "X-Request-Id": "4ac224e9-169c-4921-aaee-5cb799b3a9d0",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "no-referrer",
+        "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+        "Vary": "Origin",
+        "Connection": "close"
+      }
+    },
+    "summary": {
+      "status": 200,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of_name": "Amina Ordering",
+      "action_taken": "Admin closure verified",
+      "acknowledgment_note": "Admin closure verified",
+      "error": null
+    },
+    "db": {
+      "id": "7b6f785e-f257-4e52-98b1-2819d055e898",
+      "order_id": "da8c052f-1a30-43c3-a846-472b6b567fb9",
+      "item_id": "2b7ac8d3-fae1-4da3-81b2-f936fd09d8e3",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "last_notified_at": "2026-12-19T19:00:00+00:00",
+      "released_at": "2026-12-19T19:00:00+00:00",
+      "escalated_at": null,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "action_taken": "Admin closure verified",
+      "acknowledgment_note": "Admin closure verified",
+      "escalation_history": [
+        {
+          "id": "a0f216bb-23bf-43c4-a607-c6139d760fbc",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "ordering_doctor",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        },
+        {
+          "id": "aaf1d652-5d7d-42ce-b084-c68ed18096bc",
+          "level": 1,
+          "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+          "recipient_rule": "acknowledged",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "acknowledged",
+          "error": null
+        }
+      ],
+      "audit_rows_for_alert": [
+        {
+          "id": "6d6fe346-3ed3-4a95-baa8-1794d3624251",
+          "action": "lab.critical_acknowledged_on_behalf",
+          "actor_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+          "actor_role": "ADMIN",
+          "after": {
+            "acknowledged_at": "2026-12-19T19:00:00+00:00",
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "on_behalf_of_name": "Amina Ordering",
+            "delegation_id": null,
+            "admin_closure": true,
+            "current_level": 1,
+            "action_taken": "Admin closure verified",
+            "note": "Admin closure verified",
+            "acknowledged_on_behalf": true
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        },
+        {
+          "id": "a6c08cf4-b883-47b6-b486-3d40363042d6",
+          "action": "lab.critical_alert_raised",
+          "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+          "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+          "after": {
+            "item_id": "2b7ac8d3-fae1-4da3-81b2-f936fd09d8e3",
+            "released_at": "2026-12-19T19:00:00+00:00",
+            "previous_alert_id": null
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        }
+      ],
+      "ack_audit_count": 0,
+      "on_behalf_audit_count": 1,
+      "ack_escalation_row_count": 1
+    },
+    "notifications": [
+      {
+        "id": "95eeda13-12e1-40b8-bae1-8539af110713",
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "event_type": "lab.critical_result",
+        "title": "Critical lab result",
+        "body": "Critical lab result awaiting your acknowledgment for C2 Critical (order DA8C052F).",
+        "resolved_at": "2026-12-19T19:00:00+00:00",
+        "created_at": "2026-12-19T11:14:25.261223+00:00"
+      }
+    ]
+  },
+  "chain_clinician_before_admin": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 2,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 11:14:29 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "357",
+      "X-Request-Id": "cd4d625b-7934-4061-806b-2ce679b4bfd5",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "admin_clinician_reached_before": {
+    "order": {
+      "order_id": "f9cd501b-4d7b-43e4-97c8-2a9464a7b118",
+      "order_reference": "F9CD501B",
+      "item_id": "b67d216a-866c-4618-9f54-e13208dba13c",
+      "specimen_id": "ec3c8109-02b2-463c-a4d8-176a50666344",
+      "invoice_id": "54e33fe6-c0be-42c2-b974-c364466eacfb",
+      "value": 2.24,
+      "alert_id": "3eee9978-3408-46eb-ba96-00f352ec15e7",
+      "note": "step7 admin after clinician reached"
+    },
+    "db": {
+      "id": "3eee9978-3408-46eb-ba96-00f352ec15e7",
+      "order_id": "f9cd501b-4d7b-43e4-97c8-2a9464a7b118",
+      "item_id": "b67d216a-866c-4618-9f54-e13208dba13c",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "last_notified_at": "2026-12-19T19:00:00+00:00",
+      "released_at": "2026-12-19T19:00:00+00:00",
+      "escalated_at": null,
+      "acknowledged_at": null,
+      "acknowledged_by_id": null,
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "action_taken": null,
+      "acknowledgment_note": null,
+      "escalation_history": [
+        {
+          "id": "51d9e6a9-2549-414c-af21-90d4c2b6a95d",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "ordering_doctor",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        }
+      ],
+      "audit_rows_for_alert": [
+        {
+          "id": "ed6c147c-648f-4627-9c44-83fb4fa5a396",
+          "action": "lab.critical_alert_raised",
+          "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+          "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+          "after": {
+            "item_id": "b67d216a-866c-4618-9f54-e13208dba13c",
+            "released_at": "2026-12-19T19:00:00+00:00",
+            "previous_alert_id": null
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        }
+      ],
+      "ack_audit_count": 0,
+      "on_behalf_audit_count": 0,
+      "ack_escalation_row_count": 0
+    }
+  },
+  "admin_clinician_reached": {
+    "order": {
+      "order_id": "f9cd501b-4d7b-43e4-97c8-2a9464a7b118",
+      "order_reference": "F9CD501B",
+      "item_id": "b67d216a-866c-4618-9f54-e13208dba13c",
+      "specimen_id": "ec3c8109-02b2-463c-a4d8-176a50666344",
+      "invoice_id": "54e33fe6-c0be-42c2-b974-c364466eacfb",
+      "value": 2.24,
+      "alert_id": "3eee9978-3408-46eb-ba96-00f352ec15e7",
+      "note": "step7 admin after clinician reached"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "data": {
+          "acknowledged_at": "2026-12-19T19:00:00+00:00",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "acknowledgment_note": "Admin closed after clinician notification reached",
+          "action_taken": "Admin closed after clinician notification reached",
+          "age_minutes": 0,
+          "covering_for": null,
+          "current_level": 1,
+          "current_recipient": "Amina Ordering",
+          "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "delivery_state": "delivered",
+          "escalated_at": null,
+          "escalated_to": [],
+          "escalation_history": [
+            {
+              "channels": [
+                "in_app"
+              ],
+              "error": null,
+              "id": "51d9e6a9-2549-414c-af21-90d4c2b6a95d",
+              "level": 1,
+              "notified_at": "2026-12-19T19:00:00+00:00",
+              "outcome": "notified",
+              "recipient_name": "Amina Ordering",
+              "recipient_rule": "ordering_doctor",
+              "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+            },
+            {
+              "channels": [
+                "in_app"
+              ],
+              "error": null,
+              "id": "fab70f03-9cf4-45b8-b97c-515d3291702f",
+              "level": 1,
+              "notified_at": "2026-12-19T19:00:00+00:00",
+              "outcome": "acknowledged",
+              "recipient_name": "E2E Admin",
+              "recipient_rule": "acknowledged",
+              "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+            }
+          ],
+          "id": "3eee9978-3408-46eb-ba96-00f352ec15e7",
+          "is_covering": false,
+          "is_sensitive": false,
+          "item_id": "b67d216a-866c-4618-9f54-e13208dba13c",
+          "last_notified_at": "2026-12-19T19:00:00+00:00",
+          "order_id": "f9cd501b-4d7b-43e4-97c8-2a9464a7b118",
+          "order_reference": "F9CD501B",
+          "ordering_doctor": "Amina Ordering",
+          "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "patient_name": "C2 Critical",
+          "patient_number": "MF-2026-000002",
+          "previous_alert_id": null,
+          "released_at": "2026-12-19T19:00:00+00:00",
+          "test_name": "E2E TEST – NOT CLINICAL",
+          "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+        }
+      },
+      "headers": {
+        "Server": "Werkzeug/3.1.9 Python/3.14.4",
+        "Date": "Sat, 19 Dec 2026 11:14:33 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "1816",
+        "X-Request-Id": "065d8abb-feb0-43b4-9d53-278f1b7fae41",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "no-referrer",
+        "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+        "Vary": "Origin",
+        "Connection": "close"
+      }
+    },
+    "summary": {
+      "status": 200,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of_name": "Amina Ordering",
+      "action_taken": "Admin closed after clinician notification reached",
+      "acknowledgment_note": "Admin closed after clinician notification reached",
+      "error": null
+    },
+    "db": {
+      "id": "3eee9978-3408-46eb-ba96-00f352ec15e7",
+      "order_id": "f9cd501b-4d7b-43e4-97c8-2a9464a7b118",
+      "item_id": "b67d216a-866c-4618-9f54-e13208dba13c",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "last_notified_at": "2026-12-19T19:00:00+00:00",
+      "released_at": "2026-12-19T19:00:00+00:00",
+      "escalated_at": null,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "action_taken": "Admin closed after clinician notification reached",
+      "acknowledgment_note": "Admin closed after clinician notification reached",
+      "escalation_history": [
+        {
+          "id": "51d9e6a9-2549-414c-af21-90d4c2b6a95d",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "ordering_doctor",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        },
+        {
+          "id": "fab70f03-9cf4-45b8-b97c-515d3291702f",
+          "level": 1,
+          "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+          "recipient_rule": "acknowledged",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "acknowledged",
+          "error": null
+        }
+      ],
+      "audit_rows_for_alert": [
+        {
+          "id": "c4d1b97b-6f4d-4b0b-b403-a63a40840397",
+          "action": "lab.critical_acknowledged_on_behalf",
+          "actor_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+          "actor_role": "ADMIN",
+          "after": {
+            "acknowledged_at": "2026-12-19T19:00:00+00:00",
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "on_behalf_of_name": "Amina Ordering",
+            "delegation_id": null,
+            "admin_closure": true,
+            "current_level": 1,
+            "action_taken": "Admin closed after clinician notification reached",
+            "note": "Admin closed after clinician notification reached",
+            "acknowledged_on_behalf": true
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        },
+        {
+          "id": "ed6c147c-648f-4627-9c44-83fb4fa5a396",
+          "action": "lab.critical_alert_raised",
+          "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+          "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+          "after": {
+            "item_id": "b67d216a-866c-4618-9f54-e13208dba13c",
+            "released_at": "2026-12-19T19:00:00+00:00",
+            "previous_alert_id": null
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        }
+      ],
+      "ack_audit_count": 0,
+      "on_behalf_audit_count": 1,
+      "ack_escalation_row_count": 1
+    }
+  },
+  "chain_admin_first_set": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 1,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 2,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 11:14:34 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "357",
+      "X-Request-Id": "217ae93a-6887-4eda-a190-ff367b7a14ee",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "admin_no_clinician_before": {
+    "order": {
+      "order_id": "a756868e-3eca-48ac-8189-784876594fcd",
+      "order_reference": "A756868E",
+      "item_id": "bdf3f731-b03c-418d-a510-e68acde92f0e",
+      "specimen_id": "759183bc-744b-4eff-967d-5f4faee63195",
+      "invoice_id": "1c3bba6d-c152-4bbf-9729-f904ed925afd",
+      "value": 2.26,
+      "alert_id": "3ae38abb-072c-43f3-a167-18cdb3f4feea",
+      "note": "step7 admin before clinician"
+    },
+    "db": {
+      "id": "3ae38abb-072c-43f3-a167-18cdb3f4feea",
+      "order_id": "a756868e-3eca-48ac-8189-784876594fcd",
+      "item_id": "bdf3f731-b03c-418d-a510-e68acde92f0e",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "last_notified_at": "2026-12-19T19:00:00+00:00",
+      "released_at": "2026-12-19T19:00:00+00:00",
+      "escalated_at": null,
+      "acknowledged_at": null,
+      "acknowledged_by_id": null,
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "action_taken": null,
+      "acknowledgment_note": null,
+      "escalation_history": [
+        {
+          "id": "e0866293-9fa2-4265-9e4c-f40534fd1663",
+          "level": 1,
+          "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+          "recipient_rule": "role:admin",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        }
+      ],
+      "audit_rows_for_alert": [
+        {
+          "id": "097e28d9-a81d-41b8-bb11-35fdbafa5ece",
+          "action": "lab.critical_alert_raised",
+          "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+          "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+          "after": {
+            "item_id": "bdf3f731-b03c-418d-a510-e68acde92f0e",
+            "released_at": "2026-12-19T19:00:00+00:00",
+            "previous_alert_id": null
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        }
+      ],
+      "ack_audit_count": 0,
+      "on_behalf_audit_count": 0,
+      "ack_escalation_row_count": 0
+    }
+  },
+  "admin_no_clinician": {
+    "order": {
+      "order_id": "a756868e-3eca-48ac-8189-784876594fcd",
+      "order_reference": "A756868E",
+      "item_id": "bdf3f731-b03c-418d-a510-e68acde92f0e",
+      "specimen_id": "759183bc-744b-4eff-967d-5f4faee63195",
+      "invoice_id": "1c3bba6d-c152-4bbf-9729-f904ed925afd",
+      "value": 2.26,
+      "alert_id": "3ae38abb-072c-43f3-a167-18cdb3f4feea",
+      "note": "step7 admin before clinician"
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "data": {
+          "acknowledged_at": "2026-12-19T19:00:00+00:00",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "acknowledgment_note": "Admin closed before any clinician level",
+          "action_taken": "Admin closed before any clinician level",
+          "age_minutes": 0,
+          "covering_for": null,
+          "current_level": 1,
+          "current_recipient": "E2E Admin",
+          "current_recipient_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+          "delivery_state": "delivered",
+          "escalated_at": null,
+          "escalated_to": [],
+          "escalation_history": [
+            {
+              "channels": [
+                "in_app"
+              ],
+              "error": null,
+              "id": "e0866293-9fa2-4265-9e4c-f40534fd1663",
+              "level": 1,
+              "notified_at": "2026-12-19T19:00:00+00:00",
+              "outcome": "notified",
+              "recipient_name": "E2E Admin",
+              "recipient_rule": "role:admin",
+              "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+            },
+            {
+              "channels": [
+                "in_app"
+              ],
+              "error": null,
+              "id": "871809b1-d57f-4288-90f9-c6ff5241da39",
+              "level": 1,
+              "notified_at": "2026-12-19T19:00:00+00:00",
+              "outcome": "acknowledged",
+              "recipient_name": "E2E Admin",
+              "recipient_rule": "acknowledged",
+              "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+            }
+          ],
+          "id": "3ae38abb-072c-43f3-a167-18cdb3f4feea",
+          "is_covering": false,
+          "is_sensitive": false,
+          "item_id": "bdf3f731-b03c-418d-a510-e68acde92f0e",
+          "last_notified_at": "2026-12-19T19:00:00+00:00",
+          "order_id": "a756868e-3eca-48ac-8189-784876594fcd",
+          "order_reference": "A756868E",
+          "ordering_doctor": "Amina Ordering",
+          "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "patient_name": "C2 Critical",
+          "patient_number": "MF-2026-000002",
+          "previous_alert_id": null,
+          "released_at": "2026-12-19T19:00:00+00:00",
+          "test_name": "E2E TEST – NOT CLINICAL",
+          "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+        }
+      },
+      "headers": {
+        "Server": "Werkzeug/3.1.9 Python/3.14.4",
+        "Date": "Sat, 19 Dec 2026 11:14:39 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "1781",
+        "X-Request-Id": "99da3725-b7fd-4604-bfa4-265e59832bdf",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "no-referrer",
+        "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+        "Vary": "Origin",
+        "Connection": "close"
+      }
+    },
+    "summary": {
+      "status": 200,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of_name": "Amina Ordering",
+      "action_taken": "Admin closed before any clinician level",
+      "acknowledgment_note": "Admin closed before any clinician level",
+      "error": null
+    },
+    "db": {
+      "id": "3ae38abb-072c-43f3-a167-18cdb3f4feea",
+      "order_id": "a756868e-3eca-48ac-8189-784876594fcd",
+      "item_id": "bdf3f731-b03c-418d-a510-e68acde92f0e",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "last_notified_at": "2026-12-19T19:00:00+00:00",
+      "released_at": "2026-12-19T19:00:00+00:00",
+      "escalated_at": null,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "action_taken": "Admin closed before any clinician level",
+      "acknowledgment_note": "Admin closed before any clinician level",
+      "escalation_history": [
+        {
+          "id": "e0866293-9fa2-4265-9e4c-f40534fd1663",
+          "level": 1,
+          "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+          "recipient_rule": "role:admin",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        },
+        {
+          "id": "871809b1-d57f-4288-90f9-c6ff5241da39",
+          "level": 1,
+          "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+          "recipient_rule": "acknowledged",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "acknowledged",
+          "error": null
+        }
+      ],
+      "audit_rows_for_alert": [
+        {
+          "id": "097e28d9-a81d-41b8-bb11-35fdbafa5ece",
+          "action": "lab.critical_alert_raised",
+          "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+          "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+          "after": {
+            "item_id": "bdf3f731-b03c-418d-a510-e68acde92f0e",
+            "released_at": "2026-12-19T19:00:00+00:00",
+            "previous_alert_id": null
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        },
+        {
+          "id": "8d65bd00-7f8b-467a-9b36-6765c48a0acc",
+          "action": "lab.critical_acknowledged_on_behalf",
+          "actor_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+          "actor_role": "ADMIN",
+          "after": {
+            "acknowledged_at": "2026-12-19T19:00:00+00:00",
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "on_behalf_of_name": "Amina Ordering",
+            "delegation_id": null,
+            "admin_closure": true,
+            "current_level": 1,
+            "action_taken": "Admin closed before any clinician level",
+            "note": "Admin closed before any clinician level",
+            "acknowledged_on_behalf": true
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        }
+      ],
+      "ack_audit_count": 0,
+      "on_behalf_audit_count": 1,
+      "ack_escalation_row_count": 1
+    }
+  },
+  "chain_clinician_restore": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 2,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 11:14:40 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "357",
+      "X-Request-Id": "38fcb6ac-2da3-4a75-9a11-3ca1171da2bd",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "admin_xss": {
+    "order": {
+      "order_id": "43dbb4f3-acc3-4d2c-a8be-7c6aec1a1b8a",
+      "order_reference": "43DBB4F3",
+      "item_id": "7d844ca6-53c1-42e0-b0ee-e8b017be3f54",
+      "specimen_id": "cbef4f87-534f-444a-86f4-3ba276900657",
+      "invoice_id": "a67df498-ced4-4b9b-b59e-6b93d9b595e7",
+      "value": 2.28,
+      "alert_id": "88c190c1-e917-4c00-a437-7bd40a10f6d6",
+      "note": "step7 admin xss"
+    },
+    "note": "Admin note <script>window.__xssNote=1</script><img src=x onerror=\"window.__xssNote=2\">",
+    "action": "Admin action <svg onload=\"window.__xssAction=1\"></svg><b>not bold</b>",
+    "response_summary": {
+      "status": 200,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of_name": "Amina Ordering",
+      "action_taken": "Admin action <svg onload=\"window.__xssAction=1\"></svg><b>not bold</b>",
+      "acknowledgment_note": "Admin note <script>window.__xssNote=1</script><img src=x onerror=\"window.__xssNote=2\">",
+      "error": null
+    },
+    "db": {
+      "id": "88c190c1-e917-4c00-a437-7bd40a10f6d6",
+      "order_id": "43dbb4f3-acc3-4d2c-a8be-7c6aec1a1b8a",
+      "item_id": "7d844ca6-53c1-42e0-b0ee-e8b017be3f54",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "last_notified_at": "2026-12-19T19:00:00+00:00",
+      "released_at": "2026-12-19T19:00:00+00:00",
+      "escalated_at": null,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "action_taken": "Admin action <svg onload=\"window.__xssAction=1\"></svg><b>not bold</b>",
+      "acknowledgment_note": "Admin note <script>window.__xssNote=1</script><img src=x onerror=\"window.__xssNote=2\">",
+      "escalation_history": [
+        {
+          "id": "cb94934e-46e0-43e2-a64d-6a45e59edda7",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "ordering_doctor",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        },
+        {
+          "id": "99b50493-eee9-4650-a2ca-1750d7fbec2d",
+          "level": 1,
+          "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+          "recipient_rule": "acknowledged",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "acknowledged",
+          "error": null
+        }
+      ],
+      "audit_rows_for_alert": [
+        {
+          "id": "a8c45c51-660b-4303-97c1-a63b460047c1",
+          "action": "lab.critical_alert_raised",
+          "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+          "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+          "after": {
+            "item_id": "7d844ca6-53c1-42e0-b0ee-e8b017be3f54",
+            "released_at": "2026-12-19T19:00:00+00:00",
+            "previous_alert_id": null
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        },
+        {
+          "id": "c462d1ea-9eb3-4ece-8891-e5f480602cf0",
+          "action": "lab.critical_acknowledged_on_behalf",
+          "actor_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+          "actor_role": "ADMIN",
+          "after": {
+            "acknowledged_at": "2026-12-19T19:00:00+00:00",
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "on_behalf_of_name": "Amina Ordering",
+            "delegation_id": null,
+            "admin_closure": true,
+            "current_level": 1,
+            "action_taken": "Admin action <svg onload=\"window.__xssAction=1\"></svg><b>not bold</b>",
+            "note": "Admin note <script>window.__xssNote=1</script><img src=x onerror=\"window.__xssNote=2\">",
+            "acknowledged_on_behalf": true
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        }
+      ],
+      "ack_audit_count": 0,
+      "on_behalf_audit_count": 1,
+      "ack_escalation_row_count": 1
+    },
+    "notifications": [
+      {
+        "id": "86170b73-6275-4f7d-aaf2-fee35daef7a4",
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "event_type": "lab.critical_result",
+        "title": "Critical lab result",
+        "body": "Critical lab result awaiting your acknowledgment for C2 Critical (order 43DBB4F3).",
+        "resolved_at": "2026-12-19T19:00:00+00:00",
+        "created_at": "2026-12-19T11:14:42.419295+00:00"
+      }
+    ]
+  },
+  "admin_long_note": {
+    "order": {
+      "order_id": "f6d36910-4311-4065-8cb6-64d22f163c39",
+      "order_reference": "F6D36910",
+      "item_id": "4c6615d4-6af0-414b-a503-534590db2c52",
+      "specimen_id": "9b0d171f-de9f-4f2e-858c-803b09d71c70",
+      "invoice_id": "d40c61fa-b04d-473c-a3af-d03807821214",
+      "value": 2.3,
+      "alert_id": "4e5df4ca-d6c9-4329-ab88-897ab210edb2",
+      "note": "step7 admin long note"
+    },
+    "request_note_len": 2501,
+    "response_summary": {
+      "status": 200,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of_name": "Amina Ordering",
+      "action_taken": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+      "acknowledgment_note": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+      "error": null
+    },
+    "db": {
+      "id": "4e5df4ca-d6c9-4329-ab88-897ab210edb2",
+      "order_id": "f6d36910-4311-4065-8cb6-64d22f163c39",
+      "item_id": "4c6615d4-6af0-414b-a503-534590db2c52",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "last_notified_at": "2026-12-19T19:00:00+00:00",
+      "released_at": "2026-12-19T19:00:00+00:00",
+      "escalated_at": null,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "action_taken": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+      "acknowledgment_note": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+      "escalation_history": [
+        {
+          "id": "bdea77f0-ad60-44b1-af14-daca33a1631a",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "ordering_doctor",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        },
+        {
+          "id": "26aab39f-6443-46df-99eb-658ecbef91ad",
+          "level": 1,
+          "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+          "recipient_rule": "acknowledged",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "acknowledged",
+          "error": null
+        }
+      ],
+      "audit_rows_for_alert": [
+        {
+          "id": "124b1e1c-914a-400b-b4fe-fa47274b44aa",
+          "action": "lab.critical_alert_raised",
+          "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+          "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+          "after": {
+            "item_id": "4c6615d4-6af0-414b-a503-534590db2c52",
+            "released_at": "2026-12-19T19:00:00+00:00",
+            "previous_alert_id": null
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        },
+        {
+          "id": "3089d514-592c-42ee-837a-cbbd1cfb00e9",
+          "action": "lab.critical_acknowledged_on_behalf",
+          "actor_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+          "actor_role": "ADMIN",
+          "after": {
+            "acknowledged_at": "2026-12-19T19:00:00+00:00",
+            "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "on_behalf_of_name": "Amina Ordering",
+            "delegation_id": null,
+            "admin_closure": true,
+            "current_level": 1,
+            "action_taken": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+            "note": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+            "acknowledged_on_behalf": true
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        }
+      ],
+      "ack_audit_count": 0,
+      "on_behalf_audit_count": 1,
+      "ack_escalation_row_count": 1
+    }
+  },
+  "admin_closures_review": {
+    "admin": {
+      "status": 200,
+      "error": null,
+      "count": 8,
+      "items": [
+        {
+          "id": "abf05631-4f76-437f-afc2-fd9faa2905d3",
+          "order_reference": "AAD658B2",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "action_taken": "Spoke to ordering doctor and reviewed critical result",
+          "acknowledgment_note": "Provider outage reviewed; critical result acknowledged on the ordering doctor's behalf.",
+          "current_level": 2,
+          "delivery_state": "not_reached",
+          "history": [
+            [
+              1,
+              "ordering_doctor",
+              "notified",
+              "Amina Ordering"
+            ],
+            [
+              2,
+              "department_head",
+              "notified",
+              "David Head"
+            ],
+            [
+              2,
+              "role:lab_manager",
+              "not_reached",
+              "Hellen Manager"
+            ],
+            [
+              2,
+              "role:lab_manager",
+              "notified",
+              "Hellen Manager"
+            ],
+            [
+              2,
+              "role:lab_manager",
+              "notified",
+              "Hellen Manager"
+            ],
+            [
+              2,
+              "acknowledged",
+              "acknowledged",
+              "E2E Admin"
+            ]
+          ],
+          "keys": [
+            "acknowledged_at",
+            "acknowledged_by",
+            "acknowledged_by_id",
+            "acknowledged_on_behalf",
+            "acknowledged_on_behalf_of",
+            "acknowledged_on_behalf_of_name",
+            "acknowledgment_note",
+            "action_taken",
+            "age_minutes",
+            "covering_for",
+            "current_level",
+            "current_recipient",
+            "current_recipient_id",
+            "delivery_state",
+            "escalated_at",
+            "escalated_to",
+            "escalation_history",
+            "id",
+            "is_covering",
+            "is_sensitive",
+            "item_id",
+            "last_notified_at",
+            "order_id",
+            "order_reference",
+            "ordering_doctor",
+            "ordering_doctor_id",
+            "patient_name",
+            "patient_number",
+            "previous_alert_id",
+            "released_at",
+            "test_name",
+            "visit_id"
+          ]
+        },
+        {
+          "id": "5d29555d-1af4-40fe-ac6b-7827f87408a9",
+          "order_reference": "A631A682",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "action_taken": "Step 5 fixture cleanup before escalation chain tests",
+          "acknowledgment_note": "Step 5 fixture cleanup before escalation chain tests",
+          "current_level": 2,
+          "delivery_state": "delivered",
+          "history": [
+            [
+              1,
+              "covering_doctor",
+              "notified",
+              "Brian Delegate"
+            ],
+            [
+              1,
+              "ordering_doctor",
+              "reassigned",
+              "Amina Ordering"
+            ],
+            [
+              2,
+              "role:admin",
+              "notified",
+              "E2E Admin"
+            ],
+            [
+              2,
+              "acknowledged",
+              "acknowledged",
+              "E2E Admin"
+            ]
+          ],
+          "keys": [
+            "acknowledged_at",
+            "acknowledged_by",
+            "acknowledged_by_id",
+            "acknowledged_on_behalf",
+            "acknowledged_on_behalf_of",
+            "acknowledged_on_behalf_of_name",
+            "acknowledgment_note",
+            "action_taken",
+            "age_minutes",
+            "covering_for",
+            "current_level",
+            "current_recipient",
+            "current_recipient_id",
+            "delivery_state",
+            "escalated_at",
+            "escalated_to",
+            "escalation_history",
+            "id",
+            "is_covering",
+            "is_sensitive",
+            "item_id",
+            "last_notified_at",
+            "order_id",
+            "order_reference",
+            "ordering_doctor",
+            "ordering_doctor_id",
+            "patient_name",
+            "patient_number",
+            "previous_alert_id",
+            "released_at",
+            "test_name",
+            "visit_id"
+          ]
+        },
+        {
+          "id": "0fe9e4e7-ab4b-4ed2-ba2e-5a903a7e2223",
+          "order_reference": "ECC107AC",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "action_taken": "Step 5 fixture cleanup before escalation chain tests",
+          "acknowledgment_note": "Step 5 fixture cleanup before escalation chain tests",
+          "current_level": 2,
+          "delivery_state": "delivered",
+          "history": [
+            [
+              1,
+              "covering_doctor",
+              "skipped",
+              null
+            ],
+            [
+              2,
+              "role:admin",
+              "notified",
+              "E2E Admin"
+            ],
+            [
+              2,
+              "acknowledged",
+              "acknowledged",
+              "E2E Admin"
+            ]
+          ],
+          "keys": [
+            "acknowledged_at",
+            "acknowledged_by",
+            "acknowledged_by_id",
+            "acknowledged_on_behalf",
+            "acknowledged_on_behalf_of",
+            "acknowledged_on_behalf_of_name",
+            "acknowledgment_note",
+            "action_taken",
+            "age_minutes",
+            "covering_for",
+            "current_level",
+            "current_recipient",
+            "current_recipient_id",
+            "delivery_state",
+            "escalated_at",
+            "escalated_to",
+            "escalation_history",
+            "id",
+            "is_covering",
+            "is_sensitive",
+            "item_id",
+            "last_notified_at",
+            "order_id",
+            "order_reference",
+            "ordering_doctor",
+            "ordering_doctor_id",
+            "patient_name",
+            "patient_number",
+            "previous_alert_id",
+            "released_at",
+            "test_name",
+            "visit_id"
+          ]
+        },
+        {
+          "id": "3ae38abb-072c-43f3-a167-18cdb3f4feea",
+          "order_reference": "A756868E",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "action_taken": "Admin closed before any clinician level",
+          "acknowledgment_note": "Admin closed before any clinician level",
+          "current_level": 1,
+          "delivery_state": "delivered",
+          "history": [
+            [
+              1,
+              "role:admin",
+              "notified",
+              "E2E Admin"
+            ],
+            [
+              1,
+              "acknowledged",
+              "acknowledged",
+              "E2E Admin"
+            ]
+          ],
+          "keys": [
+            "acknowledged_at",
+            "acknowledged_by",
+            "acknowledged_by_id",
+            "acknowledged_on_behalf",
+            "acknowledged_on_behalf_of",
+            "acknowledged_on_behalf_of_name",
+            "acknowledgment_note",
+            "action_taken",
+            "age_minutes",
+            "covering_for",
+            "current_level",
+            "current_recipient",
+            "current_recipient_id",
+            "delivery_state",
+            "escalated_at",
+            "escalated_to",
+            "escalation_history",
+            "id",
+            "is_covering",
+            "is_sensitive",
+            "item_id",
+            "last_notified_at",
+            "order_id",
+            "order_reference",
+            "ordering_doctor",
+            "ordering_doctor_id",
+            "patient_name",
+            "patient_number",
+            "previous_alert_id",
+            "released_at",
+            "test_name",
+            "visit_id"
+          ]
+        },
+        {
+          "id": "88c190c1-e917-4c00-a437-7bd40a10f6d6",
+          "order_reference": "43DBB4F3",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "action_taken": "Admin action <svg onload=\"window.__xssAction=1\"></svg><b>not bold</b>",
+          "acknowledgment_note": "Admin note <script>window.__xssNote=1</script><img src=x onerror=\"window.__xssNote=2\">",
+          "current_level": 1,
+          "delivery_state": "delivered",
+          "history": [
+            [
+              1,
+              "ordering_doctor",
+              "notified",
+              "Amina Ordering"
+            ],
+            [
+              1,
+              "acknowledged",
+              "acknowledged",
+              "E2E Admin"
+            ]
+          ],
+          "keys": [
+            "acknowledged_at",
+            "acknowledged_by",
+            "acknowledged_by_id",
+            "acknowledged_on_behalf",
+            "acknowledged_on_behalf_of",
+            "acknowledged_on_behalf_of_name",
+            "acknowledgment_note",
+            "action_taken",
+            "age_minutes",
+            "covering_for",
+            "current_level",
+            "current_recipient",
+            "current_recipient_id",
+            "delivery_state",
+            "escalated_at",
+            "escalated_to",
+            "escalation_history",
+            "id",
+            "is_covering",
+            "is_sensitive",
+            "item_id",
+            "last_notified_at",
+            "order_id",
+            "order_reference",
+            "ordering_doctor",
+            "ordering_doctor_id",
+            "patient_name",
+            "patient_number",
+            "previous_alert_id",
+            "released_at",
+            "test_name",
+            "visit_id"
+          ]
+        },
+        {
+          "id": "4e5df4ca-d6c9-4329-ab88-897ab210edb2",
+          "order_reference": "F6D36910",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "action_taken": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+          "acknowledgment_note": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+          "current_level": 1,
+          "delivery_state": "delivered",
+          "history": [
+            [
+              1,
+              "ordering_doctor",
+              "notified",
+              "Amina Ordering"
+            ],
+            [
+              1,
+              "acknowledged",
+              "acknowledged",
+              "E2E Admin"
+            ]
+          ],
+          "keys": [
+            "acknowledged_at",
+            "acknowledged_by",
+            "acknowledged_by_id",
+            "acknowledged_on_behalf",
+            "acknowledged_on_behalf_of",
+            "acknowledged_on_behalf_of_name",
+            "acknowledgment_note",
+            "action_taken",
+            "age_minutes",
+            "covering_for",
+            "current_level",
+            "current_recipient",
+            "current_recipient_id",
+            "delivery_state",
+            "escalated_at",
+            "escalated_to",
+            "escalation_history",
+            "id",
+            "is_covering",
+            "is_sensitive",
+            "item_id",
+            "last_notified_at",
+            "order_id",
+            "order_reference",
+            "ordering_doctor",
+            "ordering_doctor_id",
+            "patient_name",
+            "patient_number",
+            "previous_alert_id",
+            "released_at",
+            "test_name",
+            "visit_id"
+          ]
+        },
+        {
+          "id": "7b6f785e-f257-4e52-98b1-2819d055e898",
+          "order_reference": "DA8C052F",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "action_taken": "Admin closure verified",
+          "acknowledgment_note": "Admin closure verified",
+          "current_level": 1,
+          "delivery_state": "delivered",
+          "history": [
+            [
+              1,
+              "ordering_doctor",
+              "notified",
+              "Amina Ordering"
+            ],
+            [
+              1,
+              "acknowledged",
+              "acknowledged",
+              "E2E Admin"
+            ]
+          ],
+          "keys": [
+            "acknowledged_at",
+            "acknowledged_by",
+            "acknowledged_by_id",
+            "acknowledged_on_behalf",
+            "acknowledged_on_behalf_of",
+            "acknowledged_on_behalf_of_name",
+            "acknowledgment_note",
+            "action_taken",
+            "age_minutes",
+            "covering_for",
+            "current_level",
+            "current_recipient",
+            "current_recipient_id",
+            "delivery_state",
+            "escalated_at",
+            "escalated_to",
+            "escalation_history",
+            "id",
+            "is_covering",
+            "is_sensitive",
+            "item_id",
+            "last_notified_at",
+            "order_id",
+            "order_reference",
+            "ordering_doctor",
+            "ordering_doctor_id",
+            "patient_name",
+            "patient_number",
+            "previous_alert_id",
+            "released_at",
+            "test_name",
+            "visit_id"
+          ]
+        },
+        {
+          "id": "3eee9978-3408-46eb-ba96-00f352ec15e7",
+          "order_reference": "F9CD501B",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "action_taken": "Admin closed after clinician notification reached",
+          "acknowledgment_note": "Admin closed after clinician notification reached",
+          "current_level": 1,
+          "delivery_state": "delivered",
+          "history": [
+            [
+              1,
+              "ordering_doctor",
+              "notified",
+              "Amina Ordering"
+            ],
+            [
+              1,
+              "acknowledged",
+              "acknowledged",
+              "E2E Admin"
+            ]
+          ],
+          "keys": [
+            "acknowledged_at",
+            "acknowledged_by",
+            "acknowledged_by_id",
+            "acknowledged_on_behalf",
+            "acknowledged_on_behalf_of",
+            "acknowledged_on_behalf_of_name",
+            "acknowledgment_note",
+            "action_taken",
+            "age_minutes",
+            "covering_for",
+            "current_level",
+            "current_recipient",
+            "current_recipient_id",
+            "delivery_state",
+            "escalated_at",
+            "escalated_to",
+            "escalation_history",
+            "id",
+            "is_covering",
+            "is_sensitive",
+            "item_id",
+            "last_notified_at",
+            "order_id",
+            "order_reference",
+            "ordering_doctor",
+            "ordering_doctor_id",
+            "patient_name",
+            "patient_number",
+            "previous_alert_id",
+            "released_at",
+            "test_name",
+            "visit_id"
+          ]
+        }
+      ]
+    },
+    "lab_manager": {
+      "status": 200,
+      "error": null,
+      "count": 8,
+      "items": [
+        {
+          "id": "abf05631-4f76-437f-afc2-fd9faa2905d3",
+          "order_reference": "AAD658B2",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "action_taken": "Spoke to ordering doctor and reviewed critical result",
+          "acknowledgment_note": "Provider outage reviewed; critical result acknowledged on the ordering doctor's behalf.",
+          "current_level": 2,
+          "delivery_state": "not_reached",
+          "history": [
+            [
+              1,
+              "ordering_doctor",
+              "notified",
+              "Amina Ordering"
+            ],
+            [
+              2,
+              "department_head",
+              "notified",
+              "David Head"
+            ],
+            [
+              2,
+              "role:lab_manager",
+              "not_reached",
+              "Hellen Manager"
+            ],
+            [
+              2,
+              "role:lab_manager",
+              "notified",
+              "Hellen Manager"
+            ],
+            [
+              2,
+              "role:lab_manager",
+              "notified",
+              "Hellen Manager"
+            ],
+            [
+              2,
+              "acknowledged",
+              "acknowledged",
+              "E2E Admin"
+            ]
+          ],
+          "keys": [
+            "acknowledged_at",
+            "acknowledged_by",
+            "acknowledged_by_id",
+            "acknowledged_on_behalf",
+            "acknowledged_on_behalf_of",
+            "acknowledged_on_behalf_of_name",
+            "acknowledgment_note",
+            "action_taken",
+            "age_minutes",
+            "covering_for",
+            "current_level",
+            "current_recipient",
+            "current_recipient_id",
+            "delivery_state",
+            "escalated_at",
+            "escalated_to",
+            "escalation_history",
+            "id",
+            "is_covering",
+            "is_sensitive",
+            "item_id",
+            "last_notified_at",
+            "order_id",
+            "order_reference",
+            "ordering_doctor",
+            "ordering_doctor_id",
+            "patient_name",
+            "patient_number",
+            "previous_alert_id",
+            "released_at",
+            "test_name",
+            "visit_id"
+          ]
+        },
+        {
+          "id": "5d29555d-1af4-40fe-ac6b-7827f87408a9",
+          "order_reference": "A631A682",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "action_taken": "Step 5 fixture cleanup before escalation chain tests",
+          "acknowledgment_note": "Step 5 fixture cleanup before escalation chain tests",
+          "current_level": 2,
+          "delivery_state": "delivered",
+          "history": [
+            [
+              1,
+              "covering_doctor",
+              "notified",
+              "Brian Delegate"
+            ],
+            [
+              1,
+              "ordering_doctor",
+              "reassigned",
+              "Amina Ordering"
+            ],
+            [
+              2,
+              "role:admin",
+              "notified",
+              "E2E Admin"
+            ],
+            [
+              2,
+              "acknowledged",
+              "acknowledged",
+              "E2E Admin"
+            ]
+          ],
+          "keys": [
+            "acknowledged_at",
+            "acknowledged_by",
+            "acknowledged_by_id",
+            "acknowledged_on_behalf",
+            "acknowledged_on_behalf_of",
+            "acknowledged_on_behalf_of_name",
+            "acknowledgment_note",
+            "action_taken",
+            "age_minutes",
+            "covering_for",
+            "current_level",
+            "current_recipient",
+            "current_recipient_id",
+            "delivery_state",
+            "escalated_at",
+            "escalated_to",
+            "escalation_history",
+            "id",
+            "is_covering",
+            "is_sensitive",
+            "item_id",
+            "last_notified_at",
+            "order_id",
+            "order_reference",
+            "ordering_doctor",
+            "ordering_doctor_id",
+            "patient_name",
+            "patient_number",
+            "previous_alert_id",
+            "released_at",
+            "test_name",
+            "visit_id"
+          ]
+        },
+        {
+          "id": "0fe9e4e7-ab4b-4ed2-ba2e-5a903a7e2223",
+          "order_reference": "ECC107AC",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "action_taken": "Step 5 fixture cleanup before escalation chain tests",
+          "acknowledgment_note": "Step 5 fixture cleanup before escalation chain tests",
+          "current_level": 2,
+          "delivery_state": "delivered",
+          "history": [
+            [
+              1,
+              "covering_doctor",
+              "skipped",
+              null
+            ],
+            [
+              2,
+              "role:admin",
+              "notified",
+              "E2E Admin"
+            ],
+            [
+              2,
+              "acknowledged",
+              "acknowledged",
+              "E2E Admin"
+            ]
+          ],
+          "keys": [
+            "acknowledged_at",
+            "acknowledged_by",
+            "acknowledged_by_id",
+            "acknowledged_on_behalf",
+            "acknowledged_on_behalf_of",
+            "acknowledged_on_behalf_of_name",
+            "acknowledgment_note",
+            "action_taken",
+            "age_minutes",
+            "covering_for",
+            "current_level",
+            "current_recipient",
+            "current_recipient_id",
+            "delivery_state",
+            "escalated_at",
+            "escalated_to",
+            "escalation_history",
+            "id",
+            "is_covering",
+            "is_sensitive",
+            "item_id",
+            "last_notified_at",
+            "order_id",
+            "order_reference",
+            "ordering_doctor",
+            "ordering_doctor_id",
+            "patient_name",
+            "patient_number",
+            "previous_alert_id",
+            "released_at",
+            "test_name",
+            "visit_id"
+          ]
+        },
+        {
+          "id": "3ae38abb-072c-43f3-a167-18cdb3f4feea",
+          "order_reference": "A756868E",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "action_taken": "Admin closed before any clinician level",
+          "acknowledgment_note": "Admin closed before any clinician level",
+          "current_level": 1,
+          "delivery_state": "delivered",
+          "history": [
+            [
+              1,
+              "role:admin",
+              "notified",
+              "E2E Admin"
+            ],
+            [
+              1,
+              "acknowledged",
+              "acknowledged",
+              "E2E Admin"
+            ]
+          ],
+          "keys": [
+            "acknowledged_at",
+            "acknowledged_by",
+            "acknowledged_by_id",
+            "acknowledged_on_behalf",
+            "acknowledged_on_behalf_of",
+            "acknowledged_on_behalf_of_name",
+            "acknowledgment_note",
+            "action_taken",
+            "age_minutes",
+            "covering_for",
+            "current_level",
+            "current_recipient",
+            "current_recipient_id",
+            "delivery_state",
+            "escalated_at",
+            "escalated_to",
+            "escalation_history",
+            "id",
+            "is_covering",
+            "is_sensitive",
+            "item_id",
+            "last_notified_at",
+            "order_id",
+            "order_reference",
+            "ordering_doctor",
+            "ordering_doctor_id",
+            "patient_name",
+            "patient_number",
+            "previous_alert_id",
+            "released_at",
+            "test_name",
+            "visit_id"
+          ]
+        },
+        {
+          "id": "88c190c1-e917-4c00-a437-7bd40a10f6d6",
+          "order_reference": "43DBB4F3",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "action_taken": "Admin action <svg onload=\"window.__xssAction=1\"></svg><b>not bold</b>",
+          "acknowledgment_note": "Admin note <script>window.__xssNote=1</script><img src=x onerror=\"window.__xssNote=2\">",
+          "current_level": 1,
+          "delivery_state": "delivered",
+          "history": [
+            [
+              1,
+              "ordering_doctor",
+              "notified",
+              "Amina Ordering"
+            ],
+            [
+              1,
+              "acknowledged",
+              "acknowledged",
+              "E2E Admin"
+            ]
+          ],
+          "keys": [
+            "acknowledged_at",
+            "acknowledged_by",
+            "acknowledged_by_id",
+            "acknowledged_on_behalf",
+            "acknowledged_on_behalf_of",
+            "acknowledged_on_behalf_of_name",
+            "acknowledgment_note",
+            "action_taken",
+            "age_minutes",
+            "covering_for",
+            "current_level",
+            "current_recipient",
+            "current_recipient_id",
+            "delivery_state",
+            "escalated_at",
+            "escalated_to",
+            "escalation_history",
+            "id",
+            "is_covering",
+            "is_sensitive",
+            "item_id",
+            "last_notified_at",
+            "order_id",
+            "order_reference",
+            "ordering_doctor",
+            "ordering_doctor_id",
+            "patient_name",
+            "patient_number",
+            "previous_alert_id",
+            "released_at",
+            "test_name",
+            "visit_id"
+          ]
+        },
+        {
+          "id": "4e5df4ca-d6c9-4329-ab88-897ab210edb2",
+          "order_reference": "F6D36910",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "action_taken": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+          "acknowledgment_note": "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN",
+          "current_level": 1,
+          "delivery_state": "delivered",
+          "history": [
+            [
+              1,
+              "ordering_doctor",
+              "notified",
+              "Amina Ordering"
+            ],
+            [
+              1,
+              "acknowledged",
+              "acknowledged",
+              "E2E Admin"
+            ]
+          ],
+          "keys": [
+            "acknowledged_at",
+            "acknowledged_by",
+            "acknowledged_by_id",
+            "acknowledged_on_behalf",
+            "acknowledged_on_behalf_of",
+            "acknowledged_on_behalf_of_name",
+            "acknowledgment_note",
+            "action_taken",
+            "age_minutes",
+            "covering_for",
+            "current_level",
+            "current_recipient",
+            "current_recipient_id",
+            "delivery_state",
+            "escalated_at",
+            "escalated_to",
+            "escalation_history",
+            "id",
+            "is_covering",
+            "is_sensitive",
+            "item_id",
+            "last_notified_at",
+            "order_id",
+            "order_reference",
+            "ordering_doctor",
+            "ordering_doctor_id",
+            "patient_name",
+            "patient_number",
+            "previous_alert_id",
+            "released_at",
+            "test_name",
+            "visit_id"
+          ]
+        },
+        {
+          "id": "7b6f785e-f257-4e52-98b1-2819d055e898",
+          "order_reference": "DA8C052F",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "action_taken": "Admin closure verified",
+          "acknowledgment_note": "Admin closure verified",
+          "current_level": 1,
+          "delivery_state": "delivered",
+          "history": [
+            [
+              1,
+              "ordering_doctor",
+              "notified",
+              "Amina Ordering"
+            ],
+            [
+              1,
+              "acknowledged",
+              "acknowledged",
+              "E2E Admin"
+            ]
+          ],
+          "keys": [
+            "acknowledged_at",
+            "acknowledged_by",
+            "acknowledged_by_id",
+            "acknowledged_on_behalf",
+            "acknowledged_on_behalf_of",
+            "acknowledged_on_behalf_of_name",
+            "acknowledgment_note",
+            "action_taken",
+            "age_minutes",
+            "covering_for",
+            "current_level",
+            "current_recipient",
+            "current_recipient_id",
+            "delivery_state",
+            "escalated_at",
+            "escalated_to",
+            "escalation_history",
+            "id",
+            "is_covering",
+            "is_sensitive",
+            "item_id",
+            "last_notified_at",
+            "order_id",
+            "order_reference",
+            "ordering_doctor",
+            "ordering_doctor_id",
+            "patient_name",
+            "patient_number",
+            "previous_alert_id",
+            "released_at",
+            "test_name",
+            "visit_id"
+          ]
+        },
+        {
+          "id": "3eee9978-3408-46eb-ba96-00f352ec15e7",
+          "order_reference": "F9CD501B",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "action_taken": "Admin closed after clinician notification reached",
+          "acknowledgment_note": "Admin closed after clinician notification reached",
+          "current_level": 1,
+          "delivery_state": "delivered",
+          "history": [
+            [
+              1,
+              "ordering_doctor",
+              "notified",
+              "Amina Ordering"
+            ],
+            [
+              1,
+              "acknowledged",
+              "acknowledged",
+              "E2E Admin"
+            ]
+          ],
+          "keys": [
+            "acknowledged_at",
+            "acknowledged_by",
+            "acknowledged_by_id",
+            "acknowledged_on_behalf",
+            "acknowledged_on_behalf_of",
+            "acknowledged_on_behalf_of_name",
+            "acknowledgment_note",
+            "action_taken",
+            "age_minutes",
+            "covering_for",
+            "current_level",
+            "current_recipient",
+            "current_recipient_id",
+            "delivery_state",
+            "escalated_at",
+            "escalated_to",
+            "escalation_history",
+            "id",
+            "is_covering",
+            "is_sensitive",
+            "item_id",
+            "last_notified_at",
+            "order_id",
+            "order_reference",
+            "ordering_doctor",
+            "ordering_doctor_id",
+            "patient_name",
+            "patient_number",
+            "previous_alert_id",
+            "released_at",
+            "test_name",
+            "visit_id"
+          ]
+        }
+      ]
+    },
+    "dr_d": {
+      "status": 200,
+      "error": null,
+      "count": 1,
+      "items": [
+        {
+          "id": "abf05631-4f76-437f-afc2-fd9faa2905d3",
+          "order_reference": "AAD658B2",
+          "acknowledged_by": "E2E Admin",
+          "acknowledged_on_behalf": true,
+          "acknowledged_on_behalf_of_name": "Amina Ordering",
+          "action_taken": "Spoke to ordering doctor and reviewed critical result",
+          "acknowledgment_note": "Provider outage reviewed; critical result acknowledged on the ordering doctor's behalf.",
+          "current_level": 2,
+          "delivery_state": "not_reached",
+          "history": [
+            [
+              1,
+              "ordering_doctor",
+              "notified",
+              "Amina Ordering"
+            ],
+            [
+              2,
+              "department_head",
+              "notified",
+              "David Head"
+            ],
+            [
+              2,
+              "role:lab_manager",
+              "not_reached",
+              "Hellen Manager"
+            ],
+            [
+              2,
+              "role:lab_manager",
+              "notified",
+              "Hellen Manager"
+            ],
+            [
+              2,
+              "role:lab_manager",
+              "notified",
+              "Hellen Manager"
+            ],
+            [
+              2,
+              "acknowledged",
+              "acknowledged",
+              "E2E Admin"
+            ]
+          ],
+          "keys": [
+            "acknowledged_at",
+            "acknowledged_by",
+            "acknowledged_by_id",
+            "acknowledged_on_behalf",
+            "acknowledged_on_behalf_of",
+            "acknowledged_on_behalf_of_name",
+            "acknowledgment_note",
+            "action_taken",
+            "age_minutes",
+            "covering_for",
+            "current_level",
+            "current_recipient",
+            "current_recipient_id",
+            "delivery_state",
+            "escalated_at",
+            "escalated_to",
+            "escalation_history",
+            "id",
+            "is_covering",
+            "is_sensitive",
+            "item_id",
+            "last_notified_at",
+            "order_id",
+            "order_reference",
+            "ordering_doctor",
+            "ordering_doctor_id",
+            "patient_name",
+            "patient_number",
+            "previous_alert_id",
+            "released_at",
+            "test_name",
+            "visit_id"
+          ]
+        }
+      ]
+    },
+    "dr_a": {
+      "status": 403,
+      "error": {
+        "code": "FORBIDDEN",
+        "details": {},
+        "message": "Only the lab manager or a clinical lead can review admin closures"
+      },
+      "count": 0,
+      "items": []
+    },
+    "dr_b": {
+      "status": 403,
+      "error": {
+        "code": "FORBIDDEN",
+        "details": {},
+        "message": "Only the lab manager or a clinical lead can review admin closures"
+      },
+      "count": 0,
+      "items": []
+    },
+    "dr_c": {
+      "status": 403,
+      "error": {
+        "code": "FORBIDDEN",
+        "details": {},
+        "message": "Only the lab manager or a clinical lead can review admin closures"
+      },
+      "count": 0,
+      "items": []
+    },
+    "lab_tech": {
+      "status": 403,
+      "error": {
+        "code": "FORBIDDEN",
+        "details": {},
+        "message": "You do not have permission to perform this action"
+      },
+      "count": 0,
+      "items": []
+    },
+    "senior": {
+      "status": 403,
+      "error": {
+        "code": "FORBIDDEN",
+        "details": {},
+        "message": "You do not have permission to perform this action"
+      },
+      "count": 0,
+      "items": []
+    },
+    "reception": {
+      "status": 403,
+      "error": {
+        "code": "FORBIDDEN",
+        "details": {},
+        "message": "You do not have permission to perform this action"
+      },
+      "count": 0,
+      "items": []
+    },
+    "cashier": {
+      "status": 403,
+      "error": {
+        "code": "FORBIDDEN",
+        "details": {},
+        "message": "You do not have permission to perform this action"
+      },
+      "count": 0,
+      "items": []
+    },
+    "pharmacist": {
+      "status": 403,
+      "error": {
+        "code": "FORBIDDEN",
+        "details": {},
+        "message": "You do not have permission to perform this action"
+      },
+      "count": 0,
+      "items": []
+    },
+    "patient_c1": {
+      "status": 403,
+      "error": {
+        "code": "FORBIDDEN",
+        "details": {},
+        "message": "You do not have permission to perform this action"
+      },
+      "count": 0,
+      "items": []
+    }
+  },
+  "admin_closure_flag_comparison": {
+    "clinician_reached_ref": "F9CD501B",
+    "no_clinician_ref": "A756868E",
+    "clinician_reached_item": {
+      "id": "3eee9978-3408-46eb-ba96-00f352ec15e7",
+      "order_reference": "F9CD501B",
+      "acknowledged_by": "E2E Admin",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of_name": "Amina Ordering",
+      "action_taken": "Admin closed after clinician notification reached",
+      "acknowledgment_note": "Admin closed after clinician notification reached",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "history": [
+        [
+          1,
+          "ordering_doctor",
+          "notified",
+          "Amina Ordering"
+        ],
+        [
+          1,
+          "acknowledged",
+          "acknowledged",
+          "E2E Admin"
+        ]
+      ],
+      "keys": [
+        "acknowledged_at",
+        "acknowledged_by",
+        "acknowledged_by_id",
+        "acknowledged_on_behalf",
+        "acknowledged_on_behalf_of",
+        "acknowledged_on_behalf_of_name",
+        "acknowledgment_note",
+        "action_taken",
+        "age_minutes",
+        "covering_for",
+        "current_level",
+        "current_recipient",
+        "current_recipient_id",
+        "delivery_state",
+        "escalated_at",
+        "escalated_to",
+        "escalation_history",
+        "id",
+        "is_covering",
+        "is_sensitive",
+        "item_id",
+        "last_notified_at",
+        "order_id",
+        "order_reference",
+        "ordering_doctor",
+        "ordering_doctor_id",
+        "patient_name",
+        "patient_number",
+        "previous_alert_id",
+        "released_at",
+        "test_name",
+        "visit_id"
+      ]
+    },
+    "no_clinician_item": {
+      "id": "3ae38abb-072c-43f3-a167-18cdb3f4feea",
+      "order_reference": "A756868E",
+      "acknowledged_by": "E2E Admin",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of_name": "Amina Ordering",
+      "action_taken": "Admin closed before any clinician level",
+      "acknowledgment_note": "Admin closed before any clinician level",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "history": [
+        [
+          1,
+          "role:admin",
+          "notified",
+          "E2E Admin"
+        ],
+        [
+          1,
+          "acknowledged",
+          "acknowledged",
+          "E2E Admin"
+        ]
+      ],
+      "keys": [
+        "acknowledged_at",
+        "acknowledged_by",
+        "acknowledged_by_id",
+        "acknowledged_on_behalf",
+        "acknowledged_on_behalf_of",
+        "acknowledged_on_behalf_of_name",
+        "acknowledgment_note",
+        "action_taken",
+        "age_minutes",
+        "covering_for",
+        "current_level",
+        "current_recipient",
+        "current_recipient_id",
+        "delivery_state",
+        "escalated_at",
+        "escalated_to",
+        "escalation_history",
+        "id",
+        "is_covering",
+        "is_sensitive",
+        "item_id",
+        "last_notified_at",
+        "order_id",
+        "order_reference",
+        "ordering_doctor",
+        "ordering_doctor_id",
+        "patient_name",
+        "patient_number",
+        "previous_alert_id",
+        "released_at",
+        "test_name",
+        "visit_id"
+      ]
+    },
+    "full_clinician_reached": {
+      "id": "3eee9978-3408-46eb-ba96-00f352ec15e7",
+      "order_reference": "F9CD501B",
+      "acknowledged_by": "E2E Admin",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of_name": "Amina Ordering",
+      "action_taken": "Admin closed after clinician notification reached",
+      "acknowledgment_note": "Admin closed after clinician notification reached",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "history": [
+        [
+          1,
+          "ordering_doctor",
+          "notified",
+          "Amina Ordering"
+        ],
+        [
+          1,
+          "acknowledged",
+          "acknowledged",
+          "E2E Admin"
+        ]
+      ],
+      "keys": [
+        "acknowledged_at",
+        "acknowledged_by",
+        "acknowledged_by_id",
+        "acknowledged_on_behalf",
+        "acknowledged_on_behalf_of",
+        "acknowledged_on_behalf_of_name",
+        "acknowledgment_note",
+        "action_taken",
+        "age_minutes",
+        "covering_for",
+        "current_level",
+        "current_recipient",
+        "current_recipient_id",
+        "delivery_state",
+        "escalated_at",
+        "escalated_to",
+        "escalation_history",
+        "id",
+        "is_covering",
+        "is_sensitive",
+        "item_id",
+        "last_notified_at",
+        "order_id",
+        "order_reference",
+        "ordering_doctor",
+        "ordering_doctor_id",
+        "patient_name",
+        "patient_number",
+        "previous_alert_id",
+        "released_at",
+        "test_name",
+        "visit_id"
+      ]
+    },
+    "full_no_clinician": {
+      "id": "3ae38abb-072c-43f3-a167-18cdb3f4feea",
+      "order_reference": "A756868E",
+      "acknowledged_by": "E2E Admin",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of_name": "Amina Ordering",
+      "action_taken": "Admin closed before any clinician level",
+      "acknowledgment_note": "Admin closed before any clinician level",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "history": [
+        [
+          1,
+          "role:admin",
+          "notified",
+          "E2E Admin"
+        ],
+        [
+          1,
+          "acknowledged",
+          "acknowledged",
+          "E2E Admin"
+        ]
+      ],
+      "keys": [
+        "acknowledged_at",
+        "acknowledged_by",
+        "acknowledged_by_id",
+        "acknowledged_on_behalf",
+        "acknowledged_on_behalf_of",
+        "acknowledged_on_behalf_of_name",
+        "acknowledgment_note",
+        "action_taken",
+        "age_minutes",
+        "covering_for",
+        "current_level",
+        "current_recipient",
+        "current_recipient_id",
+        "delivery_state",
+        "escalated_at",
+        "escalated_to",
+        "escalation_history",
+        "id",
+        "is_covering",
+        "is_sensitive",
+        "item_id",
+        "last_notified_at",
+        "order_id",
+        "order_reference",
+        "ordering_doctor",
+        "ordering_doctor_id",
+        "patient_name",
+        "patient_number",
+        "previous_alert_id",
+        "released_at",
+        "test_name",
+        "visit_id"
+      ]
+    }
+  },
+  "open_alerts_after_notes": 0
+}

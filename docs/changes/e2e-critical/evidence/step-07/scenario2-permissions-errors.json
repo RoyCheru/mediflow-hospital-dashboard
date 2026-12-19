@@ -1,0 +1,502 @@
+{
+  "chain_set": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 2,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": null
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 11:32:56 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "359",
+      "X-Request-Id": "c3996bf1-9e74-4d17-94c6-950a8225b86a",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "order": {
+    "order_id": "3888073f-432f-4bcc-81e0-a046b3d012cc",
+    "order_reference": "3888073F",
+    "item_id": "86aad248-c3a4-42f1-aba8-73472d2497a5",
+    "specimen_id": "a0b549bb-5976-4544-8193-2e99fb1ff14d",
+    "invoice_id": "e2fc3f63-8b49-491b-b058-0ad5f2a83bc6",
+    "value": 2.3,
+    "alert_id": "e192feb5-fd88-42d0-a48c-71565cee7570",
+    "note": "Step 7 permissions/errors alert"
+  },
+  "alert_before": {
+    "id": "e192feb5-fd88-42d0-a48c-71565cee7570",
+    "order_id": "3888073f-432f-4bcc-81e0-a046b3d012cc",
+    "item_id": "86aad248-c3a4-42f1-aba8-73472d2497a5",
+    "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "current_level": 1,
+    "delivery_state": "delivered",
+    "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "last_notified_at": "2026-12-19T19:00:00+00:00",
+    "released_at": "2026-12-19T19:00:00+00:00",
+    "escalated_at": null,
+    "acknowledged_at": null,
+    "acknowledged_by_id": null,
+    "acknowledged_on_behalf": false,
+    "acknowledged_on_behalf_of": null,
+    "action_taken": null,
+    "acknowledgment_note": null,
+    "escalation_history": [
+      {
+        "id": "6fcdf2c5-100d-4e51-9c93-3f13d6fde2ad",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T19:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      }
+    ],
+    "audit_rows_for_alert": [
+      {
+        "id": "78d9ab84-520d-49f0-b35d-978b693a7cdd",
+        "action": "lab.critical_alert_raised",
+        "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+        "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+        "after": {
+          "item_id": "86aad248-c3a4-42f1-aba8-73472d2497a5",
+          "released_at": "2026-12-19T19:00:00+00:00",
+          "previous_alert_id": null
+        },
+        "created_at": "2026-12-19T19:00:00+00:00"
+      }
+    ],
+    "ack_audit_count": 0,
+    "on_behalf_audit_count": 0,
+    "ack_escalation_row_count": 0
+  },
+  "lab_role_queue_view": {
+    "lab_tech": {
+      "status": 200,
+      "count": 1,
+      "contains_alert": true,
+      "error": null
+    },
+    "senior": {
+      "status": 200,
+      "count": 1,
+      "contains_alert": true,
+      "error": null
+    },
+    "lab_manager": {
+      "status": 200,
+      "count": 1,
+      "contains_alert": true,
+      "error": null
+    }
+  },
+  "lab_role_communications": {
+    "lab_tech": {
+      "status": 201,
+      "record_id": "5de2e2b1-4b84-4894-a8d8-dd6cb82555b3",
+      "notified_name": "Dr A",
+      "error": null
+    },
+    "senior": {
+      "status": 201,
+      "record_id": "6540aca8-5d43-4cdd-817f-be4fa9e4bd51",
+      "notified_name": "Dr A",
+      "error": null
+    },
+    "lab_manager": {
+      "status": 403,
+      "record_id": null,
+      "notified_name": null,
+      "error": {
+        "code": "FORBIDDEN",
+        "details": {},
+        "message": "You do not have permission to perform this action"
+      }
+    }
+  },
+  "cannot_acknowledge": {
+    "dr_c": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "details": {},
+          "message": "Critical alert not found"
+        }
+      }
+    },
+    "lab_tech": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "You do not have permission to perform this action"
+        }
+      }
+    },
+    "senior": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "You do not have permission to perform this action"
+        }
+      }
+    },
+    "lab_manager": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "You do not have permission to perform this action"
+        }
+      }
+    },
+    "reception": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "You do not have permission to perform this action"
+        }
+      }
+    },
+    "cashier": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "You do not have permission to perform this action"
+        }
+      }
+    },
+    "pharmacist": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "You do not have permission to perform this action"
+        }
+      }
+    },
+    "patient_c1": {
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "details": {},
+          "message": "You do not have permission to perform this action"
+        }
+      }
+    }
+  },
+  "alert_after_forbidden_attempts": {
+    "id": "e192feb5-fd88-42d0-a48c-71565cee7570",
+    "order_id": "3888073f-432f-4bcc-81e0-a046b3d012cc",
+    "item_id": "86aad248-c3a4-42f1-aba8-73472d2497a5",
+    "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "current_level": 1,
+    "delivery_state": "delivered",
+    "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "last_notified_at": "2026-12-19T19:00:00+00:00",
+    "released_at": "2026-12-19T19:00:00+00:00",
+    "escalated_at": null,
+    "acknowledged_at": null,
+    "acknowledged_by_id": null,
+    "acknowledged_on_behalf": false,
+    "acknowledged_on_behalf_of": null,
+    "action_taken": null,
+    "acknowledgment_note": null,
+    "escalation_history": [
+      {
+        "id": "6fcdf2c5-100d-4e51-9c93-3f13d6fde2ad",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T19:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      }
+    ],
+    "audit_rows_for_alert": [
+      {
+        "id": "78d9ab84-520d-49f0-b35d-978b693a7cdd",
+        "action": "lab.critical_alert_raised",
+        "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+        "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+        "after": {
+          "item_id": "86aad248-c3a4-42f1-aba8-73472d2497a5",
+          "released_at": "2026-12-19T19:00:00+00:00",
+          "previous_alert_id": null
+        },
+        "created_at": "2026-12-19T19:00:00+00:00"
+      }
+    ],
+    "ack_audit_count": 0,
+    "on_behalf_audit_count": 0,
+    "ack_escalation_row_count": 0
+  },
+  "already_closed": {
+    "dr_a": {
+      "status": 409,
+      "body": {
+        "error": {
+          "code": "CONFLICT",
+          "details": {
+            "code": "LAB_ALREADY_ACKNOWLEDGED"
+          },
+          "message": "Already acknowledged"
+        }
+      }
+    },
+    "admin": {
+      "status": 409,
+      "body": {
+        "error": {
+          "code": "CONFLICT",
+          "details": {
+            "code": "LAB_ALREADY_ACKNOWLEDGED"
+          },
+          "message": "Already acknowledged"
+        }
+      }
+    }
+  },
+  "nonexistent": {
+    "random_uuid": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "details": {},
+          "message": "Critical alert not found"
+        }
+      }
+    },
+    "malformed_id": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "details": {},
+          "message": "Resource not found"
+        }
+      }
+    }
+  },
+  "other_owner": {
+    "dr_b": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "details": {},
+          "message": "Critical alert not found"
+        }
+      }
+    },
+    "dr_c": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "details": {},
+          "message": "Critical alert not found"
+        }
+      }
+    },
+    "dr_e": {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "details": {},
+          "message": "Critical alert not found"
+        }
+      }
+    }
+  },
+  "alert_after_other_owner_attempts": {
+    "id": "e192feb5-fd88-42d0-a48c-71565cee7570",
+    "order_id": "3888073f-432f-4bcc-81e0-a046b3d012cc",
+    "item_id": "86aad248-c3a4-42f1-aba8-73472d2497a5",
+    "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "current_level": 1,
+    "delivery_state": "delivered",
+    "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "last_notified_at": "2026-12-19T19:00:00+00:00",
+    "released_at": "2026-12-19T19:00:00+00:00",
+    "escalated_at": null,
+    "acknowledged_at": null,
+    "acknowledged_by_id": null,
+    "acknowledged_on_behalf": false,
+    "acknowledged_on_behalf_of": null,
+    "action_taken": null,
+    "acknowledgment_note": null,
+    "escalation_history": [
+      {
+        "id": "6fcdf2c5-100d-4e51-9c93-3f13d6fde2ad",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T19:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      }
+    ],
+    "audit_rows_for_alert": [
+      {
+        "id": "78d9ab84-520d-49f0-b35d-978b693a7cdd",
+        "action": "lab.critical_alert_raised",
+        "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+        "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+        "after": {
+          "item_id": "86aad248-c3a4-42f1-aba8-73472d2497a5",
+          "released_at": "2026-12-19T19:00:00+00:00",
+          "previous_alert_id": null
+        },
+        "created_at": "2026-12-19T19:00:00+00:00"
+      }
+    ],
+    "ack_audit_count": 0,
+    "on_behalf_audit_count": 0,
+    "ack_escalation_row_count": 0
+  },
+  "owner_cleanup_ack": {
+    "status": 200,
+    "summary": {
+      "status": 200,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of_name": null,
+      "action_taken": "Permission and error test cleanup",
+      "acknowledgment_note": null,
+      "error": null
+    },
+    "db": {
+      "id": "e192feb5-fd88-42d0-a48c-71565cee7570",
+      "order_id": "3888073f-432f-4bcc-81e0-a046b3d012cc",
+      "item_id": "86aad248-c3a4-42f1-aba8-73472d2497a5",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "last_notified_at": "2026-12-19T19:00:00+00:00",
+      "released_at": "2026-12-19T19:00:00+00:00",
+      "escalated_at": null,
+      "acknowledged_at": "2026-12-19T19:00:00+00:00",
+      "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "action_taken": "Permission and error test cleanup",
+      "acknowledgment_note": null,
+      "escalation_history": [
+        {
+          "id": "6fcdf2c5-100d-4e51-9c93-3f13d6fde2ad",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "ordering_doctor",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        },
+        {
+          "id": "ce5c9d57-57c8-4630-a9b8-6abeea7734c6",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "acknowledged",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-19T19:00:00+00:00",
+          "outcome": "acknowledged",
+          "error": null
+        }
+      ],
+      "audit_rows_for_alert": [
+        {
+          "id": "11761411-5df2-4743-99ea-88ed839b93a1",
+          "action": "lab.critical_acknowledged",
+          "actor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "actor_role": "DOCTOR",
+          "after": {
+            "acknowledged_at": "2026-12-19T19:00:00+00:00",
+            "on_behalf_of": null,
+            "on_behalf_of_name": null,
+            "delegation_id": null,
+            "admin_closure": false,
+            "current_level": 1,
+            "action_taken": "Permission and error test cleanup",
+            "note": null,
+            "acknowledged_on_behalf": false
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        },
+        {
+          "id": "78d9ab84-520d-49f0-b35d-978b693a7cdd",
+          "action": "lab.critical_alert_raised",
+          "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+          "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+          "after": {
+            "item_id": "86aad248-c3a4-42f1-aba8-73472d2497a5",
+            "released_at": "2026-12-19T19:00:00+00:00",
+            "previous_alert_id": null
+          },
+          "created_at": "2026-12-19T19:00:00+00:00"
+        }
+      ],
+      "ack_audit_count": 1,
+      "on_behalf_audit_count": 0,
+      "ack_escalation_row_count": 1
+    }
+  },
+  "open_alerts_after_permissions": 0
+}

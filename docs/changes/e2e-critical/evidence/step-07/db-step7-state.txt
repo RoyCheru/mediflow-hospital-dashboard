@@ -1,0 +1,16 @@
+=== services ===
+health {"service": "mediflow-api", "status": "ok", "version": "1"}
+frontend /auth/login HTTP 200
+=== sandbox config ===
+admin GET /admin/notification-channels [{"channel": "EMAIL", "provider": "console", "enabled": true, "configured": true}, {"channel": "SMS", "provider": "console", "enabled": true, "configured": true}, {"channel": "WHATSAPP", "provider": "console", "enabled": true, "configured": true}]
+DB channels [{"channel": "EMAIL", "provider": "console", "enabled": true}, {"channel": "SMS", "provider": "console", "enabled": true}, {"channel": "WHATSAPP", "provider": "console", "enabled": true}]
+=== final restored state after Step 7 ===
+patch_restore_chain_status 200
+open_alerts 0
+chain [{"level": 1, "recipient_rule": "ordering_doctor", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}, {"level": 2, "recipient_rule": "department_head", "timeout_minutes": 15, "channels": ["whatsapp"]}, {"level": 3, "recipient_rule": "role:admin", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}]
+chain_settings {"lab.critical_require_action_note": false, "lab.critical_chain_repeat_minutes": null, "lab.unreviewed_overdue_minutes": null, "retry_max_attempts": 1, "retry_backoff_seconds": 0, "quiet_hours_start": "00:00", "quiet_hours_end": "00:00"}
+lab_settings {"require_separate_verifier": true, "ldl_method": "friedewald", "critical_escalation_minutes": 30}
+admins [{"id": "bba309a1-5e13-4e4a-9310-3eee3d696af9", "status": "ACTIVE"}]
+department_head 8b51580f-71aa-4bbd-8e0a-8a5edef49209
+active_delegations_now []
+Clock restored to real system UTC.

@@ -1,0 +1,15 @@
+{
+  "phase": "before",
+  "fake_now": "2026-12-19T20:15:00+00:00",
+  "order_ref": "33E4E816",
+  "checks": {
+    "banner_count": 1,
+    "banner_text": "Critical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order 33E4E816 · released 15 min ago · escalated\nOpen results\nAcknowledge",
+    "banner_mentions_order": true,
+    "banner_mentions_escalated": true,
+    "bell_count": 1,
+    "notifications_popover_mentions_order": true,
+    "notifications_popover_has_escalated": true,
+    "notifications_popover_text": "Notifications\n\n11 unread\n\nCritical lab result not acknowledged\n\nA critical lab result for C2 Critical (order 33E4E816) has not been acknowledged by Amina Ordering after 15 minutes.\n\n19 Dec 2026, 14:33\n\nCritical lab result not acknowledged\n\nA critical lab result for C2 Critical (order 99B7E2DF) has not been acknowledged by Amina Ordering after 15 minutes.\n\n19 Dec 2026, 13:50\n\nCritical lab result not acknowledged\n\nA critical lab result for C2 Critical (order AAD658B2) has not been acknowledged by Amina Ordering after 15 minutes.\n\n19 Dec 2026, 13:50\n\nCritical lab result not acknowledged\n\nA critical lab result for C2 Critical (order BEDC12F3) has not been acknowledged by Amina Ordering after 15 minutes.\n\n19 Dec 2026, 13:44\n\nCritical lab result not acknowledged\n\nA critical lab result for C2 Critical (order 013B338D) has not been acknowledged by Amina Ordering after 15 minutes.\n\n19 Dec 2026, 13:42\n\nCritical lab result not acknowledged\n\nA critical lab result for C2 Critical (order FB6F3A7B) has not been acknowledged by Amina Ordering after 15 minutes.\n\n19 Dec 2026, 13:42\n\nCritical lab result not acknowledged\n\nA critical lab result for C2 Critical (order CFF231BA) has not been acknowledged by Amina Ordering after 15 minutes.\n\n19 Dec 2026, 13:22\n\nCritical lab result not acknowledged\n\nA critical lab result for C2 Critical (order 2EA4FD54) has not been acknowledged by Amina Ordering after 15 minutes.\n\n19 Dec 2026, 13:19\n\nYour delivery history\n\nView all"
+  }
+}

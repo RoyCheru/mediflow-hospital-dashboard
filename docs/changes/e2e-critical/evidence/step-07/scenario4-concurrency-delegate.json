@@ -1,0 +1,3274 @@
+{
+  "chain_set_status": 200,
+  "delegation_create": {
+    "status": 201,
+    "data": {
+      "active": true,
+      "created_at": "2026-12-19T11:36:19.143422+00:00",
+      "created_by": "Amina Ordering",
+      "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "delegate_name": "Brian Delegate",
+      "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "delegator_name": "Amina Ordering",
+      "end_at": "2026-12-19T22:30:00+00:00",
+      "id": "2926e713-e7ce-4abf-9ef5-bdf981852ac2",
+      "include_sensitive_results": false,
+      "lab_results_and_alerts": true,
+      "reason": "Step 7 covering acknowledgement tests",
+      "revoke_reason": null,
+      "revoked_at": null,
+      "revoked_by": null,
+      "revoked_by_id": null,
+      "start_at": "2026-12-19T20:50:00+00:00",
+      "status": "active"
+    },
+    "error": null
+  },
+  "delegation_id": "2926e713-e7ce-4abf-9ef5-bdf981852ac2",
+  "concurrency": [
+    {
+      "index": 1,
+      "order_id": "3b8c859f-12f0-4283-974b-de31d98a2932",
+      "order_reference": "3B8C859F",
+      "alert_id": "34def453-a058-4ff5-a039-5716af0bf3c3",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_b": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 161.6
+        },
+        "dr_a": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Amina Ordering",
+              "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf": false,
+              "acknowledged_on_behalf_of": null,
+              "acknowledged_on_behalf_of_name": null,
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr A trial 1",
+              "age_minutes": 0,
+              "covering_for": null,
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "5597f066-0f96-4a12-9bc5-586c14cb504e",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "c526144b-d1d3-46de-af1f-dd50d58d2d98",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "7d74cd4d-c8d3-41a4-87fc-bee5beaf8f90",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                }
+              ],
+              "id": "34def453-a058-4ff5-a039-5716af0bf3c3",
+              "is_covering": false,
+              "is_sensitive": false,
+              "item_id": "8008d76e-78db-4c56-a1df-2af0c13ce4b7",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "3b8c859f-12f0-4283-974b-de31d98a2932",
+              "order_reference": "3B8C859F",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 181.36
+        }
+      },
+      "winners": [
+        "dr_a"
+      ],
+      "losers": [
+        "dr_b"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "action_taken": "Race Dr A trial 1",
+        "ack_audit_count": 1,
+        "on_behalf_audit_count": 0,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged",
+            "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 2,
+      "order_id": "769cd662-b294-4f96-8b46-e0e5cd79bd4a",
+      "order_reference": "769CD662",
+      "alert_id": "e8cdafc7-57fd-463e-bc25-f0ff79202af0",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_b": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 226.27
+        },
+        "dr_a": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Amina Ordering",
+              "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf": false,
+              "acknowledged_on_behalf_of": null,
+              "acknowledged_on_behalf_of_name": null,
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr A trial 2",
+              "age_minutes": 0,
+              "covering_for": null,
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "2ea1ca05-9411-4efe-8356-5a75fc8f37d7",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "2ad86473-4f01-481c-ba36-924395020e4a",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "4fd89ec2-c116-4ebf-b295-622af72140c0",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                }
+              ],
+              "id": "e8cdafc7-57fd-463e-bc25-f0ff79202af0",
+              "is_covering": false,
+              "is_sensitive": false,
+              "item_id": "06565e5b-34f3-4f34-83a5-f30c494804d9",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "769cd662-b294-4f96-8b46-e0e5cd79bd4a",
+              "order_reference": "769CD662",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 317.25
+        }
+      },
+      "winners": [
+        "dr_a"
+      ],
+      "losers": [
+        "dr_b"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "action_taken": "Race Dr A trial 2",
+        "ack_audit_count": 1,
+        "on_behalf_audit_count": 0,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged",
+            "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 3,
+      "order_id": "c89543d4-bc1d-43ff-a296-743fa5a15302",
+      "order_reference": "C89543D4",
+      "alert_id": "a4523453-d812-4165-8d9c-30595125969a",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_b": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 109.66
+        },
+        "dr_a": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Amina Ordering",
+              "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf": false,
+              "acknowledged_on_behalf_of": null,
+              "acknowledged_on_behalf_of_name": null,
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr A trial 3",
+              "age_minutes": 0,
+              "covering_for": null,
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "488ca84f-93e7-4530-bb0e-975340779ac2",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "e79b680a-beae-45e1-a93b-b4c4f8656cea",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "a36a9e8d-5350-4a1b-9148-e6ea4df2b997",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                }
+              ],
+              "id": "a4523453-d812-4165-8d9c-30595125969a",
+              "is_covering": false,
+              "is_sensitive": false,
+              "item_id": "0c9ed117-8ee1-4d17-a61c-7d98e907437a",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "c89543d4-bc1d-43ff-a296-743fa5a15302",
+              "order_reference": "C89543D4",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 126.3
+        }
+      },
+      "winners": [
+        "dr_a"
+      ],
+      "losers": [
+        "dr_b"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "action_taken": "Race Dr A trial 3",
+        "ack_audit_count": 1,
+        "on_behalf_audit_count": 0,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged",
+            "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 4,
+      "order_id": "76e649f9-d46d-4b16-94e2-ff6a0344e84b",
+      "order_reference": "76E649F9",
+      "alert_id": "9d6e9b50-9f00-4eb5-b394-ef52d8ebace4",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_b": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 138.26
+        },
+        "dr_a": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Amina Ordering",
+              "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf": false,
+              "acknowledged_on_behalf_of": null,
+              "acknowledged_on_behalf_of_name": null,
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr A trial 4",
+              "age_minutes": 0,
+              "covering_for": null,
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "48fe6279-7b5d-4e8e-a259-9260225fd854",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "cbaeacfc-d0f0-412c-ad3c-b99132b85941",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "0d5f2439-f788-4cb2-9b35-3d3368d9bb96",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                }
+              ],
+              "id": "9d6e9b50-9f00-4eb5-b394-ef52d8ebace4",
+              "is_covering": false,
+              "is_sensitive": false,
+              "item_id": "2e31ab1c-de9f-4028-a556-c710df850dd7",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "76e649f9-d46d-4b16-94e2-ff6a0344e84b",
+              "order_reference": "76E649F9",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 170.09
+        }
+      },
+      "winners": [
+        "dr_a"
+      ],
+      "losers": [
+        "dr_b"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "action_taken": "Race Dr A trial 4",
+        "ack_audit_count": 1,
+        "on_behalf_audit_count": 0,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged",
+            "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 5,
+      "order_id": "0fc38c2b-11b0-4541-aec6-fd924d9dd2d6",
+      "order_reference": "0FC38C2B",
+      "alert_id": "a076a983-7db0-41aa-be2b-1cad797481f3",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_b": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 89.84
+        },
+        "dr_a": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Amina Ordering",
+              "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf": false,
+              "acknowledged_on_behalf_of": null,
+              "acknowledged_on_behalf_of_name": null,
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr A trial 5",
+              "age_minutes": 0,
+              "covering_for": null,
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "cf507a39-2872-4e1c-9147-86a825a26d71",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "5ae43df4-0bf2-42c5-8ba6-694144cb4f5d",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "6a06bd88-d970-4582-987c-c75beb504a02",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                }
+              ],
+              "id": "a076a983-7db0-41aa-be2b-1cad797481f3",
+              "is_covering": false,
+              "is_sensitive": false,
+              "item_id": "a55705df-b981-4dcf-a430-fd46af652b85",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "0fc38c2b-11b0-4541-aec6-fd924d9dd2d6",
+              "order_reference": "0FC38C2B",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 118.98
+        }
+      },
+      "winners": [
+        "dr_a"
+      ],
+      "losers": [
+        "dr_b"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "action_taken": "Race Dr A trial 5",
+        "ack_audit_count": 1,
+        "on_behalf_audit_count": 0,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged",
+            "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 6,
+      "order_id": "27b9c3a2-aacb-4358-a13d-121331a946df",
+      "order_reference": "27B9C3A2",
+      "alert_id": "3379a394-f90a-4c9e-a562-bfdf5186c94d",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_b": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 126.24
+        },
+        "dr_a": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Amina Ordering",
+              "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf": false,
+              "acknowledged_on_behalf_of": null,
+              "acknowledged_on_behalf_of_name": null,
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr A trial 6",
+              "age_minutes": 0,
+              "covering_for": null,
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "25402e8c-9f6e-4242-8294-afdb9d04aaa0",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "1ff0c5ed-7182-4717-a7bb-c2549399ad05",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "3c6f4a11-c131-4f3a-80ab-21dfd23244b2",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                }
+              ],
+              "id": "3379a394-f90a-4c9e-a562-bfdf5186c94d",
+              "is_covering": false,
+              "is_sensitive": false,
+              "item_id": "97142817-d0fa-4782-90c6-74b208a86558",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "27b9c3a2-aacb-4358-a13d-121331a946df",
+              "order_reference": "27B9C3A2",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 169.43
+        }
+      },
+      "winners": [
+        "dr_a"
+      ],
+      "losers": [
+        "dr_b"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "action_taken": "Race Dr A trial 6",
+        "ack_audit_count": 1,
+        "on_behalf_audit_count": 0,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged",
+            "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 7,
+      "order_id": "e56f7333-40b9-4636-b403-4e1ae93a7fe0",
+      "order_reference": "E56F7333",
+      "alert_id": "d48e8bb2-9533-44a4-b023-ce4c87ed864f",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_a": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 104.61
+        },
+        "dr_b": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Brian Delegate",
+              "acknowledged_by_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+              "acknowledged_on_behalf": true,
+              "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf_of_name": "Amina Ordering",
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr B trial 7",
+              "age_minutes": 0,
+              "covering_for": "Amina Ordering",
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "14ceab5b-1fcb-4451-b259-9e64012a9d3a",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "55d34fbf-a536-40a9-8b53-d02562ae5869",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "3af17173-c6e2-4796-b119-770d7ff4eae7",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                }
+              ],
+              "id": "d48e8bb2-9533-44a4-b023-ce4c87ed864f",
+              "is_covering": true,
+              "is_sensitive": false,
+              "item_id": "541d118f-0a37-4966-bd28-39085f3663fb",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "e56f7333-40b9-4636-b403-4e1ae93a7fe0",
+              "order_reference": "E56F7333",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 130.04
+        }
+      },
+      "winners": [
+        "dr_b"
+      ],
+      "losers": [
+        "dr_a"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "acknowledged_on_behalf": true,
+        "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "action_taken": "Race Dr B trial 7",
+        "ack_audit_count": 0,
+        "on_behalf_audit_count": 1,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged_on_behalf",
+            "f7421485-0d54-48bc-908f-bae049fe1cb3"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 8,
+      "order_id": "23e5aca7-7cd4-4361-a241-656a25eebcf9",
+      "order_reference": "23E5ACA7",
+      "alert_id": "f39785be-e231-41ee-ad5f-8393479ba799",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_b": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 131.25
+        },
+        "dr_a": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Amina Ordering",
+              "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf": false,
+              "acknowledged_on_behalf_of": null,
+              "acknowledged_on_behalf_of_name": null,
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr A trial 8",
+              "age_minutes": 0,
+              "covering_for": null,
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "800cbc2b-9e82-4489-a92b-3ac46d630f90",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "7ab949d1-c68c-4a18-a53c-b8f090d1cc24",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "b953f1cd-4e1c-4c89-9afe-0b76a65c8fe3",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                }
+              ],
+              "id": "f39785be-e231-41ee-ad5f-8393479ba799",
+              "is_covering": false,
+              "is_sensitive": false,
+              "item_id": "6c7e5f3c-a340-476b-8727-28a5031d6542",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "23e5aca7-7cd4-4361-a241-656a25eebcf9",
+              "order_reference": "23E5ACA7",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 167.27
+        }
+      },
+      "winners": [
+        "dr_a"
+      ],
+      "losers": [
+        "dr_b"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "action_taken": "Race Dr A trial 8",
+        "ack_audit_count": 1,
+        "on_behalf_audit_count": 0,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged",
+            "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 9,
+      "order_id": "a58c5d72-2b95-46a1-b795-18ce7176ba0c",
+      "order_reference": "A58C5D72",
+      "alert_id": "1855e35d-bfaa-4b53-b045-b522c4efe29e",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_b": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 135.17
+        },
+        "dr_a": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Amina Ordering",
+              "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf": false,
+              "acknowledged_on_behalf_of": null,
+              "acknowledged_on_behalf_of_name": null,
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr A trial 9",
+              "age_minutes": 0,
+              "covering_for": null,
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "d840eba5-5b38-4dda-881f-040694195c21",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "bffb5c35-9882-4fe7-b13e-9e926d79492b",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "74bf73a1-3b10-49f6-ac27-0bd0816050c0",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                }
+              ],
+              "id": "1855e35d-bfaa-4b53-b045-b522c4efe29e",
+              "is_covering": false,
+              "is_sensitive": false,
+              "item_id": "7b345ce9-981e-472d-85ef-ef01e51b2b92",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "a58c5d72-2b95-46a1-b795-18ce7176ba0c",
+              "order_reference": "A58C5D72",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 157.37
+        }
+      },
+      "winners": [
+        "dr_a"
+      ],
+      "losers": [
+        "dr_b"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "action_taken": "Race Dr A trial 9",
+        "ack_audit_count": 1,
+        "on_behalf_audit_count": 0,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged",
+            "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 10,
+      "order_id": "3a8fcc43-a794-4811-b7f4-3cdccddc0347",
+      "order_reference": "3A8FCC43",
+      "alert_id": "4ee3e9d4-5e58-47d9-960a-4d33ae017720",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_b": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 93.44
+        },
+        "dr_a": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Amina Ordering",
+              "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf": false,
+              "acknowledged_on_behalf_of": null,
+              "acknowledged_on_behalf_of_name": null,
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr A trial 10",
+              "age_minutes": 0,
+              "covering_for": null,
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "4cbcd039-01e8-462e-802c-e399d5b96fdf",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "f88b1fc8-21a1-473c-b48f-6bf1b1ca1780",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "ccb34a72-6a37-486b-99aa-bb0e29588b3a",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                }
+              ],
+              "id": "4ee3e9d4-5e58-47d9-960a-4d33ae017720",
+              "is_covering": false,
+              "is_sensitive": false,
+              "item_id": "66797855-2811-497f-b7df-96c4c731ff2e",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "3a8fcc43-a794-4811-b7f4-3cdccddc0347",
+              "order_reference": "3A8FCC43",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 111.26
+        }
+      },
+      "winners": [
+        "dr_a"
+      ],
+      "losers": [
+        "dr_b"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "action_taken": "Race Dr A trial 10",
+        "ack_audit_count": 1,
+        "on_behalf_audit_count": 0,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged",
+            "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 11,
+      "order_id": "39e3a24f-cc21-48f7-8003-308ae89cd5a8",
+      "order_reference": "39E3A24F",
+      "alert_id": "788934ef-4e90-41b9-9ac2-f64d897e099e",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_b": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 109.31
+        },
+        "dr_a": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Amina Ordering",
+              "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf": false,
+              "acknowledged_on_behalf_of": null,
+              "acknowledged_on_behalf_of_name": null,
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr A trial 11",
+              "age_minutes": 0,
+              "covering_for": null,
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "3f71a341-0a6b-47ec-80ef-cd30b0eaf119",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "a4b88185-f831-4456-8304-9f6baab24bc3",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "492695a9-58e4-45e0-8db3-f5d0c60c563d",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                }
+              ],
+              "id": "788934ef-4e90-41b9-9ac2-f64d897e099e",
+              "is_covering": false,
+              "is_sensitive": false,
+              "item_id": "e48ebc7e-6dcd-428e-9bb5-c0969a1da1fb",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "39e3a24f-cc21-48f7-8003-308ae89cd5a8",
+              "order_reference": "39E3A24F",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 126.82
+        }
+      },
+      "winners": [
+        "dr_a"
+      ],
+      "losers": [
+        "dr_b"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "action_taken": "Race Dr A trial 11",
+        "ack_audit_count": 1,
+        "on_behalf_audit_count": 0,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged",
+            "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 12,
+      "order_id": "f87933ca-1946-4288-9d23-4c4ef6e9bb98",
+      "order_reference": "F87933CA",
+      "alert_id": "da069d41-4eb7-4f1e-b505-162d515cdc14",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_b": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 181.35
+        },
+        "dr_a": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Amina Ordering",
+              "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf": false,
+              "acknowledged_on_behalf_of": null,
+              "acknowledged_on_behalf_of_name": null,
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr A trial 12",
+              "age_minutes": 0,
+              "covering_for": null,
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "05dccade-33a0-43d2-8b77-858cde37c53a",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "b50e4fb9-2347-443c-982b-dbd9889cb8fe",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "7081bcee-bc3a-4b44-b9e2-e03d64f1e199",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                }
+              ],
+              "id": "da069d41-4eb7-4f1e-b505-162d515cdc14",
+              "is_covering": false,
+              "is_sensitive": false,
+              "item_id": "227c8005-593a-424e-be05-452d02f39a5f",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "f87933ca-1946-4288-9d23-4c4ef6e9bb98",
+              "order_reference": "F87933CA",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 222.79
+        }
+      },
+      "winners": [
+        "dr_a"
+      ],
+      "losers": [
+        "dr_b"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "action_taken": "Race Dr A trial 12",
+        "ack_audit_count": 1,
+        "on_behalf_audit_count": 0,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged",
+            "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 13,
+      "order_id": "f7c6b6d8-e5da-422c-b1ff-b976ffe294a6",
+      "order_reference": "F7C6B6D8",
+      "alert_id": "c0ec2df3-71a9-4e77-ac54-9251de572a21",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_b": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 91.05
+        },
+        "dr_a": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Amina Ordering",
+              "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf": false,
+              "acknowledged_on_behalf_of": null,
+              "acknowledged_on_behalf_of_name": null,
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr A trial 13",
+              "age_minutes": 0,
+              "covering_for": null,
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "fc4e56b6-6433-4476-a280-365d60ee0641",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "7407e842-57e3-46c5-9510-ca5e1f5d39e1",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "0f08dd85-f5d5-4236-9894-94ca342d9d4d",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                }
+              ],
+              "id": "c0ec2df3-71a9-4e77-ac54-9251de572a21",
+              "is_covering": false,
+              "is_sensitive": false,
+              "item_id": "2e6720e9-7a6e-4652-9059-f7adafcf5a86",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "f7c6b6d8-e5da-422c-b1ff-b976ffe294a6",
+              "order_reference": "F7C6B6D8",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 119.61
+        }
+      },
+      "winners": [
+        "dr_a"
+      ],
+      "losers": [
+        "dr_b"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "action_taken": "Race Dr A trial 13",
+        "ack_audit_count": 1,
+        "on_behalf_audit_count": 0,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged",
+            "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 14,
+      "order_id": "4dbfe01e-7f05-4581-95c9-16ef8800957b",
+      "order_reference": "4DBFE01E",
+      "alert_id": "35f64788-ba98-4d81-b03b-2c637ab3429a",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_b": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 110.12
+        },
+        "dr_a": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Amina Ordering",
+              "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf": false,
+              "acknowledged_on_behalf_of": null,
+              "acknowledged_on_behalf_of_name": null,
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr A trial 14",
+              "age_minutes": 0,
+              "covering_for": null,
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "e65432ce-d512-41bd-a272-7fc2fb6bc7eb",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "202f70c6-2100-4699-9587-db465ab0d376",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "8115fb7d-c323-4d82-b907-d7e9f9b9b29e",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                }
+              ],
+              "id": "35f64788-ba98-4d81-b03b-2c637ab3429a",
+              "is_covering": false,
+              "is_sensitive": false,
+              "item_id": "ce084589-8fb4-4f89-be95-cee44d87f132",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "4dbfe01e-7f05-4581-95c9-16ef8800957b",
+              "order_reference": "4DBFE01E",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 152.39
+        }
+      },
+      "winners": [
+        "dr_a"
+      ],
+      "losers": [
+        "dr_b"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "action_taken": "Race Dr A trial 14",
+        "ack_audit_count": 1,
+        "on_behalf_audit_count": 0,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged",
+            "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 15,
+      "order_id": "1bbf646a-c9e6-4b4e-825e-9c4f71332183",
+      "order_reference": "1BBF646A",
+      "alert_id": "40999f63-7953-4203-a092-7733c2790b12",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_b": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 116.13
+        },
+        "dr_a": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Amina Ordering",
+              "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf": false,
+              "acknowledged_on_behalf_of": null,
+              "acknowledged_on_behalf_of_name": null,
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr A trial 15",
+              "age_minutes": 0,
+              "covering_for": null,
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "168ab1cc-4f34-4c99-8024-5ad25f902c09",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "53f679e6-6f39-4f12-ad12-479f1465f671",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "4079f7b6-8143-43a3-9469-f28bd93d1dc0",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                }
+              ],
+              "id": "40999f63-7953-4203-a092-7733c2790b12",
+              "is_covering": false,
+              "is_sensitive": false,
+              "item_id": "b64a61e3-9b3d-4d75-85a4-cd34d0d64a19",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "1bbf646a-c9e6-4b4e-825e-9c4f71332183",
+              "order_reference": "1BBF646A",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 156.6
+        }
+      },
+      "winners": [
+        "dr_a"
+      ],
+      "losers": [
+        "dr_b"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "action_taken": "Race Dr A trial 15",
+        "ack_audit_count": 1,
+        "on_behalf_audit_count": 0,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged",
+            "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 16,
+      "order_id": "f0a696c0-fa82-4ed5-9747-aacc8a636d35",
+      "order_reference": "F0A696C0",
+      "alert_id": "0242d464-72c9-4301-85d3-098dd4c0d8b9",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_a": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 141.61
+        },
+        "dr_b": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Brian Delegate",
+              "acknowledged_by_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+              "acknowledged_on_behalf": true,
+              "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf_of_name": "Amina Ordering",
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr B trial 16",
+              "age_minutes": 0,
+              "covering_for": "Amina Ordering",
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "f900a6c8-2961-4c1c-b790-ac7e617fe554",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "847c544d-8e44-4a0a-ab35-e741ce872876",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "70f66a08-4a72-4dec-8ee3-eaa8dd65cd5c",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                }
+              ],
+              "id": "0242d464-72c9-4301-85d3-098dd4c0d8b9",
+              "is_covering": true,
+              "is_sensitive": false,
+              "item_id": "66ed42ac-7076-43f9-9f85-0d811b1f1a10",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "f0a696c0-fa82-4ed5-9747-aacc8a636d35",
+              "order_reference": "F0A696C0",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 186.7
+        }
+      },
+      "winners": [
+        "dr_b"
+      ],
+      "losers": [
+        "dr_a"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "acknowledged_on_behalf": true,
+        "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "action_taken": "Race Dr B trial 16",
+        "ack_audit_count": 0,
+        "on_behalf_audit_count": 1,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged_on_behalf",
+            "f7421485-0d54-48bc-908f-bae049fe1cb3"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 17,
+      "order_id": "facbfcc7-89a0-4958-96f8-505582bd92fe",
+      "order_reference": "FACBFCC7",
+      "alert_id": "76c57b3b-4a50-4cdb-8214-00c402e15c02",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_b": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 205.14
+        },
+        "dr_a": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Amina Ordering",
+              "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf": false,
+              "acknowledged_on_behalf_of": null,
+              "acknowledged_on_behalf_of_name": null,
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr A trial 17",
+              "age_minutes": 0,
+              "covering_for": null,
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "6deee1da-5f40-4b4f-b6b3-8a93acb6b40f",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "ee0fc87a-fb16-4a73-95eb-5f99af010b5b",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "f8e11eb6-14c5-4ef9-96a2-62911eff54a1",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                }
+              ],
+              "id": "76c57b3b-4a50-4cdb-8214-00c402e15c02",
+              "is_covering": false,
+              "is_sensitive": false,
+              "item_id": "0b419825-7c32-43e6-96f7-c66a5bd08aef",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "facbfcc7-89a0-4958-96f8-505582bd92fe",
+              "order_reference": "FACBFCC7",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 242.75
+        }
+      },
+      "winners": [
+        "dr_a"
+      ],
+      "losers": [
+        "dr_b"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "action_taken": "Race Dr A trial 17",
+        "ack_audit_count": 1,
+        "on_behalf_audit_count": 0,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged",
+            "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 18,
+      "order_id": "093e02e7-fedc-47bd-ada0-2b634ffd8538",
+      "order_reference": "093E02E7",
+      "alert_id": "67d11deb-babd-4bbd-a987-74440ccbcefa",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_b": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 135.91
+        },
+        "dr_a": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Amina Ordering",
+              "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf": false,
+              "acknowledged_on_behalf_of": null,
+              "acknowledged_on_behalf_of_name": null,
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr A trial 18",
+              "age_minutes": 0,
+              "covering_for": null,
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "d926e45e-d996-4dd5-9684-2f5b78502d4c",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "f54b6ded-f10f-4dae-8560-f5e5bb75f1df",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "8e67cdfa-6a31-44ee-8b24-d6732da7932f",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                }
+              ],
+              "id": "67d11deb-babd-4bbd-a987-74440ccbcefa",
+              "is_covering": false,
+              "is_sensitive": false,
+              "item_id": "213b4dca-692f-44a1-8a07-450551b9f85d",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "093e02e7-fedc-47bd-ada0-2b634ffd8538",
+              "order_reference": "093E02E7",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 173.2
+        }
+      },
+      "winners": [
+        "dr_a"
+      ],
+      "losers": [
+        "dr_b"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "action_taken": "Race Dr A trial 18",
+        "ack_audit_count": 1,
+        "on_behalf_audit_count": 0,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged",
+            "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 19,
+      "order_id": "fa46a372-9214-4e0a-84e4-ed7c17d063ac",
+      "order_reference": "FA46A372",
+      "alert_id": "a5e44ec7-99f3-451f-b135-1b5edf6a6080",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_b": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 116.18
+        },
+        "dr_a": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Amina Ordering",
+              "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf": false,
+              "acknowledged_on_behalf_of": null,
+              "acknowledged_on_behalf_of_name": null,
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr A trial 19",
+              "age_minutes": 0,
+              "covering_for": null,
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "558c454e-27ca-4766-94d1-576a0b97454f",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "91437046-8099-48bd-aeae-f4a2cc91bf94",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "a5503d0d-48af-40f7-84a2-e5a9df69a2b8",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                }
+              ],
+              "id": "a5e44ec7-99f3-451f-b135-1b5edf6a6080",
+              "is_covering": false,
+              "is_sensitive": false,
+              "item_id": "636faf8f-da6a-4de1-8102-07be528ae594",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "fa46a372-9214-4e0a-84e4-ed7c17d063ac",
+              "order_reference": "FA46A372",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 173.9
+        }
+      },
+      "winners": [
+        "dr_a"
+      ],
+      "losers": [
+        "dr_b"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "action_taken": "Race Dr A trial 19",
+        "ack_audit_count": 1,
+        "on_behalf_audit_count": 0,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged",
+            "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    },
+    {
+      "index": 20,
+      "order_id": "4fcce3f7-e2a3-4889-8bfd-6fd21767e4e2",
+      "order_reference": "4FCCE3F7",
+      "alert_id": "72f33a38-120f-40c3-b4b3-ff1be30155b4",
+      "before_history_count": 2,
+      "before_history": [
+        [
+          1,
+          "ordering_doctor",
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "notified"
+        ],
+        [
+          1,
+          "ordering_doctor",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "notified"
+        ]
+      ],
+      "responses": {
+        "dr_b": {
+          "status": 409,
+          "body": {
+            "error": {
+              "code": "CONFLICT",
+              "details": {
+                "code": "LAB_ALREADY_ACKNOWLEDGED"
+              },
+              "message": "Already acknowledged"
+            }
+          },
+          "elapsed_ms": 182.1
+        },
+        "dr_a": {
+          "status": 200,
+          "body": {
+            "data": {
+              "acknowledged_at": "2026-12-19T21:00:00+00:00",
+              "acknowledged_by": "Amina Ordering",
+              "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "acknowledged_on_behalf": false,
+              "acknowledged_on_behalf_of": null,
+              "acknowledged_on_behalf_of_name": null,
+              "acknowledgment_note": null,
+              "action_taken": "Race Dr A trial 20",
+              "age_minutes": 0,
+              "covering_for": null,
+              "current_level": 1,
+              "current_recipient": "Amina Ordering",
+              "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "delivery_state": "delivered",
+              "escalated_at": null,
+              "escalated_to": [],
+              "escalation_history": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "d2f13ab9-b79f-4b80-8765-a4155dd6ea53",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "3e162417-4b6e-4791-b048-e5a0b7e5f370",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "notified",
+                  "recipient_name": "Brian Delegate",
+                  "recipient_rule": "ordering_doctor",
+                  "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "error": null,
+                  "id": "921db8b6-7333-4a85-b3de-ff5fb48f1bd7",
+                  "level": 1,
+                  "notified_at": "2026-12-19T21:00:00+00:00",
+                  "outcome": "acknowledged",
+                  "recipient_name": "Amina Ordering",
+                  "recipient_rule": "acknowledged",
+                  "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+                }
+              ],
+              "id": "72f33a38-120f-40c3-b4b3-ff1be30155b4",
+              "is_covering": false,
+              "is_sensitive": false,
+              "item_id": "ffa3fdd9-18b6-4077-8d60-0151116bc8c8",
+              "last_notified_at": "2026-12-19T21:00:00+00:00",
+              "order_id": "4fcce3f7-e2a3-4889-8bfd-6fd21767e4e2",
+              "order_reference": "4FCCE3F7",
+              "ordering_doctor": "Amina Ordering",
+              "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+              "patient_name": "C2 Critical",
+              "patient_number": "MF-2026-000002",
+              "previous_alert_id": null,
+              "released_at": "2026-12-19T21:00:00+00:00",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+            }
+          },
+          "elapsed_ms": 288.65
+        }
+      },
+      "winners": [
+        "dr_a"
+      ],
+      "losers": [
+        "dr_b"
+      ],
+      "after": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "action_taken": "Race Dr A trial 20",
+        "ack_audit_count": 1,
+        "on_behalf_audit_count": 0,
+        "ack_escalation_row_count": 1,
+        "audit_actions": [
+          [
+            "lab.critical_acknowledged",
+            "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          ]
+        ],
+        "history_count": 3
+      },
+      "winner_matches_acknowledged_by": true,
+      "loser_statuses": [
+        409
+      ],
+      "loser_error_codes": [
+        "LAB_ALREADY_ACKNOWLEDGED"
+      ]
+    }
+  ],
+  "delegate_order": {
+    "order_id": "2f7706fc-d412-4020-9dd2-6462a3b845b2",
+    "order_reference": "2F7706FC",
+    "item_id": "968b2afd-7386-496e-a0f9-524eb6cc928f",
+    "specimen_id": "630628fa-c18b-4631-8061-75fdc0bbfc78",
+    "invoice_id": "4171c956-3d45-41d2-a94b-898d72b1461d",
+    "value": 2.2,
+    "alert_id": "0be80210-b802-4bfa-b350-a7791bd718fa",
+    "note": "Step 7 delegate acknowledgement"
+  },
+  "delegate_before": {
+    "id": "0be80210-b802-4bfa-b350-a7791bd718fa",
+    "order_id": "2f7706fc-d412-4020-9dd2-6462a3b845b2",
+    "item_id": "968b2afd-7386-496e-a0f9-524eb6cc928f",
+    "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "current_level": 1,
+    "delivery_state": "delivered",
+    "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "last_notified_at": "2026-12-19T21:00:00+00:00",
+    "released_at": "2026-12-19T21:00:00+00:00",
+    "escalated_at": null,
+    "acknowledged_at": null,
+    "acknowledged_by_id": null,
+    "acknowledged_on_behalf": false,
+    "acknowledged_on_behalf_of": null,
+    "action_taken": null,
+    "acknowledgment_note": null,
+    "escalation_history": [
+      {
+        "id": "063de766-8706-4003-a8b3-7ee1e678a809",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T21:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "102c966d-9f27-4304-ad8e-db234e5f2157",
+        "level": 1,
+        "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T21:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      }
+    ],
+    "audit_rows_for_alert": [
+      {
+        "id": "d6b4f756-b9b5-472d-b8f6-b6589a4c40c1",
+        "action": "lab.critical_alert_raised",
+        "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+        "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+        "after": {
+          "item_id": "968b2afd-7386-496e-a0f9-524eb6cc928f",
+          "released_at": "2026-12-19T21:00:00+00:00",
+          "previous_alert_id": null
+        },
+        "created_at": "2026-12-19T21:00:00+00:00"
+      }
+    ],
+    "ack_audit_count": 0,
+    "on_behalf_audit_count": 0,
+    "ack_escalation_row_count": 0
+  },
+  "delegate_ack_response": {
+    "status": 200,
+    "body": {
+      "data": {
+        "acknowledged_at": "2026-12-19T21:00:00+00:00",
+        "acknowledged_by": "Brian Delegate",
+        "acknowledged_by_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "acknowledged_on_behalf": true,
+        "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf_of_name": "Amina Ordering",
+        "acknowledgment_note": null,
+        "action_taken": "Covering doctor acknowledged and called ward",
+        "age_minutes": 0,
+        "covering_for": "Amina Ordering",
+        "current_level": 1,
+        "current_recipient": "Amina Ordering",
+        "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delivery_state": "delivered",
+        "escalated_at": null,
+        "escalated_to": [],
+        "escalation_history": [
+          {
+            "channels": [
+              "in_app"
+            ],
+            "error": null,
+            "id": "063de766-8706-4003-a8b3-7ee1e678a809",
+            "level": 1,
+            "notified_at": "2026-12-19T21:00:00+00:00",
+            "outcome": "notified",
+            "recipient_name": "Amina Ordering",
+            "recipient_rule": "ordering_doctor",
+            "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "error": null,
+            "id": "102c966d-9f27-4304-ad8e-db234e5f2157",
+            "level": 1,
+            "notified_at": "2026-12-19T21:00:00+00:00",
+            "outcome": "notified",
+            "recipient_name": "Brian Delegate",
+            "recipient_rule": "ordering_doctor",
+            "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "error": null,
+            "id": "fc24bb26-7bef-4b6d-958c-169fa040ce13",
+            "level": 1,
+            "notified_at": "2026-12-19T21:00:00+00:00",
+            "outcome": "acknowledged",
+            "recipient_name": "Brian Delegate",
+            "recipient_rule": "acknowledged",
+            "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+          }
+        ],
+        "id": "0be80210-b802-4bfa-b350-a7791bd718fa",
+        "is_covering": true,
+        "is_sensitive": false,
+        "item_id": "968b2afd-7386-496e-a0f9-524eb6cc928f",
+        "last_notified_at": "2026-12-19T21:00:00+00:00",
+        "order_id": "2f7706fc-d412-4020-9dd2-6462a3b845b2",
+        "order_reference": "2F7706FC",
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "previous_alert_id": null,
+        "released_at": "2026-12-19T21:00:00+00:00",
+        "test_name": "E2E TEST – NOT CLINICAL",
+        "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+      }
+    },
+    "summary": {
+      "status": 200,
+      "acknowledged_at": "2026-12-19T21:00:00+00:00",
+      "acknowledged_by_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of_name": "Amina Ordering",
+      "action_taken": "Covering doctor acknowledged and called ward",
+      "acknowledgment_note": null,
+      "error": null
+    }
+  },
+  "delegate_after": {
+    "id": "0be80210-b802-4bfa-b350-a7791bd718fa",
+    "order_id": "2f7706fc-d412-4020-9dd2-6462a3b845b2",
+    "item_id": "968b2afd-7386-496e-a0f9-524eb6cc928f",
+    "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "current_level": 1,
+    "delivery_state": "delivered",
+    "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "last_notified_at": "2026-12-19T21:00:00+00:00",
+    "released_at": "2026-12-19T21:00:00+00:00",
+    "escalated_at": null,
+    "acknowledged_at": "2026-12-19T21:00:00+00:00",
+    "acknowledged_by_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+    "acknowledged_on_behalf": true,
+    "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "action_taken": "Covering doctor acknowledged and called ward",
+    "acknowledgment_note": null,
+    "escalation_history": [
+      {
+        "id": "063de766-8706-4003-a8b3-7ee1e678a809",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T21:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "102c966d-9f27-4304-ad8e-db234e5f2157",
+        "level": 1,
+        "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T21:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "fc24bb26-7bef-4b6d-958c-169fa040ce13",
+        "level": 1,
+        "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "recipient_rule": "acknowledged",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T21:00:00+00:00",
+        "outcome": "acknowledged",
+        "error": null
+      }
+    ],
+    "audit_rows_for_alert": [
+      {
+        "id": "d319d873-d2a3-4b30-b52c-7a0fbab2cc3a",
+        "action": "lab.critical_acknowledged_on_behalf",
+        "actor_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "actor_role": "DOCTOR",
+        "after": {
+          "acknowledged_at": "2026-12-19T21:00:00+00:00",
+          "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "on_behalf_of_name": "Amina Ordering",
+          "delegation_id": "2926e713-e7ce-4abf-9ef5-bdf981852ac2",
+          "admin_closure": false,
+          "current_level": 1,
+          "action_taken": "Covering doctor acknowledged and called ward",
+          "note": null,
+          "acknowledged_on_behalf": true
+        },
+        "created_at": "2026-12-19T21:00:00+00:00"
+      },
+      {
+        "id": "d6b4f756-b9b5-472d-b8f6-b6589a4c40c1",
+        "action": "lab.critical_alert_raised",
+        "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+        "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+        "after": {
+          "item_id": "968b2afd-7386-496e-a0f9-524eb6cc928f",
+          "released_at": "2026-12-19T21:00:00+00:00",
+          "previous_alert_id": null
+        },
+        "created_at": "2026-12-19T21:00:00+00:00"
+      }
+    ],
+    "ack_audit_count": 0,
+    "on_behalf_audit_count": 1,
+    "ack_escalation_row_count": 1
+  },
+  "delegate_notifications": [
+    {
+      "id": "3ffc0441-e9ad-47e7-8897-8c2a9ce7a087",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "event_type": "lab.critical_result",
+      "title": "Critical lab result",
+      "body": "Critical lab result awaiting your acknowledgment for C2 Critical (order 2F7706FC).",
+      "resolved_at": "2026-12-19T21:00:00+00:00",
+      "created_at": "2026-12-19T11:38:02.775575+00:00"
+    },
+    {
+      "id": "5d6ba3c1-7cb8-4087-bc12-629b24840065",
+      "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "event_type": "lab.critical_result",
+      "title": "Critical lab result",
+      "body": "Critical lab result awaiting your acknowledgment for C2 Critical (order 2F7706FC). You are covering for Amina Ordering.",
+      "resolved_at": "2026-12-19T21:00:00+00:00",
+      "created_at": "2026-12-19T11:38:02.822998+00:00"
+    }
+  ],
+  "delegate_api_include_acknowledged": {
+    "id": "0be80210-b802-4bfa-b350-a7791bd718fa",
+    "order_reference": "2F7706FC",
+    "acknowledged_at": "2026-12-19T21:00:00+00:00",
+    "acknowledged_by": "Brian Delegate",
+    "acknowledged_by_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+    "acknowledged_on_behalf": true,
+    "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "acknowledged_on_behalf_of_name": "Amina Ordering",
+    "action_taken": "Covering doctor acknowledged and called ward",
+    "acknowledgment_note": null,
+    "current_level": 1,
+    "delivery_state": "delivered"
+  },
+  "delegate_api_open_refs": [],
+  "delegate_in_admin_closures_api": false,
+  "delegate_admin_closures_refs": [
+    "AAD658B2",
+    "A631A682",
+    "ECC107AC",
+    "F9CD501B",
+    "A756868E",
+    "43DBB4F3",
+    "F6D36910",
+    "DA8C052F"
+  ],
+  "delegate_queue_api_review_notes": "Admin closures API only returns admin actor closures; delegate ack alert not present there; open queue excludes acknowledged.",
+  "delegation_revoke": {
+    "status": 200,
+    "data": {
+      "active": false,
+      "created_at": "2026-12-19T11:36:19.143422+00:00",
+      "created_by": "Amina Ordering",
+      "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "delegate_name": "Brian Delegate",
+      "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "delegator_name": "Amina Ordering",
+      "end_at": "2026-12-19T22:30:00+00:00",
+      "id": "2926e713-e7ce-4abf-9ef5-bdf981852ac2",
+      "include_sensitive_results": false,
+      "lab_results_and_alerts": true,
+      "reason": "Step 7 covering acknowledgement tests",
+      "revoke_reason": "Step 7 concurrency and delegate tests complete",
+      "revoked_at": "2026-12-19T21:00:00+00:00",
+      "revoked_by": "Amina Ordering",
+      "revoked_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "start_at": "2026-12-19T20:50:00+00:00",
+      "status": "revoked"
+    }
+  },
+  "open_alerts_after_concurrency": 0
+}
