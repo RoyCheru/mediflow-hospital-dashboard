@@ -1,0 +1,199 @@
+{
+  "senior2_create": {
+    "status": 201,
+    "body": {
+      "data": {
+        "doctor_id": null,
+        "email": "e2***@e***.test",
+        "email_verified": true,
+        "first_name": "Second",
+        "full_name": "Second Verifier",
+        "id": "a3c2f09a-ec87-40b4-8fff-bba42a9df60e",
+        "last_name": "Verifier",
+        "patient_id": null,
+        "phone": null,
+        "phone_verified": false,
+        "role": "SENIOR_LAB_TECHNOLOGIST",
+        "status": "ACTIVE"
+      }
+    }
+  },
+  "senior2_id": "a3c2f09a-ec87-40b4-8fff-bba42a9df60e",
+  "walk_in": {
+    "status": 201,
+    "body": {
+      "data": {
+        "arrived_at": "2026-12-20T08:50:00+00:00",
+        "cancellation_reason": null,
+        "cancelled_at": null,
+        "checked_in_at": "2026-12-20T08:50:00+00:00",
+        "completed_at": null,
+        "copay_due_minor": 100000,
+        "created_at": "2026-12-19T11:58:55.404819+00:00",
+        "department_id": "2377c249-4d1f-48e0-98d1-50429eea0ec8",
+        "department_name": "E2E Clinical Department",
+        "doctor_id": "f658a7dc-d78d-4c7c-b9fe-a1a036c7b487",
+        "doctor_name": "Amina Ordering",
+        "follow_up_of_visit_id": null,
+        "id": "e196026d-2429-4c2d-9893-1d5c6f799268",
+        "no_show_overridden_at": null,
+        "no_show_overridden_by_id": null,
+        "no_show_score": null,
+        "notes": "Step 8 amendment QA visit for C4",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004",
+        "payer": {
+          "copay_due_minor": 100000,
+          "eligibility_check_id": null,
+          "eligibility_status": null,
+          "estimated_total_minor": 100000,
+          "label": "Cash",
+          "remaining_coverage_minor": null,
+          "type": "CASH"
+        },
+        "potential_duplicates": [],
+        "queue_position": 1,
+        "rescheduled_from_id": null,
+        "scheduled_end": null,
+        "scheduled_start": null,
+        "service_id": null,
+        "service_name": null,
+        "source": "WALK_IN",
+        "started_at": null,
+        "status": "CHECKED_IN",
+        "urgency": "ROUTINE"
+      }
+    }
+  },
+  "visit_create": {
+    "status": 201,
+    "body": {
+      "data": {
+        "ai_summary": null,
+        "ai_summary_approved": false,
+        "appointment_id": "e196026d-2429-4c2d-9893-1d5c6f799268",
+        "completed_at": null,
+        "created_at": "2026-12-19T11:58:56.111626+00:00",
+        "department_id": "2377c249-4d1f-48e0-98d1-50429eea0ec8",
+        "department_name": "E2E Clinical Department",
+        "diagnosis": null,
+        "doctor_id": "f658a7dc-d78d-4c7c-b9fe-a1a036c7b487",
+        "doctor_name": "Amina Ordering",
+        "follow_up_date": null,
+        "id": "20fd2b44-2dad-4377-9fc1-1342b1679336",
+        "notes": null,
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004",
+        "plan": null,
+        "presenting_complaint": "Step 8 amendment QA",
+        "started_at": "2026-12-20T08:50:00+00:00",
+        "vitals": {}
+      }
+    }
+  },
+  "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336",
+  "appointment_id": "e196026d-2429-4c2d-9893-1d5c6f799268",
+  "chain_set_status": 200,
+  "chain_after": {
+    "critical_escalation_minutes": 30,
+    "is_default": false,
+    "levels": [
+      {
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "level": 1,
+        "recipient_rule": "ordering_doctor",
+        "timeout_minutes": 15
+      },
+      {
+        "channels": [
+          "whatsapp"
+        ],
+        "level": 2,
+        "recipient_rule": "department_head",
+        "timeout_minutes": 15
+      },
+      {
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "level": 3,
+        "recipient_rule": "role:admin",
+        "timeout_minutes": 15
+      }
+    ],
+    "repeat_interval_minutes": null,
+    "require_action_note": false,
+    "unreviewed_overdue_minutes": null,
+    "warning": null
+  },
+  "quiet_hours_set_status": 200,
+  "open_alerts_before": 0,
+  "channels": [
+    {
+      "channel": "EMAIL",
+      "provider": "console",
+      "enabled": true
+    },
+    {
+      "channel": "SMS",
+      "provider": "console",
+      "enabled": true
+    },
+    {
+      "channel": "WHATSAPP",
+      "provider": "console",
+      "enabled": true
+    }
+  ],
+  "settings": {
+    "lab.critical_require_action_note": false,
+    "lab.critical_chain_repeat_minutes": null,
+    "lab.unreviewed_overdue_minutes": null,
+    "retry_max_attempts": 1,
+    "retry_backoff_seconds": 0,
+    "quiet_hours_start": "00:00",
+    "quiet_hours_end": "00:00"
+  },
+  "chain": {
+    "critical_escalation_minutes": 30,
+    "is_default": false,
+    "levels": [
+      {
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "level": 1,
+        "recipient_rule": "ordering_doctor",
+        "timeout_minutes": 15
+      },
+      {
+        "channels": [
+          "whatsapp"
+        ],
+        "level": 2,
+        "recipient_rule": "department_head",
+        "timeout_minutes": 15
+      },
+      {
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "level": 3,
+        "recipient_rule": "role:admin",
+        "timeout_minutes": 15
+      }
+    ],
+    "repeat_interval_minutes": null,
+    "require_action_note": false,
+    "unreviewed_overdue_minutes": null,
+    "warning": null
+  }
+}

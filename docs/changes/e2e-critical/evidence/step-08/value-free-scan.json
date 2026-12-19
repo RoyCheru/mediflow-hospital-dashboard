@@ -1,0 +1,58 @@
+{
+  "order_refs": {
+    "43B24F12": {
+      "file": "scenario1-critical-to-critical.json",
+      "order_id": "43b24f12-2e2d-4a73-a9df-cd16c5fd9c48",
+      "item_id": "46ce644f-43d0-428c-b2ac-f7260869b558"
+    },
+    "FD73AA76": {
+      "file": "scenario2-critical-to-normal-part1.json",
+      "order_id": "fd73aa76-fbfa-4425-b1dc-b8b0cbc4c5ef",
+      "item_id": "12d577d9-a764-474f-b95b-c7a10f63b5b1"
+    },
+    "B6F87B16": {
+      "file": "scenario3-normal-to-critical.json",
+      "order_id": "b6f87b16-ab01-4441-83c8-f7ae65334539",
+      "item_id": "a58d0a67-f0bf-45f4-919b-1a2b2c3e5a79"
+    },
+    "52189600": {
+      "file": "scenario4-double-submission.json",
+      "order_id": "52189600-82ad-48c3-b5ec-2ddc3f4df873",
+      "item_id": "a9e57383-6ee3-4ff6-b762-07957ded7c55"
+    },
+    "2601B661": {
+      "file": "scenario6-delegation-amendment.json",
+      "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+      "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1"
+    }
+  },
+  "values_scanned": [
+    "2.0",
+    "2.3",
+    "2.1",
+    "4.2",
+    "6.8",
+    "2.2",
+    "2.4",
+    "1.9"
+  ],
+  "terms_scanned": [
+    "E2E TEST",
+    "E2EORD",
+    "Potassium",
+    "mmol/L",
+    "Potassium value"
+  ],
+  "notification_counts_by_event": {
+    "lab.order_cleared": 20,
+    "lab.results_released": 6,
+    "lab.critical_result": 5,
+    "lab.report_amended": 20,
+    "lab.critical_escalated": 3
+  },
+  "total_notifications_scanned": 54,
+  "value_or_test_name_hits": [],
+  "hit_count": 0,
+  "patient_name_in_amended_template": true,
+  "notes": "Templates include synthetic patient_name (known Step 1 DEF-002 pattern); no result values/test names/units detected."
+}

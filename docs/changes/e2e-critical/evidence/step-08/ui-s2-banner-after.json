@@ -1,0 +1,15 @@
+{
+  "email": "dr***@e***.test",
+  "order_ref": "FD73AA76",
+  "fake_now": "2026-12-20T10:06:00+00:00",
+  "checks": {
+    "banner_count": 1,
+    "banner_text": "Critical lab result\nawaiting your acknowledgment for C4 Amend (MF-2026-000004) · order FD73AA76 · released 6 min ago · escalated\nOpen results\nAcknowledge",
+    "banner_mentions_order": true,
+    "bell_count": 1,
+    "popover_mentions_order": true,
+    "popover_has_amended": true,
+    "popover_has_closed": false,
+    "popover_text": "Notifications\n\n224 unread\n\nCritical lab result\n\nCritical lab result awaiting your acknowledgment for C4 Amend (order FD73AA76).\n\n19 Dec 2026, 15:00\n\nLab report ready\n\nA lab report is ready for C4 Amend (order FD73AA76).\n\n19 Dec 2026, 15:00\n\nPayment received\n\nPayment of KES 500.00 received for invoice INV-2026-000071 (CASH).\n\n19 Dec 2026, 15:00\n\nLab report amended\n\nA lab report for C4 Amend (order 43B24F12) was amended.\n\n19 Dec 2026, 14:59\n\nCritical lab result\n\nCritical lab result awaiting your acknowledgment for C4 Amend (order 43B24F12).\n\n19 Dec 2026, 14:59\n\nLab report ready\n\nA lab report is ready for C4 Amend (order 43B24F12).\n\n19 Dec 2026, 14:59\n\nPayment received\n\nPayment of KES 500.00 received for invoice INV-2026-000070 (CASH).\n\n19 Dec 2026, 14:59\n\nPatient checked in\n\nPatient C4 Amend (MF-2026-000004) checked in. Source: WALK_IN. Urgency: ROUTINE.\n\n19 Dec 2026, 14:58\n\nYour delivery history\n\nView all"
+  }
+}

@@ -1,0 +1,14 @@
+POST /api/v1/lab/amendments/{amendment_id}/verify -> HTTP 500 INTERNAL_ERROR "An unexpected error occurred"
+Server traceback excerpt (backend-step4.log, 2026-12-19T15:01:34 local):
+  app/lab/results.py:1569 verify_amendment -> _release(...)
+  app/lab/results.py:1433 _release -> _close_amended_critical_alerts(...)
+  app/lab/results.py:1463 _close_amended_critical_alerts -> resolve_notifications(...)
+  autoflush INSERT INTO lab_critical_alert_escalations:
+    recipient_rule='system', outcome='closed_amended_no_longer_critical'
+  sqlalchemy.exc.DataError: (psycopg.errors.StringDataRightTruncation)
+    value too long for type character varying(32)
+Column definition: app/lab/delegation_models.py:116 outcome = db.Column(db.String(32), nullable=False)
+Outcome literal length: len('closed_amended_no_longer_critical') = 34
+Result: transaction rolled back; amendment remained status=submitted, item remained VERIFIED,
+old alert stayed open at level 1 and continued escalating at 10:15 (L2) and 10:30 (L3)
+in scenario2-critical-to-normal-part2.json until manual cleanup ack at 10:40.

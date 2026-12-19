@@ -1,0 +1,32 @@
+{
+  "fake_now": "2026-12-20T13:10:00+00:00",
+  "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+  "checks": {
+    "modal_trends_tab_count": 1,
+    "body_has_health_trends": true,
+    "body_has_potassium": true,
+    "body_includes_value_2_4": true,
+    "body_includes_critical_low": true,
+    "body_includes_old_amended_value_2_0": false,
+    "body_includes_old_normal_4_2": false,
+    "body_includes_amended_label": false,
+    "panel_text_sample": "Health trends\nConditions\nAdd condition\n\nAdd an active condition to select its monitoring panel.\n\nPregnancy\nAdd record\n\nNo active pregnancy record.\n\nHealth trends\nExternal result\nAdd clinical event\nPanel\nAll measurements\nRange\n3 months\n6 months\n1 year\nAll\nTable view\n\nPotassium\n\n2.4 mmol/L\n\n20 Dec 2026, 16:06 · Critical low · +0.20 from previous\n\nCritical Low\nTarget\n\nCONTEXT EVENTS\n\nVisit · 20 Dec 2026 · Visit recorded: Step 8 amendment QA\nClose",
+    "potassium_observations_table_count": 1,
+    "potassium_observation_rows": [
+      "20 Dec 2026, 12:10\t2.3\tmmol/L\t\nCritical Low\t20fd2b44-2dad-4377-9fc1-1342b1679336\tFaith Technician\tSecond Verifier\tLab Result\t—\t—",
+      "20 Dec 2026, 13:00\t2.1\tmmol/L\t\nCritical Low\t20fd2b44-2dad-4377-9fc1-1342b1679336\tFaith Technician\tGeorge Verifier\tLab Result\t—\t—",
+      "20 Dec 2026, 14:07\t6.8\tmmol/L\t\nCritical High\t20fd2b44-2dad-4377-9fc1-1342b1679336\tFaith Technician\tSecond Verifier\tLab Result\t—\t—",
+      "20 Dec 2026, 15:02\t2.2\tmmol/L\t\nCritical Low\t20fd2b44-2dad-4377-9fc1-1342b1679336\tFaith Technician\tSecond Verifier\tLab Result\t—\t—",
+      "20 Dec 2026, 16:06\t2.4\tmmol/L\t\nCritical Low\t20fd2b44-2dad-4377-9fc1-1342b1679336\tFaith Technician\tSecond Verifier\tLab Result\t—\t—"
+    ],
+    "series_row_count": 5,
+    "rows_contain_amended": false,
+    "rows_values": [
+      "20 Dec 2026, 12:10\t2.3\tmmol/L\t | Critical Low\t20fd2b44-2dad-4377-9fc1-1342b1679336\tFaith Technician\tSecond Verifier\tLab Result\t—\t—",
+      "20 Dec 2026, 13:00\t2.1\tmmol/L\t | Critical Low\t20fd2b44-2dad-4377-9fc1-1342b1679336\tFaith Technician\tGeorge Verifier\tLab Result\t—\t—",
+      "20 Dec 2026, 14:07\t6.8\tmmol/L\t | Critical High\t20fd2b44-2dad-4377-9fc1-1342b1679336\tFaith Technician\tSecond Verifier\tLab Result\t—\t—",
+      "20 Dec 2026, 15:02\t2.2\tmmol/L\t | Critical Low\t20fd2b44-2dad-4377-9fc1-1342b1679336\tFaith Technician\tSecond Verifier\tLab Result\t—\t—",
+      "20 Dec 2026, 16:06\t2.4\tmmol/L\t | Critical Low\t20fd2b44-2dad-4377-9fc1-1342b1679336\tFaith Technician\tSecond Verifier\tLab Result\t—\t—"
+    ]
+  }
+}

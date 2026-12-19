@@ -1,0 +1,161 @@
+{
+  "order": {
+    "order_id": "fd73aa76-fbfa-4425-b1dc-b8b0cbc4c5ef",
+    "order_reference": "FD73AA76",
+    "item_id": "12d577d9-a764-474f-b95b-c7a10f63b5b1",
+    "specimen_id": "f82a47cb-a1cf-4aa9-be8a-e29774972a5e",
+    "invoice_id": "297cc1cf-2ea0-499c-9a84-dd2d1e93d367",
+    "value": 2.1,
+    "alert_id": "9f6e3769-001d-4883-a936-7d925a92f942",
+    "alert_ids": [
+      "9f6e3769-001d-4883-a936-7d925a92f942"
+    ],
+    "note": "Step 8 scenario2 critical to normal while alert open"
+  },
+  "alert_at_release": {
+    "id": "9f6e3769-001d-4883-a936-7d925a92f942",
+    "item_id": "12d577d9-a764-474f-b95b-c7a10f63b5b1",
+    "order_id": "fd73aa76-fbfa-4425-b1dc-b8b0cbc4c5ef",
+    "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+    "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "amendment_id": null,
+    "previous_alert_id": null,
+    "released_at": "2026-12-20T10:00:00+00:00",
+    "current_level": 1,
+    "delivery_state": "delivered",
+    "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "last_notified_at": "2026-12-20T10:00:00+00:00",
+    "acknowledged_at": null,
+    "acknowledged_by_id": null,
+    "acknowledged_on_behalf": false,
+    "acknowledged_on_behalf_of": null,
+    "action_taken": null,
+    "acknowledgment_note": null,
+    "escalation_history": [
+      {
+        "id": "03dd78f5-c3ca-40d5-9901-938e8deb123e",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-20T10:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      }
+    ]
+  },
+  "notifications_alert_release": [
+    {
+      "id": "03b62e91-5d57-4bc1-8dd4-17bc99e39ef8",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "recipient_name": "Amina Ordering",
+      "recipient_role": "DOCTOR",
+      "event_type": "lab.critical_result",
+      "title": "Critical lab result",
+      "body": "Critical lab result awaiting your acknowledgment for C4 Amend (order FD73AA76).",
+      "payload": {
+        "entity_type": "lab_critical_alert",
+        "entity_id": "9f6e3769-001d-4883-a936-7d925a92f942",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "order_reference": "FD73AA76",
+        "recipient_user_ids": [
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+        ],
+        "staff_external": true,
+        "severity": "CRITICAL",
+        "channels_override": [
+          "in_app",
+          "whatsapp"
+        ],
+        "critical_alert_level": 1,
+        "covering_for_text": "",
+        "doctor_name": "Amina Ordering",
+        "minutes": 0,
+        "dedupe_key": "lab.critical_result:9f6e3769-001d-4883-a936-7d925a92f942",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004"
+      },
+      "resolved_at": null,
+      "dedupe_key": "lab.critical_result:9f6e3769-001d-4883-a936-7d925a92f942:d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "created_at": "2026-12-19T12:00:31.597637+00:00"
+    }
+  ],
+  "item_at_release": {
+    "id": "12d577d9-a764-474f-b95b-c7a10f63b5b1",
+    "order_id": "fd73aa76-fbfa-4425-b1dc-b8b0cbc4c5ef",
+    "status": "verified",
+    "version_number": 1,
+    "verified_by_id": "64726aec-2261-4552-b764-920cb5b91213",
+    "released_at": "2026-12-20T10:00:00+00:00",
+    "results": [
+      {
+        "id": "08aa72b4-a3e6-413b-8314-ab94a5339d65",
+        "version_number": 1,
+        "status": "released",
+        "value_numeric": 2.1,
+        "flag": "critical_low",
+        "released_at": "2026-12-20T10:00:00+00:00",
+        "snapshot_value": 2.1,
+        "snapshot_flag": "critical_low",
+        "snapshot_display": "2.1",
+        "amendment_id": null,
+        "performed_by_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+        "verified_by_id": "64726aec-2261-4552-b764-920cb5b91213"
+      }
+    ]
+  },
+  "dr_a_open_alerts": [
+    {
+      "acknowledged_at": null,
+      "acknowledged_by": null,
+      "acknowledged_by_id": null,
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "acknowledged_on_behalf_of_name": null,
+      "acknowledgment_note": null,
+      "action_taken": null,
+      "age_minutes": 0,
+      "covering_for": null,
+      "current_level": 1,
+      "current_recipient": "Amina Ordering",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "delivery_state": "delivered",
+      "escalated_at": null,
+      "escalated_to": [],
+      "escalation_history": [
+        {
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ],
+          "error": null,
+          "id": "03dd78f5-c3ca-40d5-9901-938e8deb123e",
+          "level": 1,
+          "notified_at": "2026-12-20T10:00:00+00:00",
+          "outcome": "notified",
+          "recipient_name": "Amina Ordering",
+          "recipient_rule": "ordering_doctor",
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+        }
+      ],
+      "id": "9f6e3769-001d-4883-a936-7d925a92f942",
+      "is_covering": false,
+      "is_sensitive": false,
+      "item_id": "12d577d9-a764-474f-b95b-c7a10f63b5b1",
+      "last_notified_at": "2026-12-20T10:00:00+00:00",
+      "order_id": "fd73aa76-fbfa-4425-b1dc-b8b0cbc4c5ef",
+      "order_reference": "FD73AA76",
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "patient_name": "C4 Amend",
+      "patient_number": "MF-2026-000004",
+      "previous_alert_id": null,
+      "released_at": "2026-12-20T10:00:00+00:00",
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+    }
+  ]
+}

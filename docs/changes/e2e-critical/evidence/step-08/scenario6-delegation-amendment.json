@@ -1,0 +1,3129 @@
+{
+  "delegation_create": {
+    "status": 201,
+    "body": {
+      "data": {
+        "active": true,
+        "created_at": "2026-12-19T12:04:42.954474+00:00",
+        "created_by": "Amina Ordering",
+        "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "delegate_name": "Brian Delegate",
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegator_name": "Amina Ordering",
+        "end_at": "2026-12-20T14:30:00+00:00",
+        "id": "d91ec2b6-3a22-4269-8009-0bef92f33af5",
+        "include_sensitive_results": false,
+        "lab_results_and_alerts": true,
+        "reason": "Step 8 amendment during covering delegation",
+        "revoke_reason": null,
+        "revoked_at": null,
+        "revoked_by": null,
+        "revoked_by_id": null,
+        "start_at": "2026-12-20T12:50:00+00:00",
+        "status": "active"
+      }
+    }
+  },
+  "delegation_id": "d91ec2b6-3a22-4269-8009-0bef92f33af5",
+  "order": {
+    "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+    "order_reference": "2601B661",
+    "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+    "specimen_id": "0435db78-ef03-4613-bf46-d296a946d6c2",
+    "invoice_id": "671be881-de14-48dc-a12c-468bc03d9355",
+    "value": 2.1,
+    "alert_id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+    "alert_ids": [
+      "871f5d72-00a0-4962-8bfe-dd8d343dfe4f"
+    ],
+    "note": "Step 8 scenario6 amendment during delegation"
+  },
+  "alert1_at_release": {
+    "id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+    "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+    "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+    "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+    "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "amendment_id": null,
+    "previous_alert_id": null,
+    "released_at": "2026-12-20T13:00:00+00:00",
+    "current_level": 1,
+    "delivery_state": "delivered",
+    "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "last_notified_at": "2026-12-20T13:00:00+00:00",
+    "acknowledged_at": null,
+    "acknowledged_by_id": null,
+    "acknowledged_on_behalf": false,
+    "acknowledged_on_behalf_of": null,
+    "action_taken": null,
+    "acknowledgment_note": null,
+    "escalation_history": [
+      {
+        "id": "0d2a4767-aa05-48df-920c-34534e5b60be",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-20T13:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "1334c3b1-a311-4ea8-8ef0-30e04f657f5f",
+        "level": 1,
+        "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-20T13:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      }
+    ]
+  },
+  "alert1_notifications": [
+    {
+      "id": "fc60c5df-d232-4470-86fd-9159d55aad40",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "recipient_name": "Amina Ordering",
+      "recipient_role": "DOCTOR",
+      "event_type": "lab.critical_result",
+      "title": "Critical lab result",
+      "body": "Critical lab result awaiting your acknowledgment for C4 Amend (order 2601B661).",
+      "payload": {
+        "entity_type": "lab_critical_alert",
+        "entity_id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "order_reference": "2601B661",
+        "recipient_user_ids": [
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+        ],
+        "staff_external": true,
+        "severity": "CRITICAL",
+        "channels_override": [
+          "in_app",
+          "whatsapp"
+        ],
+        "critical_alert_level": 1,
+        "covering_for_text": "",
+        "doctor_name": "Amina Ordering",
+        "minutes": 0,
+        "dedupe_key": "lab.critical_result:871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004"
+      },
+      "resolved_at": null,
+      "dedupe_key": "lab.critical_result:871f5d72-00a0-4962-8bfe-dd8d343dfe4f:d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "created_at": "2026-12-19T12:04:45.207760+00:00"
+    },
+    {
+      "id": "5de4ab30-f687-4e43-a313-f7fc72f030ad",
+      "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "recipient_name": "Brian Delegate",
+      "recipient_role": "DOCTOR",
+      "event_type": "lab.critical_result",
+      "title": "Critical lab result",
+      "body": "Critical lab result awaiting your acknowledgment for C4 Amend (order 2601B661). You are covering for Amina Ordering.",
+      "payload": {
+        "entity_type": "lab_critical_alert",
+        "entity_id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "order_reference": "2601B661",
+        "recipient_user_ids": [
+          "f7421485-0d54-48bc-908f-bae049fe1cb3"
+        ],
+        "staff_external": true,
+        "severity": "CRITICAL",
+        "channels_override": [
+          "in_app",
+          "whatsapp"
+        ],
+        "critical_alert_level": 1,
+        "covering_for_text": " You are covering for Amina Ordering.",
+        "doctor_name": "Amina Ordering",
+        "minutes": 0,
+        "dedupe_key": "lab.critical_result:871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004"
+      },
+      "resolved_at": null,
+      "dedupe_key": "lab.critical_result:871f5d72-00a0-4962-8bfe-dd8d343dfe4f:f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "created_at": "2026-12-19T12:04:45.295298+00:00"
+    }
+  ],
+  "dr_b_open_alerts": [
+    {
+      "acknowledged_at": null,
+      "acknowledged_by": null,
+      "acknowledged_by_id": null,
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "acknowledged_on_behalf_of_name": null,
+      "acknowledgment_note": null,
+      "action_taken": null,
+      "age_minutes": 0,
+      "covering_for": "Amina Ordering",
+      "current_level": 1,
+      "current_recipient": "Amina Ordering",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "delivery_state": "delivered",
+      "escalated_at": null,
+      "escalated_to": [],
+      "escalation_history": [
+        {
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ],
+          "error": null,
+          "id": "0d2a4767-aa05-48df-920c-34534e5b60be",
+          "level": 1,
+          "notified_at": "2026-12-20T13:00:00+00:00",
+          "outcome": "notified",
+          "recipient_name": "Amina Ordering",
+          "recipient_rule": "ordering_doctor",
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+        },
+        {
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ],
+          "error": null,
+          "id": "1334c3b1-a311-4ea8-8ef0-30e04f657f5f",
+          "level": 1,
+          "notified_at": "2026-12-20T13:00:00+00:00",
+          "outcome": "notified",
+          "recipient_name": "Brian Delegate",
+          "recipient_rule": "ordering_doctor",
+          "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+        }
+      ],
+      "id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+      "is_covering": true,
+      "is_sensitive": false,
+      "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+      "last_notified_at": "2026-12-20T13:00:00+00:00",
+      "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+      "order_reference": "2601B661",
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "patient_name": "C4 Amend",
+      "patient_number": "MF-2026-000004",
+      "previous_alert_id": null,
+      "released_at": "2026-12-20T13:00:00+00:00",
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+    }
+  ],
+  "ack_original": {
+    "status": 200,
+    "body": {
+      "data": {
+        "acknowledged_at": "2026-12-20T13:00:00+00:00",
+        "acknowledged_by": "Amina Ordering",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "acknowledged_on_behalf_of_name": null,
+        "acknowledgment_note": null,
+        "action_taken": "Original critical alert acknowledged by ordering doctor",
+        "age_minutes": 0,
+        "covering_for": null,
+        "current_level": 1,
+        "current_recipient": "Amina Ordering",
+        "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delivery_state": "delivered",
+        "escalated_at": null,
+        "escalated_to": [],
+        "escalation_history": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "error": null,
+            "id": "0d2a4767-aa05-48df-920c-34534e5b60be",
+            "level": 1,
+            "notified_at": "2026-12-20T13:00:00+00:00",
+            "outcome": "notified",
+            "recipient_name": "Amina Ordering",
+            "recipient_rule": "ordering_doctor",
+            "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          },
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "error": null,
+            "id": "1334c3b1-a311-4ea8-8ef0-30e04f657f5f",
+            "level": 1,
+            "notified_at": "2026-12-20T13:00:00+00:00",
+            "outcome": "notified",
+            "recipient_name": "Brian Delegate",
+            "recipient_rule": "ordering_doctor",
+            "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "error": null,
+            "id": "1eaa3751-e102-4e59-a0fc-55683cdfdf77",
+            "level": 1,
+            "notified_at": "2026-12-20T13:00:00+00:00",
+            "outcome": "acknowledged",
+            "recipient_name": "Amina Ordering",
+            "recipient_rule": "acknowledged",
+            "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          }
+        ],
+        "id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+        "is_covering": false,
+        "is_sensitive": false,
+        "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+        "last_notified_at": "2026-12-20T13:00:00+00:00",
+        "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+        "order_reference": "2601B661",
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004",
+        "previous_alert_id": null,
+        "released_at": "2026-12-20T13:00:00+00:00",
+        "test_name": "E2E TEST – NOT CLINICAL",
+        "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+      }
+    }
+  },
+  "alert1_after_ack": {
+    "id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+    "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+    "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+    "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+    "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "amendment_id": null,
+    "previous_alert_id": null,
+    "released_at": "2026-12-20T13:00:00+00:00",
+    "current_level": 1,
+    "delivery_state": "delivered",
+    "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "last_notified_at": "2026-12-20T13:00:00+00:00",
+    "acknowledged_at": "2026-12-20T13:00:00+00:00",
+    "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "acknowledged_on_behalf": false,
+    "acknowledged_on_behalf_of": null,
+    "action_taken": "Original critical alert acknowledged by ordering doctor",
+    "acknowledgment_note": null,
+    "escalation_history": [
+      {
+        "id": "0d2a4767-aa05-48df-920c-34534e5b60be",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-20T13:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "1334c3b1-a311-4ea8-8ef0-30e04f657f5f",
+        "level": 1,
+        "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-20T13:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "1eaa3751-e102-4e59-a0fc-55683cdfdf77",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "acknowledged",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-20T13:00:00+00:00",
+        "outcome": "acknowledged",
+        "error": null
+      }
+    ]
+  },
+  "amendment_start": {
+    "status": 201,
+    "body": {
+      "data": {
+        "cancel_reason": null,
+        "cancelled_at": null,
+        "cancelled_by": null,
+        "from_version": 1,
+        "id": "adf90b73-4ab4-45d4-bfac-518b220d8d45",
+        "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+        "patient_name": "C4 Amend",
+        "reason": "Incorrect transcription of potassium value",
+        "reason_code": "transcription_error",
+        "reason_label": "Transcription error",
+        "started_at": "2026-12-20T13:02:00+00:00",
+        "started_by": "George Verifier",
+        "status": "draft",
+        "submitted_at": null,
+        "submitted_by": null,
+        "test_name": "E2E TEST – NOT CLINICAL",
+        "to_version": 2,
+        "verified_at": null,
+        "verified_by": null
+      }
+    }
+  },
+  "amendment_save": {
+    "status": 200
+  },
+  "amendment_submit": {
+    "status": 200
+  },
+  "amendment_communication": {
+    "status": 201,
+    "body": {
+      "data": {
+        "amendment_id": "adf90b73-4ab4-45d4-bfac-518b220d8d45",
+        "created_at": "2026-12-19T12:04:48.794937+00:00",
+        "id": "83d6f811-f838-4a21-8ae0-ea36177757fa",
+        "method": "phone",
+        "note": "Called ordering doctor about amended critical result",
+        "notified_at": "2026-12-20T13:01:00+00:00",
+        "notified_name": "Dr A",
+        "notified_role": "Ordering doctor",
+        "read_back_confirmed": true,
+        "recorded_by": "Faith Technician"
+      }
+    }
+  },
+  "amendment_verify": {
+    "status": 200,
+    "body": {
+      "data": {
+        "amendment": {
+          "cancel_reason": null,
+          "cancelled_at": null,
+          "cancelled_by": null,
+          "from_version": 1,
+          "id": "adf90b73-4ab4-45d4-bfac-518b220d8d45",
+          "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+          "patient_name": "C4 Amend",
+          "reason": "Incorrect transcription of potassium value",
+          "reason_code": "transcription_error",
+          "reason_label": "Transcription error",
+          "started_at": "2026-12-20T13:02:00+00:00",
+          "started_by": "George Verifier",
+          "status": "verified",
+          "submitted_at": "2026-12-20T13:02:00+00:00",
+          "submitted_by": "Faith Technician",
+          "test_name": "E2E TEST – NOT CLINICAL",
+          "to_version": 2,
+          "verified_at": "2026-12-20T13:06:00+00:00",
+          "verified_by": "Second Verifier"
+        },
+        "attachments": [],
+        "can_communicate": true,
+        "can_enter": false,
+        "can_verify": false,
+        "communication_required": false,
+        "communications": [
+          {
+            "amendment_id": "adf90b73-4ab4-45d4-bfac-518b220d8d45",
+            "created_at": "2026-12-19T12:04:48.794937+00:00",
+            "id": "83d6f811-f838-4a21-8ae0-ea36177757fa",
+            "method": "phone",
+            "note": "Called ordering doctor about amended critical result",
+            "notified_at": "2026-12-20T13:01:00+00:00",
+            "notified_name": "Dr A",
+            "notified_role": "Ordering doctor",
+            "read_back_confirmed": true,
+            "recorded_by": "Faith Technician"
+          }
+        ],
+        "differential": null,
+        "flags": {
+          "abnormal": true,
+          "critical": true,
+          "delta": false,
+          "plausibility": false,
+          "resubmitted": false
+        },
+        "item": {
+          "code": "E2EORD",
+          "id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+          "interpretation_system": null,
+          "interpretation_text": null,
+          "is_sensitive": false,
+          "name": "E2E TEST – NOT CLINICAL",
+          "released_at": "2026-12-20T13:06:00+00:00",
+          "results_entered_at": "2026-12-20T13:00:00+00:00",
+          "return_count": 0,
+          "return_reason": null,
+          "returned_at": null,
+          "returned_by": null,
+          "self_verified": false,
+          "status": "amended",
+          "submitted_by": "Faith Technician",
+          "technician_comment": null,
+          "verified_at": "2026-12-20T13:00:00+00:00",
+          "verified_by": "Second Verifier",
+          "version_number": 1
+        },
+        "order": {
+          "clinical_notes": null,
+          "id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+          "ordering_doctor": "Amina Ordering",
+          "priority": "routine",
+          "reference": "2601B661",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        "patient": {
+          "age_years": 47.6,
+          "date_of_birth": "1979-05-30",
+          "name": "C4 Amend",
+          "patient_number": "MF-2026-000004",
+          "pregnancy_status": "not_applicable",
+          "sex": "male"
+        },
+        "rows": [
+          {
+            "alternate_units": [],
+            "amendment_id": "adf90b73-4ab4-45d4-bfac-518b220d8d45",
+            "calculation": null,
+            "code": "k",
+            "decimals": 1,
+            "delta_acknowledged_at": null,
+            "delta_acknowledged_by": null,
+            "delta_failed": false,
+            "delta_previous": null,
+            "delta_rule": null,
+            "display_value": "2.4",
+            "entered_unit": null,
+            "entered_value": null,
+            "flag": "critical_low",
+            "formula": null,
+            "interpretation_system": null,
+            "interpretation_text": null,
+            "name": "Potassium",
+            "not_performed_reason": null,
+            "performed_at": "2026-12-20T13:02:00+00:00",
+            "performed_by": "Faith Technician",
+            "performed_by_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+            "plausibility_high": 12.0,
+            "plausibility_low": 1.0,
+            "plausibility_override_by": null,
+            "plausibility_override_reason": null,
+            "range": {
+              "age_high_value": null,
+              "age_low_value": 0,
+              "age_unit": "years",
+              "condition": null,
+              "critical_high": 6.5,
+              "critical_low": 2.5,
+              "high": 5.1,
+              "id": "3de22560-9e5a-429e-b406-19557316af5e",
+              "low": 3.5,
+              "normal_text": null,
+              "sex": "any",
+              "text": "3.5 – 5.1"
+            },
+            "range_missing": null,
+            "range_status": "found",
+            "released_at": "2026-12-20T13:06:00+00:00",
+            "required": true,
+            "result_id": "d037b9a4-e07d-4d8e-b5ed-f847adc3e51e",
+            "result_type": "numeric",
+            "self_verified": false,
+            "status": "released",
+            "technician_comment": null,
+            "unit": "mmol/L",
+            "value": 2.4,
+            "value_set": null,
+            "verified_by": "Second Verifier",
+            "version_number": 2,
+            "visibility": "printed"
+          }
+        ],
+        "separation": {
+          "require_separate_verifier": true,
+          "you_performed": false
+        },
+        "specimen": {
+          "accession_id": "LAB-20261220-0027",
+          "collected_at": "2026-12-20T13:00:00+00:00",
+          "id": "0435db78-ef03-4613-bf46-d296a946d6c2",
+          "received_at": "2026-12-20T13:00:00+00:00",
+          "specimen_type": "Serum"
+        }
+      }
+    }
+  },
+  "amendment_final_db": {
+    "id": "adf90b73-4ab4-45d4-bfac-518b220d8d45",
+    "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+    "from_version": 1,
+    "to_version": 2,
+    "reason_code": "transcription_error",
+    "reason": "Incorrect transcription of potassium value",
+    "status": "verified",
+    "started_by_id": "64726aec-2261-4552-b764-920cb5b91213",
+    "started_at": "2026-12-20T13:02:00+00:00",
+    "submitted_by_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+    "submitted_at": "2026-12-20T13:02:00+00:00",
+    "verified_by_id": "a3c2f09a-ec87-40b4-8fff-bba42a9df60e",
+    "verified_at": "2026-12-20T13:06:00+00:00",
+    "cancelled_by_id": null,
+    "cancel_reason": null,
+    "audit_rows": [
+      {
+        "id": "5f5dcaef-f4d5-4412-a110-cacc262203da",
+        "action": "lab.amendment_started",
+        "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+        "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+        "after": {
+          "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+          "from_version": 1,
+          "to_version": 2,
+          "reason_code": "transcription_error",
+          "reason": "Incorrect transcription of potassium value"
+        },
+        "created_at": "2026-12-20T13:02:00+00:00"
+      },
+      {
+        "id": "61b51fd7-44f0-4395-8e12-f6a14d4110d8",
+        "action": "lab.amendment_submitted",
+        "actor_user_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+        "actor_role": "LAB_TECHNICIAN",
+        "after": {
+          "to_version": 2,
+          "results": {
+            "k": {
+              "value_numeric": 2.4,
+              "value_text": null,
+              "entered_value": null,
+              "entered_unit": null,
+              "not_performed_reason": null,
+              "flag": "critical_low",
+              "version_number": 2,
+              "interpretation_text": null,
+              "technician_comment": null
+            }
+          },
+          "differential": null
+        },
+        "created_at": "2026-12-20T13:02:00+00:00"
+      },
+      {
+        "id": "ff549445-5093-409d-a400-96be14b52159",
+        "action": "lab.amendment_verified",
+        "actor_user_id": "a3c2f09a-ec87-40b4-8fff-bba42a9df60e",
+        "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+        "after": {
+          "status": "verified",
+          "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+          "released_at": "2026-12-20T13:06:00+00:00",
+          "version_number": 2,
+          "results": {
+            "k": {
+              "version_number": 2,
+              "amendment": {
+                "id": "adf90b73-4ab4-45d4-bfac-518b220d8d45",
+                "reason_code": "transcription_error",
+                "reason": "Incorrect transcription of potassium value",
+                "from_version": 1
+              },
+              "parameter": {
+                "code": "k",
+                "name": "Potassium",
+                "result_type": "numeric",
+                "display_order": 10,
+                "visibility": "printed",
+                "loinc_code": null
+              },
+              "value": 2.4,
+              "display_value": "2.4",
+              "unit": "mmol/L",
+              "entered": null,
+              "not_performed_reason": null,
+              "flag": "critical_low",
+              "range_status": "found",
+              "range": {
+                "low": 3.5,
+                "high": 5.1,
+                "normal_text": null,
+                "text": "3.5 – 5.1",
+                "sex": "any",
+                "condition": null,
+                "age_unit": "years",
+                "age_low_value": 0,
+                "age_high_value": null
+              },
+              "critical": {
+                "low": 2.5,
+                "high": 6.5
+              },
+              "patient": {
+                "sex": "male",
+                "age_years": 47.56,
+                "on_date": "2026-12-20",
+                "pregnancy_status": "not_applicable"
+              },
+              "catalog": {
+                "version_id": "ef6a9f15-e908-4289-9057-98cc02f36784",
+                "version_number": 1,
+                "test_code": "E2EORD",
+                "test_name": "E2E TEST – NOT CLINICAL",
+                "approved_at": "2026-12-18T12:48:04.313899+00:00"
+              },
+              "formula": null,
+              "interpretation": null,
+              "interpretation_system": null,
+              "item_interpretation": null,
+              "technician_comment": null,
+              "item_comment": null,
+              "safeguards": {
+                "plausibility_override_reason": null,
+                "delta_failed": false,
+                "delta_previous": null,
+                "delta_acknowledged_at": null
+              },
+              "performed_by": {
+                "id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+                "name": "Faith Technician"
+              },
+              "performed_at": "2026-12-20T13:02:00+00:00",
+              "verified_by": {
+                "id": "a3c2f09a-ec87-40b4-8fff-bba42a9df60e",
+                "name": "Second Verifier"
+              },
+              "verified_at": "2026-12-20T13:06:00+00:00",
+              "released_at": "2026-12-20T13:06:00+00:00",
+              "self_verified": false
+            }
+          }
+        },
+        "created_at": "2026-12-20T13:06:00+00:00"
+      }
+    ]
+  },
+  "item_after_verify": {
+    "id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+    "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+    "status": "amended",
+    "version_number": 1,
+    "verified_by_id": "a3c2f09a-ec87-40b4-8fff-bba42a9df60e",
+    "released_at": "2026-12-20T13:06:00+00:00",
+    "results": [
+      {
+        "id": "3945e0ac-ff69-4b5e-84df-41100abcf528",
+        "version_number": 1,
+        "status": "released",
+        "value_numeric": 2.1,
+        "flag": "critical_low",
+        "released_at": "2026-12-20T13:00:00+00:00",
+        "snapshot_value": 2.1,
+        "snapshot_flag": "critical_low",
+        "snapshot_display": "2.1",
+        "amendment_id": null,
+        "performed_by_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+        "verified_by_id": "64726aec-2261-4552-b764-920cb5b91213"
+      },
+      {
+        "id": "d037b9a4-e07d-4d8e-b5ed-f847adc3e51e",
+        "version_number": 2,
+        "status": "released",
+        "value_numeric": 2.4,
+        "flag": "critical_low",
+        "released_at": "2026-12-20T13:06:00+00:00",
+        "snapshot_value": 2.4,
+        "snapshot_flag": "critical_low",
+        "snapshot_display": "2.4",
+        "amendment_id": "adf90b73-4ab4-45d4-bfac-518b220d8d45",
+        "performed_by_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+        "verified_by_id": "a3c2f09a-ec87-40b4-8fff-bba42a9df60e"
+      }
+    ]
+  },
+  "alerts_after_verify": [
+    {
+      "id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+      "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+      "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+      "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "amendment_id": null,
+      "previous_alert_id": null,
+      "released_at": "2026-12-20T13:00:00+00:00",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "last_notified_at": "2026-12-20T13:00:00+00:00",
+      "acknowledged_at": "2026-12-20T13:00:00+00:00",
+      "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "action_taken": "Original critical alert acknowledged by ordering doctor",
+      "acknowledgment_note": null,
+      "escalation_history": [
+        {
+          "id": "0d2a4767-aa05-48df-920c-34534e5b60be",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "ordering_doctor",
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ],
+          "notified_at": "2026-12-20T13:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        },
+        {
+          "id": "1334c3b1-a311-4ea8-8ef0-30e04f657f5f",
+          "level": 1,
+          "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "recipient_rule": "ordering_doctor",
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ],
+          "notified_at": "2026-12-20T13:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        },
+        {
+          "id": "1eaa3751-e102-4e59-a0fc-55683cdfdf77",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "acknowledged",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-20T13:00:00+00:00",
+          "outcome": "acknowledged",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "a2c6d029-f612-402a-abf2-750785e6e132",
+      "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+      "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+      "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "amendment_id": "adf90b73-4ab4-45d4-bfac-518b220d8d45",
+      "previous_alert_id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+      "released_at": "2026-12-20T13:06:00+00:00",
+      "current_level": 1,
+      "delivery_state": "pending",
+      "current_recipient_id": null,
+      "last_notified_at": null,
+      "acknowledged_at": null,
+      "acknowledged_by_id": null,
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "action_taken": null,
+      "acknowledgment_note": null,
+      "escalation_history": []
+    }
+  ],
+  "alert_count": 2,
+  "new_alert_id": "a2c6d029-f612-402a-abf2-750785e6e132",
+  "new_alert": {
+    "id": "a2c6d029-f612-402a-abf2-750785e6e132",
+    "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+    "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+    "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+    "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "amendment_id": "adf90b73-4ab4-45d4-bfac-518b220d8d45",
+    "previous_alert_id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+    "released_at": "2026-12-20T13:06:00+00:00",
+    "current_level": 1,
+    "delivery_state": "pending",
+    "current_recipient_id": null,
+    "last_notified_at": null,
+    "acknowledged_at": null,
+    "acknowledged_by_id": null,
+    "acknowledged_on_behalf": false,
+    "acknowledged_on_behalf_of": null,
+    "action_taken": null,
+    "acknowledgment_note": null,
+    "escalation_history": []
+  },
+  "new_alert_notifications": [],
+  "order_notifications": [
+    {
+      "id": "70b4dbc1-a248-4edb-8f0b-e3723819b5cf",
+      "recipient_user_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+      "recipient_name": "Faith Technician",
+      "recipient_role": "LAB_TECHNICIAN",
+      "event_type": "lab.order_cleared",
+      "title": "Lab order ready for collection",
+      "body": "ROUTINE lab order 2601B661 for C4 Amend is cleared for collection.",
+      "template_key": "lab_order_cleared",
+      "entity_type": "lab_order",
+      "entity_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+      "dedupe_key": "lab.order_cleared:2601b661-b13a-4c36-830c-436ed3fe5190:f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+      "payload": {
+        "entity_type": "lab_order",
+        "entity_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "order_reference": "2601B661",
+        "priority": "ROUTINE",
+        "test_count": 1,
+        "dedupe_key": "lab.order_cleared:2601b661-b13a-4c36-830c-436ed3fe5190",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004"
+      },
+      "resolved_at": null,
+      "created_at": "2026-12-19T12:04:44.164032+00:00"
+    },
+    {
+      "id": "a005f435-4649-4438-ae72-f8791cc885ca",
+      "recipient_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+      "recipient_name": "George Verifier",
+      "recipient_role": "SENIOR_LAB_TECHNOLOGIST",
+      "event_type": "lab.order_cleared",
+      "title": "Lab order ready for collection",
+      "body": "ROUTINE lab order 2601B661 for C4 Amend is cleared for collection.",
+      "template_key": "lab_order_cleared",
+      "entity_type": "lab_order",
+      "entity_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+      "dedupe_key": "lab.order_cleared:2601b661-b13a-4c36-830c-436ed3fe5190:64726aec-2261-4552-b764-920cb5b91213",
+      "payload": {
+        "entity_type": "lab_order",
+        "entity_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "order_reference": "2601B661",
+        "priority": "ROUTINE",
+        "test_count": 1,
+        "dedupe_key": "lab.order_cleared:2601b661-b13a-4c36-830c-436ed3fe5190",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004"
+      },
+      "resolved_at": null,
+      "created_at": "2026-12-19T12:04:44.170704+00:00"
+    },
+    {
+      "id": "6ebb85d2-3c21-4d42-ae02-86416dfa0593",
+      "recipient_user_id": "a3c2f09a-ec87-40b4-8fff-bba42a9df60e",
+      "recipient_name": "Second Verifier",
+      "recipient_role": "SENIOR_LAB_TECHNOLOGIST",
+      "event_type": "lab.order_cleared",
+      "title": "Lab order ready for collection",
+      "body": "ROUTINE lab order 2601B661 for C4 Amend is cleared for collection.",
+      "template_key": "lab_order_cleared",
+      "entity_type": "lab_order",
+      "entity_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+      "dedupe_key": "lab.order_cleared:2601b661-b13a-4c36-830c-436ed3fe5190:a3c2f09a-ec87-40b4-8fff-bba42a9df60e",
+      "payload": {
+        "entity_type": "lab_order",
+        "entity_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "order_reference": "2601B661",
+        "priority": "ROUTINE",
+        "test_count": 1,
+        "dedupe_key": "lab.order_cleared:2601b661-b13a-4c36-830c-436ed3fe5190",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004"
+      },
+      "resolved_at": null,
+      "created_at": "2026-12-19T12:04:44.177729+00:00"
+    },
+    {
+      "id": "8ddf0e9b-99bb-4340-8545-e1b51a53bf8e",
+      "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "recipient_name": "Hellen Manager",
+      "recipient_role": "LAB_MANAGER",
+      "event_type": "lab.order_cleared",
+      "title": "Lab order ready for collection",
+      "body": "ROUTINE lab order 2601B661 for C4 Amend is cleared for collection.",
+      "template_key": "lab_order_cleared",
+      "entity_type": "lab_order",
+      "entity_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+      "dedupe_key": "lab.order_cleared:2601b661-b13a-4c36-830c-436ed3fe5190:ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "payload": {
+        "entity_type": "lab_order",
+        "entity_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "order_reference": "2601B661",
+        "priority": "ROUTINE",
+        "test_count": 1,
+        "dedupe_key": "lab.order_cleared:2601b661-b13a-4c36-830c-436ed3fe5190",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004"
+      },
+      "resolved_at": null,
+      "created_at": "2026-12-19T12:04:44.182783+00:00"
+    },
+    {
+      "id": "3f6581ae-4b9d-4a9b-bb94-9fa86b898a9b",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "recipient_name": "Amina Ordering",
+      "recipient_role": "DOCTOR",
+      "event_type": "lab.results_released",
+      "title": "Lab report ready",
+      "body": "A lab report is ready for C4 Amend (order 2601B661).",
+      "template_key": "lab_results_released",
+      "entity_type": "lab_order",
+      "entity_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+      "dedupe_key": "lab.results_released:b58d3088972606578d582c5716fed7f8:d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "payload": {
+        "entity_type": "lab_order",
+        "entity_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "order_reference": "2601B661",
+        "recipient_user_ids": [
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3"
+        ],
+        "staff_external": true,
+        "dedupe_key": "lab.results_released:b58d3088972606578d582c5716fed7f8",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004"
+      },
+      "resolved_at": null,
+      "created_at": "2026-12-19T12:04:45.114940+00:00"
+    },
+    {
+      "id": "846548d4-4f0d-4976-80f4-bd5b77f9287c",
+      "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "recipient_name": "Brian Delegate",
+      "recipient_role": "DOCTOR",
+      "event_type": "lab.results_released",
+      "title": "Lab report ready",
+      "body": "A lab report is ready for C4 Amend (order 2601B661).",
+      "template_key": "lab_results_released",
+      "entity_type": "lab_order",
+      "entity_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+      "dedupe_key": "lab.results_released:b58d3088972606578d582c5716fed7f8:f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "payload": {
+        "entity_type": "lab_order",
+        "entity_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "order_reference": "2601B661",
+        "recipient_user_ids": [
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "f7421485-0d54-48bc-908f-bae049fe1cb3"
+        ],
+        "staff_external": true,
+        "dedupe_key": "lab.results_released:b58d3088972606578d582c5716fed7f8",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004"
+      },
+      "resolved_at": null,
+      "created_at": "2026-12-19T12:04:45.121280+00:00"
+    },
+    {
+      "id": "fc60c5df-d232-4470-86fd-9159d55aad40",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "recipient_name": "Amina Ordering",
+      "recipient_role": "DOCTOR",
+      "event_type": "lab.critical_result",
+      "title": "Critical lab result",
+      "body": "Critical lab result awaiting your acknowledgment for C4 Amend (order 2601B661).",
+      "template_key": "lab_critical_result",
+      "entity_type": "lab_critical_alert",
+      "entity_id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+      "dedupe_key": "lab.critical_result:871f5d72-00a0-4962-8bfe-dd8d343dfe4f:d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "payload": {
+        "entity_type": "lab_critical_alert",
+        "entity_id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "order_reference": "2601B661",
+        "recipient_user_ids": [
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+        ],
+        "staff_external": true,
+        "severity": "CRITICAL",
+        "channels_override": [
+          "in_app",
+          "whatsapp"
+        ],
+        "critical_alert_level": 1,
+        "covering_for_text": "",
+        "doctor_name": "Amina Ordering",
+        "minutes": 0,
+        "dedupe_key": "lab.critical_result:871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004"
+      },
+      "resolved_at": "2026-12-20T13:00:00+00:00",
+      "created_at": "2026-12-19T12:04:45.207760+00:00"
+    },
+    {
+      "id": "5de4ab30-f687-4e43-a313-f7fc72f030ad",
+      "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "recipient_name": "Brian Delegate",
+      "recipient_role": "DOCTOR",
+      "event_type": "lab.critical_result",
+      "title": "Critical lab result",
+      "body": "Critical lab result awaiting your acknowledgment for C4 Amend (order 2601B661). You are covering for Amina Ordering.",
+      "template_key": "lab_critical_result",
+      "entity_type": "lab_critical_alert",
+      "entity_id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+      "dedupe_key": "lab.critical_result:871f5d72-00a0-4962-8bfe-dd8d343dfe4f:f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "payload": {
+        "entity_type": "lab_critical_alert",
+        "entity_id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "order_reference": "2601B661",
+        "recipient_user_ids": [
+          "f7421485-0d54-48bc-908f-bae049fe1cb3"
+        ],
+        "staff_external": true,
+        "severity": "CRITICAL",
+        "channels_override": [
+          "in_app",
+          "whatsapp"
+        ],
+        "critical_alert_level": 1,
+        "covering_for_text": " You are covering for Amina Ordering.",
+        "doctor_name": "Amina Ordering",
+        "minutes": 0,
+        "dedupe_key": "lab.critical_result:871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004"
+      },
+      "resolved_at": "2026-12-20T13:00:00+00:00",
+      "created_at": "2026-12-19T12:04:45.295298+00:00"
+    },
+    {
+      "id": "afc6d5e0-7230-4b10-9ea3-03605cdb6b4f",
+      "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+      "recipient_name": "David Head",
+      "recipient_role": "DOCTOR",
+      "event_type": "lab.report_amended",
+      "title": "Lab report amended",
+      "body": "A lab report for C4 Amend (order 2601B661) was amended.",
+      "template_key": "lab_report_amended",
+      "entity_type": "lab_report",
+      "entity_id": "9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+      "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a:8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+      "payload": {
+        "entity_type": "lab_report",
+        "entity_id": "9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "report_reference": "LAB-RPT-2026-000076",
+        "order_reference": "2601B661",
+        "severity": "WARNING",
+        "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004"
+      },
+      "resolved_at": null,
+      "created_at": "2026-12-19T12:04:50.575266+00:00"
+    },
+    {
+      "id": "d25ba2f8-84c8-4381-9fc9-23a01867c045",
+      "recipient_user_id": "d05af98e-c37a-4784-93c1-3033fc275960",
+      "recipient_name": "Esther NoPhone",
+      "recipient_role": "DOCTOR",
+      "event_type": "lab.report_amended",
+      "title": "Lab report amended",
+      "body": "A lab report for C4 Amend (order 2601B661) was amended.",
+      "template_key": "lab_report_amended",
+      "entity_type": "lab_report",
+      "entity_id": "9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+      "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a:d05af98e-c37a-4784-93c1-3033fc275960",
+      "payload": {
+        "entity_type": "lab_report",
+        "entity_id": "9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "report_reference": "LAB-RPT-2026-000076",
+        "order_reference": "2601B661",
+        "severity": "WARNING",
+        "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004"
+      },
+      "resolved_at": null,
+      "created_at": "2026-12-19T12:04:50.581048+00:00"
+    },
+    {
+      "id": "40e603dd-2326-4460-aefb-5a1df0f12f73",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "recipient_name": "Amina Ordering",
+      "recipient_role": "DOCTOR",
+      "event_type": "lab.report_amended",
+      "title": "Lab report amended",
+      "body": "A lab report for C4 Amend (order 2601B661) was amended.",
+      "template_key": "lab_report_amended",
+      "entity_type": "lab_report",
+      "entity_id": "9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+      "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a:d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "payload": {
+        "entity_type": "lab_report",
+        "entity_id": "9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "report_reference": "LAB-RPT-2026-000076",
+        "order_reference": "2601B661",
+        "severity": "WARNING",
+        "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004"
+      },
+      "resolved_at": null,
+      "created_at": "2026-12-19T12:04:50.586506+00:00"
+    },
+    {
+      "id": "300132a3-22cd-4623-a40e-65a9d9377503",
+      "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "recipient_name": "Brian Delegate",
+      "recipient_role": "DOCTOR",
+      "event_type": "lab.report_amended",
+      "title": "Lab report amended",
+      "body": "A lab report for C4 Amend (order 2601B661) was amended.",
+      "template_key": "lab_report_amended",
+      "entity_type": "lab_report",
+      "entity_id": "9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+      "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a:f7421485-0d54-48bc-908f-bae049fe1cb3",
+      "payload": {
+        "entity_type": "lab_report",
+        "entity_id": "9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "report_reference": "LAB-RPT-2026-000076",
+        "order_reference": "2601B661",
+        "severity": "WARNING",
+        "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004"
+      },
+      "resolved_at": null,
+      "created_at": "2026-12-19T12:04:50.591635+00:00"
+    },
+    {
+      "id": "18bab0ae-667a-4e1e-9782-afa0a5598cc3",
+      "recipient_user_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+      "recipient_name": "Cynthia Unrelated",
+      "recipient_role": "DOCTOR",
+      "event_type": "lab.report_amended",
+      "title": "Lab report amended",
+      "body": "A lab report for C4 Amend (order 2601B661) was amended.",
+      "template_key": "lab_report_amended",
+      "entity_type": "lab_report",
+      "entity_id": "9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+      "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a:0cf487e5-d211-4863-b4a8-477ef481097f",
+      "payload": {
+        "entity_type": "lab_report",
+        "entity_id": "9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "report_reference": "LAB-RPT-2026-000076",
+        "order_reference": "2601B661",
+        "severity": "WARNING",
+        "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004"
+      },
+      "resolved_at": null,
+      "created_at": "2026-12-19T12:04:50.597766+00:00"
+    }
+  ],
+  "notifications_by_event": {
+    "lab.order_cleared": [
+      {
+        "recipient_user_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+        "recipient_name": "Faith Technician",
+        "recipient_role": "LAB_TECHNICIAN",
+        "title": "Lab order ready for collection",
+        "body": "ROUTINE lab order 2601B661 for C4 Amend is cleared for collection.",
+        "dedupe_key": "lab.order_cleared:2601b661-b13a-4c36-830c-436ed3fe5190:f29ab540-60c5-4c8d-9948-5c40cbf9510f"
+      },
+      {
+        "recipient_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+        "recipient_name": "George Verifier",
+        "recipient_role": "SENIOR_LAB_TECHNOLOGIST",
+        "title": "Lab order ready for collection",
+        "body": "ROUTINE lab order 2601B661 for C4 Amend is cleared for collection.",
+        "dedupe_key": "lab.order_cleared:2601b661-b13a-4c36-830c-436ed3fe5190:64726aec-2261-4552-b764-920cb5b91213"
+      },
+      {
+        "recipient_user_id": "a3c2f09a-ec87-40b4-8fff-bba42a9df60e",
+        "recipient_name": "Second Verifier",
+        "recipient_role": "SENIOR_LAB_TECHNOLOGIST",
+        "title": "Lab order ready for collection",
+        "body": "ROUTINE lab order 2601B661 for C4 Amend is cleared for collection.",
+        "dedupe_key": "lab.order_cleared:2601b661-b13a-4c36-830c-436ed3fe5190:a3c2f09a-ec87-40b4-8fff-bba42a9df60e"
+      },
+      {
+        "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+        "recipient_name": "Hellen Manager",
+        "recipient_role": "LAB_MANAGER",
+        "title": "Lab order ready for collection",
+        "body": "ROUTINE lab order 2601B661 for C4 Amend is cleared for collection.",
+        "dedupe_key": "lab.order_cleared:2601b661-b13a-4c36-830c-436ed3fe5190:ad86c4a9-b498-49ec-ae08-0a39fa2d7630"
+      }
+    ],
+    "lab.results_released": [
+      {
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_name": "Amina Ordering",
+        "recipient_role": "DOCTOR",
+        "title": "Lab report ready",
+        "body": "A lab report is ready for C4 Amend (order 2601B661).",
+        "dedupe_key": "lab.results_released:b58d3088972606578d582c5716fed7f8:d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+      },
+      {
+        "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "recipient_name": "Brian Delegate",
+        "recipient_role": "DOCTOR",
+        "title": "Lab report ready",
+        "body": "A lab report is ready for C4 Amend (order 2601B661).",
+        "dedupe_key": "lab.results_released:b58d3088972606578d582c5716fed7f8:f7421485-0d54-48bc-908f-bae049fe1cb3"
+      }
+    ],
+    "lab.critical_result": [
+      {
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_name": "Amina Ordering",
+        "recipient_role": "DOCTOR",
+        "title": "Critical lab result",
+        "body": "Critical lab result awaiting your acknowledgment for C4 Amend (order 2601B661).",
+        "dedupe_key": "lab.critical_result:871f5d72-00a0-4962-8bfe-dd8d343dfe4f:d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+      },
+      {
+        "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "recipient_name": "Brian Delegate",
+        "recipient_role": "DOCTOR",
+        "title": "Critical lab result",
+        "body": "Critical lab result awaiting your acknowledgment for C4 Amend (order 2601B661). You are covering for Amina Ordering.",
+        "dedupe_key": "lab.critical_result:871f5d72-00a0-4962-8bfe-dd8d343dfe4f:f7421485-0d54-48bc-908f-bae049fe1cb3"
+      }
+    ],
+    "lab.report_amended": [
+      {
+        "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+        "recipient_name": "David Head",
+        "recipient_role": "DOCTOR",
+        "title": "Lab report amended",
+        "body": "A lab report for C4 Amend (order 2601B661) was amended.",
+        "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a:8b51580f-71aa-4bbd-8e0a-8a5edef49209"
+      },
+      {
+        "recipient_user_id": "d05af98e-c37a-4784-93c1-3033fc275960",
+        "recipient_name": "Esther NoPhone",
+        "recipient_role": "DOCTOR",
+        "title": "Lab report amended",
+        "body": "A lab report for C4 Amend (order 2601B661) was amended.",
+        "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a:d05af98e-c37a-4784-93c1-3033fc275960"
+      },
+      {
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_name": "Amina Ordering",
+        "recipient_role": "DOCTOR",
+        "title": "Lab report amended",
+        "body": "A lab report for C4 Amend (order 2601B661) was amended.",
+        "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a:d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+      },
+      {
+        "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "recipient_name": "Brian Delegate",
+        "recipient_role": "DOCTOR",
+        "title": "Lab report amended",
+        "body": "A lab report for C4 Amend (order 2601B661) was amended.",
+        "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a:f7421485-0d54-48bc-908f-bae049fe1cb3"
+      },
+      {
+        "recipient_user_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+        "recipient_name": "Cynthia Unrelated",
+        "recipient_role": "DOCTOR",
+        "title": "Lab report amended",
+        "body": "A lab report for C4 Amend (order 2601B661) was amended.",
+        "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a:0cf487e5-d211-4863-b4a8-477ef481097f"
+      }
+    ]
+  },
+  "dr_a_open_after": [
+    {
+      "acknowledged_at": null,
+      "acknowledged_by": null,
+      "acknowledged_by_id": null,
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "acknowledged_on_behalf_of_name": null,
+      "acknowledgment_note": null,
+      "action_taken": null,
+      "age_minutes": 0,
+      "covering_for": null,
+      "current_level": 1,
+      "current_recipient": null,
+      "current_recipient_id": null,
+      "delivery_state": "pending",
+      "escalated_at": null,
+      "escalated_to": [],
+      "escalation_history": [],
+      "id": "a2c6d029-f612-402a-abf2-750785e6e132",
+      "is_covering": false,
+      "is_sensitive": false,
+      "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+      "last_notified_at": null,
+      "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+      "order_reference": "2601B661",
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "patient_name": "C4 Amend",
+      "patient_number": "MF-2026-000004",
+      "previous_alert_id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+      "released_at": "2026-12-20T13:06:00+00:00",
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+    }
+  ],
+  "dr_b_open_after": [
+    {
+      "acknowledged_at": null,
+      "acknowledged_by": null,
+      "acknowledged_by_id": null,
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "acknowledged_on_behalf_of_name": null,
+      "acknowledgment_note": null,
+      "action_taken": null,
+      "age_minutes": 0,
+      "covering_for": "Amina Ordering",
+      "current_level": 1,
+      "current_recipient": null,
+      "current_recipient_id": null,
+      "delivery_state": "pending",
+      "escalated_at": null,
+      "escalated_to": [],
+      "escalation_history": [],
+      "id": "a2c6d029-f612-402a-abf2-750785e6e132",
+      "is_covering": true,
+      "is_sensitive": false,
+      "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+      "last_notified_at": null,
+      "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+      "order_reference": "2601B661",
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "patient_name": "C4 Amend",
+      "patient_number": "MF-2026-000004",
+      "previous_alert_id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+      "released_at": "2026-12-20T13:06:00+00:00",
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+    }
+  ],
+  "dr_c_open_after": [],
+  "dr_c_notifications_for_order": [
+    {
+      "id": "18bab0ae-667a-4e1e-9782-afa0a5598cc3",
+      "recipient_user_id": "0cf487e5-d211-4863-b4a8-477ef481097f",
+      "recipient_name": "Cynthia Unrelated",
+      "recipient_role": "DOCTOR",
+      "event_type": "lab.report_amended",
+      "title": "Lab report amended",
+      "body": "A lab report for C4 Amend (order 2601B661) was amended.",
+      "template_key": "lab_report_amended",
+      "entity_type": "lab_report",
+      "entity_id": "9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+      "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a:0cf487e5-d211-4863-b4a8-477ef481097f",
+      "payload": {
+        "entity_type": "lab_report",
+        "entity_id": "9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "report_reference": "LAB-RPT-2026-000076",
+        "order_reference": "2601B661",
+        "severity": "WARNING",
+        "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004"
+      },
+      "resolved_at": null,
+      "created_at": "2026-12-19T12:04:50.597766+00:00"
+    }
+  ],
+  "dr_e_notifications_for_order": [
+    {
+      "id": "d25ba2f8-84c8-4381-9fc9-23a01867c045",
+      "recipient_user_id": "d05af98e-c37a-4784-93c1-3033fc275960",
+      "recipient_name": "Esther NoPhone",
+      "recipient_role": "DOCTOR",
+      "event_type": "lab.report_amended",
+      "title": "Lab report amended",
+      "body": "A lab report for C4 Amend (order 2601B661) was amended.",
+      "template_key": "lab_report_amended",
+      "entity_type": "lab_report",
+      "entity_id": "9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+      "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a:d05af98e-c37a-4784-93c1-3033fc275960",
+      "payload": {
+        "entity_type": "lab_report",
+        "entity_id": "9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+        "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+        "report_reference": "LAB-RPT-2026-000076",
+        "order_reference": "2601B661",
+        "severity": "WARNING",
+        "dedupe_key": "lab.report_amended:9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004"
+      },
+      "resolved_at": null,
+      "created_at": "2026-12-19T12:04:50.581048+00:00"
+    }
+  ],
+  "audit_item": [
+    {
+      "id": "0cbceea8-efed-446e-875d-509bfe70cd94",
+      "action": "lab.item_status",
+      "actor_user_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+      "actor_role": "LAB_TECHNICIAN",
+      "before": {
+        "status": "sample_collected"
+      },
+      "after": {
+        "status": "sample_received",
+        "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+        "at": "2026-12-20T13:00:00+00:00"
+      },
+      "created_at": "2026-12-20T13:00:00+00:00"
+    },
+    {
+      "id": "0de789ab-f567-49bb-a5e9-711a2552ec83",
+      "action": "lab.results_verified",
+      "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+      "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+      "before": {
+        "status": {
+          "k": "entered"
+        }
+      },
+      "after": {
+        "status": "verified",
+        "self_verified": false
+      },
+      "created_at": "2026-12-20T13:00:00+00:00"
+    },
+    {
+      "id": "3c7f8a6f-7bd9-4cb4-84ac-b9e48a9a6c4b",
+      "action": "lab.critical_communication",
+      "actor_user_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+      "actor_role": "LAB_TECHNICIAN",
+      "before": null,
+      "after": {
+        "id": "a6beffb6-ebf9-459b-b53a-ecae31eb6767",
+        "notified_name": "Dr A",
+        "notified_role": "Ordering doctor",
+        "notified_at": "2026-12-20T12:59:00+00:00",
+        "method": "phone",
+        "read_back_confirmed": true,
+        "recorded_by": "Faith Technician",
+        "note": null,
+        "amendment_id": null,
+        "created_at": "2026-12-19T12:04:44.881992+00:00"
+      },
+      "created_at": "2026-12-20T13:00:00+00:00"
+    },
+    {
+      "id": "3e028830-34a6-48a4-81c1-f7fc6859bf5e",
+      "action": "lab.item_status",
+      "actor_user_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+      "actor_role": "LAB_TECHNICIAN",
+      "before": {
+        "status": "cleared_for_lab"
+      },
+      "after": {
+        "status": "sample_collected",
+        "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+        "at": "2026-12-20T13:00:00+00:00"
+      },
+      "created_at": "2026-12-20T13:00:00+00:00"
+    },
+    {
+      "id": "60a296b0-9710-45ac-9d1f-e25efe78f644",
+      "action": "lab.results_submitted",
+      "actor_user_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+      "actor_role": "LAB_TECHNICIAN",
+      "before": null,
+      "after": {
+        "results": {
+          "k": {
+            "value_numeric": 2.1,
+            "value_text": null,
+            "entered_value": null,
+            "entered_unit": null,
+            "not_performed_reason": null,
+            "flag": "critical_low",
+            "version_number": 1,
+            "interpretation_text": null,
+            "technician_comment": null
+          }
+        },
+        "interpretation_system": null,
+        "interpretation_text": null,
+        "differential": null
+      },
+      "created_at": "2026-12-20T13:00:00+00:00"
+    },
+    {
+      "id": "7c1f6b34-645b-46a0-a7f9-72c654f05d69",
+      "action": "lab.results_released",
+      "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+      "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+      "before": {
+        "status": "verified"
+      },
+      "after": {
+        "status": "released",
+        "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+        "released_at": "2026-12-20T13:00:00+00:00",
+        "version_number": 1,
+        "results": {
+          "k": {
+            "version_number": 1,
+            "amendment": null,
+            "parameter": {
+              "code": "k",
+              "name": "Potassium",
+              "result_type": "numeric",
+              "display_order": 10,
+              "visibility": "printed",
+              "loinc_code": null
+            },
+            "value": 2.1,
+            "display_value": "2.1",
+            "unit": "mmol/L",
+            "entered": null,
+            "not_performed_reason": null,
+            "flag": "critical_low",
+            "range_status": "found",
+            "range": {
+              "low": 3.5,
+              "high": 5.1,
+              "normal_text": null,
+              "text": "3.5 – 5.1",
+              "sex": "any",
+              "condition": null,
+              "age_unit": "years",
+              "age_low_value": 0,
+              "age_high_value": null
+            },
+            "critical": {
+              "low": 2.5,
+              "high": 6.5
+            },
+            "patient": {
+              "sex": "male",
+              "age_years": 47.56,
+              "on_date": "2026-12-20",
+              "pregnancy_status": "not_applicable"
+            },
+            "catalog": {
+              "version_id": "ef6a9f15-e908-4289-9057-98cc02f36784",
+              "version_number": 1,
+              "test_code": "E2EORD",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "approved_at": "2026-12-18T12:48:04.313899+00:00"
+            },
+            "formula": null,
+            "interpretation": null,
+            "interpretation_system": null,
+            "item_interpretation": null,
+            "technician_comment": null,
+            "item_comment": null,
+            "safeguards": {
+              "plausibility_override_reason": null,
+              "delta_failed": false,
+              "delta_previous": null,
+              "delta_acknowledged_at": null
+            },
+            "performed_by": {
+              "id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+              "name": "Faith Technician"
+            },
+            "performed_at": "2026-12-20T13:00:00+00:00",
+            "verified_by": {
+              "id": "64726aec-2261-4552-b764-920cb5b91213",
+              "name": "George Verifier"
+            },
+            "verified_at": "2026-12-20T13:00:00+00:00",
+            "released_at": "2026-12-20T13:00:00+00:00",
+            "self_verified": false
+          }
+        }
+      },
+      "created_at": "2026-12-20T13:00:00+00:00"
+    },
+    {
+      "id": "9cd82228-5731-4a47-bbc1-b0e33fa23001",
+      "action": "lab.item_status",
+      "actor_user_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+      "actor_role": "LAB_TECHNICIAN",
+      "before": {
+        "status": "sample_received"
+      },
+      "after": {
+        "status": "in_processing",
+        "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+        "at": "2026-12-20T13:00:00+00:00"
+      },
+      "created_at": "2026-12-20T13:00:00+00:00"
+    },
+    {
+      "id": "9d61a369-9a85-4f4b-abfb-2cc6735d8845",
+      "action": "lab.item_status",
+      "actor_user_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+      "actor_role": "LAB_TECHNICIAN",
+      "before": {
+        "status": "in_processing"
+      },
+      "after": {
+        "status": "results_entered",
+        "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+        "at": "2026-12-20T13:00:00+00:00"
+      },
+      "created_at": "2026-12-20T13:00:00+00:00"
+    },
+    {
+      "id": "e411674c-3353-48e8-bc49-57d88b7f1abd",
+      "action": "lab.item_status",
+      "actor_user_id": "4a6a33be-e06a-48a2-869e-66b6a922c4ed",
+      "actor_role": "CASHIER",
+      "before": {
+        "status": "ordered"
+      },
+      "after": {
+        "status": "cleared_for_lab",
+        "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+        "at": "2026-12-20T13:00:00+00:00",
+        "triggered_by": {
+          "type": "payment",
+          "id": "020cc30d-eea9-476a-89ed-608306f8107d",
+          "reference": "CASH-71618D23B6834E33"
+        }
+      },
+      "created_at": "2026-12-20T13:00:00+00:00"
+    },
+    {
+      "id": "ed216c7e-0cd3-43dd-8296-b1833a23bfbb",
+      "action": "lab.item_status",
+      "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+      "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+      "before": {
+        "status": "results_entered"
+      },
+      "after": {
+        "status": "verified",
+        "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+        "at": "2026-12-20T13:00:00+00:00"
+      },
+      "created_at": "2026-12-20T13:00:00+00:00"
+    },
+    {
+      "id": "6d836d84-b16f-4f3b-b384-8ffbd93a22ce",
+      "action": "lab.critical_communication",
+      "actor_user_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+      "actor_role": "LAB_TECHNICIAN",
+      "before": null,
+      "after": {
+        "id": "83d6f811-f838-4a21-8ae0-ea36177757fa",
+        "notified_name": "Dr A",
+        "notified_role": "Ordering doctor",
+        "notified_at": "2026-12-20T13:01:00+00:00",
+        "method": "phone",
+        "read_back_confirmed": true,
+        "recorded_by": "Faith Technician",
+        "note": "Called ordering doctor about amended critical result",
+        "amendment_id": "adf90b73-4ab4-45d4-bfac-518b220d8d45",
+        "created_at": "2026-12-19T12:04:48.794937+00:00"
+      },
+      "created_at": "2026-12-20T13:02:00+00:00"
+    },
+    {
+      "id": "b6500456-7dc6-4c57-a4a2-7d084375ec05",
+      "action": "lab.item_status",
+      "actor_user_id": "a3c2f09a-ec87-40b4-8fff-bba42a9df60e",
+      "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+      "before": {
+        "status": "verified"
+      },
+      "after": {
+        "status": "amended",
+        "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+        "at": "2026-12-20T13:06:00+00:00"
+      },
+      "created_at": "2026-12-20T13:06:00+00:00"
+    },
+    {
+      "id": "e7ea6e7e-3f35-47a9-9331-0061853c6066",
+      "action": "lab.results_verified",
+      "actor_user_id": "a3c2f09a-ec87-40b4-8fff-bba42a9df60e",
+      "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+      "before": {
+        "status": {
+          "k": "entered"
+        }
+      },
+      "after": {
+        "status": "verified",
+        "self_verified": false,
+        "amendment_id": "adf90b73-4ab4-45d4-bfac-518b220d8d45"
+      },
+      "created_at": "2026-12-20T13:06:00+00:00"
+    }
+  ],
+  "audit_amendment": [
+    {
+      "id": "5f5dcaef-f4d5-4412-a110-cacc262203da",
+      "action": "lab.amendment_started",
+      "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+      "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+      "before": null,
+      "after": {
+        "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+        "from_version": 1,
+        "to_version": 2,
+        "reason_code": "transcription_error",
+        "reason": "Incorrect transcription of potassium value"
+      },
+      "created_at": "2026-12-20T13:02:00+00:00"
+    },
+    {
+      "id": "61b51fd7-44f0-4395-8e12-f6a14d4110d8",
+      "action": "lab.amendment_submitted",
+      "actor_user_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+      "actor_role": "LAB_TECHNICIAN",
+      "before": null,
+      "after": {
+        "to_version": 2,
+        "results": {
+          "k": {
+            "value_numeric": 2.4,
+            "value_text": null,
+            "entered_value": null,
+            "entered_unit": null,
+            "not_performed_reason": null,
+            "flag": "critical_low",
+            "version_number": 2,
+            "interpretation_text": null,
+            "technician_comment": null
+          }
+        },
+        "differential": null
+      },
+      "created_at": "2026-12-20T13:02:00+00:00"
+    },
+    {
+      "id": "ff549445-5093-409d-a400-96be14b52159",
+      "action": "lab.amendment_verified",
+      "actor_user_id": "a3c2f09a-ec87-40b4-8fff-bba42a9df60e",
+      "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+      "before": {
+        "status": "submitted"
+      },
+      "after": {
+        "status": "verified",
+        "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+        "released_at": "2026-12-20T13:06:00+00:00",
+        "version_number": 2,
+        "results": {
+          "k": {
+            "version_number": 2,
+            "amendment": {
+              "id": "adf90b73-4ab4-45d4-bfac-518b220d8d45",
+              "reason_code": "transcription_error",
+              "reason": "Incorrect transcription of potassium value",
+              "from_version": 1
+            },
+            "parameter": {
+              "code": "k",
+              "name": "Potassium",
+              "result_type": "numeric",
+              "display_order": 10,
+              "visibility": "printed",
+              "loinc_code": null
+            },
+            "value": 2.4,
+            "display_value": "2.4",
+            "unit": "mmol/L",
+            "entered": null,
+            "not_performed_reason": null,
+            "flag": "critical_low",
+            "range_status": "found",
+            "range": {
+              "low": 3.5,
+              "high": 5.1,
+              "normal_text": null,
+              "text": "3.5 – 5.1",
+              "sex": "any",
+              "condition": null,
+              "age_unit": "years",
+              "age_low_value": 0,
+              "age_high_value": null
+            },
+            "critical": {
+              "low": 2.5,
+              "high": 6.5
+            },
+            "patient": {
+              "sex": "male",
+              "age_years": 47.56,
+              "on_date": "2026-12-20",
+              "pregnancy_status": "not_applicable"
+            },
+            "catalog": {
+              "version_id": "ef6a9f15-e908-4289-9057-98cc02f36784",
+              "version_number": 1,
+              "test_code": "E2EORD",
+              "test_name": "E2E TEST – NOT CLINICAL",
+              "approved_at": "2026-12-18T12:48:04.313899+00:00"
+            },
+            "formula": null,
+            "interpretation": null,
+            "interpretation_system": null,
+            "item_interpretation": null,
+            "technician_comment": null,
+            "item_comment": null,
+            "safeguards": {
+              "plausibility_override_reason": null,
+              "delta_failed": false,
+              "delta_previous": null,
+              "delta_acknowledged_at": null
+            },
+            "performed_by": {
+              "id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+              "name": "Faith Technician"
+            },
+            "performed_at": "2026-12-20T13:02:00+00:00",
+            "verified_by": {
+              "id": "a3c2f09a-ec87-40b4-8fff-bba42a9df60e",
+              "name": "Second Verifier"
+            },
+            "verified_at": "2026-12-20T13:06:00+00:00",
+            "released_at": "2026-12-20T13:06:00+00:00",
+            "self_verified": false
+          }
+        }
+      },
+      "created_at": "2026-12-20T13:06:00+00:00"
+    }
+  ],
+  "audit_alert1": [
+    {
+      "id": "5d44c792-ff18-40d9-b34f-ad29c0f09d8d",
+      "action": "lab.critical_acknowledged",
+      "actor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "actor_role": "DOCTOR",
+      "before": null,
+      "after": {
+        "acknowledged_at": "2026-12-20T13:00:00+00:00",
+        "on_behalf_of": null,
+        "on_behalf_of_name": null,
+        "delegation_id": null,
+        "admin_closure": false,
+        "current_level": 1,
+        "action_taken": "Original critical alert acknowledged by ordering doctor",
+        "note": null,
+        "acknowledged_on_behalf": false
+      },
+      "created_at": "2026-12-20T13:00:00+00:00"
+    },
+    {
+      "id": "93c3e6c5-b168-46b8-9c43-6deaeae042c9",
+      "action": "lab.critical_alert_raised",
+      "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+      "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+      "before": null,
+      "after": {
+        "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+        "released_at": "2026-12-20T13:00:00+00:00",
+        "previous_alert_id": null
+      },
+      "created_at": "2026-12-20T13:00:00+00:00"
+    }
+  ],
+  "audit_new_alert": [
+    {
+      "id": "efd34d45-8346-40a6-a662-3c56e1aa163a",
+      "action": "lab.critical_alert_raised",
+      "actor_user_id": "a3c2f09a-ec87-40b4-8fff-bba42a9df60e",
+      "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+      "before": null,
+      "after": {
+        "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+        "released_at": "2026-12-20T13:06:00+00:00",
+        "previous_alert_id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f"
+      },
+      "created_at": "2026-12-20T13:06:00+00:00"
+    }
+  ],
+  "report_rows": [
+    {
+      "id": "9bb5011d-0049-44d0-9d5a-24a71d527f12",
+      "version_number": 1,
+      "reference": "LAB-RPT-2026-000075",
+      "kind": "original",
+      "supersedes_id": null,
+      "amendment_id": null,
+      "released_at": "2026-12-20T13:00:00+00:00"
+    },
+    {
+      "id": "9349de2c-d4fa-4f3a-a58e-23b5502bfe8a",
+      "version_number": 2,
+      "reference": "LAB-RPT-2026-000076",
+      "kind": "amended",
+      "supersedes_id": "9bb5011d-0049-44d0-9d5a-24a71d527f12",
+      "amendment_id": "adf90b73-4ab4-45d4-bfac-518b220d8d45",
+      "released_at": "2026-12-20T13:06:00+00:00"
+    }
+  ],
+  "trends_after_s6": {
+    "default": {
+      "measurement_code": "k",
+      "display_name": "Potassium",
+      "latest": {
+        "amended": false,
+        "change_marker": null,
+        "flag": "critical_low",
+        "flag_label": "Critical low",
+        "id": "488cece8-762d-4041-9c67-fa701f7473fe",
+        "observed_at": "2026-12-20T13:06:00+00:00",
+        "range": {
+          "age_high_value": null,
+          "age_low_value": 0,
+          "age_unit": "years",
+          "condition": null,
+          "critical": {
+            "high": 6.5,
+            "low": 2.5
+          },
+          "high": 5.1,
+          "low": 3.5,
+          "normal_text": null,
+          "sex": "any",
+          "text": "3.5 – 5.1"
+        },
+        "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+        "recorded_by": "Faith Technician",
+        "sensitive": false,
+        "source": "lab_result",
+        "status": "final",
+        "unit": "mmol/L",
+        "unit_differs": false,
+        "value": 2.4,
+        "value_text": null,
+        "verified_by": "Second Verifier",
+        "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+      },
+      "series": [
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "56b3622b-100f-4ed0-afe3-a63752ec5e88",
+          "observed_at": "2026-12-20T09:10:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.3,
+          "value_text": null,
+          "verified_by": "Second Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "7ad6913c-85e9-44c5-9e63-9eb82ee9f507",
+          "observed_at": "2026-12-20T10:00:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.1,
+          "value_text": null,
+          "verified_by": "George Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_high",
+          "flag_label": "Critical high",
+          "id": "75b645ee-5f55-4c23-b950-0613f7b2ee1b",
+          "observed_at": "2026-12-20T11:07:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 6.8,
+          "value_text": null,
+          "verified_by": "Second Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "0f08639b-c917-4dc5-bf15-8a81f3efdaa0",
+          "observed_at": "2026-12-20T12:02:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.2,
+          "value_text": null,
+          "verified_by": "Second Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "488cece8-762d-4041-9c67-fa701f7473fe",
+          "observed_at": "2026-12-20T13:06:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.4,
+          "value_text": null,
+          "verified_by": "Second Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        }
+      ],
+      "comparable_series": [
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "56b3622b-100f-4ed0-afe3-a63752ec5e88",
+          "observed_at": "2026-12-20T09:10:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.3,
+          "value_text": null,
+          "verified_by": "Second Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "7ad6913c-85e9-44c5-9e63-9eb82ee9f507",
+          "observed_at": "2026-12-20T10:00:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.1,
+          "value_text": null,
+          "verified_by": "George Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_high",
+          "flag_label": "Critical high",
+          "id": "75b645ee-5f55-4c23-b950-0613f7b2ee1b",
+          "observed_at": "2026-12-20T11:07:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 6.8,
+          "value_text": null,
+          "verified_by": "Second Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "0f08639b-c917-4dc5-bf15-8a81f3efdaa0",
+          "observed_at": "2026-12-20T12:02:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.2,
+          "value_text": null,
+          "verified_by": "Second Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "488cece8-762d-4041-9c67-fa701f7473fe",
+          "observed_at": "2026-12-20T13:06:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.4,
+          "value_text": null,
+          "verified_by": "Second Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        }
+      ]
+    },
+    "history": {
+      "measurement_code": "k",
+      "display_name": "Potassium",
+      "latest": {
+        "amended": false,
+        "change_marker": null,
+        "flag": "critical_low",
+        "flag_label": "Critical low",
+        "id": "488cece8-762d-4041-9c67-fa701f7473fe",
+        "observed_at": "2026-12-20T13:06:00+00:00",
+        "range": {
+          "age_high_value": null,
+          "age_low_value": 0,
+          "age_unit": "years",
+          "condition": null,
+          "critical": {
+            "high": 6.5,
+            "low": 2.5
+          },
+          "high": 5.1,
+          "low": 3.5,
+          "normal_text": null,
+          "sex": "any",
+          "text": "3.5 – 5.1"
+        },
+        "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+        "recorded_by": "Faith Technician",
+        "sensitive": false,
+        "source": "lab_result",
+        "status": "final",
+        "unit": "mmol/L",
+        "unit_differs": false,
+        "value": 2.4,
+        "value_text": null,
+        "verified_by": "Second Verifier",
+        "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+      },
+      "series": [
+        {
+          "amended": true,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "80d3f6b1-cf92-4f65-9dce-16bda810cea1",
+          "observed_at": "2026-12-20T09:00:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "amended",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.0,
+          "value_text": null,
+          "verified_by": "George Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "56b3622b-100f-4ed0-afe3-a63752ec5e88",
+          "observed_at": "2026-12-20T09:10:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.3,
+          "value_text": null,
+          "verified_by": "Second Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "7ad6913c-85e9-44c5-9e63-9eb82ee9f507",
+          "observed_at": "2026-12-20T10:00:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.1,
+          "value_text": null,
+          "verified_by": "George Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": true,
+          "change_marker": null,
+          "flag": "normal",
+          "flag_label": "Normal",
+          "id": "2ac6d2aa-2ecb-438a-9882-9687a64ff7d8",
+          "observed_at": "2026-12-20T11:00:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "amended",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 4.2,
+          "value_text": null,
+          "verified_by": "George Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_high",
+          "flag_label": "Critical high",
+          "id": "75b645ee-5f55-4c23-b950-0613f7b2ee1b",
+          "observed_at": "2026-12-20T11:07:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 6.8,
+          "value_text": null,
+          "verified_by": "Second Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": true,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "312b4fab-adc5-44ab-9db9-81b9ccebcd2d",
+          "observed_at": "2026-12-20T12:00:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "amended",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.1,
+          "value_text": null,
+          "verified_by": "George Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "0f08639b-c917-4dc5-bf15-8a81f3efdaa0",
+          "observed_at": "2026-12-20T12:02:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.2,
+          "value_text": null,
+          "verified_by": "Second Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": true,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "b99a1611-86ed-47ee-80ef-1aab39c73874",
+          "observed_at": "2026-12-20T13:00:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "amended",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.1,
+          "value_text": null,
+          "verified_by": "George Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "488cece8-762d-4041-9c67-fa701f7473fe",
+          "observed_at": "2026-12-20T13:06:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.4,
+          "value_text": null,
+          "verified_by": "Second Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        }
+      ],
+      "comparable_series": [
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "56b3622b-100f-4ed0-afe3-a63752ec5e88",
+          "observed_at": "2026-12-20T09:10:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.3,
+          "value_text": null,
+          "verified_by": "Second Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "7ad6913c-85e9-44c5-9e63-9eb82ee9f507",
+          "observed_at": "2026-12-20T10:00:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.1,
+          "value_text": null,
+          "verified_by": "George Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_high",
+          "flag_label": "Critical high",
+          "id": "75b645ee-5f55-4c23-b950-0613f7b2ee1b",
+          "observed_at": "2026-12-20T11:07:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 6.8,
+          "value_text": null,
+          "verified_by": "Second Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "0f08639b-c917-4dc5-bf15-8a81f3efdaa0",
+          "observed_at": "2026-12-20T12:02:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.2,
+          "value_text": null,
+          "verified_by": "Second Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        },
+        {
+          "amended": false,
+          "change_marker": null,
+          "flag": "critical_low",
+          "flag_label": "Critical low",
+          "id": "488cece8-762d-4041-9c67-fa701f7473fe",
+          "observed_at": "2026-12-20T13:06:00+00:00",
+          "range": {
+            "age_high_value": null,
+            "age_low_value": 0,
+            "age_unit": "years",
+            "condition": null,
+            "critical": {
+              "high": 6.5,
+              "low": 2.5
+            },
+            "high": 5.1,
+            "low": 3.5,
+            "normal_text": null,
+            "sex": "any",
+            "text": "3.5 – 5.1"
+          },
+          "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+          "recorded_by": "Faith Technician",
+          "sensitive": false,
+          "source": "lab_result",
+          "status": "final",
+          "unit": "mmol/L",
+          "unit_differs": false,
+          "value": 2.4,
+          "value_text": null,
+          "verified_by": "Second Verifier",
+          "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+        }
+      ]
+    }
+  },
+  "observations_item_s6": [
+    {
+      "id": "b99a1611-86ed-47ee-80ef-1aab39c73874",
+      "lab_item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+      "lab_result_id": "3945e0ac-ff69-4b5e-84df-41100abcf528",
+      "source_id": "lab_result:3945e0ac-ff69-4b5e-84df-41100abcf528",
+      "value_numeric": 2.1,
+      "unit": "mmol/L",
+      "flag": "critical_low",
+      "status": "amended",
+      "observed_at": "2026-12-20T13:00:00+00:00",
+      "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+      "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "verified_by_id": "64726aec-2261-4552-b764-920cb5b91213",
+      "recorded_by_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f"
+    },
+    {
+      "id": "488cece8-762d-4041-9c67-fa701f7473fe",
+      "lab_item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+      "lab_result_id": "d037b9a4-e07d-4d8e-b5ed-f847adc3e51e",
+      "source_id": "lab_result:d037b9a4-e07d-4d8e-b5ed-f847adc3e51e",
+      "value_numeric": 2.4,
+      "unit": "mmol/L",
+      "flag": "critical_low",
+      "status": "final",
+      "observed_at": "2026-12-20T13:06:00+00:00",
+      "range_text": "3.5 – 5.1; critical < 2.5 or > 6.5",
+      "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "verified_by_id": "a3c2f09a-ec87-40b4-8fff-bba42a9df60e",
+      "recorded_by_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f"
+    }
+  ],
+  "cleanup_ack_new": {
+    "status": 200,
+    "body": {
+      "data": {
+        "acknowledged_at": "2026-12-20T13:08:00+00:00",
+        "acknowledged_by": "Amina Ordering",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "acknowledged_on_behalf_of_name": null,
+        "acknowledgment_note": null,
+        "action_taken": "Cleanup acknowledgement of amended alert",
+        "age_minutes": 2,
+        "covering_for": null,
+        "current_level": 1,
+        "current_recipient": null,
+        "current_recipient_id": null,
+        "delivery_state": "delivered",
+        "escalated_at": null,
+        "escalated_to": [],
+        "escalation_history": [
+          {
+            "channels": [
+              "in_app"
+            ],
+            "error": null,
+            "id": "75eb32ff-a76f-4ba5-8148-8cbfd9319fb7",
+            "level": 1,
+            "notified_at": "2026-12-20T13:08:00+00:00",
+            "outcome": "acknowledged",
+            "recipient_name": "Amina Ordering",
+            "recipient_rule": "acknowledged",
+            "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          }
+        ],
+        "id": "a2c6d029-f612-402a-abf2-750785e6e132",
+        "is_covering": false,
+        "is_sensitive": false,
+        "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+        "last_notified_at": null,
+        "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+        "order_reference": "2601B661",
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "patient_name": "C4 Amend",
+        "patient_number": "MF-2026-000004",
+        "previous_alert_id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+        "released_at": "2026-12-20T13:06:00+00:00",
+        "test_name": "E2E TEST – NOT CLINICAL",
+        "visit_id": "20fd2b44-2dad-4377-9fc1-1342b1679336"
+      }
+    }
+  },
+  "new_alert_final": {
+    "id": "a2c6d029-f612-402a-abf2-750785e6e132",
+    "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+    "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+    "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+    "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "amendment_id": "adf90b73-4ab4-45d4-bfac-518b220d8d45",
+    "previous_alert_id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+    "released_at": "2026-12-20T13:06:00+00:00",
+    "current_level": 1,
+    "delivery_state": "delivered",
+    "current_recipient_id": null,
+    "last_notified_at": null,
+    "acknowledged_at": "2026-12-20T13:08:00+00:00",
+    "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "acknowledged_on_behalf": false,
+    "acknowledged_on_behalf_of": null,
+    "action_taken": "Cleanup acknowledgement of amended alert",
+    "acknowledgment_note": null,
+    "escalation_history": [
+      {
+        "id": "75eb32ff-a76f-4ba5-8148-8cbfd9319fb7",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "acknowledged",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-20T13:08:00+00:00",
+        "outcome": "acknowledged",
+        "error": null
+      }
+    ]
+  },
+  "delegation_revoke": {
+    "status": 200,
+    "body": {
+      "data": {
+        "active": false,
+        "created_at": "2026-12-19T12:04:42.954474+00:00",
+        "created_by": "Amina Ordering",
+        "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "delegate_name": "Brian Delegate",
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegator_name": "Amina Ordering",
+        "end_at": "2026-12-20T14:30:00+00:00",
+        "id": "d91ec2b6-3a22-4269-8009-0bef92f33af5",
+        "include_sensitive_results": false,
+        "lab_results_and_alerts": true,
+        "reason": "Step 8 amendment during covering delegation",
+        "revoke_reason": "Step 8 delegation amendment test complete",
+        "revoked_at": "2026-12-20T13:08:00+00:00",
+        "revoked_by": "Amina Ordering",
+        "revoked_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "start_at": "2026-12-20T12:50:00+00:00",
+        "status": "revoked"
+      }
+    }
+  },
+  "alerts_final": [
+    {
+      "id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+      "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+      "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+      "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "amendment_id": null,
+      "previous_alert_id": null,
+      "released_at": "2026-12-20T13:00:00+00:00",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "last_notified_at": "2026-12-20T13:00:00+00:00",
+      "acknowledged_at": "2026-12-20T13:00:00+00:00",
+      "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "action_taken": "Original critical alert acknowledged by ordering doctor",
+      "acknowledgment_note": null,
+      "escalation_history": [
+        {
+          "id": "0d2a4767-aa05-48df-920c-34534e5b60be",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "ordering_doctor",
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ],
+          "notified_at": "2026-12-20T13:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        },
+        {
+          "id": "1334c3b1-a311-4ea8-8ef0-30e04f657f5f",
+          "level": 1,
+          "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+          "recipient_rule": "ordering_doctor",
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ],
+          "notified_at": "2026-12-20T13:00:00+00:00",
+          "outcome": "notified",
+          "error": null
+        },
+        {
+          "id": "1eaa3751-e102-4e59-a0fc-55683cdfdf77",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "acknowledged",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-20T13:00:00+00:00",
+          "outcome": "acknowledged",
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "a2c6d029-f612-402a-abf2-750785e6e132",
+      "item_id": "79dee2cc-6d44-4b35-884d-670249c279a1",
+      "order_id": "2601b661-b13a-4c36-830c-436ed3fe5190",
+      "patient_id": "ee8edc65-84f9-4ff3-9b36-6116f9f0f13f",
+      "doctor_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "amendment_id": "adf90b73-4ab4-45d4-bfac-518b220d8d45",
+      "previous_alert_id": "871f5d72-00a0-4962-8bfe-dd8d343dfe4f",
+      "released_at": "2026-12-20T13:06:00+00:00",
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "current_recipient_id": null,
+      "last_notified_at": null,
+      "acknowledged_at": "2026-12-20T13:08:00+00:00",
+      "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "action_taken": "Cleanup acknowledgement of amended alert",
+      "acknowledgment_note": null,
+      "escalation_history": [
+        {
+          "id": "75eb32ff-a76f-4ba5-8148-8cbfd9319fb7",
+          "level": 1,
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "recipient_rule": "acknowledged",
+          "channels": [
+            "in_app"
+          ],
+          "notified_at": "2026-12-20T13:08:00+00:00",
+          "outcome": "acknowledged",
+          "error": null
+        }
+      ]
+    }
+  ]
+}
