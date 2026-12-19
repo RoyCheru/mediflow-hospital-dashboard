@@ -1,0 +1,355 @@
+{
+  "open_alerts_before_cleanup": [
+    {
+      "id": "5d29555d-1af4-40fe-ac6b-7827f87408a9",
+      "order_reference": "A631A682",
+      "current_level": 2,
+      "is_sensitive": false,
+      "current_recipient": "E2E Admin"
+    },
+    {
+      "id": "0fe9e4e7-ab4b-4ed2-ba2e-5a903a7e2223",
+      "order_reference": "ECC107AC",
+      "current_level": 2,
+      "is_sensitive": true,
+      "current_recipient": "E2E Admin"
+    }
+  ],
+  "cleanup_acknowledgements": [
+    {
+      "id": "5d29555d-1af4-40fe-ac6b-7827f87408a9",
+      "status": 200,
+      "acknowledged_by": "E2E Admin"
+    },
+    {
+      "id": "0fe9e4e7-ab4b-4ed2-ba2e-5a903a7e2223",
+      "status": 200,
+      "acknowledged_by": "E2E Admin"
+    }
+  ],
+  "open_alerts_after_cleanup": 0,
+  "lab_settings_before": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "ldl_method": "friedewald",
+        "require_separate_verifier": true
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:03:05 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "103",
+      "X-Request-Id": "3db842ca-9d45-4131-86d8-4bf0d94b3e04",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "escalation_before": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": true,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp",
+              "sms"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 30
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 2,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": null
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:03:05 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "375",
+      "X-Request-Id": "2e638381-c09a-476b-b0e3-f8896cc424d8",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "departments_before": {
+    "status": 200,
+    "body": {
+      "data": {
+        "items": [
+          {
+            "code": "E2E-CLINIC",
+            "description": "Synthetic department for critical-result E2E verification",
+            "head_name": "David Head",
+            "head_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+            "id": "2377c249-4d1f-48e0-98d1-50429eea0ec8",
+            "is_active": true,
+            "name": "E2E Clinical Department"
+          }
+        ]
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:03:05 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "290",
+      "X-Request-Id": "0d3a5cf6-ec69-4ac5-96e5-cf458192cbd8",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "notification_settings_before": {
+    "status": 200,
+    "body": {
+      "data": {
+        "claim_aging_days": [
+          14,
+          30,
+          60
+        ],
+        "default_sender_email": "no-reply@mediflow.local",
+        "default_sender_name": "MediFlow",
+        "queue_escalation_minutes": 20,
+        "queue_warning_minutes": 10,
+        "quiet_hours_end": "00:00",
+        "quiet_hours_start": "00:00",
+        "reminder_offsets": [
+          24,
+          2
+        ],
+        "retention_days": 90,
+        "retry_backoff_seconds": 0,
+        "retry_max_attempts": 1
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:03:05 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "329",
+      "X-Request-Id": "1208d98d-c738-4405-94ed-af2f949504d8",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "invalid_attempts": {
+    "timeout_zero": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "UNPROCESSABLE_ENTITY",
+          "details": {
+            "levels": [
+              "Level 1 timeout_minutes must be positive"
+            ]
+          },
+          "message": "Timeout must be a positive integer"
+        }
+      }
+    },
+    "timeout_negative": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "UNPROCESSABLE_ENTITY",
+          "details": {
+            "levels": [
+              "Level 1 timeout_minutes must be positive"
+            ]
+          },
+          "message": "Timeout must be a positive integer"
+        }
+      }
+    },
+    "timeout_float": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "UNPROCESSABLE_ENTITY",
+          "details": {
+            "levels": [
+              "Level 1 timeout_minutes must be positive"
+            ]
+          },
+          "message": "Timeout must be a positive integer"
+        }
+      }
+    },
+    "timeout_bool": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "UNPROCESSABLE_ENTITY",
+          "details": {
+            "levels": [
+              "Level 1 timeout_minutes must be positive"
+            ]
+          },
+          "message": "Timeout must be a positive integer"
+        }
+      }
+    },
+    "timeout_string": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "UNPROCESSABLE_ENTITY",
+          "details": {
+            "levels": [
+              "Level 1 timeout_minutes must be positive"
+            ]
+          },
+          "message": "Timeout must be a positive integer"
+        }
+      }
+    },
+    "duplicate_level": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "UNPROCESSABLE_ENTITY",
+          "details": {
+            "levels": [
+              "Duplicate level 1"
+            ]
+          },
+          "message": "Duplicate escalation level"
+        }
+      }
+    },
+    "empty_channels": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "UNPROCESSABLE_ENTITY",
+          "details": {
+            "levels": [
+              "Level 1 channels is required"
+            ]
+          },
+          "message": "Choose at least one channel for each level"
+        }
+      }
+    },
+    "invalid_rule": {
+      "status": 422,
+      "body": {
+        "error": {
+          "code": "UNPROCESSABLE_ENTITY",
+          "details": {
+            "levels": [
+              "Level 1: use role:admin or role:doctor (not PATIENT)"
+            ]
+          },
+          "message": "This role cannot receive critical-result escalations"
+        }
+      }
+    }
+  },
+  "no_clinician_save": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 1,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": "No clinician level is configured in the critical-alert escalation chain."
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:03:05 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "337",
+      "X-Request-Id": "c084e3b2-29a6-411c-8162-bf3e34c5e1a7",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "no_clinician_get": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 1,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": "No clinician level is configured in the critical-alert escalation chain."
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:03:05 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "337",
+      "X-Request-Id": "5147c0e4-8543-4d39-bdb2-c2048c70f7b8",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  }
+}

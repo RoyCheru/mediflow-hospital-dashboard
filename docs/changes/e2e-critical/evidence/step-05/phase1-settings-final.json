@@ -1,0 +1,970 @@
+{
+  "chain": [
+    {
+      "level": 1,
+      "recipient_rule": "ordering_doctor",
+      "timeout_minutes": 15,
+      "channels": [
+        "in_app",
+        "whatsapp"
+      ]
+    },
+    {
+      "level": 2,
+      "recipient_rule": "department_head",
+      "timeout_minutes": 15,
+      "channels": [
+        "whatsapp"
+      ]
+    },
+    {
+      "level": 3,
+      "recipient_rule": "role:admin",
+      "timeout_minutes": 15,
+      "channels": [
+        "in_app",
+        "whatsapp"
+      ]
+    }
+  ],
+  "unauthorized_attempts": {
+    "dr_a": {
+      "status": 403,
+      "code": "FORBIDDEN"
+    },
+    "dr_b": {
+      "status": 403,
+      "code": "FORBIDDEN"
+    },
+    "dr_c": {
+      "status": 403,
+      "code": "FORBIDDEN"
+    },
+    "dr_d": {
+      "status": 403,
+      "code": "FORBIDDEN"
+    },
+    "lab_tech": {
+      "status": 403,
+      "code": "FORBIDDEN"
+    },
+    "senior": {
+      "status": 403,
+      "code": "FORBIDDEN"
+    },
+    "reception": {
+      "status": 403,
+      "code": "FORBIDDEN"
+    },
+    "cashier": {
+      "status": 403,
+      "code": "FORBIDDEN"
+    }
+  },
+  "lab_manager_save": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "whatsapp"
+            ],
+            "level": 2,
+            "recipient_rule": "department_head",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 3,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:04:22 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "471",
+      "X-Request-Id": "c009af3b-f78b-49ea-9aa9-867ccf4b7cc6",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "admin_get_after": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "whatsapp"
+            ],
+            "level": 2,
+            "recipient_rule": "department_head",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 3,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:04:22 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "471",
+      "X-Request-Id": "de5d5e13-f7a6-42a6-95f8-3366187842c1",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "lab_manager_get_after": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "whatsapp"
+            ],
+            "level": 2,
+            "recipient_rule": "department_head",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 3,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:04:22 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "471",
+      "X-Request-Id": "9add22fc-81c4-4857-be2f-6691bca6bd5a",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "lab_settings": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "ldl_method": "friedewald",
+        "require_separate_verifier": true
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:04:22 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "103",
+      "X-Request-Id": "90dd62a2-33a8-4add-af3e-69818cb21d91",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "audit_events": {
+    "status": 200,
+    "body": {
+      "data": {
+        "items": [
+          {
+            "action": "lab.critical_chain_settings.update",
+            "actor_name": "E2E Admin",
+            "actor_role": "ADMIN",
+            "actor_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+            "after": {
+              "is_default": false,
+              "levels": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "level": 1,
+                  "recipient_rule": "role:admin",
+                  "timeout_minutes": 15
+                }
+              ],
+              "repeat_interval_minutes": null,
+              "require_action_note": false,
+              "unreviewed_overdue_minutes": null
+            },
+            "before": {
+              "is_default": true,
+              "levels": [
+                {
+                  "channels": [
+                    "in_app",
+                    "whatsapp",
+                    "sms"
+                  ],
+                  "level": 1,
+                  "recipient_rule": "ordering_doctor",
+                  "timeout_minutes": 30
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "level": 2,
+                  "recipient_rule": "role:admin",
+                  "timeout_minutes": null
+                }
+              ],
+              "repeat_interval_minutes": null,
+              "require_action_note": false,
+              "unreviewed_overdue_minutes": null
+            },
+            "created_at": "2026-12-19T11:00:00+00:00",
+            "entity_id": null,
+            "entity_type": "system_setting",
+            "id": "30a7585f-0fc2-4ba8-95ef-6fa605a049de",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "lab.critical_chain_settings.update",
+            "actor_name": "Hellen Manager",
+            "actor_role": "LAB_MANAGER",
+            "actor_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+            "after": {
+              "is_default": false,
+              "levels": [
+                {
+                  "channels": [
+                    "in_app",
+                    "whatsapp"
+                  ],
+                  "level": 1,
+                  "recipient_rule": "ordering_doctor",
+                  "timeout_minutes": 15
+                },
+                {
+                  "channels": [
+                    "whatsapp"
+                  ],
+                  "level": 2,
+                  "recipient_rule": "department_head",
+                  "timeout_minutes": 15
+                },
+                {
+                  "channels": [
+                    "in_app",
+                    "whatsapp"
+                  ],
+                  "level": 3,
+                  "recipient_rule": "role:admin",
+                  "timeout_minutes": 15
+                }
+              ],
+              "repeat_interval_minutes": null,
+              "require_action_note": false,
+              "unreviewed_overdue_minutes": null
+            },
+            "before": {
+              "is_default": false,
+              "levels": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "level": 1,
+                  "recipient_rule": "role:admin",
+                  "timeout_minutes": 15
+                }
+              ],
+              "repeat_interval_minutes": null,
+              "require_action_note": false,
+              "unreviewed_overdue_minutes": null
+            },
+            "created_at": "2026-12-19T11:00:00+00:00",
+            "entity_id": null,
+            "entity_type": "system_setting",
+            "id": "beca1b92-1082-48da-a00c-0574d455f355",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "lab.critical_chain_settings.update",
+            "actor_name": "E2E Admin",
+            "actor_role": "ADMIN",
+            "actor_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+            "after": {
+              "is_default": true,
+              "levels": [
+                {
+                  "channels": [
+                    "in_app",
+                    "whatsapp",
+                    "sms"
+                  ],
+                  "level": 1,
+                  "recipient_rule": "ordering_doctor",
+                  "timeout_minutes": 30
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "level": 2,
+                  "recipient_rule": "role:admin",
+                  "timeout_minutes": null
+                }
+              ],
+              "repeat_interval_minutes": null,
+              "require_action_note": false,
+              "unreviewed_overdue_minutes": null
+            },
+            "before": {
+              "is_default": false,
+              "levels": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "level": 1,
+                  "recipient_rule": "covering_doctor",
+                  "timeout_minutes": 30
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "level": 2,
+                  "recipient_rule": "role:admin",
+                  "timeout_minutes": null
+                }
+              ],
+              "repeat_interval_minutes": null,
+              "require_action_note": false,
+              "unreviewed_overdue_minutes": null
+            },
+            "created_at": "2026-12-19T10:05:00+00:00",
+            "entity_id": null,
+            "entity_type": "system_setting",
+            "id": "5b97efb5-10a3-482d-b23f-5b964d3d353f",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "lab.critical_chain_settings.update",
+            "actor_name": "E2E Admin",
+            "actor_role": "ADMIN",
+            "actor_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+            "after": {
+              "is_default": false,
+              "levels": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "level": 1,
+                  "recipient_rule": "covering_doctor",
+                  "timeout_minutes": 30
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "level": 2,
+                  "recipient_rule": "role:admin",
+                  "timeout_minutes": null
+                }
+              ],
+              "repeat_interval_minutes": null,
+              "require_action_note": false,
+              "unreviewed_overdue_minutes": null
+            },
+            "before": {
+              "is_default": false,
+              "levels": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "level": 1,
+                  "recipient_rule": "user:f7421485-0d54-48bc-908f-bae049fe1cb3",
+                  "timeout_minutes": 30
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "level": 2,
+                  "recipient_rule": "role:admin",
+                  "timeout_minutes": null
+                }
+              ],
+              "repeat_interval_minutes": null,
+              "require_action_note": false,
+              "unreviewed_overdue_minutes": null
+            },
+            "created_at": "2026-12-19T10:05:00+00:00",
+            "entity_id": null,
+            "entity_type": "system_setting",
+            "id": "edd3f676-aff8-4312-8c4b-0dd2b8b86c79",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "lab.critical_chain_settings.update",
+            "actor_name": "E2E Admin",
+            "actor_role": "ADMIN",
+            "actor_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+            "after": {
+              "is_default": false,
+              "levels": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "level": 1,
+                  "recipient_rule": "user:f7421485-0d54-48bc-908f-bae049fe1cb3",
+                  "timeout_minutes": 30
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "level": 2,
+                  "recipient_rule": "role:admin",
+                  "timeout_minutes": null
+                }
+              ],
+              "repeat_interval_minutes": null,
+              "require_action_note": false,
+              "unreviewed_overdue_minutes": null
+            },
+            "before": {
+              "is_default": true,
+              "levels": [
+                {
+                  "channels": [
+                    "in_app",
+                    "whatsapp",
+                    "sms"
+                  ],
+                  "level": 1,
+                  "recipient_rule": "ordering_doctor",
+                  "timeout_minutes": 30
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "level": 2,
+                  "recipient_rule": "role:admin",
+                  "timeout_minutes": null
+                }
+              ],
+              "repeat_interval_minutes": null,
+              "require_action_note": false,
+              "unreviewed_overdue_minutes": null
+            },
+            "created_at": "2026-12-19T10:05:00+00:00",
+            "entity_id": null,
+            "entity_type": "system_setting",
+            "id": "6e48dc92-0369-45f6-87ec-48c778f6a421",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "lab.critical_chain_settings.update",
+            "actor_name": "E2E Admin",
+            "actor_role": "ADMIN",
+            "actor_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+            "after": {
+              "is_default": true,
+              "levels": [
+                {
+                  "channels": [
+                    "in_app",
+                    "whatsapp",
+                    "sms"
+                  ],
+                  "level": 1,
+                  "recipient_rule": "ordering_doctor",
+                  "timeout_minutes": 30
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "level": 2,
+                  "recipient_rule": "role:admin",
+                  "timeout_minutes": null
+                }
+              ],
+              "repeat_interval_minutes": null,
+              "require_action_note": false,
+              "unreviewed_overdue_minutes": null
+            },
+            "before": {
+              "is_default": false,
+              "levels": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "level": 1,
+                  "recipient_rule": "covering_doctor",
+                  "timeout_minutes": 30
+                }
+              ],
+              "repeat_interval_minutes": null,
+              "require_action_note": false,
+              "unreviewed_overdue_minutes": null
+            },
+            "created_at": "2026-12-18T20:45:00+00:00",
+            "entity_id": null,
+            "entity_type": "system_setting",
+            "id": "3585d33a-e4fe-49b4-b9e3-6dd98ead7ec7",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          },
+          {
+            "action": "lab.critical_chain_settings.update",
+            "actor_name": "E2E Admin",
+            "actor_role": "ADMIN",
+            "actor_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+            "after": {
+              "is_default": false,
+              "levels": [
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "level": 1,
+                  "recipient_rule": "covering_doctor",
+                  "timeout_minutes": 30
+                }
+              ],
+              "repeat_interval_minutes": null,
+              "require_action_note": false,
+              "unreviewed_overdue_minutes": null
+            },
+            "before": {
+              "is_default": true,
+              "levels": [
+                {
+                  "channels": [
+                    "in_app",
+                    "whatsapp",
+                    "sms"
+                  ],
+                  "level": 1,
+                  "recipient_rule": "ordering_doctor",
+                  "timeout_minutes": 30
+                },
+                {
+                  "channels": [
+                    "in_app"
+                  ],
+                  "level": 2,
+                  "recipient_rule": "role:admin",
+                  "timeout_minutes": null
+                }
+              ],
+              "repeat_interval_minutes": null,
+              "require_action_note": false,
+              "unreviewed_overdue_minutes": null
+            },
+            "created_at": "2026-12-18T20:10:00+00:00",
+            "entity_id": null,
+            "entity_type": "system_setting",
+            "id": "15b84b3b-50ae-435c-9815-ecfe2ddc59e6",
+            "ip_address": "127.0.0.1",
+            "request_id": null,
+            "user_agent": "python-requests/2.34.2"
+          }
+        ],
+        "meta": {
+          "page": 1,
+          "page_size": 10,
+          "pages": 1,
+          "per_page": 10,
+          "total": 7
+        }
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:04:22 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "6873",
+      "X-Request-Id": "3b13e201-6151-49ad-9692-ee970c1d0d5f",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "audit_summary": [
+    {
+      "id": "30a7585f-0fc2-4ba8-95ef-6fa605a049de",
+      "action": "lab.critical_chain_settings.update",
+      "actor_name": "E2E Admin",
+      "actor_role": "ADMIN",
+      "before": {
+        "is_default": true,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp",
+              "sms"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 30
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 2,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": null
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null
+      },
+      "after": {
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 1,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null
+      },
+      "created_at": "2026-12-19T11:00:00+00:00"
+    },
+    {
+      "id": "beca1b92-1082-48da-a00c-0574d455f355",
+      "action": "lab.critical_chain_settings.update",
+      "actor_name": "Hellen Manager",
+      "actor_role": "LAB_MANAGER",
+      "before": {
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 1,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null
+      },
+      "after": {
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "whatsapp"
+            ],
+            "level": 2,
+            "recipient_rule": "department_head",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 3,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null
+      },
+      "created_at": "2026-12-19T11:00:00+00:00"
+    },
+    {
+      "id": "5b97efb5-10a3-482d-b23f-5b964d3d353f",
+      "action": "lab.critical_chain_settings.update",
+      "actor_name": "E2E Admin",
+      "actor_role": "ADMIN",
+      "before": {
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 1,
+            "recipient_rule": "covering_doctor",
+            "timeout_minutes": 30
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 2,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": null
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null
+      },
+      "after": {
+        "is_default": true,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp",
+              "sms"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 30
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 2,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": null
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null
+      },
+      "created_at": "2026-12-19T10:05:00+00:00"
+    },
+    {
+      "id": "edd3f676-aff8-4312-8c4b-0dd2b8b86c79",
+      "action": "lab.critical_chain_settings.update",
+      "actor_name": "E2E Admin",
+      "actor_role": "ADMIN",
+      "before": {
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 1,
+            "recipient_rule": "user:f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "timeout_minutes": 30
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 2,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": null
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null
+      },
+      "after": {
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 1,
+            "recipient_rule": "covering_doctor",
+            "timeout_minutes": 30
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 2,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": null
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null
+      },
+      "created_at": "2026-12-19T10:05:00+00:00"
+    },
+    {
+      "id": "6e48dc92-0369-45f6-87ec-48c778f6a421",
+      "action": "lab.critical_chain_settings.update",
+      "actor_name": "E2E Admin",
+      "actor_role": "ADMIN",
+      "before": {
+        "is_default": true,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp",
+              "sms"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 30
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 2,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": null
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null
+      },
+      "after": {
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 1,
+            "recipient_rule": "user:f7421485-0d54-48bc-908f-bae049fe1cb3",
+            "timeout_minutes": 30
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "level": 2,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": null
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null
+      },
+      "created_at": "2026-12-19T10:05:00+00:00"
+    }
+  ]
+}

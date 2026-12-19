@@ -1,0 +1,555 @@
+{
+  "order": {
+    "order_id": "ff9b4732-7537-4689-a8b8-6509a10e5216",
+    "order_reference": "FF9B4732",
+    "item_id": "0be34cf0-74af-4810-bfb5-5226442cb282",
+    "specimen_id": "6864db03-28ce-4f66-8e08-ab879a978b63",
+    "invoice_id": "59f1368e-68f0-46f0-95bd-03a70b9232e4",
+    "value": 2.3,
+    "alert_id": "fdd1b639-9321-419e-9911-7a05fb9312ed",
+    "alert_initial": {
+      "acknowledged_at": null,
+      "acknowledged_by": null,
+      "acknowledged_by_id": null,
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "acknowledged_on_behalf_of_name": null,
+      "acknowledgment_note": null,
+      "action_taken": null,
+      "age_minutes": 0,
+      "covering_for": null,
+      "current_level": 1,
+      "current_recipient": "Amina Ordering",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "delivery_state": "delivered",
+      "escalated_at": null,
+      "escalated_to": [],
+      "escalation_history": [
+        {
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ],
+          "error": null,
+          "id": "c641d201-291e-488a-8182-e991cf5d7845",
+          "level": 1,
+          "notified_at": "2026-12-19T11:45:00+00:00",
+          "outcome": "notified",
+          "recipient_name": "Amina Ordering",
+          "recipient_rule": "ordering_doctor",
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+        }
+      ],
+      "id": "fdd1b639-9321-419e-9911-7a05fb9312ed",
+      "is_covering": false,
+      "is_sensitive": false,
+      "item_id": "0be34cf0-74af-4810-bfb5-5226442cb282",
+      "last_notified_at": "2026-12-19T11:45:00+00:00",
+      "order_id": "ff9b4732-7537-4689-a8b8-6509a10e5216",
+      "order_reference": "FF9B4732",
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "patient_name": "C2 Critical",
+      "patient_number": "MF-2026-000002",
+      "previous_alert_id": null,
+      "released_at": "2026-12-19T11:45:00+00:00",
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+    },
+    "note": "Step 5 scenario B timeout change"
+  },
+  "after_release": {
+    "id": "fdd1b639-9321-419e-9911-7a05fb9312ed",
+    "order_id": "ff9b4732-7537-4689-a8b8-6509a10e5216",
+    "current_level": 1,
+    "delivery_state": "delivered",
+    "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "last_notified_at": "2026-12-19T11:45:00+00:00",
+    "acknowledged_at": null,
+    "acknowledged_by_id": null,
+    "acknowledged_on_behalf": false,
+    "action_taken": null,
+    "escalation_history": [
+      {
+        "id": "c641d201-291e-488a-8182-e991cf5d7845",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T11:45:00+00:00",
+        "outcome": "notified",
+        "error": null
+      }
+    ]
+  },
+  "settings_before_change": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "whatsapp"
+            ],
+            "level": 2,
+            "recipient_rule": "department_head",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 3,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:08:34 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "471",
+      "X-Request-Id": "6ece4c1f-173b-4852-ab9c-532807eda4f2",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "save_timeout_40": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 40
+          },
+          {
+            "channels": [
+              "whatsapp"
+            ],
+            "level": 2,
+            "recipient_rule": "department_head",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 3,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:08:35 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "471",
+      "X-Request-Id": "053a3b6d-3ae1-4bee-9209-02814db8ea32",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "settings_after_change": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 40
+          },
+          {
+            "channels": [
+              "whatsapp"
+            ],
+            "level": 2,
+            "recipient_rule": "department_head",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 3,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:08:35 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "471",
+      "X-Request-Id": "d44965a9-482b-4e37-b674-c18df248dd97",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "job_120000_old_deadline": {
+    "escalated": 0,
+    "minutes": 30
+  },
+  "alert_after_120000": {
+    "id": "fdd1b639-9321-419e-9911-7a05fb9312ed",
+    "order_id": "ff9b4732-7537-4689-a8b8-6509a10e5216",
+    "current_level": 1,
+    "delivery_state": "delivered",
+    "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "last_notified_at": "2026-12-19T11:45:00+00:00",
+    "acknowledged_at": null,
+    "acknowledged_by_id": null,
+    "acknowledged_on_behalf": false,
+    "action_taken": null,
+    "escalation_history": [
+      {
+        "id": "c641d201-291e-488a-8182-e991cf5d7845",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T11:45:00+00:00",
+        "outcome": "notified",
+        "error": null
+      }
+    ]
+  },
+  "job_122459": {
+    "escalated": 0,
+    "minutes": 30
+  },
+  "alert_after_122459": {
+    "id": "fdd1b639-9321-419e-9911-7a05fb9312ed",
+    "order_id": "ff9b4732-7537-4689-a8b8-6509a10e5216",
+    "current_level": 1,
+    "delivery_state": "delivered",
+    "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "last_notified_at": "2026-12-19T11:45:00+00:00",
+    "acknowledged_at": null,
+    "acknowledged_by_id": null,
+    "acknowledged_on_behalf": false,
+    "action_taken": null,
+    "escalation_history": [
+      {
+        "id": "c641d201-291e-488a-8182-e991cf5d7845",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T11:45:00+00:00",
+        "outcome": "notified",
+        "error": null
+      }
+    ]
+  },
+  "job_122500_new_deadline": {
+    "escalated": 1,
+    "minutes": 30
+  },
+  "alert_after_122500": {
+    "id": "fdd1b639-9321-419e-9911-7a05fb9312ed",
+    "order_id": "ff9b4732-7537-4689-a8b8-6509a10e5216",
+    "current_level": 2,
+    "delivery_state": "delivered",
+    "current_recipient_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+    "last_notified_at": "2026-12-19T12:25:00+00:00",
+    "acknowledged_at": null,
+    "acknowledged_by_id": null,
+    "acknowledged_on_behalf": false,
+    "action_taken": null,
+    "escalation_history": [
+      {
+        "id": "c641d201-291e-488a-8182-e991cf5d7845",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T11:45:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "402b8582-c4ef-4196-aebb-1f29da30d3d9",
+        "level": 2,
+        "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+        "recipient_rule": "department_head",
+        "channels": [
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T12:25:00+00:00",
+        "outcome": "notified",
+        "error": null
+      }
+    ]
+  },
+  "restore_chain": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "whatsapp"
+            ],
+            "level": 2,
+            "recipient_rule": "department_head",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 3,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:09:14 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "471",
+      "X-Request-Id": "2df74040-75cd-4362-a9ff-694c61a09402",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "cleanup_ack_dr_a": {
+    "status": 200,
+    "body": {
+      "data": {
+        "acknowledged_at": "2026-12-19T12:26:00+00:00",
+        "acknowledged_by": "Amina Ordering",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "acknowledged_on_behalf_of_name": null,
+        "acknowledgment_note": null,
+        "action_taken": "Scenario B cleanup after timeout change check",
+        "age_minutes": 41,
+        "covering_for": null,
+        "current_level": 2,
+        "current_recipient": "David Head",
+        "current_recipient_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+        "delivery_state": "delivered",
+        "escalated_at": "2026-12-19T12:25:00+00:00",
+        "escalated_to": [
+          "8b51580f-71aa-4bbd-8e0a-8a5edef49209"
+        ],
+        "escalation_history": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "error": null,
+            "id": "c641d201-291e-488a-8182-e991cf5d7845",
+            "level": 1,
+            "notified_at": "2026-12-19T11:45:00+00:00",
+            "outcome": "notified",
+            "recipient_name": "Amina Ordering",
+            "recipient_rule": "ordering_doctor",
+            "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          },
+          {
+            "channels": [
+              "whatsapp"
+            ],
+            "error": null,
+            "id": "402b8582-c4ef-4196-aebb-1f29da30d3d9",
+            "level": 2,
+            "notified_at": "2026-12-19T12:25:00+00:00",
+            "outcome": "notified",
+            "recipient_name": "David Head",
+            "recipient_rule": "department_head",
+            "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209"
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "error": null,
+            "id": "deb0b1fc-5ce5-4409-8e95-6289e9614374",
+            "level": 2,
+            "notified_at": "2026-12-19T12:26:00+00:00",
+            "outcome": "acknowledged",
+            "recipient_name": "Amina Ordering",
+            "recipient_rule": "acknowledged",
+            "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          }
+        ],
+        "id": "fdd1b639-9321-419e-9911-7a05fb9312ed",
+        "is_covering": false,
+        "is_sensitive": false,
+        "item_id": "0be34cf0-74af-4810-bfb5-5226442cb282",
+        "last_notified_at": "2026-12-19T12:25:00+00:00",
+        "order_id": "ff9b4732-7537-4689-a8b8-6509a10e5216",
+        "order_reference": "FF9B4732",
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "previous_alert_id": null,
+        "released_at": "2026-12-19T11:45:00+00:00",
+        "test_name": "E2E TEST – NOT CLINICAL",
+        "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:09:15 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "2079",
+      "X-Request-Id": "6b265a75-f3b3-47f3-ba13-0f0a44987161",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "alert_after_cleanup": {
+    "id": "fdd1b639-9321-419e-9911-7a05fb9312ed",
+    "order_id": "ff9b4732-7537-4689-a8b8-6509a10e5216",
+    "current_level": 2,
+    "delivery_state": "delivered",
+    "current_recipient_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+    "last_notified_at": "2026-12-19T12:25:00+00:00",
+    "acknowledged_at": "2026-12-19T12:26:00+00:00",
+    "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "acknowledged_on_behalf": false,
+    "action_taken": "Scenario B cleanup after timeout change check",
+    "escalation_history": [
+      {
+        "id": "c641d201-291e-488a-8182-e991cf5d7845",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T11:45:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "402b8582-c4ef-4196-aebb-1f29da30d3d9",
+        "level": 2,
+        "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+        "recipient_rule": "department_head",
+        "channels": [
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T12:25:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "deb0b1fc-5ce5-4409-8e95-6289e9614374",
+        "level": 2,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "acknowledged",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T12:26:00+00:00",
+        "outcome": "acknowledged",
+        "error": null
+      }
+    ]
+  }
+}

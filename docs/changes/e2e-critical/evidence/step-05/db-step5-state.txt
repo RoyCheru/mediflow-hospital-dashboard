@@ -1,0 +1,1454 @@
+=== Step 5 database evidence ===
+--- current settings, department head, quiet hours ---
+-[ RECORD 1 ]----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+key   | lab.critical_chain_repeat_minutes
+value | null
+-[ RECORD 2 ]----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+key   | lab.critical_escalation_chain
+value | [{"level": 1, "recipient_rule": "ordering_doctor", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}, {"level": 2, "recipient_rule": "department_head", "timeout_minutes": 15, "channels": ["whatsapp"]}, {"level": 3, "recipient_rule": "role:admin", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}]
+-[ RECORD 3 ]----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+key   | lab.critical_require_action_note
+value | false
+-[ RECORD 4 ]----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+key   | lab.unreviewed_overdue_minutes
+value | null
+-[ RECORD 5 ]----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+key   | quiet_hours_end
+value | "00:00"
+-[ RECORD 6 ]----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+key   | quiet_hours_start
+value | "00:00"
+
+
+--- department head ---
+-[ RECORD 1 ]+-------------------------------------
+id           | 2377c249-4d1f-48e0-98d1-50429eea0ec8
+name         | E2E Clinical Department
+head_user_id | 8b51580f-71aa-4bbd-8e0a-8a5edef49209
+
+
+--- latest escalation settings audits ---
+-[ RECORD 1 ]-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id            | c160983f-7416-4601-b0ea-1968100f9a2e
+action        | lab.critical_chain_settings.update
+actor_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+actor_role    | ADMIN
+before        | {"levels": [{"level": 1, "recipient_rule": "covering_doctor", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}, {"level": 2, "recipient_rule": "department_head", "timeout_minutes": 15, "channels": ["whatsapp"]}, {"level": 3, "recipient_rule": "role:admin", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}], "is_default": false, "require_action_note": false, "repeat_interval_minutes": null, "unreviewed_overdue_minutes": null}
+after         | {"levels": [{"level": 1, "recipient_rule": "ordering_doctor", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}, {"level": 2, "recipient_rule": "department_head", "timeout_minutes": 15, "channels": ["whatsapp"]}, {"level": 3, "recipient_rule": "role:admin", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}], "is_default": false, "require_action_note": false, "repeat_interval_minutes": null, "unreviewed_overdue_minutes": null}
+created_at    | 2026-12-19 15:26:00+00
+-[ RECORD 2 ]-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id            | 065bc938-f22f-4798-8056-fc44d3a4b81a
+action        | lab.critical_chain_settings.update
+actor_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+actor_role    | ADMIN
+before        | {"levels": [{"level": 1, "recipient_rule": "ordering_doctor", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}, {"level": 2, "recipient_rule": "department_head", "timeout_minutes": 15, "channels": ["whatsapp"]}, {"level": 3, "recipient_rule": "role:admin", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}], "is_default": false, "require_action_note": false, "repeat_interval_minutes": null, "unreviewed_overdue_minutes": null}
+after         | {"levels": [{"level": 1, "recipient_rule": "covering_doctor", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}, {"level": 2, "recipient_rule": "department_head", "timeout_minutes": 15, "channels": ["whatsapp"]}, {"level": 3, "recipient_rule": "role:admin", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}], "is_default": false, "require_action_note": false, "repeat_interval_minutes": null, "unreviewed_overdue_minutes": null}
+created_at    | 2026-12-19 15:00:00+00
+-[ RECORD 3 ]-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id            | aeb437f5-42ca-48d6-a5c7-e0dcbf23dd44
+action        | lab.critical_chain_settings.update
+actor_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+actor_role    | ADMIN
+before        | {"levels": [{"level": 1, "recipient_rule": "ordering_doctor", "timeout_minutes": 30, "channels": ["in_app", "whatsapp", "sms"]}, {"level": 2, "recipient_rule": "role:admin", "timeout_minutes": null, "channels": ["in_app"]}], "is_default": true, "require_action_note": false, "repeat_interval_minutes": null, "unreviewed_overdue_minutes": null}
+after         | {"levels": [{"level": 1, "recipient_rule": "ordering_doctor", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}, {"level": 2, "recipient_rule": "department_head", "timeout_minutes": 15, "channels": ["whatsapp"]}, {"level": 3, "recipient_rule": "role:admin", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}], "is_default": false, "require_action_note": false, "repeat_interval_minutes": null, "unreviewed_overdue_minutes": null}
+created_at    | 2026-12-19 14:00:00+00
+-[ RECORD 4 ]-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id            | 058647d1-4a11-4496-9bd4-2d53ad1be960
+action        | lab.critical_chain_settings.update
+actor_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+actor_role    | ADMIN
+before        | {"levels": [{"level": 1, "recipient_rule": "ordering_doctor", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}, {"level": 2, "recipient_rule": "department_head", "timeout_minutes": 15, "channels": ["whatsapp"]}, {"level": 3, "recipient_rule": "role:admin", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}], "is_default": false, "require_action_note": false, "repeat_interval_minutes": null, "unreviewed_overdue_minutes": null}
+after         | {"levels": [{"level": 1, "recipient_rule": "ordering_doctor", "timeout_minutes": 30, "channels": ["in_app", "whatsapp", "sms"]}, {"level": 2, "recipient_rule": "role:admin", "timeout_minutes": null, "channels": ["in_app"]}], "is_default": true, "require_action_note": false, "repeat_interval_minutes": null, "unreviewed_overdue_minutes": null}
+created_at    | 2026-12-19 13:00:00+00
+-[ RECORD 5 ]-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id            | 5390bca0-ea94-4f6e-9140-ebc1ca325f3c
+action        | lab.critical_chain_settings.update
+actor_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+actor_role    | ADMIN
+before        | {"levels": [{"level": 1, "recipient_rule": "ordering_doctor", "timeout_minutes": 40, "channels": ["in_app", "whatsapp"]}, {"level": 2, "recipient_rule": "department_head", "timeout_minutes": 15, "channels": ["whatsapp"]}, {"level": 3, "recipient_rule": "role:admin", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}], "is_default": false, "require_action_note": false, "repeat_interval_minutes": null, "unreviewed_overdue_minutes": null}
+after         | {"levels": [{"level": 1, "recipient_rule": "ordering_doctor", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}, {"level": 2, "recipient_rule": "department_head", "timeout_minutes": 15, "channels": ["whatsapp"]}, {"level": 3, "recipient_rule": "role:admin", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}], "is_default": false, "require_action_note": false, "repeat_interval_minutes": null, "unreviewed_overdue_minutes": null}
+created_at    | 2026-12-19 12:26:00+00
+-[ RECORD 6 ]-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id            | 10ffc913-1a1b-46b5-8e1a-ee1de6eaf2b9
+action        | lab.critical_chain_settings.update
+actor_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+actor_role    | ADMIN
+before        | {"levels": [{"level": 1, "recipient_rule": "ordering_doctor", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}, {"level": 2, "recipient_rule": "department_head", "timeout_minutes": 15, "channels": ["whatsapp"]}, {"level": 3, "recipient_rule": "role:admin", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}], "is_default": false, "require_action_note": false, "repeat_interval_minutes": null, "unreviewed_overdue_minutes": null}
+after         | {"levels": [{"level": 1, "recipient_rule": "ordering_doctor", "timeout_minutes": 40, "channels": ["in_app", "whatsapp"]}, {"level": 2, "recipient_rule": "department_head", "timeout_minutes": 15, "channels": ["whatsapp"]}, {"level": 3, "recipient_rule": "role:admin", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}], "is_default": false, "require_action_note": false, "repeat_interval_minutes": null, "unreviewed_overdue_minutes": null}
+created_at    | 2026-12-19 11:50:00+00
+-[ RECORD 7 ]-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id            | 30a7585f-0fc2-4ba8-95ef-6fa605a049de
+action        | lab.critical_chain_settings.update
+actor_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+actor_role    | ADMIN
+before        | {"levels": [{"level": 1, "recipient_rule": "ordering_doctor", "timeout_minutes": 30, "channels": ["in_app", "whatsapp", "sms"]}, {"level": 2, "recipient_rule": "role:admin", "timeout_minutes": null, "channels": ["in_app"]}], "is_default": true, "require_action_note": false, "repeat_interval_minutes": null, "unreviewed_overdue_minutes": null}
+after         | {"levels": [{"level": 1, "recipient_rule": "role:admin", "timeout_minutes": 15, "channels": ["in_app"]}], "is_default": false, "require_action_note": false, "repeat_interval_minutes": null, "unreviewed_overdue_minutes": null}
+created_at    | 2026-12-19 11:00:00+00
+-[ RECORD 8 ]-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id            | beca1b92-1082-48da-a00c-0574d455f355
+action        | lab.critical_chain_settings.update
+actor_user_id | ad86c4a9-b498-49ec-ae08-0a39fa2d7630
+actor_role    | LAB_MANAGER
+before        | {"levels": [{"level": 1, "recipient_rule": "role:admin", "timeout_minutes": 15, "channels": ["in_app"]}], "is_default": false, "require_action_note": false, "repeat_interval_minutes": null, "unreviewed_overdue_minutes": null}
+after         | {"levels": [{"level": 1, "recipient_rule": "ordering_doctor", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}, {"level": 2, "recipient_rule": "department_head", "timeout_minutes": 15, "channels": ["whatsapp"]}, {"level": 3, "recipient_rule": "role:admin", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}], "is_default": false, "require_action_note": false, "repeat_interval_minutes": null, "unreviewed_overdue_minutes": null}
+created_at    | 2026-12-19 11:00:00+00
+
+
+--- latest quiet-hours setting audits ---
+-[ RECORD 1 ]-+-----------------------------------------------------------
+action        | notification_settings.update
+actor_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+before        | {"quiet_hours_start": "16:00", "quiet_hours_end": "19:00"}
+after         | {"quiet_hours_start": "00:00", "quiet_hours_end": "00:00"}
+created_at    | 2026-12-19 14:30:00+00
+-[ RECORD 2 ]-+-----------------------------------------------------------
+action        | notification_settings.update
+actor_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+before        | {"quiet_hours_start": "00:00", "quiet_hours_end": "00:00"}
+after         | {"quiet_hours_start": "16:00", "quiet_hours_end": "19:00"}
+created_at    | 2026-12-19 14:00:00+00
+
+
+--- Step 5 C2 sensitive? orders and results ---
+-[ RECORD 1 ]------+-------------------------------------
+order_id           | dea95971-d911-4bc6-a47d-9e41b2376520
+ordering_doctor_id | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487
+item_id            | 8fd2ef04-540c-4a47-bf43-5adefb0941fb
+code               | E2EORD
+name               | E2E TEST – NOT CLINICAL
+is_sensitive       | f
+parameter_code     | k
+value_numeric      | 2.1
+flag               | critical_low
+result_status      | released
+released_at        | 2026-12-19 11:05:00+00
+-[ RECORD 2 ]------+-------------------------------------
+order_id           | ff9b4732-7537-4689-a8b8-6509a10e5216
+ordering_doctor_id | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487
+item_id            | 0be34cf0-74af-4810-bfb5-5226442cb282
+code               | E2EORD
+name               | E2E TEST – NOT CLINICAL
+is_sensitive       | f
+parameter_code     | k
+value_numeric      | 2.3
+flag               | critical_low
+result_status      | released
+released_at        | 2026-12-19 11:45:00+00
+-[ RECORD 3 ]------+-------------------------------------
+order_id           | 54190229-b11b-492b-8221-03968854ea75
+ordering_doctor_id | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487
+item_id            | 1a101b39-d13b-416e-ac75-fdd5ba0053ef
+code               | E2EORD
+name               | E2E TEST – NOT CLINICAL
+is_sensitive       | f
+parameter_code     | k
+value_numeric      | 2.4
+flag               | critical_low
+result_status      | released
+released_at        | 2026-12-19 12:30:00+00
+-[ RECORD 4 ]------+-------------------------------------
+order_id           | 4f90e2a6-1f2e-4af5-9f71-e71aeb7346f5
+ordering_doctor_id | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487
+item_id            | 08cfe3d4-0535-46fc-8227-e5c6a3288294
+code               | E2EORD
+name               | E2E TEST – NOT CLINICAL
+is_sensitive       | f
+parameter_code     | k
+value_numeric      | 2.1
+flag               | critical_low
+result_status      | released
+released_at        | 2026-12-19 13:00:00+00
+-[ RECORD 5 ]------+-------------------------------------
+order_id           | b5f4380d-64f7-4ef7-925a-c75adaead524
+ordering_doctor_id | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487
+item_id            | c68fcb79-c16a-4e1d-aa8e-a86a44739f65
+code               | E2EORD
+name               | E2E TEST – NOT CLINICAL
+is_sensitive       | f
+parameter_code     | k
+value_numeric      | 2.2
+flag               | critical_low
+result_status      | released
+released_at        | 2026-12-19 14:00:00+00
+-[ RECORD 6 ]------+-------------------------------------
+order_id           | 5b78d923-7e9d-47c3-8ca2-fa213d0e349e
+ordering_doctor_id | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487
+item_id            | 4be74daf-68cc-4465-a348-11c8d888f451
+code               | E2EORD
+name               | E2E TEST – NOT CLINICAL
+is_sensitive       | f
+parameter_code     | k
+value_numeric      | 2.1
+flag               | critical_low
+result_status      | released
+released_at        | 2026-12-19 14:35:00+00
+-[ RECORD 7 ]------+-------------------------------------
+order_id           | 2ea4fd54-0797-4db6-9553-dc10ad218f99
+ordering_doctor_id | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487
+item_id            | fc2c5e1e-f8e0-4e68-8013-6283f45408f6
+code               | E2EORD
+name               | E2E TEST – NOT CLINICAL
+is_sensitive       | f
+parameter_code     | k
+value_numeric      | 2.4
+flag               | critical_low
+result_status      | released
+released_at        | 2026-12-19 14:40:00+00
+-[ RECORD 8 ]------+-------------------------------------
+order_id           | cff231ba-7ff6-4897-9098-19deb0dfbd46
+ordering_doctor_id | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487
+item_id            | 0372a746-5f17-4e16-9851-3e1d86da0ec9
+code               | E2EORD
+name               | E2E TEST – NOT CLINICAL
+is_sensitive       | f
+parameter_code     | k
+value_numeric      | 2.1
+flag               | critical_low
+result_status      | released
+released_at        | 2026-12-19 15:00:00+00
+
+
+--- Step 5 alerts ---
+-[ RECORD 1 ]----------+-------------------------------------------------------------
+id                     | 0c130ba9-6378-48c0-b0e3-eb2ab5fa0e1c
+order_id               | dea95971-d911-4bc6-a47d-9e41b2376520
+item_id                | 8fd2ef04-540c-4a47-bf43-5adefb0941fb
+current_level          | 3
+delivery_state         | delivered
+current_recipient_id   | bba309a1-5e13-4e4a-9310-3eee3d696af9
+last_notified_at       | 2026-12-19 11:35:00+00
+escalated_at           | 2026-12-19 11:35:00+00
+acknowledged_at        | 2026-12-19 11:39:00+00
+acknowledged_by_id     | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+acknowledged_on_behalf | f
+action_taken           | Scenario A cleanup after chain timing checks
+-[ RECORD 2 ]----------+-------------------------------------------------------------
+id                     | fdd1b639-9321-419e-9911-7a05fb9312ed
+order_id               | ff9b4732-7537-4689-a8b8-6509a10e5216
+item_id                | 0be34cf0-74af-4810-bfb5-5226442cb282
+current_level          | 2
+delivery_state         | delivered
+current_recipient_id   | 8b51580f-71aa-4bbd-8e0a-8a5edef49209
+last_notified_at       | 2026-12-19 12:25:00+00
+escalated_at           | 2026-12-19 12:25:00+00
+acknowledged_at        | 2026-12-19 12:26:00+00
+acknowledged_by_id     | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+acknowledged_on_behalf | f
+action_taken           | Scenario B cleanup after timeout change check
+-[ RECORD 3 ]----------+-------------------------------------------------------------
+id                     | 6eebb5a6-5206-44b8-aba9-2753d2409567
+order_id               | 54190229-b11b-492b-8221-03968854ea75
+item_id                | 1a101b39-d13b-416e-ac75-fdd5ba0053ef
+current_level          | 3
+delivery_state         | delivered
+current_recipient_id   | bba309a1-5e13-4e4a-9310-3eee3d696af9
+last_notified_at       | 2026-12-19 12:45:00+00
+escalated_at           | 2026-12-19 12:45:00+00
+acknowledged_at        | 2026-12-19 12:46:00+00
+acknowledged_by_id     | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+acknowledged_on_behalf | f
+action_taken           | Scenario C cleanup after unresolvable head check
+-[ RECORD 4 ]----------+-------------------------------------------------------------
+id                     | ff6631d4-e90f-4e77-a8ab-8f00729d78fc
+order_id               | 4f90e2a6-1f2e-4af5-9f71-e71aeb7346f5
+item_id                | 08cfe3d4-0535-46fc-8227-e5c6a3288294
+current_level          | 2
+delivery_state         | delivered
+current_recipient_id   | bba309a1-5e13-4e4a-9310-3eee3d696af9
+last_notified_at       | 2026-12-19 13:30:00+00
+escalated_at           | 2026-12-19 13:30:00+00
+acknowledged_at        | 2026-12-19 13:31:00+00
+acknowledged_by_id     | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+acknowledged_on_behalf | f
+action_taken           | Scenario D cleanup after empty-chain fallback
+-[ RECORD 5 ]----------+-------------------------------------------------------------
+id                     | d0beeaa5-eeb0-4073-950b-b479dcdbfff2
+order_id               | b5f4380d-64f7-4ef7-925a-c75adaead524
+item_id                | c68fcb79-c16a-4e1d-aa8e-a86a44739f65
+current_level          | 3
+delivery_state         | delivered
+current_recipient_id   | bba309a1-5e13-4e4a-9310-3eee3d696af9
+last_notified_at       | 2026-12-19 14:30:00+00
+escalated_at           | 2026-12-19 14:30:00+00
+acknowledged_at        | 2026-12-19 14:30:00+00
+acknowledged_by_id     | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+acknowledged_on_behalf | f
+action_taken           | Scenario E cleanup after quiet-hours chain check
+-[ RECORD 6 ]----------+-------------------------------------------------------------
+id                     | f622e60e-8618-4351-8783-a0f054f8aab6
+order_id               | 5b78d923-7e9d-47c3-8ca2-fa213d0e349e
+item_id                | 4be74daf-68cc-4465-a348-11c8d888f451
+current_level          | 1
+delivery_state         | delivered
+current_recipient_id   | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+last_notified_at       | 2026-12-19 14:35:00+00
+escalated_at           | 
+acknowledged_at        | 2026-12-19 14:36:00+00
+acknowledged_by_id     | f7421485-0d54-48bc-908f-bae049fe1cb3
+acknowledged_on_behalf | t
+action_taken           | Covering doctor reviewed critical potassium and called ward
+-[ RECORD 7 ]----------+-------------------------------------------------------------
+id                     | 80a64818-cf74-452c-8fce-40616610f536
+order_id               | 2ea4fd54-0797-4db6-9553-dc10ad218f99
+item_id                | fc2c5e1e-f8e0-4e68-8013-6283f45408f6
+current_level          | 2
+delivery_state         | delivered
+current_recipient_id   | 8b51580f-71aa-4bbd-8e0a-8a5edef49209
+last_notified_at       | 2026-12-19 14:55:00+00
+escalated_at           | 2026-12-19 14:55:00+00
+acknowledged_at        | 2026-12-19 14:56:00+00
+acknowledged_by_id     | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+acknowledged_on_behalf | f
+action_taken           | Scenario G1 cleanup after delegation expiry
+-[ RECORD 8 ]----------+-------------------------------------------------------------
+id                     | 49218a3a-885d-483e-a9e0-78156fb3486c
+order_id               | cff231ba-7ff6-4897-9098-19deb0dfbd46
+item_id                | 0372a746-5f17-4e16-9851-3e1d86da0ec9
+current_level          | 2
+delivery_state         | delivered
+current_recipient_id   | 8b51580f-71aa-4bbd-8e0a-8a5edef49209
+last_notified_at       | 2026-12-19 15:25:00+00
+escalated_at           | 2026-12-19 15:25:00+00
+acknowledged_at        | 2026-12-19 15:26:00+00
+acknowledged_by_id     | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+acknowledged_on_behalf | f
+action_taken           | Scenario G2 cleanup after delegated reassignment timer check
+
+
+--- Step 5 escalation histories ---
+-[ RECORD 1 ]-----+-------------------------------------
+order_id          | dea95971-d911-4bc6-a47d-9e41b2376520
+alert_id          | 0c130ba9-6378-48c0-b0e3-eb2ab5fa0e1c
+level             | 1
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | ordering_doctor
+channels          | ["in_app", "whatsapp"]
+notified_at       | 2026-12-19 11:05:00+00
+outcome           | notified
+error             | 
+-[ RECORD 2 ]-----+-------------------------------------
+order_id          | dea95971-d911-4bc6-a47d-9e41b2376520
+alert_id          | 0c130ba9-6378-48c0-b0e3-eb2ab5fa0e1c
+level             | 2
+recipient_user_id | 8b51580f-71aa-4bbd-8e0a-8a5edef49209
+recipient_rule    | department_head
+channels          | ["whatsapp"]
+notified_at       | 2026-12-19 11:20:00+00
+outcome           | notified
+error             | 
+-[ RECORD 3 ]-----+-------------------------------------
+order_id          | dea95971-d911-4bc6-a47d-9e41b2376520
+alert_id          | 0c130ba9-6378-48c0-b0e3-eb2ab5fa0e1c
+level             | 3
+recipient_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+recipient_rule    | role:admin
+channels          | ["in_app", "whatsapp"]
+notified_at       | 2026-12-19 11:35:00+00
+outcome           | notified
+error             | 
+-[ RECORD 4 ]-----+-------------------------------------
+order_id          | dea95971-d911-4bc6-a47d-9e41b2376520
+alert_id          | 0c130ba9-6378-48c0-b0e3-eb2ab5fa0e1c
+level             | 3
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | acknowledged
+channels          | ["in_app"]
+notified_at       | 2026-12-19 11:39:00+00
+outcome           | acknowledged
+error             | 
+-[ RECORD 5 ]-----+-------------------------------------
+order_id          | ff9b4732-7537-4689-a8b8-6509a10e5216
+alert_id          | fdd1b639-9321-419e-9911-7a05fb9312ed
+level             | 1
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | ordering_doctor
+channels          | ["in_app", "whatsapp"]
+notified_at       | 2026-12-19 11:45:00+00
+outcome           | notified
+error             | 
+-[ RECORD 6 ]-----+-------------------------------------
+order_id          | ff9b4732-7537-4689-a8b8-6509a10e5216
+alert_id          | fdd1b639-9321-419e-9911-7a05fb9312ed
+level             | 2
+recipient_user_id | 8b51580f-71aa-4bbd-8e0a-8a5edef49209
+recipient_rule    | department_head
+channels          | ["whatsapp"]
+notified_at       | 2026-12-19 12:25:00+00
+outcome           | notified
+error             | 
+-[ RECORD 7 ]-----+-------------------------------------
+order_id          | ff9b4732-7537-4689-a8b8-6509a10e5216
+alert_id          | fdd1b639-9321-419e-9911-7a05fb9312ed
+level             | 2
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | acknowledged
+channels          | ["in_app"]
+notified_at       | 2026-12-19 12:26:00+00
+outcome           | acknowledged
+error             | 
+-[ RECORD 8 ]-----+-------------------------------------
+order_id          | 54190229-b11b-492b-8221-03968854ea75
+alert_id          | 6eebb5a6-5206-44b8-aba9-2753d2409567
+level             | 1
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | ordering_doctor
+channels          | ["in_app", "whatsapp"]
+notified_at       | 2026-12-19 12:30:00+00
+outcome           | notified
+error             | 
+-[ RECORD 9 ]-----+-------------------------------------
+order_id          | 54190229-b11b-492b-8221-03968854ea75
+alert_id          | 6eebb5a6-5206-44b8-aba9-2753d2409567
+level             | 2
+recipient_user_id | 
+recipient_rule    | department_head
+channels          | ["whatsapp"]
+notified_at       | 2026-12-19 12:45:00+00
+outcome           | skipped
+error             | No department head configured
+-[ RECORD 10 ]----+-------------------------------------
+order_id          | 54190229-b11b-492b-8221-03968854ea75
+alert_id          | 6eebb5a6-5206-44b8-aba9-2753d2409567
+level             | 3
+recipient_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+recipient_rule    | role:admin
+channels          | ["in_app", "whatsapp"]
+notified_at       | 2026-12-19 12:45:00+00
+outcome           | notified
+error             | 
+-[ RECORD 11 ]----+-------------------------------------
+order_id          | 54190229-b11b-492b-8221-03968854ea75
+alert_id          | 6eebb5a6-5206-44b8-aba9-2753d2409567
+level             | 3
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | acknowledged
+channels          | ["in_app"]
+notified_at       | 2026-12-19 12:46:00+00
+outcome           | acknowledged
+error             | 
+-[ RECORD 12 ]----+-------------------------------------
+order_id          | 4f90e2a6-1f2e-4af5-9f71-e71aeb7346f5
+alert_id          | ff6631d4-e90f-4e77-a8ab-8f00729d78fc
+level             | 1
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | ordering_doctor
+channels          | ["in_app", "whatsapp", "sms"]
+notified_at       | 2026-12-19 13:00:00+00
+outcome           | notified
+error             | 
+-[ RECORD 13 ]----+-------------------------------------
+order_id          | 4f90e2a6-1f2e-4af5-9f71-e71aeb7346f5
+alert_id          | ff6631d4-e90f-4e77-a8ab-8f00729d78fc
+level             | 2
+recipient_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+recipient_rule    | role:admin
+channels          | ["in_app"]
+notified_at       | 2026-12-19 13:30:00+00
+outcome           | notified
+error             | 
+-[ RECORD 14 ]----+-------------------------------------
+order_id          | 4f90e2a6-1f2e-4af5-9f71-e71aeb7346f5
+alert_id          | ff6631d4-e90f-4e77-a8ab-8f00729d78fc
+level             | 2
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | acknowledged
+channels          | ["in_app"]
+notified_at       | 2026-12-19 13:31:00+00
+outcome           | acknowledged
+error             | 
+-[ RECORD 15 ]----+-------------------------------------
+order_id          | b5f4380d-64f7-4ef7-925a-c75adaead524
+alert_id          | d0beeaa5-eeb0-4073-950b-b479dcdbfff2
+level             | 1
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | ordering_doctor
+channels          | ["in_app", "whatsapp"]
+notified_at       | 2026-12-19 14:00:00+00
+outcome           | notified
+error             | 
+-[ RECORD 16 ]----+-------------------------------------
+order_id          | b5f4380d-64f7-4ef7-925a-c75adaead524
+alert_id          | d0beeaa5-eeb0-4073-950b-b479dcdbfff2
+level             | 2
+recipient_user_id | 8b51580f-71aa-4bbd-8e0a-8a5edef49209
+recipient_rule    | department_head
+channels          | ["whatsapp"]
+notified_at       | 2026-12-19 14:15:00+00
+outcome           | notified
+error             | 
+-[ RECORD 17 ]----+-------------------------------------
+order_id          | b5f4380d-64f7-4ef7-925a-c75adaead524
+alert_id          | d0beeaa5-eeb0-4073-950b-b479dcdbfff2
+level             | 3
+recipient_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+recipient_rule    | role:admin
+channels          | ["in_app", "whatsapp"]
+notified_at       | 2026-12-19 14:30:00+00
+outcome           | notified
+error             | 
+-[ RECORD 18 ]----+-------------------------------------
+order_id          | b5f4380d-64f7-4ef7-925a-c75adaead524
+alert_id          | d0beeaa5-eeb0-4073-950b-b479dcdbfff2
+level             | 3
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | acknowledged
+channels          | ["in_app"]
+notified_at       | 2026-12-19 14:30:00+00
+outcome           | acknowledged
+error             | 
+-[ RECORD 19 ]----+-------------------------------------
+order_id          | 5b78d923-7e9d-47c3-8ca2-fa213d0e349e
+alert_id          | f622e60e-8618-4351-8783-a0f054f8aab6
+level             | 1
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | ordering_doctor
+channels          | ["in_app", "whatsapp"]
+notified_at       | 2026-12-19 14:35:00+00
+outcome           | notified
+error             | 
+-[ RECORD 20 ]----+-------------------------------------
+order_id          | 5b78d923-7e9d-47c3-8ca2-fa213d0e349e
+alert_id          | f622e60e-8618-4351-8783-a0f054f8aab6
+level             | 1
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+recipient_rule    | ordering_doctor
+channels          | ["in_app", "whatsapp"]
+notified_at       | 2026-12-19 14:35:00+00
+outcome           | notified
+error             | 
+-[ RECORD 21 ]----+-------------------------------------
+order_id          | 5b78d923-7e9d-47c3-8ca2-fa213d0e349e
+alert_id          | f622e60e-8618-4351-8783-a0f054f8aab6
+level             | 1
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+recipient_rule    | acknowledged
+channels          | ["in_app"]
+notified_at       | 2026-12-19 14:36:00+00
+outcome           | acknowledged
+error             | 
+-[ RECORD 22 ]----+-------------------------------------
+order_id          | 2ea4fd54-0797-4db6-9553-dc10ad218f99
+alert_id          | 80a64818-cf74-452c-8fce-40616610f536
+level             | 1
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | ordering_doctor
+channels          | ["in_app", "whatsapp"]
+notified_at       | 2026-12-19 14:40:00+00
+outcome           | notified
+error             | 
+-[ RECORD 23 ]----+-------------------------------------
+order_id          | 2ea4fd54-0797-4db6-9553-dc10ad218f99
+alert_id          | 80a64818-cf74-452c-8fce-40616610f536
+level             | 1
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+recipient_rule    | ordering_doctor
+channels          | ["in_app", "whatsapp"]
+notified_at       | 2026-12-19 14:40:00+00
+outcome           | notified
+error             | 
+-[ RECORD 24 ]----+-------------------------------------
+order_id          | 2ea4fd54-0797-4db6-9553-dc10ad218f99
+alert_id          | 80a64818-cf74-452c-8fce-40616610f536
+level             | 2
+recipient_user_id | 8b51580f-71aa-4bbd-8e0a-8a5edef49209
+recipient_rule    | department_head
+channels          | ["whatsapp"]
+notified_at       | 2026-12-19 14:55:00+00
+outcome           | notified
+error             | 
+-[ RECORD 25 ]----+-------------------------------------
+order_id          | 2ea4fd54-0797-4db6-9553-dc10ad218f99
+alert_id          | 80a64818-cf74-452c-8fce-40616610f536
+level             | 2
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | acknowledged
+channels          | ["in_app"]
+notified_at       | 2026-12-19 14:56:00+00
+outcome           | acknowledged
+error             | 
+-[ RECORD 26 ]----+-------------------------------------
+order_id          | cff231ba-7ff6-4897-9098-19deb0dfbd46
+alert_id          | 49218a3a-885d-483e-a9e0-78156fb3486c
+level             | 1
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+recipient_rule    | covering_doctor
+channels          | ["in_app", "whatsapp"]
+notified_at       | 2026-12-19 15:00:00+00
+outcome           | notified
+error             | 
+-[ RECORD 27 ]----+-------------------------------------
+order_id          | cff231ba-7ff6-4897-9098-19deb0dfbd46
+alert_id          | 49218a3a-885d-483e-a9e0-78156fb3486c
+level             | 1
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | ordering_doctor
+channels          | ["in_app", "whatsapp"]
+notified_at       | 2026-12-19 15:10:00+00
+outcome           | reassigned
+error             | Covering doctor access ended
+-[ RECORD 28 ]----+-------------------------------------
+order_id          | cff231ba-7ff6-4897-9098-19deb0dfbd46
+alert_id          | 49218a3a-885d-483e-a9e0-78156fb3486c
+level             | 2
+recipient_user_id | 8b51580f-71aa-4bbd-8e0a-8a5edef49209
+recipient_rule    | department_head
+channels          | ["whatsapp"]
+notified_at       | 2026-12-19 15:25:00+00
+outcome           | notified
+error             | 
+-[ RECORD 29 ]----+-------------------------------------
+order_id          | cff231ba-7ff6-4897-9098-19deb0dfbd46
+alert_id          | 49218a3a-885d-483e-a9e0-78156fb3486c
+level             | 2
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | acknowledged
+channels          | ["in_app"]
+notified_at       | 2026-12-19 15:26:00+00
+outcome           | acknowledged
+error             | 
+
+
+--- Step 5 notifications ---
+-[ RECORD 1 ]-----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 500a2811-1ed5-414e-bf8c-f421680aa19c
+recipient_user_id | f29ab540-60c5-4c8d-9948-5c40cbf9510f
+event_type        | lab.order_cleared
+body              | ROUTINE lab order DEA95971 for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:dea95971-d911-4bc6-a47d-9e41b2376520:f29ab540-60c5-4c8d-9948-5c40cbf9510f
+created_at        | 2026-12-19 10:06:18.093216+00
+-[ RECORD 2 ]-----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | f1cc2c52-16b2-40cc-99fe-0bc5f8d6ff2a
+recipient_user_id | 64726aec-2261-4552-b764-920cb5b91213
+event_type        | lab.order_cleared
+body              | ROUTINE lab order DEA95971 for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:dea95971-d911-4bc6-a47d-9e41b2376520:64726aec-2261-4552-b764-920cb5b91213
+created_at        | 2026-12-19 10:06:18.102789+00
+-[ RECORD 3 ]-----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | fcfcc875-37ea-4480-87bc-619ac3a2c1dc
+recipient_user_id | ad86c4a9-b498-49ec-ae08-0a39fa2d7630
+event_type        | lab.order_cleared
+body              | ROUTINE lab order DEA95971 for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:dea95971-d911-4bc6-a47d-9e41b2376520:ad86c4a9-b498-49ec-ae08-0a39fa2d7630
+created_at        | 2026-12-19 10:06:18.11077+00
+-[ RECORD 4 ]-----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | baf25918-d092-4897-91a9-2e4788fa009a
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.results_released
+body              | A lab report is ready for C2 Critical (order DEA95971).
+template_key      | lab_results_released
+status            | SENT
+dedupe_key        | lab.results_released:0fbc6bdcea3cccc4d04d94f7068d36b4:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-19 10:06:20.037776+00
+-[ RECORD 5 ]-----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 7cd43fc2-9d48-45d6-b0dc-b44afe8305f2
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.critical_result
+body              | Critical lab result awaiting your acknowledgment for C2 Critical (order DEA95971).
+template_key      | lab_critical_result
+status            | SENT
+dedupe_key        | lab.critical_result:0c130ba9-6378-48c0-b0e3-eb2ab5fa0e1c:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-19 10:06:20.191098+00
+-[ RECORD 6 ]-----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | b63fd445-1570-4664-bf74-8578d4189287
+recipient_user_id | 8b51580f-71aa-4bbd-8e0a-8a5edef49209
+event_type        | lab.critical_escalated
+body              | A critical lab result for C2 Critical (order DEA95971) has not been acknowledged by Amina Ordering after 15 minutes.
+template_key      | lab_critical_escalated
+status            | SENT
+dedupe_key        | lab.critical_escalated:0c130ba9-6378-48c0-b0e3-eb2ab5fa0e1c:level2:8b51580f-71aa-4bbd-8e0a-8a5edef49209
+created_at        | 2026-12-19 10:06:25.307938+00
+-[ RECORD 7 ]-----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 7ec08c2f-1610-4b48-8cf8-c07b04d6492a
+recipient_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+event_type        | lab.critical_escalated
+body              | A critical lab result for C2 Critical (order DEA95971) has not been acknowledged by Amina Ordering after 15 minutes.
+template_key      | lab_critical_escalated
+status            | SENT
+dedupe_key        | lab.critical_escalated:0c130ba9-6378-48c0-b0e3-eb2ab5fa0e1c:level3:bba309a1-5e13-4e4a-9310-3eee3d696af9
+created_at        | 2026-12-19 10:06:34.543041+00
+-[ RECORD 8 ]-----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 498ba6e3-b96b-43bc-a813-00f2e3bf45ab
+recipient_user_id | f29ab540-60c5-4c8d-9948-5c40cbf9510f
+event_type        | lab.order_cleared
+body              | ROUTINE lab order FF9B4732 for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:ff9b4732-7537-4689-a8b8-6509a10e5216:f29ab540-60c5-4c8d-9948-5c40cbf9510f
+created_at        | 2026-12-19 10:07:52.547015+00
+-[ RECORD 9 ]-----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 56dde9f2-7e30-4999-99d9-434873cc0278
+recipient_user_id | 64726aec-2261-4552-b764-920cb5b91213
+event_type        | lab.order_cleared
+body              | ROUTINE lab order FF9B4732 for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:ff9b4732-7537-4689-a8b8-6509a10e5216:64726aec-2261-4552-b764-920cb5b91213
+created_at        | 2026-12-19 10:07:52.564903+00
+-[ RECORD 10 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 8b6b8235-fe95-4a63-8128-63c57c64e3e8
+recipient_user_id | ad86c4a9-b498-49ec-ae08-0a39fa2d7630
+event_type        | lab.order_cleared
+body              | ROUTINE lab order FF9B4732 for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:ff9b4732-7537-4689-a8b8-6509a10e5216:ad86c4a9-b498-49ec-ae08-0a39fa2d7630
+created_at        | 2026-12-19 10:07:52.576209+00
+-[ RECORD 11 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 8cb5c0d1-5689-4d82-82f3-f40b162778d5
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.results_released
+body              | A lab report is ready for C2 Critical (order FF9B4732).
+template_key      | lab_results_released
+status            | SENT
+dedupe_key        | lab.results_released:b3d759e384cf06db26a7c4562c723b82:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-19 10:07:56.016758+00
+-[ RECORD 12 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 29b0b43b-6be6-4a62-aedc-7971334c90aa
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.critical_result
+body              | Critical lab result awaiting your acknowledgment for C2 Critical (order FF9B4732).
+template_key      | lab_critical_result
+status            | SENT
+dedupe_key        | lab.critical_result:fdd1b639-9321-419e-9911-7a05fb9312ed:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-19 10:07:56.340929+00
+-[ RECORD 13 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 8eb1e490-064b-4038-8e51-600ab0efb968
+recipient_user_id | 8b51580f-71aa-4bbd-8e0a-8a5edef49209
+event_type        | lab.critical_escalated
+body              | A critical lab result for C2 Critical (order FF9B4732) has not been acknowledged by Amina Ordering after 40 minutes.
+template_key      | lab_critical_escalated
+status            | SENT
+dedupe_key        | lab.critical_escalated:fdd1b639-9321-419e-9911-7a05fb9312ed:level2:8b51580f-71aa-4bbd-8e0a-8a5edef49209
+created_at        | 2026-12-19 10:08:57.985377+00
+-[ RECORD 14 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 3cebe9b2-ad27-46f0-9a8b-cb5b2f0a1d97
+recipient_user_id | 64726aec-2261-4552-b764-920cb5b91213
+event_type        | lab.order_cleared
+body              | ROUTINE lab order 54190229 for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:54190229-b11b-492b-8221-03968854ea75:64726aec-2261-4552-b764-920cb5b91213
+created_at        | 2026-12-19 10:11:02.411836+00
+-[ RECORD 15 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | a343d459-4371-4c07-9d37-a4253b71bfb2
+recipient_user_id | ad86c4a9-b498-49ec-ae08-0a39fa2d7630
+event_type        | lab.order_cleared
+body              | ROUTINE lab order 54190229 for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:54190229-b11b-492b-8221-03968854ea75:ad86c4a9-b498-49ec-ae08-0a39fa2d7630
+created_at        | 2026-12-19 10:11:02.425376+00
+-[ RECORD 16 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 5d229278-1226-4679-a0b5-aa9fc2f433c4
+recipient_user_id | f29ab540-60c5-4c8d-9948-5c40cbf9510f
+event_type        | lab.order_cleared
+body              | ROUTINE lab order 54190229 for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:54190229-b11b-492b-8221-03968854ea75:f29ab540-60c5-4c8d-9948-5c40cbf9510f
+created_at        | 2026-12-19 10:11:02.439911+00
+-[ RECORD 17 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 188db2d4-db51-47ed-a27c-adb637ef1c58
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.results_released
+body              | A lab report is ready for C2 Critical (order 54190229).
+template_key      | lab_results_released
+status            | SENT
+dedupe_key        | lab.results_released:5a3f70e2dfd0c29da12cc426dc6f80d7:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-19 10:11:05.013505+00
+-[ RECORD 18 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | a661b874-eb14-458d-8c05-773fa0d273b4
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.critical_result
+body              | Critical lab result awaiting your acknowledgment for C2 Critical (order 54190229).
+template_key      | lab_critical_result
+status            | SENT
+dedupe_key        | lab.critical_result:6eebb5a6-5206-44b8-aba9-2753d2409567:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-19 10:11:05.187617+00
+-[ RECORD 19 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 6bfae9a2-e65d-4836-83fb-7bc4f4cb80d3
+recipient_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+event_type        | lab.critical_escalated
+body              | A critical lab result for C2 Critical (order 54190229) has not been acknowledged by Amina Ordering after 15 minutes.
+template_key      | lab_critical_escalated
+status            | SENT
+dedupe_key        | lab.critical_escalated:6eebb5a6-5206-44b8-aba9-2753d2409567:level3:bba309a1-5e13-4e4a-9310-3eee3d696af9
+created_at        | 2026-12-19 10:11:18.538545+00
+-[ RECORD 20 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 1645bd29-4c2f-4a3d-a27f-5b277c1fe4d5
+recipient_user_id | f29ab540-60c5-4c8d-9948-5c40cbf9510f
+event_type        | lab.order_cleared
+body              | ROUTINE lab order 4F90E2A6 for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:4f90e2a6-1f2e-4af5-9f71-e71aeb7346f5:f29ab540-60c5-4c8d-9948-5c40cbf9510f
+created_at        | 2026-12-19 10:12:06.913955+00
+-[ RECORD 21 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | dcfdbf3a-c239-4787-8140-b4858e60622f
+recipient_user_id | 64726aec-2261-4552-b764-920cb5b91213
+event_type        | lab.order_cleared
+body              | ROUTINE lab order 4F90E2A6 for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:4f90e2a6-1f2e-4af5-9f71-e71aeb7346f5:64726aec-2261-4552-b764-920cb5b91213
+created_at        | 2026-12-19 10:12:06.92735+00
+-[ RECORD 22 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 28c67abd-4734-4487-b165-d09e1057e392
+recipient_user_id | ad86c4a9-b498-49ec-ae08-0a39fa2d7630
+event_type        | lab.order_cleared
+body              | ROUTINE lab order 4F90E2A6 for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:4f90e2a6-1f2e-4af5-9f71-e71aeb7346f5:ad86c4a9-b498-49ec-ae08-0a39fa2d7630
+created_at        | 2026-12-19 10:12:06.93888+00
+-[ RECORD 23 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 3f12c385-530c-48b0-a7e2-b81ff8d76a05
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.results_released
+body              | A lab report is ready for C2 Critical (order 4F90E2A6).
+template_key      | lab_results_released
+status            | SENT
+dedupe_key        | lab.results_released:1dc1f81c4dc0ca6efe957ab8a01472c9:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-19 10:12:09.858986+00
+-[ RECORD 24 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 96ab4be9-283b-42c7-a368-adb4f698e00f
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.critical_result
+body              | Critical lab result awaiting your acknowledgment for C2 Critical (order 4F90E2A6).
+template_key      | lab_critical_result
+status            | SENT
+dedupe_key        | lab.critical_result:ff6631d4-e90f-4e77-a8ab-8f00729d78fc:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-19 10:12:10.071393+00
+-[ RECORD 25 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | a47fb0c1-4b5d-495e-8f2f-d73a32edb649
+recipient_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+event_type        | lab.critical_escalated
+body              | A critical lab result for C2 Critical (order 4F90E2A6) has not been acknowledged by Amina Ordering after 30 minutes.
+template_key      | lab_critical_escalated
+status            | SENT
+dedupe_key        | lab.critical_escalated:ff6631d4-e90f-4e77-a8ab-8f00729d78fc:level2:bba309a1-5e13-4e4a-9310-3eee3d696af9
+created_at        | 2026-12-19 10:12:23.523438+00
+-[ RECORD 26 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | b065739b-3101-44b6-9778-b7b5634d3986
+recipient_user_id | f29ab540-60c5-4c8d-9948-5c40cbf9510f
+event_type        | lab.order_cleared
+body              | ROUTINE lab order B5F4380D for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:b5f4380d-64f7-4ef7-925a-c75adaead524:f29ab540-60c5-4c8d-9948-5c40cbf9510f
+created_at        | 2026-12-19 10:13:13.261727+00
+-[ RECORD 27 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | ced817a8-cac8-48dd-af96-848c5b1a877d
+recipient_user_id | 64726aec-2261-4552-b764-920cb5b91213
+event_type        | lab.order_cleared
+body              | ROUTINE lab order B5F4380D for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:b5f4380d-64f7-4ef7-925a-c75adaead524:64726aec-2261-4552-b764-920cb5b91213
+created_at        | 2026-12-19 10:13:13.270509+00
+-[ RECORD 28 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | c4d560b9-b2f0-431c-b6b4-80bf116cdb10
+recipient_user_id | ad86c4a9-b498-49ec-ae08-0a39fa2d7630
+event_type        | lab.order_cleared
+body              | ROUTINE lab order B5F4380D for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:b5f4380d-64f7-4ef7-925a-c75adaead524:ad86c4a9-b498-49ec-ae08-0a39fa2d7630
+created_at        | 2026-12-19 10:13:13.276941+00
+-[ RECORD 29 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 4211cdb7-7e8a-497a-89b6-45d61ea2473b
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.results_released
+body              | A lab report is ready for C2 Critical (order B5F4380D).
+template_key      | lab_results_released
+status            | SENT
+dedupe_key        | lab.results_released:b6ab6b253b28eddde852f70613340000:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-19 10:13:15.358147+00
+-[ RECORD 30 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 1d3156a2-3650-4e43-8d00-5f80a6fdf006
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.critical_result
+body              | Critical lab result awaiting your acknowledgment for C2 Critical (order B5F4380D).
+template_key      | lab_critical_result
+status            | SENT
+dedupe_key        | lab.critical_result:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-19 10:13:15.524138+00
+-[ RECORD 31 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | ac69fa79-e048-41ee-8641-41f602a573b9
+recipient_user_id | 8b51580f-71aa-4bbd-8e0a-8a5edef49209
+event_type        | lab.critical_escalated
+body              | A critical lab result for C2 Critical (order B5F4380D) has not been acknowledged by Amina Ordering after 15 minutes.
+template_key      | lab_critical_escalated
+status            | SENT
+dedupe_key        | lab.critical_escalated:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:level2:8b51580f-71aa-4bbd-8e0a-8a5edef49209
+created_at        | 2026-12-19 10:13:29.229759+00
+-[ RECORD 32 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 94719ae8-22b3-4f16-b4f1-5f89194a210a
+recipient_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+event_type        | lab.critical_escalated
+body              | A critical lab result for C2 Critical (order B5F4380D) has not been acknowledged by Amina Ordering after 15 minutes.
+template_key      | lab_critical_escalated
+status            | SENT
+dedupe_key        | lab.critical_escalated:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:level3:bba309a1-5e13-4e4a-9310-3eee3d696af9
+created_at        | 2026-12-19 10:13:35.874979+00
+-[ RECORD 33 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 01ddf758-29c9-4409-8922-889acd394de6
+recipient_user_id | f29ab540-60c5-4c8d-9948-5c40cbf9510f
+event_type        | lab.order_cleared
+body              | ROUTINE lab order 5B78D923 for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:5b78d923-7e9d-47c3-8ca2-fa213d0e349e:f29ab540-60c5-4c8d-9948-5c40cbf9510f
+created_at        | 2026-12-19 10:14:20.208662+00
+-[ RECORD 34 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 9c9146f1-85a8-435c-9357-8870a4059676
+recipient_user_id | 64726aec-2261-4552-b764-920cb5b91213
+event_type        | lab.order_cleared
+body              | ROUTINE lab order 5B78D923 for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:5b78d923-7e9d-47c3-8ca2-fa213d0e349e:64726aec-2261-4552-b764-920cb5b91213
+created_at        | 2026-12-19 10:14:20.222551+00
+-[ RECORD 35 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | f995e01d-409c-4091-a554-8a7efdd31e27
+recipient_user_id | ad86c4a9-b498-49ec-ae08-0a39fa2d7630
+event_type        | lab.order_cleared
+body              | ROUTINE lab order 5B78D923 for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:5b78d923-7e9d-47c3-8ca2-fa213d0e349e:ad86c4a9-b498-49ec-ae08-0a39fa2d7630
+created_at        | 2026-12-19 10:14:20.24515+00
+-[ RECORD 36 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | ed16b9f7-9c93-4355-87ac-2d0499c688c9
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.results_released
+body              | A lab report is ready for C2 Critical (order 5B78D923).
+template_key      | lab_results_released
+status            | SENT
+dedupe_key        | lab.results_released:fe3fbdadc054cc77221aa9338b34b80b:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-19 10:14:22.42798+00
+-[ RECORD 37 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 7aac6919-d60a-4e7e-b24e-0a3e475a6388
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+event_type        | lab.results_released
+body              | A lab report is ready for C2 Critical (order 5B78D923).
+template_key      | lab_results_released
+status            | SENT
+dedupe_key        | lab.results_released:fe3fbdadc054cc77221aa9338b34b80b:f7421485-0d54-48bc-908f-bae049fe1cb3
+created_at        | 2026-12-19 10:14:22.436877+00
+-[ RECORD 38 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 3bb6f810-1a43-4a44-9f36-ae57dc4fc4ab
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.critical_result
+body              | Critical lab result awaiting your acknowledgment for C2 Critical (order 5B78D923).
+template_key      | lab_critical_result
+status            | SENT
+dedupe_key        | lab.critical_result:f622e60e-8618-4351-8783-a0f054f8aab6:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-19 10:14:22.561555+00
+-[ RECORD 39 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 5ea7534f-c3a2-4758-83fe-e9981946f531
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+event_type        | lab.critical_result
+body              | Critical lab result awaiting your acknowledgment for C2 Critical (order 5B78D923). You are covering for Amina Ordering.
+template_key      | lab_critical_result
+status            | SENT
+dedupe_key        | lab.critical_result:f622e60e-8618-4351-8783-a0f054f8aab6:f7421485-0d54-48bc-908f-bae049fe1cb3
+created_at        | 2026-12-19 10:14:22.660693+00
+-[ RECORD 40 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | e3552950-9191-451d-84b5-d52b05aa2af9
+recipient_user_id | f29ab540-60c5-4c8d-9948-5c40cbf9510f
+event_type        | lab.order_cleared
+body              | ROUTINE lab order 2EA4FD54 for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:2ea4fd54-0797-4db6-9553-dc10ad218f99:f29ab540-60c5-4c8d-9948-5c40cbf9510f
+created_at        | 2026-12-19 10:19:44.039252+00
+-[ RECORD 41 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 11d08152-7b85-4f2a-9b9e-5c1d6ebcbf26
+recipient_user_id | 64726aec-2261-4552-b764-920cb5b91213
+event_type        | lab.order_cleared
+body              | ROUTINE lab order 2EA4FD54 for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:2ea4fd54-0797-4db6-9553-dc10ad218f99:64726aec-2261-4552-b764-920cb5b91213
+created_at        | 2026-12-19 10:19:44.051982+00
+-[ RECORD 42 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | d3616eec-b37e-4019-851b-52fcc0d831dc
+recipient_user_id | ad86c4a9-b498-49ec-ae08-0a39fa2d7630
+event_type        | lab.order_cleared
+body              | ROUTINE lab order 2EA4FD54 for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:2ea4fd54-0797-4db6-9553-dc10ad218f99:ad86c4a9-b498-49ec-ae08-0a39fa2d7630
+created_at        | 2026-12-19 10:19:44.063829+00
+-[ RECORD 43 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 899acd25-72bb-4d9c-a6ea-a006d394b28d
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.results_released
+body              | A lab report is ready for C2 Critical (order 2EA4FD54).
+template_key      | lab_results_released
+status            | SENT
+dedupe_key        | lab.results_released:c9bc3fe12b7eb5f35d40ea545ebff5d8:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-19 10:19:45.618437+00
+-[ RECORD 44 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 61699c5f-adab-4ae6-beff-05bbb05b2813
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+event_type        | lab.results_released
+body              | A lab report is ready for C2 Critical (order 2EA4FD54).
+template_key      | lab_results_released
+status            | SENT
+dedupe_key        | lab.results_released:c9bc3fe12b7eb5f35d40ea545ebff5d8:f7421485-0d54-48bc-908f-bae049fe1cb3
+created_at        | 2026-12-19 10:19:45.627872+00
+-[ RECORD 45 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 161e3789-e427-4d97-97b4-0be268140c4b
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.critical_result
+body              | Critical lab result awaiting your acknowledgment for C2 Critical (order 2EA4FD54).
+template_key      | lab_critical_result
+status            | SENT
+dedupe_key        | lab.critical_result:80a64818-cf74-452c-8fce-40616610f536:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-19 10:19:45.743458+00
+-[ RECORD 46 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 4f711811-41fd-4408-80c2-dec07ebee176
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+event_type        | lab.critical_result
+body              | Critical lab result awaiting your acknowledgment for C2 Critical (order 2EA4FD54). You are covering for Amina Ordering.
+template_key      | lab_critical_result
+status            | SENT
+dedupe_key        | lab.critical_result:80a64818-cf74-452c-8fce-40616610f536:f7421485-0d54-48bc-908f-bae049fe1cb3
+created_at        | 2026-12-19 10:19:45.841322+00
+-[ RECORD 47 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 296be0cf-069d-40fd-9d0b-36a47aa5198d
+recipient_user_id | 8b51580f-71aa-4bbd-8e0a-8a5edef49209
+event_type        | lab.critical_escalated
+body              | A critical lab result for C2 Critical (order 2EA4FD54) has not been acknowledged by Amina Ordering after 15 minutes.
+template_key      | lab_critical_escalated
+status            | SENT
+dedupe_key        | lab.critical_escalated:80a64818-cf74-452c-8fce-40616610f536:level2:8b51580f-71aa-4bbd-8e0a-8a5edef49209
+created_at        | 2026-12-19 10:19:55.793584+00
+-[ RECORD 48 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | e1208e4a-849f-4c44-aea7-c1cc60423031
+recipient_user_id | f29ab540-60c5-4c8d-9948-5c40cbf9510f
+event_type        | lab.order_cleared
+body              | ROUTINE lab order CFF231BA for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:cff231ba-7ff6-4897-9098-19deb0dfbd46:f29ab540-60c5-4c8d-9948-5c40cbf9510f
+created_at        | 2026-12-19 10:21:35.27772+00
+-[ RECORD 49 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 2fbf045a-640d-43bc-8374-ca171cbef8f8
+recipient_user_id | 64726aec-2261-4552-b764-920cb5b91213
+event_type        | lab.order_cleared
+body              | ROUTINE lab order CFF231BA for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:cff231ba-7ff6-4897-9098-19deb0dfbd46:64726aec-2261-4552-b764-920cb5b91213
+created_at        | 2026-12-19 10:21:35.298688+00
+-[ RECORD 50 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | e8c42be0-c5d9-4bc9-9442-197d1ae9ebfc
+recipient_user_id | ad86c4a9-b498-49ec-ae08-0a39fa2d7630
+event_type        | lab.order_cleared
+body              | ROUTINE lab order CFF231BA for C2 Critical is cleared for collection.
+template_key      | lab_order_cleared
+status            | SENT
+dedupe_key        | lab.order_cleared:cff231ba-7ff6-4897-9098-19deb0dfbd46:ad86c4a9-b498-49ec-ae08-0a39fa2d7630
+created_at        | 2026-12-19 10:21:35.318604+00
+-[ RECORD 51 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | 4c59b280-a961-402e-8a03-5bd30b5d7c1e
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.results_released
+body              | A lab report is ready for C2 Critical (order CFF231BA).
+template_key      | lab_results_released
+status            | SENT
+dedupe_key        | lab.results_released:19d87e4f7836b5cb2cfd1211ef4ab77d:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-19 10:21:43.75617+00
+-[ RECORD 52 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | c5c27942-c3c9-4ac4-9df3-8ca1739b77a4
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+event_type        | lab.results_released
+body              | A lab report is ready for C2 Critical (order CFF231BA).
+template_key      | lab_results_released
+status            | SENT
+dedupe_key        | lab.results_released:19d87e4f7836b5cb2cfd1211ef4ab77d:f7421485-0d54-48bc-908f-bae049fe1cb3
+created_at        | 2026-12-19 10:21:43.767273+00
+-[ RECORD 53 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | a558e7d0-22dc-477f-8add-e669ff345ca2
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+event_type        | lab.critical_result
+body              | Critical lab result awaiting your acknowledgment for C2 Critical (order CFF231BA). You are covering for Amina Ordering.
+template_key      | lab_critical_result
+status            | SENT
+dedupe_key        | lab.critical_result:49218a3a-885d-483e-a9e0-78156fb3486c:f7421485-0d54-48bc-908f-bae049fe1cb3
+created_at        | 2026-12-19 10:21:44.726335+00
+-[ RECORD 54 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | d37ba928-286b-4918-892f-effcabc38f85
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+event_type        | lab.critical_result
+body              | Critical lab result awaiting your acknowledgment for C2 Critical (order CFF231BA).
+template_key      | lab_critical_result
+status            | SENT
+dedupe_key        | lab.critical_result:49218a3a-885d-483e-a9e0-78156fb3486c:reassigned:fd697c0b-279c-46cd-95a2-98fddea389b3:d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+created_at        | 2026-12-19 10:22:08.852698+00
+-[ RECORD 55 ]----+----------------------------------------------------------------------------------------------------------------------------------------------
+id                | c8d3d452-7d6a-4096-93db-8bd6c8b3d24c
+recipient_user_id | 8b51580f-71aa-4bbd-8e0a-8a5edef49209
+event_type        | lab.critical_escalated
+body              | A critical lab result for C2 Critical (order CFF231BA) has not been acknowledged by Amina Ordering after 15 minutes.
+template_key      | lab_critical_escalated
+status            | SENT
+dedupe_key        | lab.critical_escalated:49218a3a-885d-483e-a9e0-78156fb3486c:level2:8b51580f-71aa-4bbd-8e0a-8a5edef49209
+created_at        | 2026-12-19 10:22:46.046166+00
+
+
+--- Step 5 external deliveries ---
+-[ RECORD 1 ]------+-------------------------------------
+id                 | f117df12-c368-41d9-a736-bbcba608a7e9
+channel            | WHATSAPP
+template_key       | lab_critical_result
+status             | SENT
+attempts           | 1
+provider_reference | wa-sim-8b588f69e12c
+scheduled_at       | 2026-12-19 11:05:00+00
+sent_at            | 2026-12-19 11:05:00+00
+entity_id          | 0c130ba9-6378-48c0-b0e3-eb2ab5fa0e1c
+order_ref          | DEA95971
+level              | 1
+channels_override  | ["in_app", "whatsapp"]
+-[ RECORD 2 ]------+-------------------------------------
+id                 | 24a841d9-254c-4158-a19c-e04d9fa07f4c
+channel            | WHATSAPP
+template_key       | lab_critical_escalated
+status             | SENT
+attempts           | 1
+provider_reference | wa-sim-095e475d6d06
+scheduled_at       | 2026-12-19 10:06:25.319399+00
+sent_at            | 2026-12-19 11:20:00+00
+entity_id          | 0c130ba9-6378-48c0-b0e3-eb2ab5fa0e1c
+order_ref          | DEA95971
+level              | 2
+channels_override  | ["whatsapp"]
+-[ RECORD 3 ]------+-------------------------------------
+id                 | 396731d9-76de-4f9f-8e87-bd06974fac6f
+channel            | WHATSAPP
+template_key       | lab_critical_escalated
+status             | SENT
+attempts           | 1
+provider_reference | wa-sim-9f3d1f8fe215
+scheduled_at       | 2026-12-19 10:06:34.554764+00
+sent_at            | 2026-12-19 11:35:00+00
+entity_id          | 0c130ba9-6378-48c0-b0e3-eb2ab5fa0e1c
+order_ref          | DEA95971
+level              | 3
+channels_override  | ["in_app", "whatsapp"]
+-[ RECORD 4 ]------+-------------------------------------
+id                 | d1436447-cea5-417c-8201-43210119b405
+channel            | WHATSAPP
+template_key       | lab_critical_result
+status             | QUEUED
+attempts           | 0
+provider_reference | 
+scheduled_at       | 2026-12-19 11:45:00+00
+sent_at            | 
+entity_id          | fdd1b639-9321-419e-9911-7a05fb9312ed
+order_ref          | FF9B4732
+level              | 1
+channels_override  | ["in_app", "whatsapp"]
+-[ RECORD 5 ]------+-------------------------------------
+id                 | 7608e429-9944-43a7-8bc3-6fba36452dce
+channel            | WHATSAPP
+template_key       | lab_critical_escalated
+status             | SENT
+attempts           | 1
+provider_reference | wa-sim-c70e3b697e5a
+scheduled_at       | 2026-12-19 10:08:58.156116+00
+sent_at            | 2026-12-19 10:09:09.620355+00
+entity_id          | fdd1b639-9321-419e-9911-7a05fb9312ed
+order_ref          | FF9B4732
+level              | 2
+channels_override  | ["whatsapp"]
+-[ RECORD 6 ]------+-------------------------------------
+id                 | c10c86e7-fc2b-4d30-bfaf-2d7829e7c63b
+channel            | WHATSAPP
+template_key       | lab_critical_result
+status             | QUEUED
+attempts           | 0
+provider_reference | 
+scheduled_at       | 2026-12-19 12:30:00+00
+sent_at            | 
+entity_id          | 6eebb5a6-5206-44b8-aba9-2753d2409567
+order_ref          | 54190229
+level              | 1
+channels_override  | ["in_app", "whatsapp"]
+-[ RECORD 7 ]------+-------------------------------------
+id                 | 6378cf54-4044-4e0f-8922-1833d15e37fd
+channel            | WHATSAPP
+template_key       | lab_critical_escalated
+status             | SENT
+attempts           | 1
+provider_reference | wa-sim-0dbd26beaac1
+scheduled_at       | 2026-12-19 10:11:18.554248+00
+sent_at            | 2026-12-19 10:12:08.42619+00
+entity_id          | 6eebb5a6-5206-44b8-aba9-2753d2409567
+order_ref          | 54190229
+level              | 3
+channels_override  | ["in_app", "whatsapp"]
+-[ RECORD 8 ]------+-------------------------------------
+id                 | 76fc1dd2-fc06-490a-9f49-fa3968a0c2cb
+channel            | WHATSAPP
+template_key       | lab_critical_result
+status             | QUEUED
+attempts           | 0
+provider_reference | 
+scheduled_at       | 2026-12-19 13:00:00+00
+sent_at            | 
+entity_id          | ff6631d4-e90f-4e77-a8ab-8f00729d78fc
+order_ref          | 4F90E2A6
+level              | 1
+channels_override  | ["in_app", "whatsapp", "sms"]
+-[ RECORD 9 ]------+-------------------------------------
+id                 | 0254e924-e8a2-49ef-af78-962ebe371a80
+channel            | WHATSAPP
+template_key       | lab_critical_result
+status             | SENT
+attempts           | 1
+provider_reference | wa-sim-47d3dbf74af3
+scheduled_at       | 2026-12-19 14:00:00+00
+sent_at            | 2026-12-19 14:00:00+00
+entity_id          | d0beeaa5-eeb0-4073-950b-b479dcdbfff2
+order_ref          | B5F4380D
+level              | 1
+channels_override  | ["in_app", "whatsapp"]
+-[ RECORD 10 ]-----+-------------------------------------
+id                 | 4008a1c6-e6e6-4bb4-8b22-70e64b7debd1
+channel            | WHATSAPP
+template_key       | lab_critical_escalated
+status             | SENT
+attempts           | 1
+provider_reference | wa-sim-7658b8d4c6a3
+scheduled_at       | 2026-12-19 10:13:29.251646+00
+sent_at            | 2026-12-19 14:15:00+00
+entity_id          | d0beeaa5-eeb0-4073-950b-b479dcdbfff2
+order_ref          | B5F4380D
+level              | 2
+channels_override  | ["whatsapp"]
+-[ RECORD 11 ]-----+-------------------------------------
+id                 | c296f3e4-7402-46f0-9160-b8bcda1022de
+channel            | WHATSAPP
+template_key       | lab_critical_escalated
+status             | SENT
+attempts           | 1
+provider_reference | wa-sim-99de8ca860c2
+scheduled_at       | 2026-12-19 10:13:35.891543+00
+sent_at            | 2026-12-19 14:30:00+00
+entity_id          | d0beeaa5-eeb0-4073-950b-b479dcdbfff2
+order_ref          | B5F4380D
+level              | 3
+channels_override  | ["in_app", "whatsapp"]
+-[ RECORD 12 ]-----+-------------------------------------
+id                 | da9ffa26-c271-4cc1-93c4-d5c70e22728d
+channel            | WHATSAPP
+template_key       | lab_critical_result
+status             | SENT
+attempts           | 1
+provider_reference | wa-sim-dd10851877a1
+scheduled_at       | 2026-12-19 14:35:00+00
+sent_at            | 2026-12-19 14:35:00+00
+entity_id          | f622e60e-8618-4351-8783-a0f054f8aab6
+order_ref          | 5B78D923
+level              | 1
+channels_override  | ["in_app", "whatsapp"]
+-[ RECORD 13 ]-----+-------------------------------------
+id                 | 541bd256-84d3-4385-a45b-68283dd51b9f
+channel            | WHATSAPP
+template_key       | lab_critical_result
+status             | SENT
+attempts           | 1
+provider_reference | wa-sim-5b99fa96bb89
+scheduled_at       | 2026-12-19 14:35:00+00
+sent_at            | 2026-12-19 14:35:00+00
+entity_id          | f622e60e-8618-4351-8783-a0f054f8aab6
+order_ref          | 5B78D923
+level              | 1
+channels_override  | ["in_app", "whatsapp"]
+-[ RECORD 14 ]-----+-------------------------------------
+id                 | 0307fe2c-4f6b-4a48-99ad-0cd3cd98b52b
+channel            | WHATSAPP
+template_key       | lab_critical_result
+status             | QUEUED
+attempts           | 0
+provider_reference | 
+scheduled_at       | 2026-12-19 14:40:00+00
+sent_at            | 
+entity_id          | 80a64818-cf74-452c-8fce-40616610f536
+order_ref          | 2EA4FD54
+level              | 1
+channels_override  | ["in_app", "whatsapp"]
+-[ RECORD 15 ]-----+-------------------------------------
+id                 | eba1f1fd-4661-4fa4-b510-020e2fcfec8f
+channel            | WHATSAPP
+template_key       | lab_critical_result
+status             | QUEUED
+attempts           | 0
+provider_reference | 
+scheduled_at       | 2026-12-19 14:40:00+00
+sent_at            | 
+entity_id          | 80a64818-cf74-452c-8fce-40616610f536
+order_ref          | 2EA4FD54
+level              | 1
+channels_override  | ["in_app", "whatsapp"]
+-[ RECORD 16 ]-----+-------------------------------------
+id                 | 6804e736-04f6-451d-867f-a24eca7c1b8f
+channel            | WHATSAPP
+template_key       | lab_critical_escalated
+status             | SENT
+attempts           | 1
+provider_reference | wa-sim-b83e3cb06c3d
+scheduled_at       | 2026-12-19 10:19:55.810879+00
+sent_at            | 2026-12-19 10:20:10.101753+00
+entity_id          | 80a64818-cf74-452c-8fce-40616610f536
+order_ref          | 2EA4FD54
+level              | 2
+channels_override  | ["whatsapp"]
+-[ RECORD 17 ]-----+-------------------------------------
+id                 | 7c1e4a62-48d3-457b-a732-07a0ae7ffddb
+channel            | WHATSAPP
+template_key       | lab_critical_result
+status             | QUEUED
+attempts           | 0
+provider_reference | 
+scheduled_at       | 2026-12-19 15:00:00+00
+sent_at            | 
+entity_id          | 49218a3a-885d-483e-a9e0-78156fb3486c
+order_ref          | CFF231BA
+level              | 1
+channels_override  | ["in_app", "whatsapp"]
+-[ RECORD 18 ]-----+-------------------------------------
+id                 | 9e2955b2-dd1c-491c-b07e-13aeb94cef89
+channel            | WHATSAPP
+template_key       | lab_critical_result
+status             | SENT
+attempts           | 1
+provider_reference | wa-sim-0c682770fdc5
+scheduled_at       | 2026-12-19 10:22:08.961625+00
+sent_at            | 2026-12-19 10:22:13.558877+00
+entity_id          | 49218a3a-885d-483e-a9e0-78156fb3486c
+order_ref          | CFF231BA
+level              | 1
+channels_override  | ["in_app", "whatsapp"]
+-[ RECORD 19 ]-----+-------------------------------------
+id                 | ba0eb013-bb30-4660-b84a-a6e8f889b19b
+channel            | WHATSAPP
+template_key       | lab_critical_escalated
+status             | SENT
+attempts           | 1
+provider_reference | wa-sim-817abccb41fa
+scheduled_at       | 2026-12-19 10:22:46.266851+00
+sent_at            | 2026-12-19 10:23:23.54139+00
+entity_id          | 49218a3a-885d-483e-a9e0-78156fb3486c
+order_ref          | CFF231BA
+level              | 2
+channels_override  | ["whatsapp"]
+
+
+--- Quiet-hours order B5F4380D deliveries (critical exempt vs release deferred) ---
+-[ RECORD 1 ]+-------------------------------------
+id           | d6bb947f-7473-40f0-bd5b-76b802d6c376
+channel      | WHATSAPP
+template_key | lab_results_released
+status       | QUEUED
+scheduled_at | 2026-12-19 16:00:00+00
+sent_at      | 
+order_ref    | B5F4380D
+-[ RECORD 2 ]+-------------------------------------
+id           | 0254e924-e8a2-49ef-af78-962ebe371a80
+channel      | WHATSAPP
+template_key | lab_critical_result
+status       | SENT
+scheduled_at | 2026-12-19 14:00:00+00
+sent_at      | 2026-12-19 14:00:00+00
+order_ref    | B5F4380D
+-[ RECORD 3 ]+-------------------------------------
+id           | 4008a1c6-e6e6-4bb4-8b22-70e64b7debd1
+channel      | WHATSAPP
+template_key | lab_critical_escalated
+status       | SENT
+scheduled_at | 2026-12-19 10:13:29.251646+00
+sent_at      | 2026-12-19 14:15:00+00
+order_ref    | B5F4380D
+-[ RECORD 4 ]+-------------------------------------
+id           | c296f3e4-7402-46f0-9160-b8bcda1022de
+channel      | WHATSAPP
+template_key | lab_critical_escalated
+status       | SENT
+scheduled_at | 2026-12-19 10:13:35.891543+00
+sent_at      | 2026-12-19 14:30:00+00
+order_ref    | B5F4380D
+
+
+--- Step 5 notification content scan for values/test names ---
+-[ RECORD 1 ]----------+--
+value_or_testname_hits | 0
+
+
+--- Reassignment audit rows ---
+-[ RECORD 1 ]---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action      | lab.critical_alert_reassigned
+entity_type | lab_critical_alert
+entity_id   | 49218a3a-885d-483e-a9e0-78156fb3486c
+actor_role  | SYSTEM
+after       | {"from_delegate": "f7421485-0d54-48bc-908f-bae049fe1cb3", "to_doctor": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "fd697c0b-279c-46cd-95a2-98fddea389b3", "previous_level": 1, "level": 1}
+created_at  | 2026-12-19 10:22:09.523175+00
+-[ RECORD 2 ]---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action      | lab.critical_alert_reassigned
+entity_type | lab_critical_alert
+entity_id   | 5d29555d-1af4-40fe-ac6b-7827f87408a9
+actor_role  | SYSTEM
+after       | {"from_delegate": "f7421485-0d54-48bc-908f-bae049fe1cb3", "to_doctor": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "83bab071-7768-462b-ba3a-22ff150db742", "previous_level": 1, "level": 1}
+created_at  | 2026-12-18 20:07:41.834681+00
+
+
+--- Scenario G2 alert history ---
+-[ RECORD 1 ]-----+-------------------------------------
+level             | 1
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+recipient_rule    | covering_doctor
+channels          | ["in_app", "whatsapp"]
+notified_at       | 2026-12-19 15:00:00+00
+outcome           | notified
+error             | 
+-[ RECORD 2 ]-----+-------------------------------------
+level             | 1
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | ordering_doctor
+channels          | ["in_app", "whatsapp"]
+notified_at       | 2026-12-19 15:10:00+00
+outcome           | reassigned
+error             | Covering doctor access ended
+-[ RECORD 3 ]-----+-------------------------------------
+level             | 2
+recipient_user_id | 8b51580f-71aa-4bbd-8e0a-8a5edef49209
+recipient_rule    | department_head
+channels          | ["whatsapp"]
+notified_at       | 2026-12-19 15:25:00+00
+outcome           | notified
+error             | 
+-[ RECORD 4 ]-----+-------------------------------------
+level             | 2
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | acknowledged
+channels          | ["in_app"]
+notified_at       | 2026-12-19 15:26:00+00
+outcome           | acknowledged
+error             | 
+
+
+--- Open alerts remaining ---
+-[ RECORD 1 ]--
+open_alerts | 0
+

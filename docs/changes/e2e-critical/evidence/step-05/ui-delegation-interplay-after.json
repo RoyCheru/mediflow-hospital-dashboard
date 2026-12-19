@@ -1,0 +1,16 @@
+{
+  "dr_a": {
+    "url": "http://127.0.0.1:8085/doctor",
+    "bannerCount": 0,
+    "bannerText": "",
+    "mentions5B78D923": false,
+    "mentionsAckNotice": false
+  },
+  "dr_b": {
+    "url": "http://127.0.0.1:8085/doctor",
+    "bannerCount": 0,
+    "bannerText": "",
+    "mentions5B78D923": false,
+    "mentionsAckNotice": false
+  }
+}

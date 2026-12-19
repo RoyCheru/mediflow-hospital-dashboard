@@ -1,0 +1,1276 @@
+{
+  "save_step5_chain": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "whatsapp"
+            ],
+            "level": 2,
+            "recipient_rule": "department_head",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 3,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:13:11 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "471",
+      "X-Request-Id": "8afd31be-ac39-4729-a91b-1d75321ec2b7",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "quiet_settings_before": {
+    "status": 200,
+    "body": {
+      "data": {
+        "claim_aging_days": [
+          14,
+          30,
+          60
+        ],
+        "default_sender_email": "no-reply@mediflow.local",
+        "default_sender_name": "MediFlow",
+        "queue_escalation_minutes": 20,
+        "queue_warning_minutes": 10,
+        "quiet_hours_end": "00:00",
+        "quiet_hours_start": "00:00",
+        "reminder_offsets": [
+          24,
+          2
+        ],
+        "retention_days": 90,
+        "retry_backoff_seconds": 0,
+        "retry_max_attempts": 1
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:13:11 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "329",
+      "X-Request-Id": "36ae9dac-e930-407e-81ee-c898fed1c559",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "set_quiet_hours": {
+    "status": 200,
+    "body": {
+      "data": {
+        "claim_aging_days": [
+          14,
+          30,
+          60
+        ],
+        "default_sender_email": "no-reply@mediflow.local",
+        "default_sender_name": "MediFlow",
+        "queue_escalation_minutes": 20,
+        "queue_warning_minutes": 10,
+        "quiet_hours_end": "19:00",
+        "quiet_hours_start": "16:00",
+        "reminder_offsets": [
+          24,
+          2
+        ],
+        "retention_days": 90,
+        "retry_backoff_seconds": 0,
+        "retry_max_attempts": 1
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:13:11 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "329",
+      "X-Request-Id": "2efcd098-4f0e-416c-ab7e-4363eccea23f",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "quiet_settings_after": {
+    "status": 200,
+    "body": {
+      "data": {
+        "claim_aging_days": [
+          14,
+          30,
+          60
+        ],
+        "default_sender_email": "no-reply@mediflow.local",
+        "default_sender_name": "MediFlow",
+        "queue_escalation_minutes": 20,
+        "queue_warning_minutes": 10,
+        "quiet_hours_end": "19:00",
+        "quiet_hours_start": "16:00",
+        "reminder_offsets": [
+          24,
+          2
+        ],
+        "retention_days": 90,
+        "retry_backoff_seconds": 0,
+        "retry_max_attempts": 1
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:13:11 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "329",
+      "X-Request-Id": "b87139f4-2485-40fc-8d01-617a9cbf1081",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "order": {
+    "order_id": "b5f4380d-64f7-4ef7-925a-c75adaead524",
+    "order_reference": "B5F4380D",
+    "item_id": "c68fcb79-c16a-4e1d-aa8e-a86a44739f65",
+    "specimen_id": "e2e95bc2-d09e-4ba3-b8d4-d3cc2dc89797",
+    "invoice_id": "fc3913ce-fa41-4723-8887-7fbb52a62c83",
+    "value": 2.2,
+    "alert_id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+    "alert_initial": {
+      "acknowledged_at": null,
+      "acknowledged_by": null,
+      "acknowledged_by_id": null,
+      "acknowledged_on_behalf": false,
+      "acknowledged_on_behalf_of": null,
+      "acknowledged_on_behalf_of_name": null,
+      "acknowledgment_note": null,
+      "action_taken": null,
+      "age_minutes": 0,
+      "covering_for": null,
+      "current_level": 1,
+      "current_recipient": "Amina Ordering",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "delivery_state": "delivered",
+      "escalated_at": null,
+      "escalated_to": [],
+      "escalation_history": [
+        {
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ],
+          "error": null,
+          "id": "b97ebc99-08c7-4487-9ad1-4657c2dd42aa",
+          "level": 1,
+          "notified_at": "2026-12-19T14:00:00+00:00",
+          "outcome": "notified",
+          "recipient_name": "Amina Ordering",
+          "recipient_rule": "ordering_doctor",
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+        }
+      ],
+      "id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+      "is_covering": false,
+      "is_sensitive": false,
+      "item_id": "c68fcb79-c16a-4e1d-aa8e-a86a44739f65",
+      "last_notified_at": "2026-12-19T14:00:00+00:00",
+      "order_id": "b5f4380d-64f7-4ef7-925a-c75adaead524",
+      "order_reference": "B5F4380D",
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "patient_name": "C2 Critical",
+      "patient_number": "MF-2026-000002",
+      "previous_alert_id": null,
+      "released_at": "2026-12-19T14:00:00+00:00",
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+    },
+    "note": "Step 5 scenario E quiet hours"
+  },
+  "after_release": {
+    "id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+    "order_id": "b5f4380d-64f7-4ef7-925a-c75adaead524",
+    "current_level": 1,
+    "delivery_state": "delivered",
+    "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "last_notified_at": "2026-12-19T14:00:00+00:00",
+    "acknowledged_at": null,
+    "acknowledged_by_id": null,
+    "acknowledged_on_behalf": false,
+    "action_taken": null,
+    "escalation_history": [
+      {
+        "id": "b97ebc99-08c7-4487-9ad1-4657c2dd42aa",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T14:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      }
+    ]
+  },
+  "notifications_release": [
+    {
+      "id": "b065739b-3101-44b6-9778-b7b5634d3986",
+      "recipient_user_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+      "event_type": "lab.order_cleared",
+      "title": "Lab order ready for collection",
+      "body": "ROUTINE lab order B5F4380D for C2 Critical is cleared for collection.",
+      "template_key": "lab_order_cleared",
+      "status": "SENT",
+      "dedupe_key": "lab.order_cleared:b5f4380d-64f7-4ef7-925a-c75adaead524:f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+      "payload": {
+        "entity_type": "lab_order",
+        "entity_id": "b5f4380d-64f7-4ef7-925a-c75adaead524",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "priority": "ROUTINE",
+        "test_count": 1,
+        "dedupe_key": "lab.order_cleared:b5f4380d-64f7-4ef7-925a-c75adaead524",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002"
+      },
+      "created_at": "2026-12-19T10:13:13.261727+00:00"
+    },
+    {
+      "id": "ced817a8-cac8-48dd-af96-848c5b1a877d",
+      "recipient_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+      "event_type": "lab.order_cleared",
+      "title": "Lab order ready for collection",
+      "body": "ROUTINE lab order B5F4380D for C2 Critical is cleared for collection.",
+      "template_key": "lab_order_cleared",
+      "status": "SENT",
+      "dedupe_key": "lab.order_cleared:b5f4380d-64f7-4ef7-925a-c75adaead524:64726aec-2261-4552-b764-920cb5b91213",
+      "payload": {
+        "entity_type": "lab_order",
+        "entity_id": "b5f4380d-64f7-4ef7-925a-c75adaead524",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "priority": "ROUTINE",
+        "test_count": 1,
+        "dedupe_key": "lab.order_cleared:b5f4380d-64f7-4ef7-925a-c75adaead524",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002"
+      },
+      "created_at": "2026-12-19T10:13:13.270509+00:00"
+    },
+    {
+      "id": "c4d560b9-b2f0-431c-b6b4-80bf116cdb10",
+      "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "event_type": "lab.order_cleared",
+      "title": "Lab order ready for collection",
+      "body": "ROUTINE lab order B5F4380D for C2 Critical is cleared for collection.",
+      "template_key": "lab_order_cleared",
+      "status": "SENT",
+      "dedupe_key": "lab.order_cleared:b5f4380d-64f7-4ef7-925a-c75adaead524:ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "payload": {
+        "entity_type": "lab_order",
+        "entity_id": "b5f4380d-64f7-4ef7-925a-c75adaead524",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "priority": "ROUTINE",
+        "test_count": 1,
+        "dedupe_key": "lab.order_cleared:b5f4380d-64f7-4ef7-925a-c75adaead524",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002"
+      },
+      "created_at": "2026-12-19T10:13:13.276941+00:00"
+    },
+    {
+      "id": "4211cdb7-7e8a-497a-89b6-45d61ea2473b",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "event_type": "lab.results_released",
+      "title": "Lab report ready",
+      "body": "A lab report is ready for C2 Critical (order B5F4380D).",
+      "template_key": "lab_results_released",
+      "status": "SENT",
+      "dedupe_key": "lab.results_released:b6ab6b253b28eddde852f70613340000:d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "payload": {
+        "entity_type": "lab_order",
+        "entity_id": "b5f4380d-64f7-4ef7-925a-c75adaead524",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "recipient_user_ids": [
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+        ],
+        "staff_external": true,
+        "dedupe_key": "lab.results_released:b6ab6b253b28eddde852f70613340000",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002"
+      },
+      "created_at": "2026-12-19T10:13:15.358147+00:00"
+    },
+    {
+      "id": "1d3156a2-3650-4e43-8d00-5f80a6fdf006",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "event_type": "lab.critical_result",
+      "title": "Critical lab result",
+      "body": "Critical lab result awaiting your acknowledgment for C2 Critical (order B5F4380D).",
+      "template_key": "lab_critical_result",
+      "status": "SENT",
+      "dedupe_key": "lab.critical_result:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "payload": {
+        "entity_type": "lab_critical_alert",
+        "entity_id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "recipient_user_ids": [
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+        ],
+        "staff_external": true,
+        "severity": "CRITICAL",
+        "channels_override": [
+          "in_app",
+          "whatsapp"
+        ],
+        "critical_alert_level": 1,
+        "covering_for_text": "",
+        "doctor_name": "Amina Ordering",
+        "minutes": 0,
+        "dedupe_key": "lab.critical_result:d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002"
+      },
+      "created_at": "2026-12-19T10:13:15.524138+00:00"
+    }
+  ],
+  "deliveries_release": [
+    {
+      "id": "0254e924-e8a2-49ef-af78-962ebe371a80",
+      "channel": "WHATSAPP",
+      "template_key": "lab_critical_result",
+      "status": "QUEUED",
+      "attempts": 0,
+      "scheduled_at": "2026-12-19T14:00:00+00:00",
+      "sent_at": null,
+      "provider_reference": null,
+      "last_error": null,
+      "payload": {
+        "entity_type": "lab_critical_alert",
+        "entity_id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "recipient_user_ids": [
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+        ],
+        "staff_external": true,
+        "severity": "CRITICAL",
+        "channels_override": [
+          "in_app",
+          "whatsapp"
+        ],
+        "critical_alert_level": 1,
+        "covering_for_text": "",
+        "doctor_name": "Amina Ordering",
+        "minutes": 0,
+        "dedupe_key": "lab.critical_result:d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "staff_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+      },
+      "dedupe_key": "lab.critical_result:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:d4a4cb48-aabf-4206-8081-bbb1a35e06c6:staff:WHATSAPP"
+    }
+  ],
+  "level1_dispatch": [
+    {
+      "id": "0254e924-e8a2-49ef-af78-962ebe371a80",
+      "before": "QUEUED",
+      "call": 200,
+      "body": {
+        "data": {
+          "attempts": 1,
+          "channel": "WHATSAPP",
+          "created_at": "2026-12-19T10:13:15.551268+00:00",
+          "delivered_at": null,
+          "id": "0254e924-e8a2-49ef-af78-962ebe371a80",
+          "last_error": null,
+          "next_attempt_at": null,
+          "notification_id": null,
+          "patient_id": null,
+          "provider_reference": "wa-sim-47d3dbf74af3",
+          "scheduled_at": "2026-12-19T14:00:00+00:00",
+          "sent_at": "2026-12-19T14:00:00+00:00",
+          "status": "SENT",
+          "template_key": "lab_critical_result"
+        }
+      }
+    }
+  ],
+  "job_141500": {
+    "escalated": 1,
+    "minutes": 30
+  },
+  "alert_after_141500": {
+    "id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+    "order_id": "b5f4380d-64f7-4ef7-925a-c75adaead524",
+    "current_level": 2,
+    "delivery_state": "delivered",
+    "current_recipient_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+    "last_notified_at": "2026-12-19T14:15:00+00:00",
+    "acknowledged_at": null,
+    "acknowledged_by_id": null,
+    "acknowledged_on_behalf": false,
+    "action_taken": null,
+    "escalation_history": [
+      {
+        "id": "b97ebc99-08c7-4487-9ad1-4657c2dd42aa",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T14:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "db8565ce-6fdb-407b-b909-c411a7a743fb",
+        "level": 2,
+        "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+        "recipient_rule": "department_head",
+        "channels": [
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T14:15:00+00:00",
+        "outcome": "notified",
+        "error": null
+      }
+    ]
+  },
+  "deliveries_141500": [
+    {
+      "id": "0254e924-e8a2-49ef-af78-962ebe371a80",
+      "channel": "WHATSAPP",
+      "template_key": "lab_critical_result",
+      "status": "SENT",
+      "attempts": 1,
+      "scheduled_at": "2026-12-19T14:00:00+00:00",
+      "sent_at": "2026-12-19T14:00:00+00:00",
+      "provider_reference": "wa-sim-47d3dbf74af3",
+      "last_error": null,
+      "payload": {
+        "entity_type": "lab_critical_alert",
+        "entity_id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "recipient_user_ids": [
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+        ],
+        "staff_external": true,
+        "severity": "CRITICAL",
+        "channels_override": [
+          "in_app",
+          "whatsapp"
+        ],
+        "critical_alert_level": 1,
+        "covering_for_text": "",
+        "doctor_name": "Amina Ordering",
+        "minutes": 0,
+        "dedupe_key": "lab.critical_result:d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "staff_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+      },
+      "dedupe_key": "lab.critical_result:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:d4a4cb48-aabf-4206-8081-bbb1a35e06c6:staff:WHATSAPP"
+    },
+    {
+      "id": "4008a1c6-e6e6-4bb4-8b22-70e64b7debd1",
+      "channel": "WHATSAPP",
+      "template_key": "lab_critical_escalated",
+      "status": "QUEUED",
+      "attempts": 0,
+      "scheduled_at": "2026-12-19T10:13:29.251646+00:00",
+      "sent_at": null,
+      "provider_reference": null,
+      "last_error": null,
+      "payload": {
+        "entity_type": "lab_critical_alert",
+        "entity_id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "recipient_user_ids": [
+          "8b51580f-71aa-4bbd-8e0a-8a5edef49209"
+        ],
+        "staff_external": true,
+        "severity": "CRITICAL",
+        "channels_override": [
+          "whatsapp"
+        ],
+        "critical_alert_level": 2,
+        "covering_for_text": "",
+        "doctor_name": "Amina Ordering",
+        "minutes": 15,
+        "dedupe_key": "lab.critical_escalated:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:level2",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "staff_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209"
+      },
+      "dedupe_key": "lab.critical_escalated:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:level2:8b51580f-71aa-4bbd-8e0a-8a5edef49209:staff:WHATSAPP"
+    }
+  ],
+  "level2_dispatch": [
+    {
+      "id": "4008a1c6-e6e6-4bb4-8b22-70e64b7debd1",
+      "before": "QUEUED",
+      "call": 200,
+      "body": {
+        "data": {
+          "attempts": 1,
+          "channel": "WHATSAPP",
+          "created_at": "2026-12-19T10:13:29.274662+00:00",
+          "delivered_at": null,
+          "id": "4008a1c6-e6e6-4bb4-8b22-70e64b7debd1",
+          "last_error": null,
+          "next_attempt_at": null,
+          "notification_id": null,
+          "patient_id": null,
+          "provider_reference": "wa-sim-7658b8d4c6a3",
+          "scheduled_at": "2026-12-19T10:13:29.251646+00:00",
+          "sent_at": "2026-12-19T14:15:00+00:00",
+          "status": "SENT",
+          "template_key": "lab_critical_escalated"
+        }
+      }
+    }
+  ],
+  "job_143000": {
+    "escalated": 1,
+    "minutes": 30
+  },
+  "alert_after_143000": {
+    "id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+    "order_id": "b5f4380d-64f7-4ef7-925a-c75adaead524",
+    "current_level": 3,
+    "delivery_state": "delivered",
+    "current_recipient_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+    "last_notified_at": "2026-12-19T14:30:00+00:00",
+    "acknowledged_at": null,
+    "acknowledged_by_id": null,
+    "acknowledged_on_behalf": false,
+    "action_taken": null,
+    "escalation_history": [
+      {
+        "id": "b97ebc99-08c7-4487-9ad1-4657c2dd42aa",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T14:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "db8565ce-6fdb-407b-b909-c411a7a743fb",
+        "level": 2,
+        "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+        "recipient_rule": "department_head",
+        "channels": [
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T14:15:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "a748b965-59b7-4eab-b46a-a33ee7d5a32d",
+        "level": 3,
+        "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+        "recipient_rule": "role:admin",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T14:30:00+00:00",
+        "outcome": "notified",
+        "error": null
+      }
+    ]
+  },
+  "deliveries_143000": [
+    {
+      "id": "0254e924-e8a2-49ef-af78-962ebe371a80",
+      "channel": "WHATSAPP",
+      "template_key": "lab_critical_result",
+      "status": "SENT",
+      "attempts": 1,
+      "scheduled_at": "2026-12-19T14:00:00+00:00",
+      "sent_at": "2026-12-19T14:00:00+00:00",
+      "provider_reference": "wa-sim-47d3dbf74af3",
+      "last_error": null,
+      "payload": {
+        "entity_type": "lab_critical_alert",
+        "entity_id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "recipient_user_ids": [
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+        ],
+        "staff_external": true,
+        "severity": "CRITICAL",
+        "channels_override": [
+          "in_app",
+          "whatsapp"
+        ],
+        "critical_alert_level": 1,
+        "covering_for_text": "",
+        "doctor_name": "Amina Ordering",
+        "minutes": 0,
+        "dedupe_key": "lab.critical_result:d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "staff_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+      },
+      "dedupe_key": "lab.critical_result:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:d4a4cb48-aabf-4206-8081-bbb1a35e06c6:staff:WHATSAPP"
+    },
+    {
+      "id": "4008a1c6-e6e6-4bb4-8b22-70e64b7debd1",
+      "channel": "WHATSAPP",
+      "template_key": "lab_critical_escalated",
+      "status": "SENT",
+      "attempts": 1,
+      "scheduled_at": "2026-12-19T10:13:29.251646+00:00",
+      "sent_at": "2026-12-19T14:15:00+00:00",
+      "provider_reference": "wa-sim-7658b8d4c6a3",
+      "last_error": null,
+      "payload": {
+        "entity_type": "lab_critical_alert",
+        "entity_id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "recipient_user_ids": [
+          "8b51580f-71aa-4bbd-8e0a-8a5edef49209"
+        ],
+        "staff_external": true,
+        "severity": "CRITICAL",
+        "channels_override": [
+          "whatsapp"
+        ],
+        "critical_alert_level": 2,
+        "covering_for_text": "",
+        "doctor_name": "Amina Ordering",
+        "minutes": 15,
+        "dedupe_key": "lab.critical_escalated:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:level2",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "staff_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209"
+      },
+      "dedupe_key": "lab.critical_escalated:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:level2:8b51580f-71aa-4bbd-8e0a-8a5edef49209:staff:WHATSAPP"
+    },
+    {
+      "id": "c296f3e4-7402-46f0-9160-b8bcda1022de",
+      "channel": "WHATSAPP",
+      "template_key": "lab_critical_escalated",
+      "status": "QUEUED",
+      "attempts": 0,
+      "scheduled_at": "2026-12-19T10:13:35.891543+00:00",
+      "sent_at": null,
+      "provider_reference": null,
+      "last_error": null,
+      "payload": {
+        "entity_type": "lab_critical_alert",
+        "entity_id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "recipient_user_ids": [
+          "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+        ],
+        "staff_external": true,
+        "severity": "CRITICAL",
+        "channels_override": [
+          "in_app",
+          "whatsapp"
+        ],
+        "critical_alert_level": 3,
+        "covering_for_text": "",
+        "doctor_name": "Amina Ordering",
+        "minutes": 15,
+        "dedupe_key": "lab.critical_escalated:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:level3",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "staff_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+      },
+      "dedupe_key": "lab.critical_escalated:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:level3:bba309a1-5e13-4e4a-9310-3eee3d696af9:staff:WHATSAPP"
+    }
+  ],
+  "level3_dispatch": [
+    {
+      "id": "c296f3e4-7402-46f0-9160-b8bcda1022de",
+      "before": "QUEUED",
+      "call": 200,
+      "body": {
+        "data": {
+          "attempts": 1,
+          "channel": "WHATSAPP",
+          "created_at": "2026-12-19T10:13:35.911939+00:00",
+          "delivered_at": null,
+          "id": "c296f3e4-7402-46f0-9160-b8bcda1022de",
+          "last_error": null,
+          "next_attempt_at": null,
+          "notification_id": null,
+          "patient_id": null,
+          "provider_reference": "wa-sim-99de8ca860c2",
+          "scheduled_at": "2026-12-19T10:13:35.891543+00:00",
+          "sent_at": "2026-12-19T14:30:00+00:00",
+          "status": "SENT",
+          "template_key": "lab_critical_escalated"
+        }
+      }
+    }
+  ],
+  "notifications_final": [
+    {
+      "id": "b065739b-3101-44b6-9778-b7b5634d3986",
+      "recipient_user_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+      "event_type": "lab.order_cleared",
+      "title": "Lab order ready for collection",
+      "body": "ROUTINE lab order B5F4380D for C2 Critical is cleared for collection.",
+      "template_key": "lab_order_cleared",
+      "status": "SENT",
+      "dedupe_key": "lab.order_cleared:b5f4380d-64f7-4ef7-925a-c75adaead524:f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+      "payload": {
+        "entity_type": "lab_order",
+        "entity_id": "b5f4380d-64f7-4ef7-925a-c75adaead524",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "priority": "ROUTINE",
+        "test_count": 1,
+        "dedupe_key": "lab.order_cleared:b5f4380d-64f7-4ef7-925a-c75adaead524",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002"
+      },
+      "created_at": "2026-12-19T10:13:13.261727+00:00"
+    },
+    {
+      "id": "ced817a8-cac8-48dd-af96-848c5b1a877d",
+      "recipient_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+      "event_type": "lab.order_cleared",
+      "title": "Lab order ready for collection",
+      "body": "ROUTINE lab order B5F4380D for C2 Critical is cleared for collection.",
+      "template_key": "lab_order_cleared",
+      "status": "SENT",
+      "dedupe_key": "lab.order_cleared:b5f4380d-64f7-4ef7-925a-c75adaead524:64726aec-2261-4552-b764-920cb5b91213",
+      "payload": {
+        "entity_type": "lab_order",
+        "entity_id": "b5f4380d-64f7-4ef7-925a-c75adaead524",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "priority": "ROUTINE",
+        "test_count": 1,
+        "dedupe_key": "lab.order_cleared:b5f4380d-64f7-4ef7-925a-c75adaead524",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002"
+      },
+      "created_at": "2026-12-19T10:13:13.270509+00:00"
+    },
+    {
+      "id": "c4d560b9-b2f0-431c-b6b4-80bf116cdb10",
+      "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "event_type": "lab.order_cleared",
+      "title": "Lab order ready for collection",
+      "body": "ROUTINE lab order B5F4380D for C2 Critical is cleared for collection.",
+      "template_key": "lab_order_cleared",
+      "status": "SENT",
+      "dedupe_key": "lab.order_cleared:b5f4380d-64f7-4ef7-925a-c75adaead524:ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "payload": {
+        "entity_type": "lab_order",
+        "entity_id": "b5f4380d-64f7-4ef7-925a-c75adaead524",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "priority": "ROUTINE",
+        "test_count": 1,
+        "dedupe_key": "lab.order_cleared:b5f4380d-64f7-4ef7-925a-c75adaead524",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002"
+      },
+      "created_at": "2026-12-19T10:13:13.276941+00:00"
+    },
+    {
+      "id": "4211cdb7-7e8a-497a-89b6-45d61ea2473b",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "event_type": "lab.results_released",
+      "title": "Lab report ready",
+      "body": "A lab report is ready for C2 Critical (order B5F4380D).",
+      "template_key": "lab_results_released",
+      "status": "SENT",
+      "dedupe_key": "lab.results_released:b6ab6b253b28eddde852f70613340000:d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "payload": {
+        "entity_type": "lab_order",
+        "entity_id": "b5f4380d-64f7-4ef7-925a-c75adaead524",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "recipient_user_ids": [
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+        ],
+        "staff_external": true,
+        "dedupe_key": "lab.results_released:b6ab6b253b28eddde852f70613340000",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002"
+      },
+      "created_at": "2026-12-19T10:13:15.358147+00:00"
+    },
+    {
+      "id": "1d3156a2-3650-4e43-8d00-5f80a6fdf006",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "event_type": "lab.critical_result",
+      "title": "Critical lab result",
+      "body": "Critical lab result awaiting your acknowledgment for C2 Critical (order B5F4380D).",
+      "template_key": "lab_critical_result",
+      "status": "SENT",
+      "dedupe_key": "lab.critical_result:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "payload": {
+        "entity_type": "lab_critical_alert",
+        "entity_id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "recipient_user_ids": [
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+        ],
+        "staff_external": true,
+        "severity": "CRITICAL",
+        "channels_override": [
+          "in_app",
+          "whatsapp"
+        ],
+        "critical_alert_level": 1,
+        "covering_for_text": "",
+        "doctor_name": "Amina Ordering",
+        "minutes": 0,
+        "dedupe_key": "lab.critical_result:d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002"
+      },
+      "created_at": "2026-12-19T10:13:15.524138+00:00"
+    },
+    {
+      "id": "ac69fa79-e048-41ee-8641-41f602a573b9",
+      "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+      "event_type": "lab.critical_escalated",
+      "title": "Critical lab result not acknowledged",
+      "body": "A critical lab result for C2 Critical (order B5F4380D) has not been acknowledged by Amina Ordering after 15 minutes.",
+      "template_key": "lab_critical_escalated",
+      "status": "SENT",
+      "dedupe_key": "lab.critical_escalated:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:level2:8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+      "payload": {
+        "entity_type": "lab_critical_alert",
+        "entity_id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "recipient_user_ids": [
+          "8b51580f-71aa-4bbd-8e0a-8a5edef49209"
+        ],
+        "staff_external": true,
+        "severity": "CRITICAL",
+        "channels_override": [
+          "whatsapp"
+        ],
+        "critical_alert_level": 2,
+        "covering_for_text": "",
+        "doctor_name": "Amina Ordering",
+        "minutes": 15,
+        "dedupe_key": "lab.critical_escalated:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:level2",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002"
+      },
+      "created_at": "2026-12-19T10:13:29.229759+00:00"
+    },
+    {
+      "id": "94719ae8-22b3-4f16-b4f1-5f89194a210a",
+      "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "event_type": "lab.critical_escalated",
+      "title": "Critical lab result not acknowledged",
+      "body": "A critical lab result for C2 Critical (order B5F4380D) has not been acknowledged by Amina Ordering after 15 minutes.",
+      "template_key": "lab_critical_escalated",
+      "status": "SENT",
+      "dedupe_key": "lab.critical_escalated:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:level3:bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "payload": {
+        "entity_type": "lab_critical_alert",
+        "entity_id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "recipient_user_ids": [
+          "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+        ],
+        "staff_external": true,
+        "severity": "CRITICAL",
+        "channels_override": [
+          "in_app",
+          "whatsapp"
+        ],
+        "critical_alert_level": 3,
+        "covering_for_text": "",
+        "doctor_name": "Amina Ordering",
+        "minutes": 15,
+        "dedupe_key": "lab.critical_escalated:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:level3",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002"
+      },
+      "created_at": "2026-12-19T10:13:35.874979+00:00"
+    }
+  ],
+  "deliveries_final": [
+    {
+      "id": "0254e924-e8a2-49ef-af78-962ebe371a80",
+      "channel": "WHATSAPP",
+      "template_key": "lab_critical_result",
+      "status": "SENT",
+      "attempts": 1,
+      "scheduled_at": "2026-12-19T14:00:00+00:00",
+      "sent_at": "2026-12-19T14:00:00+00:00",
+      "provider_reference": "wa-sim-47d3dbf74af3",
+      "last_error": null,
+      "payload": {
+        "entity_type": "lab_critical_alert",
+        "entity_id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "recipient_user_ids": [
+          "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+        ],
+        "staff_external": true,
+        "severity": "CRITICAL",
+        "channels_override": [
+          "in_app",
+          "whatsapp"
+        ],
+        "critical_alert_level": 1,
+        "covering_for_text": "",
+        "doctor_name": "Amina Ordering",
+        "minutes": 0,
+        "dedupe_key": "lab.critical_result:d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "staff_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+      },
+      "dedupe_key": "lab.critical_result:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:d4a4cb48-aabf-4206-8081-bbb1a35e06c6:staff:WHATSAPP"
+    },
+    {
+      "id": "4008a1c6-e6e6-4bb4-8b22-70e64b7debd1",
+      "channel": "WHATSAPP",
+      "template_key": "lab_critical_escalated",
+      "status": "SENT",
+      "attempts": 1,
+      "scheduled_at": "2026-12-19T10:13:29.251646+00:00",
+      "sent_at": "2026-12-19T14:15:00+00:00",
+      "provider_reference": "wa-sim-7658b8d4c6a3",
+      "last_error": null,
+      "payload": {
+        "entity_type": "lab_critical_alert",
+        "entity_id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "recipient_user_ids": [
+          "8b51580f-71aa-4bbd-8e0a-8a5edef49209"
+        ],
+        "staff_external": true,
+        "severity": "CRITICAL",
+        "channels_override": [
+          "whatsapp"
+        ],
+        "critical_alert_level": 2,
+        "covering_for_text": "",
+        "doctor_name": "Amina Ordering",
+        "minutes": 15,
+        "dedupe_key": "lab.critical_escalated:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:level2",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "staff_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209"
+      },
+      "dedupe_key": "lab.critical_escalated:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:level2:8b51580f-71aa-4bbd-8e0a-8a5edef49209:staff:WHATSAPP"
+    },
+    {
+      "id": "c296f3e4-7402-46f0-9160-b8bcda1022de",
+      "channel": "WHATSAPP",
+      "template_key": "lab_critical_escalated",
+      "status": "SENT",
+      "attempts": 1,
+      "scheduled_at": "2026-12-19T10:13:35.891543+00:00",
+      "sent_at": "2026-12-19T14:30:00+00:00",
+      "provider_reference": "wa-sim-99de8ca860c2",
+      "last_error": null,
+      "payload": {
+        "entity_type": "lab_critical_alert",
+        "entity_id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "order_reference": "B5F4380D",
+        "recipient_user_ids": [
+          "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+        ],
+        "staff_external": true,
+        "severity": "CRITICAL",
+        "channels_override": [
+          "in_app",
+          "whatsapp"
+        ],
+        "critical_alert_level": 3,
+        "covering_for_text": "",
+        "doctor_name": "Amina Ordering",
+        "minutes": 15,
+        "dedupe_key": "lab.critical_escalated:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:level3",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "staff_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+      },
+      "dedupe_key": "lab.critical_escalated:d0beeaa5-eeb0-4073-950b-b479dcdbfff2:level3:bba309a1-5e13-4e4a-9310-3eee3d696af9:staff:WHATSAPP"
+    }
+  ],
+  "restore_quiet_hours": {
+    "status": 200,
+    "body": {
+      "data": {
+        "claim_aging_days": [
+          14,
+          30,
+          60
+        ],
+        "default_sender_email": "no-reply@mediflow.local",
+        "default_sender_name": "MediFlow",
+        "queue_escalation_minutes": 20,
+        "queue_warning_minutes": 10,
+        "quiet_hours_end": "00:00",
+        "quiet_hours_start": "00:00",
+        "reminder_offsets": [
+          24,
+          2
+        ],
+        "retention_days": 90,
+        "retry_backoff_seconds": 0,
+        "retry_max_attempts": 1
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:13:44 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "329",
+      "X-Request-Id": "e3b5e90f-5dc1-4631-8ffa-ae914136c803",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "cleanup_ack_dr_a": {
+    "status": 200,
+    "body": {
+      "data": {
+        "acknowledged_at": "2026-12-19T14:30:00+00:00",
+        "acknowledged_by": "Amina Ordering",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "acknowledged_on_behalf_of_name": null,
+        "acknowledgment_note": null,
+        "action_taken": "Scenario E cleanup after quiet-hours chain check",
+        "age_minutes": 30,
+        "covering_for": null,
+        "current_level": 3,
+        "current_recipient": "E2E Admin",
+        "current_recipient_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+        "delivery_state": "delivered",
+        "escalated_at": "2026-12-19T14:30:00+00:00",
+        "escalated_to": [
+          "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+        ],
+        "escalation_history": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "error": null,
+            "id": "b97ebc99-08c7-4487-9ad1-4657c2dd42aa",
+            "level": 1,
+            "notified_at": "2026-12-19T14:00:00+00:00",
+            "outcome": "notified",
+            "recipient_name": "Amina Ordering",
+            "recipient_rule": "ordering_doctor",
+            "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          },
+          {
+            "channels": [
+              "whatsapp"
+            ],
+            "error": null,
+            "id": "db8565ce-6fdb-407b-b909-c411a7a743fb",
+            "level": 2,
+            "notified_at": "2026-12-19T14:15:00+00:00",
+            "outcome": "notified",
+            "recipient_name": "David Head",
+            "recipient_rule": "department_head",
+            "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209"
+          },
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "error": null,
+            "id": "a748b965-59b7-4eab-b46a-a33ee7d5a32d",
+            "level": 3,
+            "notified_at": "2026-12-19T14:30:00+00:00",
+            "outcome": "notified",
+            "recipient_name": "E2E Admin",
+            "recipient_rule": "role:admin",
+            "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "error": null,
+            "id": "0c76d6d1-d03b-4ee3-8ea4-16d78d2c9de6",
+            "level": 3,
+            "notified_at": "2026-12-19T14:30:00+00:00",
+            "outcome": "acknowledged",
+            "recipient_name": "Amina Ordering",
+            "recipient_rule": "acknowledged",
+            "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          }
+        ],
+        "id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+        "is_covering": false,
+        "is_sensitive": false,
+        "item_id": "c68fcb79-c16a-4e1d-aa8e-a86a44739f65",
+        "last_notified_at": "2026-12-19T14:30:00+00:00",
+        "order_id": "b5f4380d-64f7-4ef7-925a-c75adaead524",
+        "order_reference": "B5F4380D",
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "previous_alert_id": null,
+        "released_at": "2026-12-19T14:00:00+00:00",
+        "test_name": "E2E TEST – NOT CLINICAL",
+        "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:13:44 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "2364",
+      "X-Request-Id": "b957cd76-6d25-429d-a90a-0a4c828f0a37",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "alert_after_cleanup": {
+    "id": "d0beeaa5-eeb0-4073-950b-b479dcdbfff2",
+    "order_id": "b5f4380d-64f7-4ef7-925a-c75adaead524",
+    "current_level": 3,
+    "delivery_state": "delivered",
+    "current_recipient_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+    "last_notified_at": "2026-12-19T14:30:00+00:00",
+    "acknowledged_at": "2026-12-19T14:30:00+00:00",
+    "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "acknowledged_on_behalf": false,
+    "action_taken": "Scenario E cleanup after quiet-hours chain check",
+    "escalation_history": [
+      {
+        "id": "b97ebc99-08c7-4487-9ad1-4657c2dd42aa",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T14:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "db8565ce-6fdb-407b-b909-c411a7a743fb",
+        "level": 2,
+        "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+        "recipient_rule": "department_head",
+        "channels": [
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T14:15:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "a748b965-59b7-4eab-b46a-a33ee7d5a32d",
+        "level": 3,
+        "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+        "recipient_rule": "role:admin",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T14:30:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "0c76d6d1-d03b-4ee3-8ea4-16d78d2c9de6",
+        "level": 3,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "acknowledged",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T14:30:00+00:00",
+        "outcome": "acknowledged",
+        "error": null
+      }
+    ]
+  }
+}

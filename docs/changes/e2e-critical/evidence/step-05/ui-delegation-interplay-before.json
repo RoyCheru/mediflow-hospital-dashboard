@@ -1,0 +1,14 @@
+{
+  "dr_a": {
+    "url": "http://127.0.0.1:8085/doctor",
+    "bannerCount": 1,
+    "bannerText": "Critical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order 5B78D923 · released 0 min ago\nOpen results\nAcknowledge",
+    "mentions5B78D923": true
+  },
+  "dr_b": {
+    "url": "http://127.0.0.1:8085/doctor",
+    "bannerCount": 1,
+    "bannerText": "Critical lab result\nawaiting your acknowledgment for C2 Critical (MF-2026-000002) · order 5B78D923 · released 0 min ago · covering for Amina Ordering\nOpen results\nAcknowledge",
+    "mentions5B78D923": true
+  }
+}
