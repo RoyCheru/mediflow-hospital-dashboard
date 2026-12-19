@@ -1,0 +1,27 @@
+{
+  "c2_profile_before": {
+    "id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+    "patient_number": "MF-2026-000002",
+    "user_id": null,
+    "email_masked": "pa***@e2e.test"
+  },
+  "portal_account": {
+    "created": true,
+    "user_id": "8c1a0d82-9c5b-44c8-94f6-1199b3ce5ade",
+    "email_verified": true
+  },
+  "c2_consents": [
+    {
+      "channel": "WHATSAPP",
+      "granted": true,
+      "purpose": "TRANSACTIONAL"
+    },
+    {
+      "channel": "EMAIL",
+      "granted": true,
+      "purpose": "TRANSACTIONAL"
+    }
+  ],
+  "chain_set_status": 200,
+  "quiet_set_status": 200
+}

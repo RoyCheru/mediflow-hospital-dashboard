@@ -1,0 +1,20 @@
+{
+  "phase": "after-reshare",
+  "fake_now": "2026-12-20T14:18:00+00:00",
+  "order_ref": "E05E254B",
+  "report_ref": "LAB-RPT-2026-000077",
+  "checks": {
+    "body_has_page_title": true,
+    "shared_report_items": [
+      "LAB-RPT-2026-000077\n\nCurrent\n\nE2E TEST – NOT CLINICAL\n\nOrdered by Amina Ordering · Released 20 Dec 2026, 17:05\n\nDoctor's comment: Reshared after discussion with patient\n\nDownload PDF"
+    ],
+    "shared_report_count": 1,
+    "has_empty_shared_message": false,
+    "mentions_report_ref": true,
+    "mentions_order_ref": false,
+    "mentions_test_name": true,
+    "mentions_result_value": false,
+    "download_button_present": 1,
+    "body_text_sample": "MediFlow\n\nMY CARE\n\nDashboard\nAppointments\nBook Appointment\nAI Triage\n\nHEALTH RECORD\n\nMedical Records\nPrescriptions\nLab results\n\nACCOUNT\n\nInvoices & Payments\nNotifications\nSettings\nLog out\nCC\nC2 Critical\nPatient\nLab results\n\nOfficial laboratory reports your doctor has shared with you, plus external scans.\n\nShared lab reports\n\nLAB-RPT-2026-000077\n\nCurrent\n\nE2E TEST – NOT CLINICAL\n\nOrdered by Amina Ordering · Released 20 Dec 2026, 17:05\n\nDoctor's comment: Reshared after discussion with patient\n\nDownload PDF\nExternal reports and scans\n\nNo external reports\n\nReports and scans from outside laboratories appear here."
+  }
+}

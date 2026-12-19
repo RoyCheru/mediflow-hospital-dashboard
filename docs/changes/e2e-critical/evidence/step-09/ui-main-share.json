@@ -1,0 +1,30 @@
+{
+  "fake_now": "2026-12-20T14:10:00+00:00",
+  "order_id": "e05e254b-720c-4815-9a6c-6cc476c2ee97",
+  "order_reference": "E05E254B",
+  "checks": {
+    "order_card_visible": true,
+    "critical_note_visible": true,
+    "share_button_present": true,
+    "share_button_disabled_before_confirm": true,
+    "review_dialog_text_before": "Review lab order E05E254B\n\nC2 Critical · Amina Ordering\n\nReport\n\nLAB-RPT-2026-000077\n\nVersion\n\n1\n\nStatus\n\nOriginal\n\nE2E TEST – NOT CLINICAL\n1 result\n\nCritical result\n\nConfirm that you have contacted the patient about this critical result before sharing.\n\nI have contacted the patient\nComment for the patient (optional)\nClose\nPDF\nShare with patient",
+    "share_button_enabled_after_confirm": true,
+    "confirm_modal_visible": true,
+    "confirm_click_response_status": 200,
+    "confirm_click_response_body": {
+      "data": {
+        "auto_amendment": false,
+        "comment": "Please review these results with me.",
+        "critical_confirmed": true,
+        "id": "b1c78998-901d-4df9-a2ee-dbc02b67869e",
+        "on_behalf": false,
+        "reason": null,
+        "report_id": "56e44386-830c-489c-82a0-622ed27949cb",
+        "sensitive_item_ids": [],
+        "shared_at": "2026-12-20T14:10:00+00:00",
+        "shared_by": "Amina Ordering"
+      }
+    },
+    "toast_report_shared": true
+  }
+}

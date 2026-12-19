@@ -1,0 +1,50 @@
+{
+  "revoke_delegation": {
+    "delegation_id": "d47e24b0-6677-4de0-8459-7d054f1f1f6c",
+    "status": 200,
+    "body": {
+      "data": {
+        "active": false,
+        "created_at": "2026-12-19T12:27:42.429454+00:00",
+        "created_by": "Amina Ordering",
+        "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "delegate_name": "Brian Delegate",
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegator_name": "Amina Ordering",
+        "end_at": "2026-12-20T15:30:00+00:00",
+        "id": "d47e24b0-6677-4de0-8459-7d054f1f1f6c",
+        "include_sensitive_results": false,
+        "lab_results_and_alerts": true,
+        "reason": "Step 9 covering doctor share test",
+        "revoke_reason": "Step 9 testing complete; cleanup delegation",
+        "revoked_at": "2026-12-20T16:15:00+00:00",
+        "revoked_by": "Amina Ordering",
+        "revoked_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "start_at": "2026-12-20T15:00:00+00:00",
+        "status": "revoked"
+      }
+    }
+  },
+  "final_state": [
+    "=== services ===",
+    "health {\"service\": \"mediflow-api\", \"status\": \"ok\", \"version\": \"1\"}",
+    "frontend /auth/login HTTP 200",
+    "=== sandbox config ===",
+    "admin GET /admin/notification-channels [{\"channel\": \"EMAIL\", \"provider\": \"console\", \"enabled\": true, \"configured\": true}, {\"channel\": \"SMS\", \"provider\": \"console\", \"enabled\": true, \"configured\": true}, {\"channel\": \"WHATSAPP\", \"provider\": \"console\", \"enabled\": true, \"configured\": true}]",
+    "DB channels [{\"channel\": \"EMAIL\", \"provider\": \"console\", \"enabled\": true}, {\"channel\": \"SMS\", \"provider\": \"console\", \"enabled\": true}, {\"channel\": \"WHATSAPP\", \"provider\": \"console\", \"enabled\": true}]",
+    "=== final state after Step 9 (clock restored to real UTC) ===",
+    "open_alerts 0",
+    "chain [{\"level\": 1, \"recipient_rule\": \"ordering_doctor\", \"timeout_minutes\": 15, \"channels\": [\"in_app\", \"whatsapp\"]}, {\"level\": 2, \"recipient_rule\": \"department_head\", \"timeout_minutes\": 15, \"channels\": [\"whatsapp\"]}, {\"level\": 3, \"recipient_rule\": \"role:admin\", \"timeout_minutes\": 15, \"channels\": [\"in_app\", \"whatsapp\"]}]",
+    "chain_settings {\"lab.critical_require_action_note\": false, \"lab.critical_chain_repeat_minutes\": null, \"lab.unreviewed_overdue_minutes\": null, \"retry_max_attempts\": 1, \"retry_backoff_seconds\": 0, \"quiet_hours_start\": \"00:00\", \"quiet_hours_end\": \"00:00\"}",
+    "lab_settings {\"require_separate_verifier\": true, \"ldl_method\": \"friedewald\", \"critical_escalation_minutes\": 30}",
+    "admins [{\"id\": \"bba309a1-5e13-4e4a-9310-3eee3d696af9\", \"status\": \"ACTIVE\"}]",
+    "department_head 8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+    "active_delegations_at_real_clock []",
+    "step9_delegation_status [{\"id\": \"d47e24b0-6677-4de0-8459-7d054f1f1f6c\", \"delegator_id\": \"d4a4cb48-aabf-4206-8081-bbb1a35e06c6\", \"delegate_id\": \"f7421485-0d54-48bc-908f-bae049fe1cb3\", \"start_at\": \"2026-12-20T15:00:00+00:00\", \"end_at\": \"2026-12-20T15:30:00+00:00\", \"status\": \"revoked\", \"revoked_at\": \"2026-12-20T16:15:00+00:00\"}]",
+    "C2_portal_user_id 8c1a0d82-9c5b-44c8-94f6-1199b3ce5ade (synthetic C2 portal account created for Step 9)",
+    "active_patient_shares_count 3",
+    "active_patient_shares [{\"id\": \"d953541b-4aff-483c-aca9-17456b8221ec\", \"order_id\": \"e05e254b-720c-4815-9a6c-6cc476c2ee97\", \"report_id\": \"56e44386-830c-489c-82a0-622ed27949cb\", \"shared_by_id\": \"d4a4cb48-aabf-4206-8081-bbb1a35e06c6\", \"on_behalf\": false, \"critical_confirmed\": true, \"reason\": null, \"comment\": \"Reshared after discussion with patient\"}, {\"id\": \"7a2a83c8-a6bf-4791-9c20-1d76003bbb51\", \"order_id\": \"46817b68-6c2e-4a4a-bb96-e2168a8d599c\", \"report_id\": \"b62b365b-751e-491e-980d-36d8f6bb118d\", \"shared_by_id\": \"f7421485-0d54-48bc-908f-bae049fe1cb3\", \"on_behalf\": true, \"critical_confirmed\": true, \"reason\": null, \"comment\": \"Shared by covering doctor\"}, {\"id\": \"aaa71471-75b3-478a-84d1-adc2d8c0575c\", \"order_id\": \"9ce67249-7342-4918-a18c-f6f1f70e254f\", \"report_id\": \"c4bdc4f2-4bec-4544-ba8f-d15badd42ef1\", \"shared_by_id\": \"bba309a1-5e13-4e4a-9310-3eee3d696af9\", \"on_behalf\": true, \"critical_confirmed\": true, \"reason\": \"Doctor unavailable; admin sharing critical report after contacting patient\", \"comment\": \"Shared on behalf of the ordering doctor\"}]",
+    "Clock restored to real system UTC."
+  ]
+}

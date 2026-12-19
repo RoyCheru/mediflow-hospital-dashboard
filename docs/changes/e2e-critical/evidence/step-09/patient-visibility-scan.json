@@ -1,0 +1,145 @@
+{
+  "before_first_share": {
+    "patient_login_profile_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+    "patient_login_patient_number": "MF-2026-000002",
+    "lab_reports_status": 200,
+    "lab_reports_items": [],
+    "report_pdf_status": 403,
+    "lab_report_direct_status": 403,
+    "lab_report_pdf_direct_status": 403,
+    "patient_order_direct_status": 403,
+    "term_hits_by_endpoint": {
+      "lab_reports": {
+        "status": 200,
+        "hits": []
+      },
+      "timeline": {
+        "status": 200,
+        "hits": []
+      },
+      "invoices": {
+        "status": 200,
+        "hits": []
+      },
+      "notifications": {
+        "status": 200,
+        "hits": []
+      },
+      "me": {
+        "status": 200,
+        "hits": []
+      },
+      "prescriptions": {
+        "status": 200,
+        "hits": []
+      },
+      "report_pdf": {
+        "status": 403,
+        "hits": []
+      },
+      "lab_report_direct": {
+        "status": 403,
+        "hits": []
+      },
+      "lab_report_pdf_direct": {
+        "status": 403,
+        "hits": []
+      }
+    },
+    "invoice_line_descriptions_for_new_order": [
+      {
+        "description": "Lab: E2E TEST – NOT CLINICAL",
+        "unit_price_minor": 50000
+      }
+    ],
+    "invoice_contains_ordered_test_name_only": true,
+    "result_value_in_any_patient_api": false,
+    "result_value_in_invoices": []
+  },
+  "after_first_share": {
+    "lab_reports_items": [
+      {
+        "amended": false,
+        "comment": "Please review these results with me.",
+        "current": true,
+        "doctor": "Amina Ordering",
+        "download_path": "/lab/reports/56e44386-830c-489c-82a0-622ed27949cb/pdf",
+        "generated_at": "2026-12-20T14:05:00+00:00",
+        "kind": "original",
+        "order_id": "e05e254b-720c-4815-9a6c-6cc476c2ee97",
+        "order_reference": "E05E254B",
+        "released_at": "2026-12-20T14:05:00+00:00",
+        "report_id": "56e44386-830c-489c-82a0-622ed27949cb",
+        "report_reference": "LAB-RPT-2026-000077",
+        "superseded": false,
+        "tests": [
+          "E2E TEST – NOT CLINICAL"
+        ],
+        "version_number": 1
+      }
+    ],
+    "report_pdf_status": 200,
+    "pdf_download": {
+      "status": 200,
+      "content_type": "application/pdf",
+      "bytes": 7402,
+      "pdf_magic": "%PDF-",
+      "sha256_matches_report": true
+    },
+    "patient_notifications": [
+      {
+        "event_type": "lab.report_shared",
+        "body": "A lab report is ready for C2 Critical (order E05E254B). Open your results to view it."
+      }
+    ]
+  },
+  "after_unshare": {
+    "lab_reports_items": [],
+    "report_pdf_status": 403,
+    "lab_report_direct_status": 403,
+    "order_api_share": null,
+    "patient_notifications_lab_shared_remaining": [
+      {
+        "event_type": "lab.report_shared",
+        "body": "A lab report is ready for C2 Critical (order E05E254B). Open your results to view it.",
+        "resolved_at": null
+      }
+    ]
+  },
+  "after_reshare": {
+    "lab_reports_items": [
+      {
+        "amended": false,
+        "comment": "Reshared after discussion with patient",
+        "current": true,
+        "doctor": "Amina Ordering",
+        "download_path": "/lab/reports/56e44386-830c-489c-82a0-622ed27949cb/pdf",
+        "generated_at": "2026-12-20T14:05:00+00:00",
+        "kind": "original",
+        "order_id": "e05e254b-720c-4815-9a6c-6cc476c2ee97",
+        "order_reference": "E05E254B",
+        "released_at": "2026-12-20T14:05:00+00:00",
+        "report_id": "56e44386-830c-489c-82a0-622ed27949cb",
+        "report_reference": "LAB-RPT-2026-000077",
+        "superseded": false,
+        "tests": [
+          "E2E TEST – NOT CLINICAL"
+        ],
+        "version_number": 1
+      }
+    ],
+    "report_pdf_status": 200,
+    "shares": [
+      [
+        "b1c78998-901d-4df9-a2ee-dbc02b67869e",
+        "Please review these results with me.",
+        "2026-12-20T14:15:00+00:00"
+      ],
+      [
+        "d953541b-4aff-483c-aca9-17456b8221ec",
+        "Reshared after discussion with patient",
+        null
+      ]
+    ]
+  }
+}

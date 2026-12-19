@@ -1,0 +1,18 @@
+{
+  "phase": "after-unshare",
+  "fake_now": "2026-12-20T14:16:00+00:00",
+  "order_ref": "E05E254B",
+  "report_ref": "LAB-RPT-2026-000077",
+  "checks": {
+    "body_has_page_title": true,
+    "shared_report_items": [],
+    "shared_report_count": 0,
+    "has_empty_shared_message": true,
+    "mentions_report_ref": false,
+    "mentions_order_ref": false,
+    "mentions_test_name": false,
+    "mentions_result_value": false,
+    "download_button_present": 0,
+    "body_text_sample": "MediFlow\n\nMY CARE\n\nDashboard\nAppointments\nBook Appointment\nAI Triage\n\nHEALTH RECORD\n\nMedical Records\nPrescriptions\nLab results\n\nACCOUNT\n\nInvoices & Payments\nNotifications\nSettings\nLog out\nCC\nC2 Critical\nPatient\nLab results\n\nOfficial laboratory reports your doctor has shared with you, plus external scans.\n\nShared lab reports\n\nNo lab reports shared yet\n\nYour doctor will share a released laboratory report when it is ready.\n\nExternal reports and scans\n\nNo external reports\n\nReports and scans from outside laboratories appear here."
+  }
+}
