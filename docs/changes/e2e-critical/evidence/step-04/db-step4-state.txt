@@ -1,0 +1,446 @@
+=== Step 4 database evidence ===
+--- C3 sensitive order items and released results ---
+-[ RECORD 1 ]------+-------------------------------------
+order_id           | 3fcbacfb-cfe4-4cc6-8d7b-e22172acff60
+ordering_doctor_id | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487
+order_status       | verified
+visit_id           | 8af4d626-dcd5-4252-ae55-ba568ebe37fd
+item_id            | 9d9c4a3e-612f-4948-b0aa-18f7388470b7
+code               | E2ESENS
+name               | E2E SENSITIVE TEST – NOT CLINICAL
+is_sensitive       | t
+item_status        | verified
+parameter_code     | k
+parameter_name     | Potassium
+value_numeric      | 1.9
+flag               | critical_low
+result_status      | released
+released_at        | 2026-12-19 10:05:00+00
+-[ RECORD 2 ]------+-------------------------------------
+order_id           | 5c650083-fa47-4284-925a-2dd9363fc509
+ordering_doctor_id | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487
+order_status       | verified
+visit_id           | 8af4d626-dcd5-4252-ae55-ba568ebe37fd
+item_id            | 6f55db08-c08d-492a-b444-ecceb8427506
+code               | E2ESENS
+name               | E2E SENSITIVE TEST – NOT CLINICAL
+is_sensitive       | t
+item_status        | verified
+parameter_code     | k
+parameter_name     | Potassium
+value_numeric      | 2
+flag               | critical_low
+result_status      | released
+released_at        | 2026-12-19 10:05:00+00
+-[ RECORD 3 ]------+-------------------------------------
+order_id           | ecc107ac-0f52-43e5-8b07-dd005700c978
+ordering_doctor_id | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487
+order_status       | verified
+visit_id           | 8af4d626-dcd5-4252-ae55-ba568ebe37fd
+item_id            | 129b5466-d47d-4b74-a10b-85054a5f6186
+code               | E2ESENS
+name               | E2E SENSITIVE TEST – NOT CLINICAL
+is_sensitive       | t
+item_status        | verified
+parameter_code     | k
+parameter_name     | Potassium
+value_numeric      | 2.2
+flag               | critical_low
+result_status      | released
+released_at        | 2026-12-19 10:05:00+00
+
+--- C3 critical alerts ---
+-[ RECORD 1 ]-------------+---------------------------------------------------------
+id                        | 0fe9e4e7-ab4b-4ed2-ba2e-5a903a7e2223
+order_id                  | ecc107ac-0f52-43e5-8b07-dd005700c978
+current_level             | 2
+delivery_state            | delivered
+current_recipient_id      | bba309a1-5e13-4e4a-9310-3eee3d696af9
+last_notified_at          | 2026-12-19 10:05:00+00
+escalated_at              | 2026-12-19 10:05:00+00
+acknowledged_at           | 
+acknowledged_by_id        | 
+acknowledged_on_behalf    | f
+acknowledged_on_behalf_of | 
+action_taken              | 
+-[ RECORD 2 ]-------------+---------------------------------------------------------
+id                        | 9baf599a-82b0-4b70-9903-b951f384b78e
+order_id                  | 3fcbacfb-cfe4-4cc6-8d7b-e22172acff60
+current_level             | 2
+delivery_state            | delivered
+current_recipient_id      | bba309a1-5e13-4e4a-9310-3eee3d696af9
+last_notified_at          | 2026-12-19 10:36:00+00
+escalated_at              | 2026-12-19 10:36:00+00
+acknowledged_at           | 2026-12-19 10:09:00+00
+acknowledged_by_id        | f7421485-0d54-48bc-908f-bae049fe1cb3
+acknowledged_on_behalf    | t
+acknowledged_on_behalf_of | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+action_taken              | Covered sensitive critical result acknowledged with flag
+-[ RECORD 3 ]-------------+---------------------------------------------------------
+id                        | 88233cce-6cb5-4b29-9a6b-f1a05f7183ee
+order_id                  | 5c650083-fa47-4284-925a-2dd9363fc509
+current_level             | 1
+delivery_state            | delivered
+current_recipient_id      | f7421485-0d54-48bc-908f-bae049fe1cb3
+last_notified_at          | 2026-12-19 10:05:00+00
+escalated_at              | 
+acknowledged_at           | 2026-12-19 10:05:00+00
+acknowledged_by_id        | f7421485-0d54-48bc-908f-bae049fe1cb3
+acknowledged_on_behalf    | t
+acknowledged_on_behalf_of | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+action_taken              | Delegate without sensitive scope attempts acknowledgment
+
+--- C3 alert escalation histories ---
+-[ RECORD 1 ]-----+------------------------------------------
+alert_id          | 9baf599a-82b0-4b70-9903-b951f384b78e
+order_id          | 3fcbacfb-cfe4-4cc6-8d7b-e22172acff60
+level             | 1
+recipient_user_id | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+recipient_rule    | ordering_doctor
+channels          | ["in_app", "whatsapp", "sms"]
+notified_at       | 2026-12-19 10:05:00+00
+outcome           | notified
+error             | 
+-[ RECORD 2 ]-----+------------------------------------------
+alert_id          | 9baf599a-82b0-4b70-9903-b951f384b78e
+order_id          | 3fcbacfb-cfe4-4cc6-8d7b-e22172acff60
+level             | 2
+recipient_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+recipient_rule    | role:admin
+channels          | ["in_app"]
+notified_at       | 2026-12-19 10:36:00+00
+outcome           | notified
+error             | 
+-[ RECORD 3 ]-----+------------------------------------------
+alert_id          | 88233cce-6cb5-4b29-9a6b-f1a05f7183ee
+order_id          | 5c650083-fa47-4284-925a-2dd9363fc509
+level             | 1
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+recipient_rule    | user:f7421485-0d54-48bc-908f-bae049fe1cb3
+channels          | ["in_app"]
+notified_at       | 2026-12-19 10:05:00+00
+outcome           | notified
+error             | 
+-[ RECORD 4 ]-----+------------------------------------------
+alert_id          | 88233cce-6cb5-4b29-9a6b-f1a05f7183ee
+order_id          | 5c650083-fa47-4284-925a-2dd9363fc509
+level             | 1
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+recipient_rule    | acknowledged
+channels          | ["in_app"]
+notified_at       | 2026-12-19 10:05:00+00
+outcome           | acknowledged
+error             | 
+-[ RECORD 5 ]-----+------------------------------------------
+alert_id          | 0fe9e4e7-ab4b-4ed2-ba2e-5a903a7e2223
+order_id          | ecc107ac-0f52-43e5-8b07-dd005700c978
+level             | 1
+recipient_user_id | 
+recipient_rule    | covering_doctor
+channels          | ["in_app"]
+notified_at       | 2026-12-19 10:05:00+00
+outcome           | skipped
+error             | No active covering doctor
+-[ RECORD 6 ]-----+------------------------------------------
+alert_id          | 0fe9e4e7-ab4b-4ed2-ba2e-5a903a7e2223
+order_id          | ecc107ac-0f52-43e5-8b07-dd005700c978
+level             | 2
+recipient_user_id | bba309a1-5e13-4e4a-9310-3eee3d696af9
+recipient_rule    | role:admin
+channels          | ["in_app"]
+notified_at       | 2026-12-19 10:05:00+00
+outcome           | notified
+error             | 
+-[ RECORD 7 ]-----+------------------------------------------
+alert_id          | 9baf599a-82b0-4b70-9903-b951f384b78e
+order_id          | 3fcbacfb-cfe4-4cc6-8d7b-e22172acff60
+level             | 2
+recipient_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+recipient_rule    | acknowledged
+channels          | ["in_app"]
+notified_at       | 2026-12-19 10:09:00+00
+outcome           | acknowledged
+error             | 
+
+--- C3 notifications (all recipients/events; content value scan) ---
+       event_type       |          recipient_user_id           | count 
+------------------------+--------------------------------------+-------
+ lab.critical_escalated | bba309a1-5e13-4e4a-9310-3eee3d696af9 |     2
+ lab.critical_result    | d4a4cb48-aabf-4206-8081-bbb1a35e06c6 |     1
+ lab.critical_result    | f7421485-0d54-48bc-908f-bae049fe1cb3 |     1
+ lab.order_cleared      | 64726aec-2261-4552-b764-920cb5b91213 |     3
+ lab.order_cleared      | ad86c4a9-b498-49ec-ae08-0a39fa2d7630 |     3
+ lab.order_cleared      | f29ab540-60c5-4c8d-9948-5c40cbf9510f |     3
+ lab.report_shared      | b0ae479b-b4a1-492d-9d4b-4fc155fadec0 |     4
+ lab.results_released   | d4a4cb48-aabf-4206-8081-bbb1a35e06c6 |     3
+ payment.receipt        | b0ae479b-b4a1-492d-9d4b-4fc155fadec0 |     3
+ payment.received       | 4a6a33be-e06a-48a2-869e-66b6a922c4ed |     3
+ payment.received       | d4a4cb48-aabf-4206-8081-bbb1a35e06c6 |     3
+ queue.checked_in       | d4a4cb48-aabf-4206-8081-bbb1a35e06c6 |     1
+(12 rows)
+
+ value_or_testname_notifications 
+---------------------------------
+                               0
+(1 row)
+
+--- sharing / shares records ---
+-[ RECORD 1 ]------+-------------------------------------------------
+id                 | fc517edc-e790-4b17-9067-7247a342172b
+order_id           | 3fcbacfb-cfe4-4cc6-8d7b-e22172acff60
+report_id          | 0cb74b95-4656-47b7-9abe-916f9e33d515
+doctor_id          | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487
+shared_by_id       | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+on_behalf          | f
+shared_at          | 2026-12-19 10:05:00+00
+revoked_at         | 2026-12-19 10:05:00+00
+revoked_by_id      | bba309a1-5e13-4e4a-9310-3eee3d696af9
+revoke_reason      | Admin withdrawing sensitive report share
+sensitive_item_ids | ["9d9c4a3e-612f-4948-b0aa-18f7388470b7"]
+-[ RECORD 2 ]------+-------------------------------------------------
+id                 | a60ca4e1-df95-4e84-b5ce-ffa9d6264f6f
+order_id           | 3fcbacfb-cfe4-4cc6-8d7b-e22172acff60
+report_id          | 0cb74b95-4656-47b7-9abe-916f9e33d515
+doctor_id          | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487
+shared_by_id       | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+on_behalf          | f
+shared_at          | 2026-12-19 10:05:00+00
+revoked_at         | 2026-12-19 10:05:00+00
+revoked_by_id      | f7421485-0d54-48bc-908f-bae049fe1cb3
+revoke_reason      | Delegate without sensitive scope withdraws share
+sensitive_item_ids | ["9d9c4a3e-612f-4948-b0aa-18f7388470b7"]
+-[ RECORD 3 ]------+-------------------------------------------------
+id                 | b2c36f25-3d86-40ea-9eda-a99daa23e34f
+order_id           | 3fcbacfb-cfe4-4cc6-8d7b-e22172acff60
+report_id          | 0cb74b95-4656-47b7-9abe-916f9e33d515
+doctor_id          | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487
+shared_by_id       | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+on_behalf          | f
+shared_at          | 2026-12-19 10:05:00+00
+revoked_at         | 2026-12-19 10:09:00+00
+revoked_by_id      | f7421485-0d54-48bc-908f-bae049fe1cb3
+revoke_reason      | Re-shared
+sensitive_item_ids | ["9d9c4a3e-612f-4948-b0aa-18f7388470b7"]
+-[ RECORD 4 ]------+-------------------------------------------------
+id                 | 1292f174-f998-4e43-bfcf-e2e052f2d12c
+order_id           | 3fcbacfb-cfe4-4cc6-8d7b-e22172acff60
+report_id          | 0cb74b95-4656-47b7-9abe-916f9e33d515
+doctor_id          | f658a7dc-d78d-4c7c-b9fe-a1a036c7b487
+shared_by_id       | f7421485-0d54-48bc-908f-bae049fe1cb3
+on_behalf          | t
+shared_at          | 2026-12-19 10:09:00+00
+revoked_at         | 2026-12-19 10:09:00+00
+revoked_by_id      | f7421485-0d54-48bc-908f-bae049fe1cb3
+revoke_reason      | Delegate with sensitive flag withdraws share
+sensitive_item_ids | ["9d9c4a3e-612f-4948-b0aa-18f7388470b7"]
+
+--- audit rows for sensitive delegated views (Dr B, delegation S) ---
+               action                |    entity_type     | count | with_delegation_s 
+-------------------------------------+--------------------+-------+-------------------
+ lab.critical_acknowledged_on_behalf | lab_critical_alert |     3 |                 1
+ lab.report_download                 | lab_report         |     5 |                 0
+ lab.report_notice_resent            | lab_report_share   |     1 |                 0
+ lab.report_shared                   | lab_report_share   |     2 |                 1
+ lab.report_unshared                 | lab_order          |     3 |                 1
+ lab.result_reviewed                 | lab_order          |     3 |                 1
+ lab.sensitive_result_view           | lab_critical_alert |     6 |                 6
+ lab.sensitive_result_view           | lab_order          |    35 |                35
+ lab.sensitive_result_view           | lab_report         |     2 |                 2
+(9 rows)
+
+--- sample sensitive-result view audits for Dr B delegation S ---
+-[ RECORD 1 ]-+------------------------------------------------------------------------------------------------------------------
+action        | lab.sensitive_result_view
+entity_type   | lab_order
+entity_id     | 3fcbacfb-cfe4-4cc6-8d7b-e22172acff60
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+after         | {"on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "c2c880fe-410a-4423-a69d-1f9bb27d5592"}
+created_at    | 2026-12-19 10:09:00+00
+-[ RECORD 2 ]-+------------------------------------------------------------------------------------------------------------------
+action        | lab.sensitive_result_view
+entity_type   | lab_order
+entity_id     | a680bf58-8d89-4d74-9cd5-5d105751c3c0
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+after         | {"on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "c2c880fe-410a-4423-a69d-1f9bb27d5592"}
+created_at    | 2026-12-19 10:09:00+00
+-[ RECORD 3 ]-+------------------------------------------------------------------------------------------------------------------
+action        | lab.sensitive_result_view
+entity_type   | lab_order
+entity_id     | 3fcbacfb-cfe4-4cc6-8d7b-e22172acff60
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+after         | {"on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "c2c880fe-410a-4423-a69d-1f9bb27d5592"}
+created_at    | 2026-12-19 10:09:00+00
+-[ RECORD 4 ]-+------------------------------------------------------------------------------------------------------------------
+action        | lab.sensitive_result_view
+entity_type   | lab_order
+entity_id     | ecc107ac-0f52-43e5-8b07-dd005700c978
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+after         | {"on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "c2c880fe-410a-4423-a69d-1f9bb27d5592"}
+created_at    | 2026-12-19 10:09:00+00
+-[ RECORD 5 ]-+------------------------------------------------------------------------------------------------------------------
+action        | lab.sensitive_result_view
+entity_type   | lab_order
+entity_id     | 3fcbacfb-cfe4-4cc6-8d7b-e22172acff60
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+after         | {"on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "c2c880fe-410a-4423-a69d-1f9bb27d5592"}
+created_at    | 2026-12-19 10:09:00+00
+-[ RECORD 6 ]-+------------------------------------------------------------------------------------------------------------------
+action        | lab.sensitive_result_view
+entity_type   | lab_order
+entity_id     | a680bf58-8d89-4d74-9cd5-5d105751c3c0
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+after         | {"on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "c2c880fe-410a-4423-a69d-1f9bb27d5592"}
+created_at    | 2026-12-19 10:09:00+00
+-[ RECORD 7 ]-+------------------------------------------------------------------------------------------------------------------
+action        | lab.sensitive_result_view
+entity_type   | lab_order
+entity_id     | 3fcbacfb-cfe4-4cc6-8d7b-e22172acff60
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+after         | {"on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "c2c880fe-410a-4423-a69d-1f9bb27d5592"}
+created_at    | 2026-12-19 10:09:00+00
+-[ RECORD 8 ]-+------------------------------------------------------------------------------------------------------------------
+action        | lab.sensitive_result_view
+entity_type   | lab_order
+entity_id     | ecc107ac-0f52-43e5-8b07-dd005700c978
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+after         | {"on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "c2c880fe-410a-4423-a69d-1f9bb27d5592"}
+created_at    | 2026-12-19 10:09:00+00
+
+--- key delegated action audits / after summaries ---
+-[ RECORD 1 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action        | lab.critical_acknowledged_on_behalf
+entity_type   | lab_critical_alert
+entity_id     | 88233cce-6cb5-4b29-9a6b-f1a05f7183ee
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+after         | {"acknowledged_at": "2026-12-19T10:05:00+00:00", "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "on_behalf_of_name": "Amina Ordering", "delegation_id": null, "admin_closure": false, "current_level": 1, "action_taken": "Delegate without sensitive scope attempts acknowledgment", "note": null, "acknowledged_on_behalf": true}
+-[ RECORD 2 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action        | lab.report_unshared
+entity_type   | lab_order
+entity_id     | 3fcbacfb-cfe4-4cc6-8d7b-e22172acff60
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+after         | {"reason": "Delegate without sensitive scope withdraws share", "shares": ["a60ca4e1-df95-4e84-b5ce-ffa9d6264f6f"], "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "f3a475b7-32cb-4942-92f6-cf9b3f5a42a0"}
+-[ RECORD 3 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action        | lab.result_reviewed
+entity_type   | lab_order
+entity_id     | 5c650083-fa47-4284-925a-2dd9363fc509
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+after         | {"reviewed_at": "2026-12-19T10:09:00+00:00", "review_note": "Delegate without sensitive scope attempts review", "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "f3a475b7-32cb-4942-92f6-cf9b3f5a42a0"}
+-[ RECORD 4 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action        | lab.critical_acknowledged_on_behalf
+entity_type   | lab_critical_alert
+entity_id     | 9baf599a-82b0-4b70-9903-b951f384b78e
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+after         | {"acknowledged_at": "2026-12-19T10:09:00+00:00", "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "on_behalf_of_name": "Amina Ordering", "delegation_id": "c2c880fe-410a-4423-a69d-1f9bb27d5592", "admin_closure": false, "current_level": 2, "action_taken": "Covered sensitive critical result acknowledged with flag", "note": null, "acknowledged_on_behalf": true}
+-[ RECORD 5 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action        | lab.report_shared
+entity_type   | lab_report_share
+entity_id     | 1292f174-f998-4e43-bfcf-e2e052f2d12c
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+after         | {"order_id": "3fcbacfb-cfe4-4cc6-8d7b-e22172acff60", "report_id": "0cb74b95-4656-47b7-9abe-916f9e33d515", "on_behalf": true, "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "c2c880fe-410a-4423-a69d-1f9bb27d5592", "reason": null, "sensitive_items": ["9d9c4a3e-612f-4948-b0aa-18f7388470b7"], "critical_confirmed": true, "comment": true}
+-[ RECORD 6 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action        | lab.report_unshared
+entity_type   | lab_order
+entity_id     | 3fcbacfb-cfe4-4cc6-8d7b-e22172acff60
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+after         | {"reason": "Delegate with sensitive flag withdraws share", "shares": ["1292f174-f998-4e43-bfcf-e2e052f2d12c"], "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "c2c880fe-410a-4423-a69d-1f9bb27d5592"}
+-[ RECORD 7 ]-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+action        | lab.result_reviewed
+entity_type   | lab_order
+entity_id     | 3fcbacfb-cfe4-4cc6-8d7b-e22172acff60
+actor_user_id | f7421485-0d54-48bc-908f-bae049fe1cb3
+after         | {"reviewed_at": "2026-12-19T10:09:00+00:00", "review_note": "Covered sensitive review with flag", "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6", "delegation_id": "c2c880fe-410a-4423-a69d-1f9bb27d5592"}
+
+--- delegations created in Step 4 ---
+-[ RECORD 1 ]-------------+-----------------------------------------------------------------------
+id                        | f3a475b7-32cb-4942-92f6-cf9b3f5a42a0
+delegator_id              | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+delegate_id               | f7421485-0d54-48bc-908f-bae049fe1cb3
+start_at                  | 2026-12-19 10:00:00+00
+end_at                    | 2026-12-19 13:00:00+00
+include_sensitive_results | f
+status                    | revoked
+reason                    | Step 4 standard coverage for sensitive test evaluation
+revoked_at                | 2026-12-19 10:09:00+00
+revoked_by_id             | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+revoke_reason             | Step 4: replacing standard coverage with sensitive coverage
+-[ RECORD 2 ]-------------+-----------------------------------------------------------------------
+id                        | c2c880fe-410a-4423-a69d-1f9bb27d5592
+delegator_id              | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+delegate_id               | f7421485-0d54-48bc-908f-bae049fe1cb3
+start_at                  | 2026-12-19 10:00:00+00
+end_at                    | 2026-12-19 13:00:00+00
+include_sensitive_results | t
+status                    | revoked
+reason                    | Step 4 sensitive coverage with explicit include_sensitive_results flag
+revoked_at                | 2026-12-19 10:12:00+00
+revoked_by_id             | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+revoke_reason             | Step 4: ending sensitive coverage to test immediate flag-off
+-[ RECORD 3 ]-------------+-----------------------------------------------------------------------
+id                        | da815a62-8d88-4278-bc40-fb97c25e3a94
+delegator_id              | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+delegate_id               | f7421485-0d54-48bc-908f-bae049fe1cb3
+start_at                  | 2026-12-19 10:00:00+00
+end_at                    | 2026-12-19 13:00:00+00
+include_sensitive_results | f
+status                    | revoked
+reason                    | Step 4 recreated coverage without sensitive flag
+revoked_at                | 2026-12-19 10:12:00+00
+revoked_by_id             | d4a4cb48-aabf-4206-8081-bbb1a35e06c6
+revoke_reason             | Step 4 cleanup after sensitive flag-off test
+
+--- patient C1 wrong-recipient sensitive notifications ---
+-[ RECORD 1 ]-----+----------------------------------------------------------------------------------------------
+id                | f0564865-5363-49c9-ae75-70eaaac0ac39
+recipient_user_id | b0ae479b-b4a1-492d-9d4b-4fc155fadec0
+event_type        | payment.receipt
+body              | Hello C3 Sensitive, we received your payment of KES 600.00. Reference: CASH-6F9FFFCA045640D6.
+-[ RECORD 2 ]-----+----------------------------------------------------------------------------------------------
+id                | efc96779-87fc-472f-a4f5-b52d26931630
+recipient_user_id | b0ae479b-b4a1-492d-9d4b-4fc155fadec0
+event_type        | payment.receipt
+body              | Hello C3 Sensitive, we received your payment of KES 600.00. Reference: CASH-611D6C6F121B4C94.
+-[ RECORD 3 ]-----+----------------------------------------------------------------------------------------------
+id                | 9f9ee524-7819-4361-8a70-53a03f1cbb98
+recipient_user_id | b0ae479b-b4a1-492d-9d4b-4fc155fadec0
+event_type        | payment.receipt
+body              | Hello C3 Sensitive, we received your payment of KES 600.00. Reference: CASH-A6FEAF1E55E6476A.
+-[ RECORD 4 ]-----+----------------------------------------------------------------------------------------------
+id                | e1e7069e-bebd-4479-b1dc-c29cfdfa6e6d
+recipient_user_id | b0ae479b-b4a1-492d-9d4b-4fc155fadec0
+event_type        | lab.report_shared
+body              | A lab report is ready for C3 Sensitive (order 3FCBACFB). Open your results to view it.
+-[ RECORD 5 ]-----+----------------------------------------------------------------------------------------------
+id                | 870020dd-3bbf-41fe-a8b5-384fd0eb4aae
+recipient_user_id | b0ae479b-b4a1-492d-9d4b-4fc155fadec0
+event_type        | lab.report_shared
+body              | A lab report is ready for C3 Sensitive (order 3FCBACFB). Open your results to view it.
+-[ RECORD 6 ]-----+----------------------------------------------------------------------------------------------
+id                | 2d1baba2-29fc-4828-a8e6-25bb86ee5d7f
+recipient_user_id | b0ae479b-b4a1-492d-9d4b-4fc155fadec0
+event_type        | lab.report_shared
+body              | A lab report is ready for C3 Sensitive (order 3FCBACFB). Open your results to view it.
+-[ RECORD 7 ]-----+----------------------------------------------------------------------------------------------
+id                | cc663754-0e00-45a4-913c-50225d381656
+recipient_user_id | b0ae479b-b4a1-492d-9d4b-4fc155fadec0
+event_type        | lab.report_shared
+body              | A lab report is ready for C3 Sensitive (order 3FCBACFB). Open your results to view it.
+
+--- audit viewer leak query (lab.results_released for C3 item) ---
+-[ RECORD 1 ]-+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id            | f4814381-c889-4d4d-9a15-e042d1a3256a
+action        | lab.results_submitted
+actor_user_id | f29ab540-60c5-4c8d-9948-5c40cbf9510f
+after         | {"results": {"k": {"value_numeric": 1.9, "value_text": null, "entered_value": null, "entered_unit": null, "not_performed_reason": null, "flag": "critical_low", "version_number": 1, "interpretation_text": null, "technician_comment": null}}, "interpretation_system": null, "interpretation_text": null, "differential": null}
+-[ RECORD 2 ]-+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id            | 2f1fde83-9013-4527-ae9d-5e0ec0b07b20
+action        | lab.results_released
+actor_user_id | 64726aec-2261-4552-b764-920cb5b91213
+after         | {"status": "released", "item_id": "9d9c4a3e-612f-4948-b0aa-18f7388470b7", "released_at": "2026-12-19T10:05:00+00:00", "version_number": 1, "results": {"k": {"version_number": 1, "amendment": null, "parameter": {"code": "k", "name": "Potassium", "result_type": "numeric", "display_order": 10, "visibility": "printed", "loinc_code": null}, "value": 1.9, "display_value": "1.9", "unit": "mmol/L", "entered": null, "not_performed_reason": null, "flag": "critical_low", "range_status": "found", "range": {"low": 3.5, "high": 5.1, "normal_text": null, "text": "3.5 \u2013 5.1", "sex": "any", "condition": null, "age_unit": "years", "age_low_value": 0, "age_high_value": null}, "critical": {"low": 2.5, "high": 6.5}, "patient": {"sex": "female", "age_years": 41.07, "on_date": "2026-12-19", "pregnancy_status": "unknown"}, "catalog": {"version_id": "21e92697-f7f3-4058-8a55-fa7902c75a83", "version_number": 1, "test_code": "E2ESENS", "test_name": "E2E SENSITIVE TEST \u2013 NOT CLINICAL", "approved_at": "2026-12-18T12:48:04.681158+00:00"}, "formula": null, "interpretation": null, "interpretation_system": null, "item_interpretation": null, "technician_comment": null, "item_comment": null, "safeguards": {"plausibility_override_reason": null, "delta_failed": false, "delta_previous": null, "delta_acknowledged_at": null}, "performed_by": {"id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f", "name": "Faith Technician"}, "performed_at": "2026-12-19T09:25:00+00:00", "verified_by": {"id": "64726aec-2261-4552-b764-920cb5b91213", "name": "George Verifier"}, "verified_at": "2026-12-19T10:05:00+00:00", "released_at": "2026-12-19T10:05:00+00:00", "self_verified": false}}}
+
+--- append-only trigger presence ---
+           tgname           
+----------------------------
+ trg_audit_logs_append_only
+ trg_audit_logs_no_truncate
+(2 rows)
+

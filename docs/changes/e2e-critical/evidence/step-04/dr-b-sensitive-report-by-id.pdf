@@ -1,0 +1,496 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/Contents 8 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 7 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+5 0 obj
+<<
+/PageMode /UseNone /Pages 7 0 R /Type /Catalog
+>>
+endobj
+6 0 obj
+<<
+/Author (MediFlow) /CreationDate (D:20261219123156+03'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261219123156+03'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (Laboratory report LAB-RPT-2026-000006) /Trapped /False
+>>
+endobj
+7 0 obj
+<<
+/Count 1 /Kids [ 4 0 R ] /Type /Pages
+>>
+endobj
+8 0 obj
+<<
+/Length 6417
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+0 0 0 rg
+0 0 0 RG
+BT /F2 12 Tf 14.4 TL ET
+BT 1 0 0 1 38 811.8898 Tm (Laboratory Report) Tj T* ET
+BT /F1 7.5 Tf 9 TL ET
+BT /F2 9 Tf 10.8 TL ET
+BT 1 0 0 1 453.7756 811.8898 Tm (LABORATORY REPORT) Tj T* ET
+BT /F1 7.5 Tf 9 TL ET
+BT 1 0 0 1 512.6806 799.8898 Tm (Official report) Tj T* ET
+BT 1 0 0 1 454.3156 789.8898 Tm (Report LAB-RPT-2026-000006) Tj T* ET
+BT 1 0 0 1 525.5956 780.8898 Tm (Version 1) Tj T* ET
+BT /F1 7 Tf 8.4 TL ET
+BT 1 0 0 1 38 761.8898 Tm (Patient: C3 Sensitive \(MF-2026-000003\)   \267   Visit 8AF4D626   \267   Order 3FCBACFB) Tj T* ET
+.7 w
+n 38 756.8898 m 557.2756 756.8898 l S
+BT /F1 7 Tf 8.4 TL ET
+BT 1 0 0 1 38 28 Tm (This report is valid only if it was released by the laboratory. Report content is the released snapshot; later catalog edits do not change it.) Tj T* ET
+Q
+q
+1 0 0 1 44 743.8898 cm
+Q
+q
+1 0 0 1 44 678.8898 cm
+q
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 4 54 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Patient) Tj T* ET
+Q
+Q
+q
+1 0 0 1 100 54 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (C3 Sensitive) Tj T* ET
+Q
+Q
+q
+1 0 0 1 280 54 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Patient ID) Tj T* ET
+Q
+Q
+q
+1 0 0 1 376 54 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (MF-2026-000003) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 41 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Date of birth) Tj T* ET
+Q
+Q
+q
+1 0 0 1 100 41 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (1985-11-23) Tj T* ET
+Q
+Q
+q
+1 0 0 1 280 41 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Sex / age) Tj T* ET
+Q
+Q
+q
+1 0 0 1 376 41 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (FEMALE / 41.07 y) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 28 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Visit) Tj T* ET
+Q
+Q
+q
+1 0 0 1 100 28 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (8AF4D626) Tj T* ET
+Q
+Q
+q
+1 0 0 1 280 28 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Ordering doctor) Tj T* ET
+Q
+Q
+q
+1 0 0 1 376 28 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (Amina Ordering) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 15 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Report date) Tj T* ET
+Q
+Q
+q
+1 0 0 1 100 15 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (2026-12-19 10:05) Tj T* ET
+Q
+Q
+q
+1 0 0 1 280 15 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Verification code) Tj T* ET
+Q
+Q
+q
+1 0 0 1 376 15 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (8D2AD49D670BFC17) Tj T* ET
+Q
+Q
+q
+1 0 0 1 4 2 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Pregnancy status used) Tj T* ET
+Q
+Q
+q
+1 0 0 1 100 2 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (unknown) Tj T* ET
+Q
+Q
+q
+1 0 0 1 280 2 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Report version) Tj T* ET
+Q
+Q
+q
+1 0 0 1 376 2 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (1) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+0 0 0 RG
+.5 w
+n 0 65 m 495 65 l S
+n 0 0 m 495 0 l S
+n 0 0 m 0 65 l S
+n 495 0 m 495 65 l S
+.501961 .501961 .501961 RG
+.25 w
+n 0 52 m 495 52 l S
+n 0 39 m 495 39 l S
+n 0 26 m 495 26 l S
+n 0 13 m 495 13 l S
+n 96 0 m 96 65 l S
+n 276 0 m 276 65 l S
+n 372 0 m 372 65 l S
+Q
+Q
+Q
+q
+1 0 0 1 44 658.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 10 Tf 12 TL (Specimen) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44 628.8898 cm
+q
+.933333 .933333 .933333 rg
+n 0 26 495 -13 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 3 15 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Accession) Tj T* ET
+Q
+Q
+q
+1 0 0 1 93 15 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Specimen) Tj T* ET
+Q
+Q
+q
+1 0 0 1 228 15 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Collected) Tj T* ET
+Q
+Q
+q
+1 0 0 1 328 15 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Collector) Tj T* ET
+Q
+Q
+q
+1 0 0 1 428 15 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Received) Tj T* ET
+Q
+Q
+q
+1 0 0 1 3 2 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (LAB-20261219-0001) Tj T* ET
+Q
+Q
+q
+1 0 0 1 93 2 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (Serum \267 Red or gold top \(plain or SST\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 228 2 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (2026-12-19 09:25) Tj T* ET
+Q
+Q
+q
+1 0 0 1 328 2 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (Faith Technician) Tj T* ET
+Q
+Q
+q
+1 0 0 1 428 2 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (2026-12-19 09:25) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+0 0 0 RG
+.5 w
+n 0 26 m 495 26 l S
+n 0 0 m 495 0 l S
+n 0 0 m 0 26 l S
+n 495 0 m 495 26 l S
+.501961 .501961 .501961 RG
+.25 w
+n 0 13 m 495 13 l S
+n 90 0 m 90 26 l S
+n 225 0 m 225 26 l S
+n 325 0 m 325 26 l S
+n 425 0 m 425 26 l S
+Q
+Q
+Q
+q
+1 0 0 1 44 608.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 10 Tf 12 TL (Biochemistry) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44 591.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 2 Tm /F2 9 Tf 11 TL (E2E SENSITIVE TEST \226 NOT CLINICAL \(Catalog v1\)) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44 562.8898 cm
+q
+.933333 .933333 .933333 rg
+n 0 26 495 -13 re f*
+0 0 0 rg
+BT /F1 10 Tf 12 TL ET
+q
+1 0 0 1 3 15 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Parameter) Tj T* ET
+Q
+Q
+q
+1 0 0 1 151 15 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Result) Tj T* ET
+Q
+Q
+q
+1 0 0 1 229 15 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Unit) Tj T* ET
+Q
+Q
+q
+1 0 0 1 277 15 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Reference range) Tj T* ET
+Q
+Q
+q
+1 0 0 1 428 15 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (Flag) Tj T* ET
+Q
+Q
+q
+1 0 0 1 3 2 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (Potassium) Tj T* ET
+Q
+Q
+q
+1 0 0 1 151 2 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (1.9) Tj T* ET
+Q
+Q
+q
+1 0 0 1 229 2 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (mmol/L) Tj T* ET
+Q
+Q
+q
+1 0 0 1 277 2 cm
+q
+BT 1 0 0 1 0 1.5 Tm 9 TL /F1 7.5 Tf 0 0 0 rg (3.5 \226 5.1; critical < 2.5 or > 6.5) Tj T* ET
+Q
+Q
+q
+1 0 0 1 428 2 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F2 7.5 Tf 9 TL (CRITICAL LOW) Tj T* ET
+Q
+Q
+q
+1 J
+1 j
+0 0 0 RG
+.5 w
+n 0 26 m 495 26 l S
+n 0 0 m 495 0 l S
+n 0 0 m 0 26 l S
+n 495 0 m 495 26 l S
+.501961 .501961 .501961 RG
+.25 w
+n 0 13 m 495 13 l S
+n 148 0 m 148 26 l S
+n 226 0 m 226 26 l S
+n 274 0 m 274 26 l S
+n 425 0 m 425 26 l S
+Q
+Q
+Q
+q
+1 0 0 1 44 547.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (Performed by Faith Technician 2026-12-19 09:25; verified by George Verifier 2026-12-19 10:05) Tj T* ET
+Q
+Q
+q
+1 0 0 1 44 544.8898 cm
+Q
+q
+1 0 0 1 44 529.8898 cm
+q
+0 0 0 rg
+BT 1 0 0 1 0 1.5 Tm /F1 7.5 Tf 9 TL (Verification code: 8D2AD49D670BFC17) Tj T* ET
+Q
+Q
+BT /F1 7 Tf 8.4 TL ET
+0 0 0 rg
+BT 1 0 0 1 521.4706 20 Tm (Page 1 of 1) Tj T* ET
+ 
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000524 00000 n 
+0000000592 00000 n 
+0000000891 00000 n 
+0000000950 00000 n 
+trailer
+<<
+/ID 
+[<41b5ad0662f94d2a4ae46e47dab24657><41b5ad0662f94d2a4ae46e47dab24657>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 6 0 R
+/Root 5 0 R
+/Size 9
+>>
+startxref
+7418
+%%EOF

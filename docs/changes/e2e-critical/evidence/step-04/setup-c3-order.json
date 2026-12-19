@@ -1,0 +1,42 @@
+{
+  "patient_id": "4cdfba2b-7983-4cf8-b31b-52c04047528d",
+  "appointment_id": "80985aca-37ec-4a1d-9537-4ada00c8f8fd",
+  "visit_id": "8af4d626-dcd5-4252-ae55-ba568ebe37fd",
+  "order_id": "3fcbacfb-cfe4-4cc6-8d7b-e22172acff60",
+  "order_reference": "3FCBACFB",
+  "item_id": "9d9c4a3e-612f-4948-b0aa-18f7388470b7",
+  "specimen_id": "ecb12f99-6cc9-4812-a349-a740ba1032f6",
+  "invoice_id": "507ea990-8e07-4694-93db-f74812329e23",
+  "invoice_total_minor": 60000,
+  "entry_flags": {
+    "abnormal": true,
+    "critical": true,
+    "delta": false,
+    "plausibility": false,
+    "resubmitted": false
+  },
+  "communication_required": true,
+  "status_after_submit": "in_processing",
+  "delegation_n_id": "f3a475b7-32cb-4942-92f6-cf9b3f5a42a0",
+  "delegation_n": {
+    "active": false,
+    "created_at": "2026-12-19T09:31:14.943958+00:00",
+    "created_by": "Amina Ordering",
+    "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+    "delegate_name": "Brian Delegate",
+    "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "delegator_name": "Amina Ordering",
+    "end_at": "2026-12-19T13:00:00+00:00",
+    "id": "f3a475b7-32cb-4942-92f6-cf9b3f5a42a0",
+    "include_sensitive_results": false,
+    "lab_results_and_alerts": true,
+    "reason": "Step 4 standard coverage for sensitive test evaluation",
+    "revoke_reason": null,
+    "revoked_at": null,
+    "revoked_by": null,
+    "revoked_by_id": null,
+    "start_at": "2026-12-19T10:00:00+00:00",
+    "status": "scheduled"
+  }
+}

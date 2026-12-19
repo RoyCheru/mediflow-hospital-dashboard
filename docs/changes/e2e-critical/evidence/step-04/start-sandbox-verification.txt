@@ -1,0 +1,13 @@
+=== services ===
+health {'service': 'mediflow-api', 'status': 'ok', 'version': '1'}
+frontend /auth/login 200
+=== sandbox config ===
+MESSAGING_MODE= console EMAIL_PROVIDER= console
+channel EMAIL provider= console enabled= True
+channel SMS provider= console enabled= True
+channel WHATSAPP provider= console enabled= True
+rule lab.critical_result {'enabled': True, 'channels': ['IN_APP', 'WHATSAPP', 'SMS'], 'severity': 'CRITICAL', 'quiet_hours_exempt': True}
+rule lab.critical_escalated {'enabled': True, 'channels': ['IN_APP'], 'severity': 'CRITICAL', 'quiet_hours_exempt': True}
+rule lab.delegation_created {'enabled': True, 'channels': ['IN_APP', 'EMAIL'], 'severity': 'INFO', 'quiet_hours_exempt': True}
+rule lab.results_released {'enabled': True, 'channels': ['IN_APP', 'WHATSAPP', 'EMAIL'], 'severity': 'INFO', 'quiet_hours_exempt': False}
+quiet 00:00 00:00 retry 1 0

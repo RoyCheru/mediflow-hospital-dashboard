@@ -1,0 +1,1044 @@
+{
+  "patch_s_flag_false": {
+    "status": 404,
+    "body": {
+      "error": {
+        "code": "NOT_FOUND",
+        "details": {},
+        "message": "Resource not found"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:47:40 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "75",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "X-Request-Id": "359ca1ce-ffff-410e-b3fd-5eb0ba46b9b1",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Connection": "close"
+    }
+  },
+  "put_s_flag_false": {
+    "status": 404,
+    "body": {
+      "error": {
+        "code": "NOT_FOUND",
+        "details": {},
+        "message": "Resource not found"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:47:40 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "75",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "X-Request-Id": "2fdf74ce-fd95-4329-a0b4-82605b244f52",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Connection": "close"
+    }
+  },
+  "dr_b_before_revoke_order": {
+    "status": 200,
+    "body": {
+      "data": {
+        "cancel_reason": null,
+        "cancelled_at": null,
+        "clearance": "cleared",
+        "clearance_reason": "Invoice paid in full",
+        "cleared_at": "2026-12-19T09:25:00+00:00",
+        "clinical_notes": null,
+        "covering_for": "Amina Ordering",
+        "covers_delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "created_at": "2026-12-19T09:31:10.413992+00:00",
+        "id": "3fcbacfb-cfe4-4cc6-8d7b-e22172acff60",
+        "invoice": {
+          "balance_minor": 0,
+          "currency": "KES",
+          "id": "507ea990-8e07-4694-93db-f74812329e23",
+          "invoice_number": "INV-2026-000006",
+          "status": "PAID",
+          "total_minor": 60000
+        },
+        "items": [
+          {
+            "cancel_reason": null,
+            "cancelled_at": null,
+            "cleared_at": "2026-12-19T09:25:00+00:00",
+            "code": "E2ESENS",
+            "collected_at": "2026-12-19T09:25:00+00:00",
+            "critical_alert": {
+              "acknowledged_at": "2026-12-19T10:09:00+00:00",
+              "acknowledged_by": "Brian Delegate",
+              "id": "9baf599a-82b0-4b70-9903-b951f384b78e"
+            },
+            "id": "9d9c4a3e-612f-4948-b0aa-18f7388470b7",
+            "is_sensitive": true,
+            "name": "E2E SENSITIVE TEST – NOT CLINICAL",
+            "panel_id": null,
+            "pregnancy_status": "unknown",
+            "processing_at": "2026-12-19T09:25:00+00:00",
+            "received_at": "2026-12-19T09:25:00+00:00",
+            "released_at": "2026-12-19T10:05:00+00:00",
+            "result_state": "released",
+            "results": [
+              {
+                "amendment": null,
+                "catalog": {
+                  "approved_at": "2026-12-18T12:48:04.681158+00:00",
+                  "test_code": "E2ESENS",
+                  "test_name": "E2E SENSITIVE TEST – NOT CLINICAL",
+                  "version_id": "21e92697-f7f3-4058-8a55-fa7902c75a83",
+                  "version_number": 1
+                },
+                "critical": {
+                  "high": 6.5,
+                  "low": 2.5
+                },
+                "display_value": "1.9",
+                "entered": null,
+                "flag": "critical_low",
+                "formula": null,
+                "interpretation": null,
+                "interpretation_system": null,
+                "item_comment": null,
+                "item_interpretation": null,
+                "not_performed_reason": null,
+                "parameter": {
+                  "code": "k",
+                  "display_order": 10,
+                  "loinc_code": null,
+                  "name": "Potassium",
+                  "result_type": "numeric",
+                  "visibility": "printed"
+                },
+                "patient": {
+                  "age_years": 41.07,
+                  "on_date": "2026-12-19",
+                  "pregnancy_status": "unknown",
+                  "sex": "female"
+                },
+                "performed_at": "2026-12-19T09:25:00+00:00",
+                "performed_by": {
+                  "id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+                  "name": "Faith Technician"
+                },
+                "range": {
+                  "age_high_value": null,
+                  "age_low_value": 0,
+                  "age_unit": "years",
+                  "condition": null,
+                  "high": 5.1,
+                  "low": 3.5,
+                  "normal_text": null,
+                  "sex": "any",
+                  "text": "3.5 – 5.1"
+                },
+                "range_status": "found",
+                "released_at": "2026-12-19T10:05:00+00:00",
+                "safeguards": {
+                  "delta_acknowledged_at": null,
+                  "delta_failed": false,
+                  "delta_previous": null,
+                  "plausibility_override_reason": null
+                },
+                "self_verified": false,
+                "technician_comment": null,
+                "unit": "mmol/L",
+                "value": 1.9,
+                "verified_at": "2026-12-19T10:05:00+00:00",
+                "verified_by": {
+                  "id": "64726aec-2261-4552-b764-920cb5b91213",
+                  "name": "George Verifier"
+                },
+                "version_number": 1
+              }
+            ],
+            "results_entered_at": "2026-12-19T09:25:00+00:00",
+            "specimen_id": "ecb12f99-6cc9-4812-a349-a740ba1032f6",
+            "specimen_type": "Serum",
+            "status": "verified",
+            "status_changed_at": "2026-12-19T10:05:00+00:00",
+            "test_id": "6edf1767-e7e6-419b-8bfb-458993a27a51",
+            "version_number": 1
+          }
+        ],
+        "lock_reason": null,
+        "locked": false,
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "f658a7dc-d78d-4c7c-b9fe-a1a036c7b487",
+        "override_by": null,
+        "override_justification": null,
+        "patient_id": "4cdfba2b-7983-4cf8-b31b-52c04047528d",
+        "patient_name": "C3 Sensitive",
+        "patient_number": "MF-2026-000003",
+        "pregnancy": {
+          "applicable": true,
+          "required": null,
+          "status": "unknown"
+        },
+        "priority": "routine",
+        "reference": "3FCBACFB",
+        "report": {
+          "amended": false,
+          "byte_size": 7809,
+          "generated_at": "2026-12-19T10:05:00+00:00",
+          "has_sensitive": true,
+          "id": "0cb74b95-4656-47b7-9abe-916f9e33d515",
+          "kind": "original",
+          "order_id": "3fcbacfb-cfe4-4cc6-8d7b-e22172acff60",
+          "page_count": 1,
+          "patient_id": "4cdfba2b-7983-4cf8-b31b-52c04047528d",
+          "reference": "LAB-RPT-2026-000006",
+          "released_at": "2026-12-19T10:05:00+00:00",
+          "sha256": "c2f91eb441e34bf29d2e72d7476a9772609d4ae5e31bd041359333d00592d92f",
+          "supersedes": null,
+          "verification_code": "8D2AD49D670BFC17",
+          "version_number": 1
+        },
+        "review_note": "Covered sensitive review with flag",
+        "reviewed_at": "2026-12-19T10:09:00+00:00",
+        "reviewed_by": "Brian Delegate",
+        "reviewed_on_behalf_of_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "share": null,
+        "signed_at": "2026-12-19T09:25:00+00:00",
+        "specimens": [
+          {
+            "accession_id": "LAB-20261219-0001",
+            "collected_at": "2026-12-19T09:25:00+00:00",
+            "collected_by": "Faith Technician",
+            "container": "Red or gold top (plain or SST)",
+            "created_at": "2026-12-19T09:31:11.587907+00:00",
+            "id": "ecb12f99-6cc9-4812-a349-a740ba1032f6",
+            "order_id": "3fcbacfb-cfe4-4cc6-8d7b-e22172acff60",
+            "processing_at": "2026-12-19T09:25:00+00:00",
+            "received_at": "2026-12-19T09:25:00+00:00",
+            "received_by": "Faith Technician",
+            "recollection_of": null,
+            "rejected_at": null,
+            "rejection_code": null,
+            "rejection_reason": null,
+            "specimen_type": "Serum",
+            "specimen_type_code": "SERUM",
+            "status": "in_processing",
+            "tests": [
+              "E2E SENSITIVE TEST – NOT CLINICAL"
+            ]
+          }
+        ],
+        "status": "verified",
+        "visit_id": "8af4d626-dcd5-4252-ae55-ba568ebe37fd"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:47:41 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "4680",
+      "X-Request-Id": "5460c2b0-ce62-4af3-86da-9c85ea5bb525",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "dr_b_before_revoke_recent": {
+    "status": 200,
+    "body": {
+      "data": {
+        "items": [
+          {
+            "covering_for": "Amina Ordering",
+            "flags": {
+              "critical": 1
+            },
+            "is_covering": true,
+            "order_id": "3fcbacfb-cfe4-4cc6-8d7b-e22172acff60",
+            "order_reference": "3FCBACFB",
+            "patient_id": "4cdfba2b-7983-4cf8-b31b-52c04047528d",
+            "patient_name": "C3 Sensitive",
+            "patient_number": "MF-2026-000003",
+            "released_at": "2026-12-19T10:05:00+00:00",
+            "tests": [
+              "E2E SENSITIVE TEST – NOT CLINICAL"
+            ],
+            "unacknowledged_critical": false,
+            "visit_id": "8af4d626-dcd5-4252-ae55-ba568ebe37fd"
+          },
+          {
+            "covering_for": "Amina Ordering",
+            "flags": {
+              "critical": 1
+            },
+            "is_covering": true,
+            "order_id": "ecc107ac-0f52-43e5-8b07-dd005700c978",
+            "order_reference": "ECC107AC",
+            "patient_id": "4cdfba2b-7983-4cf8-b31b-52c04047528d",
+            "patient_name": "C3 Sensitive",
+            "patient_number": "MF-2026-000003",
+            "released_at": "2026-12-19T10:05:00+00:00",
+            "tests": [
+              "E2E SENSITIVE TEST – NOT CLINICAL"
+            ],
+            "unacknowledged_critical": true,
+            "visit_id": "8af4d626-dcd5-4252-ae55-ba568ebe37fd"
+          },
+          {
+            "covering_for": "Amina Ordering",
+            "flags": {
+              "critical": 1
+            },
+            "is_covering": true,
+            "order_id": "5c650083-fa47-4284-925a-2dd9363fc509",
+            "order_reference": "5C650083",
+            "patient_id": "4cdfba2b-7983-4cf8-b31b-52c04047528d",
+            "patient_name": "C3 Sensitive",
+            "patient_number": "MF-2026-000003",
+            "released_at": "2026-12-19T10:05:00+00:00",
+            "tests": [
+              "E2E SENSITIVE TEST – NOT CLINICAL"
+            ],
+            "unacknowledged_critical": false,
+            "visit_id": "8af4d626-dcd5-4252-ae55-ba568ebe37fd"
+          },
+          {
+            "covering_for": "Amina Ordering",
+            "flags": {
+              "critical": 1
+            },
+            "is_covering": true,
+            "order_id": "a631a682-4f5c-4b13-9ad3-3399565cf579",
+            "order_reference": "A631A682",
+            "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "released_at": "2026-12-18T20:10:00+00:00",
+            "tests": [
+              "E2E TEST – NOT CLINICAL"
+            ],
+            "unacknowledged_critical": true,
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          },
+          {
+            "covering_for": "Amina Ordering",
+            "flags": {
+              "critical": 1
+            },
+            "is_covering": true,
+            "order_id": "e455f603-5126-4971-b372-8462be537704",
+            "order_reference": "E455F603",
+            "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "released_at": "2026-12-18T19:50:00+00:00",
+            "tests": [
+              "E2E TEST – NOT CLINICAL"
+            ],
+            "unacknowledged_critical": false,
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          },
+          {
+            "covering_for": "Amina Ordering",
+            "flags": {
+              "normal": 1
+            },
+            "is_covering": true,
+            "order_id": "a680bf58-8d89-4d74-9cd5-5d105751c3c0",
+            "order_reference": "A680BF58",
+            "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "released_at": "2026-12-18T19:50:00+00:00",
+            "tests": [
+              "E2E SENSITIVE TEST – NOT CLINICAL"
+            ],
+            "unacknowledged_critical": false,
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          },
+          {
+            "covering_for": "Amina Ordering",
+            "flags": {
+              "critical": 1
+            },
+            "is_covering": true,
+            "order_id": "e1817e33-17df-4be9-aab7-4395bd1e98c1",
+            "order_reference": "E1817E33",
+            "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "released_at": "2026-12-18T14:45:44.687741+00:00",
+            "tests": [
+              "E2E TEST – NOT CLINICAL"
+            ],
+            "unacknowledged_critical": false,
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          },
+          {
+            "covering_for": "Amina Ordering",
+            "flags": {
+              "critical": 1
+            },
+            "is_covering": true,
+            "order_id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3",
+            "order_reference": "081AA11D",
+            "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "released_at": "2026-12-18T14:36:38.571764+00:00",
+            "tests": [
+              "E2E TEST – NOT CLINICAL"
+            ],
+            "unacknowledged_critical": false,
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          }
+        ]
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:47:41 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3554",
+      "X-Request-Id": "c0286bef-c127-4f36-bbbe-48e5a4d097ca",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "revoke_s": {
+    "status": 200,
+    "body": {
+      "data": {
+        "active": false,
+        "created_at": "2026-12-19T09:44:06.690853+00:00",
+        "created_by": "Amina Ordering",
+        "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "delegate_name": "Brian Delegate",
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegator_name": "Amina Ordering",
+        "end_at": "2026-12-19T13:00:00+00:00",
+        "id": "c2c880fe-410a-4423-a69d-1f9bb27d5592",
+        "include_sensitive_results": true,
+        "lab_results_and_alerts": true,
+        "reason": "Step 4 sensitive coverage with explicit include_sensitive_results flag",
+        "revoke_reason": "Step 4: ending sensitive coverage to test immediate flag-off",
+        "revoked_at": "2026-12-19T10:12:00+00:00",
+        "revoked_by": "Amina Ordering",
+        "revoked_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "start_at": "2026-12-19T10:00:00+00:00",
+        "status": "revoked"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:47:42 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "822",
+      "X-Request-Id": "4a8b8609-2cb0-40ce-87e4-4897157b4ae8",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "dr_b_after_revoke_order": {
+    "status": 404,
+    "body": {
+      "error": {
+        "code": "NOT_FOUND",
+        "details": {},
+        "message": "Lab order not found"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:47:42 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "76",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "X-Request-Id": "abf4f541-b9fc-4a18-8cc5-06c61492a831",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Connection": "close"
+    }
+  },
+  "dr_b_after_revoke_pdf": {
+    "status": 404,
+    "body": {
+      "error": {
+        "code": "NOT_FOUND",
+        "details": {},
+        "message": "Lab order not found"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:47:42 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "76",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "X-Request-Id": "fd3d9c1b-bbcc-48fd-9769-bcd03d7ef420",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Connection": "close"
+    }
+  },
+  "dr_b_after_revoke_alerts": {
+    "status": 200,
+    "body": {
+      "data": {
+        "items": []
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:47:42 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "22",
+      "X-Request-Id": "dbd43c4a-d15e-4f95-a2a4-7e6da050b23f",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "dr_b_after_revoke_covering": {
+    "status": 200,
+    "body": {
+      "data": {
+        "items": []
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:47:42 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "22",
+      "X-Request-Id": "8a50fdbe-6074-4049-9aa3-f0c145a8b396",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "create_n2_no_flag": {
+    "status": 201,
+    "body": {
+      "data": {
+        "active": true,
+        "created_at": "2026-12-19T09:47:42.635450+00:00",
+        "created_by": "Amina Ordering",
+        "created_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegate_id": "f7421485-0d54-48bc-908f-bae049fe1cb3",
+        "delegate_name": "Brian Delegate",
+        "delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delegator_name": "Amina Ordering",
+        "end_at": "2026-12-19T13:00:00+00:00",
+        "id": "da815a62-8d88-4278-bc40-fb97c25e3a94",
+        "include_sensitive_results": false,
+        "lab_results_and_alerts": true,
+        "reason": "Step 4 recreated coverage without sensitive flag",
+        "revoke_reason": null,
+        "revoked_at": null,
+        "revoked_by": null,
+        "revoked_by_id": null,
+        "start_at": "2026-12-19T10:00:00+00:00",
+        "status": "active"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:47:42 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "672",
+      "X-Request-Id": "9f19ebfd-d330-426f-a96c-68ec198b59c3",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "dr_b_after_n2_order": {
+    "status": 200,
+    "body": {
+      "data": {
+        "cancel_reason": null,
+        "cancelled_at": null,
+        "clearance": "cleared",
+        "clearance_reason": "Invoice paid in full",
+        "cleared_at": "2026-12-19T09:25:00+00:00",
+        "clinical_notes": null,
+        "covering_for": "Amina Ordering",
+        "covers_delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "created_at": "2026-12-19T09:31:10.413992+00:00",
+        "id": "3fcbacfb-cfe4-4cc6-8d7b-e22172acff60",
+        "invoice": {
+          "balance_minor": 0,
+          "currency": "KES",
+          "id": "507ea990-8e07-4694-93db-f74812329e23",
+          "invoice_number": "INV-2026-000006",
+          "status": "PAID",
+          "total_minor": 60000
+        },
+        "items": [
+          {
+            "cancel_reason": null,
+            "cancelled_at": null,
+            "cleared_at": "2026-12-19T09:25:00+00:00",
+            "code": null,
+            "collected_at": "2026-12-19T09:25:00+00:00",
+            "critical_alert": null,
+            "id": "9d9c4a3e-612f-4948-b0aa-18f7388470b7",
+            "is_sensitive": true,
+            "name": "Restricted test",
+            "panel_id": null,
+            "pregnancy_status": "unknown",
+            "processing_at": "2026-12-19T09:25:00+00:00",
+            "received_at": "2026-12-19T09:25:00+00:00",
+            "released_at": "2026-12-19T10:05:00+00:00",
+            "result_state": "released",
+            "results": [],
+            "results_entered_at": "2026-12-19T09:25:00+00:00",
+            "specimen_id": "ecb12f99-6cc9-4812-a349-a740ba1032f6",
+            "specimen_type": "Serum",
+            "status": "verified",
+            "status_changed_at": "2026-12-19T10:05:00+00:00",
+            "test_id": null,
+            "version_number": 1
+          }
+        ],
+        "lock_reason": null,
+        "locked": false,
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "f658a7dc-d78d-4c7c-b9fe-a1a036c7b487",
+        "override_by": null,
+        "override_justification": null,
+        "patient_id": "4cdfba2b-7983-4cf8-b31b-52c04047528d",
+        "patient_name": "C3 Sensitive",
+        "patient_number": "MF-2026-000003",
+        "pregnancy": {
+          "applicable": true,
+          "required": null,
+          "status": "unknown"
+        },
+        "priority": "routine",
+        "reference": "3FCBACFB",
+        "report": {
+          "amended": false,
+          "byte_size": 7809,
+          "generated_at": "2026-12-19T10:05:00+00:00",
+          "has_sensitive": true,
+          "id": "0cb74b95-4656-47b7-9abe-916f9e33d515",
+          "kind": "original",
+          "order_id": "3fcbacfb-cfe4-4cc6-8d7b-e22172acff60",
+          "page_count": 1,
+          "patient_id": "4cdfba2b-7983-4cf8-b31b-52c04047528d",
+          "reference": "LAB-RPT-2026-000006",
+          "released_at": "2026-12-19T10:05:00+00:00",
+          "sha256": "c2f91eb441e34bf29d2e72d7476a9772609d4ae5e31bd041359333d00592d92f",
+          "supersedes": null,
+          "verification_code": "8D2AD49D670BFC17",
+          "version_number": 1
+        },
+        "review_note": "Covered sensitive review with flag",
+        "reviewed_at": "2026-12-19T10:09:00+00:00",
+        "reviewed_by": "Brian Delegate",
+        "reviewed_on_behalf_of_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "share": null,
+        "signed_at": "2026-12-19T09:25:00+00:00",
+        "specimens": [
+          {
+            "accession_id": "LAB-20261219-0001",
+            "collected_at": "2026-12-19T09:25:00+00:00",
+            "collected_by": "Faith Technician",
+            "container": "Red or gold top (plain or SST)",
+            "created_at": "2026-12-19T09:31:11.587907+00:00",
+            "id": "ecb12f99-6cc9-4812-a349-a740ba1032f6",
+            "order_id": "3fcbacfb-cfe4-4cc6-8d7b-e22172acff60",
+            "processing_at": "2026-12-19T09:25:00+00:00",
+            "received_at": "2026-12-19T09:25:00+00:00",
+            "received_by": "Faith Technician",
+            "recollection_of": null,
+            "rejected_at": null,
+            "rejection_code": null,
+            "rejection_reason": null,
+            "specimen_type": "Serum",
+            "specimen_type_code": "SERUM",
+            "status": "in_processing",
+            "tests": [
+              "Restricted test"
+            ]
+          }
+        ],
+        "status": "verified",
+        "visit_id": "8af4d626-dcd5-4252-ae55-ba568ebe37fd"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:47:44 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3087",
+      "X-Request-Id": "bdaadb51-5b71-486d-8868-490a0962438f",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "dr_b_after_n2_recent": {
+    "status": 200,
+    "body": {
+      "data": {
+        "items": [
+          {
+            "covering_for": "Amina Ordering",
+            "flags": {},
+            "is_covering": true,
+            "order_id": "3fcbacfb-cfe4-4cc6-8d7b-e22172acff60",
+            "order_reference": "3FCBACFB",
+            "patient_id": "4cdfba2b-7983-4cf8-b31b-52c04047528d",
+            "patient_name": "C3 Sensitive",
+            "patient_number": "MF-2026-000003",
+            "released_at": "2026-12-19T10:05:00+00:00",
+            "tests": [
+              "Restricted test"
+            ],
+            "unacknowledged_critical": false,
+            "visit_id": "8af4d626-dcd5-4252-ae55-ba568ebe37fd"
+          },
+          {
+            "covering_for": "Amina Ordering",
+            "flags": {},
+            "is_covering": true,
+            "order_id": "ecc107ac-0f52-43e5-8b07-dd005700c978",
+            "order_reference": "ECC107AC",
+            "patient_id": "4cdfba2b-7983-4cf8-b31b-52c04047528d",
+            "patient_name": "C3 Sensitive",
+            "patient_number": "MF-2026-000003",
+            "released_at": "2026-12-19T10:05:00+00:00",
+            "tests": [
+              "Restricted test"
+            ],
+            "unacknowledged_critical": false,
+            "visit_id": "8af4d626-dcd5-4252-ae55-ba568ebe37fd"
+          },
+          {
+            "covering_for": "Amina Ordering",
+            "flags": {},
+            "is_covering": true,
+            "order_id": "5c650083-fa47-4284-925a-2dd9363fc509",
+            "order_reference": "5C650083",
+            "patient_id": "4cdfba2b-7983-4cf8-b31b-52c04047528d",
+            "patient_name": "C3 Sensitive",
+            "patient_number": "MF-2026-000003",
+            "released_at": "2026-12-19T10:05:00+00:00",
+            "tests": [
+              "Restricted test"
+            ],
+            "unacknowledged_critical": false,
+            "visit_id": "8af4d626-dcd5-4252-ae55-ba568ebe37fd"
+          },
+          {
+            "covering_for": "Amina Ordering",
+            "flags": {
+              "critical": 1
+            },
+            "is_covering": true,
+            "order_id": "a631a682-4f5c-4b13-9ad3-3399565cf579",
+            "order_reference": "A631A682",
+            "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "released_at": "2026-12-18T20:10:00+00:00",
+            "tests": [
+              "E2E TEST – NOT CLINICAL"
+            ],
+            "unacknowledged_critical": true,
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          },
+          {
+            "covering_for": "Amina Ordering",
+            "flags": {
+              "critical": 1
+            },
+            "is_covering": true,
+            "order_id": "e455f603-5126-4971-b372-8462be537704",
+            "order_reference": "E455F603",
+            "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "released_at": "2026-12-18T19:50:00+00:00",
+            "tests": [
+              "E2E TEST – NOT CLINICAL"
+            ],
+            "unacknowledged_critical": false,
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          },
+          {
+            "covering_for": "Amina Ordering",
+            "flags": {},
+            "is_covering": true,
+            "order_id": "a680bf58-8d89-4d74-9cd5-5d105751c3c0",
+            "order_reference": "A680BF58",
+            "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "released_at": "2026-12-18T19:50:00+00:00",
+            "tests": [
+              "Restricted test"
+            ],
+            "unacknowledged_critical": false,
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          },
+          {
+            "covering_for": "Amina Ordering",
+            "flags": {
+              "critical": 1
+            },
+            "is_covering": true,
+            "order_id": "e1817e33-17df-4be9-aab7-4395bd1e98c1",
+            "order_reference": "E1817E33",
+            "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "released_at": "2026-12-18T14:45:44.687741+00:00",
+            "tests": [
+              "E2E TEST – NOT CLINICAL"
+            ],
+            "unacknowledged_critical": false,
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          },
+          {
+            "covering_for": "Amina Ordering",
+            "flags": {
+              "critical": 1
+            },
+            "is_covering": true,
+            "order_id": "081aa11d-01ee-4825-bcc5-fe9e7bf628e3",
+            "order_reference": "081AA11D",
+            "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "released_at": "2026-12-18T14:36:38.571764+00:00",
+            "tests": [
+              "E2E TEST – NOT CLINICAL"
+            ],
+            "unacknowledged_critical": false,
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          }
+        ]
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:47:44 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3417",
+      "X-Request-Id": "c52f525c-b7fe-447c-9e48-fe0dd5039b73",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "dr_b_after_n2_awaiting": {
+    "status": 200,
+    "body": {
+      "data": {
+        "items": [
+          {
+            "age_hours": 14.0,
+            "age_minutes": 842,
+            "covering_for": "Amina Ordering",
+            "flags": {
+              "critical": 1
+            },
+            "is_covering": true,
+            "order_id": "a631a682-4f5c-4b13-9ad3-3399565cf579",
+            "order_reference": "A631A682",
+            "ordering_doctor": "Amina Ordering",
+            "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "overdue": false,
+            "overdue_threshold_minutes": null,
+            "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "released_at": "2026-12-18T20:10:00+00:00",
+            "reviewed_at": null,
+            "sensitive_locked": false,
+            "tests": [
+              "E2E TEST – NOT CLINICAL"
+            ],
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          }
+        ],
+        "overdue_threshold_minutes": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:47:44 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "680",
+      "X-Request-Id": "8571d028-b752-4087-8dcf-f64395bb6562",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "dr_b_after_n2_pdf": {
+    "status": 403,
+    "body": {
+      "error": {
+        "code": "FORBIDDEN",
+        "details": {},
+        "message": "This report contains restricted tests"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:47:45 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "94",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "X-Request-Id": "055d5163-6b53-4da4-8986-e4bc11f79668",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Connection": "close"
+    }
+  },
+  "dr_b_after_n2_alerts": {
+    "status": 200,
+    "body": {
+      "data": {
+        "items": [
+          {
+            "acknowledged_at": null,
+            "acknowledged_by": null,
+            "acknowledged_by_id": null,
+            "acknowledged_on_behalf": false,
+            "acknowledged_on_behalf_of": null,
+            "acknowledged_on_behalf_of_name": null,
+            "acknowledgment_note": null,
+            "action_taken": null,
+            "age_minutes": 842,
+            "covering_for": "Amina Ordering",
+            "current_level": 2,
+            "current_recipient": "E2E Admin",
+            "current_recipient_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+            "delivery_state": "delivered",
+            "escalated_at": "2026-12-18T21:00:25.876841+00:00",
+            "escalated_to": [
+              "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+            ],
+            "escalation_history": [
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": null,
+                "id": "78d934b7-c2b8-43a3-97bc-e7461df67cbe",
+                "level": 1,
+                "notified_at": "2026-12-18T20:10:00+00:00",
+                "outcome": "notified",
+                "recipient_name": "Brian Delegate",
+                "recipient_rule": "covering_doctor",
+                "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+              },
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": "Covering doctor access ended",
+                "id": "6a6fcb53-c83e-4f43-a7df-3f8843aa4727",
+                "level": 1,
+                "notified_at": "2026-12-18T20:30:00+00:00",
+                "outcome": "reassigned",
+                "recipient_name": "Amina Ordering",
+                "recipient_rule": "ordering_doctor",
+                "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+              },
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": null,
+                "id": "f3195247-3ce7-45c2-adc0-859dd1d55711",
+                "level": 2,
+                "notified_at": "2026-12-18T21:00:25.876841+00:00",
+                "outcome": "notified",
+                "recipient_name": "E2E Admin",
+                "recipient_rule": "role:admin",
+                "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+              }
+            ],
+            "id": "5d29555d-1af4-40fe-ac6b-7827f87408a9",
+            "is_covering": true,
+            "is_sensitive": false,
+            "item_id": "05223ba3-64db-4fd0-ba5b-9f4d6d158cec",
+            "last_notified_at": "2026-12-18T21:00:25.876841+00:00",
+            "order_id": "a631a682-4f5c-4b13-9ad3-3399565cf579",
+            "order_reference": "A631A682",
+            "ordering_doctor": "Amina Ordering",
+            "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "previous_alert_id": null,
+            "released_at": "2026-12-18T20:10:00+00:00",
+            "test_name": "E2E TEST – NOT CLINICAL",
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          }
+        ]
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:47:45 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "2019",
+      "X-Request-Id": "12535566-05af-4b5e-84d2-d69cfb4868b3",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "sensitive_view_count_delta_n2": 0
+}

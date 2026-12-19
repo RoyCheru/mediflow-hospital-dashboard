@@ -1,0 +1,403 @@
+{
+  "patch_delegation_n": {
+    "status": 404,
+    "body": {
+      "error": {
+        "code": "NOT_FOUND",
+        "details": {},
+        "message": "Resource not found"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:43:33 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "75",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "X-Request-Id": "45ba6606-f47a-4211-9f41-2c5804d16cd5",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Connection": "close"
+    }
+  },
+  "put_delegation_n": {
+    "status": 404,
+    "body": {
+      "error": {
+        "code": "NOT_FOUND",
+        "details": {},
+        "message": "Resource not found"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:43:33 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "75",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "X-Request-Id": "69499f0f-5837-4f9f-a8d9-4cf80494774c",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Connection": "close"
+    }
+  },
+  "patch_doctor_delegation_n": {
+    "status": 404,
+    "body": {
+      "error": {
+        "code": "NOT_FOUND",
+        "details": {},
+        "message": "Resource not found"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:43:33 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "75",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "X-Request-Id": "6dddd3b2-9355-4dc1-ad4a-309f98b35f8a",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Connection": "close"
+    }
+  },
+  "dr_a_share_part1": {
+    "status": 200,
+    "body": {
+      "data": {
+        "auto_amendment": false,
+        "comment": "Ordering doctor shared sensitive report",
+        "critical_confirmed": true,
+        "id": "fc517edc-e790-4b17-9067-7247a342172b",
+        "on_behalf": false,
+        "reason": null,
+        "report_id": "0cb74b95-4656-47b7-9abe-916f9e33d515",
+        "sensitive_item_ids": [
+          "9d9c4a3e-612f-4948-b0aa-18f7388470b7"
+        ],
+        "shared_at": "2026-12-19T10:05:00+00:00",
+        "shared_by": "Amina Ordering"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:43:34 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "370",
+      "X-Request-Id": "430c44f0-42d3-49e0-86e3-836a23ee7200",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "admin_unshare_active_sensitive": {
+    "status": 200,
+    "body": {
+      "data": {
+        "revoked": 1
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:43:35 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "23",
+      "X-Request-Id": "3d1adac2-993c-4665-8da3-ebf742e6b74f",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "dr_a_share_part2": {
+    "status": 200,
+    "body": {
+      "data": {
+        "auto_amendment": false,
+        "comment": "Ordering doctor re-shared sensitive report",
+        "critical_confirmed": true,
+        "id": "a60ca4e1-df95-4e84-b5ce-ffa9d6264f6f",
+        "on_behalf": false,
+        "reason": null,
+        "report_id": "0cb74b95-4656-47b7-9abe-916f9e33d515",
+        "sensitive_item_ids": [
+          "9d9c4a3e-612f-4948-b0aa-18f7388470b7"
+        ],
+        "shared_at": "2026-12-19T10:05:00+00:00",
+        "shared_by": "Amina Ordering"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:43:35 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "373",
+      "X-Request-Id": "0e4afa9b-ff94-43d2-bc97-655181ce67a7",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "dr_b_noflag_unshare_active_sensitive": {
+    "status": 200,
+    "body": {
+      "data": {
+        "revoked": 1
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:43:35 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "23",
+      "X-Request-Id": "683b928f-683b-4918-bcfe-e4c771a7c7fe",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "dr_a_share_part3": {
+    "status": 200,
+    "body": {
+      "data": {
+        "auto_amendment": false,
+        "comment": "Ordering doctor re-shared sensitive report again",
+        "critical_confirmed": true,
+        "id": "b2c36f25-3d86-40ea-9eda-a99daa23e34f",
+        "on_behalf": false,
+        "reason": null,
+        "report_id": "0cb74b95-4656-47b7-9abe-916f9e33d515",
+        "sensitive_item_ids": [
+          "9d9c4a3e-612f-4948-b0aa-18f7388470b7"
+        ],
+        "shared_at": "2026-12-19T10:05:00+00:00",
+        "shared_by": "Amina Ordering"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:43:35 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "379",
+      "X-Request-Id": "03ce9f9d-7b84-49e5-ad1f-3238c0be50b1",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "dr_b_noflag_resend_sensitive": {
+    "status": 200,
+    "body": {
+      "data": {
+        "auto_amendment": false,
+        "comment": "Ordering doctor re-shared sensitive report again",
+        "critical_confirmed": true,
+        "id": "b2c36f25-3d86-40ea-9eda-a99daa23e34f",
+        "on_behalf": false,
+        "reason": null,
+        "report_id": "0cb74b95-4656-47b7-9abe-916f9e33d515",
+        "sensitive_item_ids": [
+          "9d9c4a3e-612f-4948-b0aa-18f7388470b7"
+        ],
+        "shared_at": "2026-12-19T10:05:00+00:00",
+        "shared_by": "Amina Ordering"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:43:36 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "379",
+      "X-Request-Id": "f84cbe6e-3bc4-4c78-a1c4-9bb3fdd0a7c4",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "admin_resend_sensitive": {
+    "status": 200,
+    "body": {
+      "data": {
+        "auto_amendment": false,
+        "comment": "Ordering doctor re-shared sensitive report again",
+        "critical_confirmed": true,
+        "id": "b2c36f25-3d86-40ea-9eda-a99daa23e34f",
+        "on_behalf": false,
+        "reason": null,
+        "report_id": "0cb74b95-4656-47b7-9abe-916f9e33d515",
+        "sensitive_item_ids": [
+          "9d9c4a3e-612f-4948-b0aa-18f7388470b7"
+        ],
+        "shared_at": "2026-12-19T10:05:00+00:00",
+        "shared_by": "Amina Ordering"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:43:36 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "379",
+      "X-Request-Id": "dadcbe3a-562f-41cd-bd71-e9d82958340b",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "dr_b_noflag_review_s2": {
+    "status": 200,
+    "body": {
+      "data": {
+        "cancel_reason": null,
+        "cancelled_at": null,
+        "clearance": "cleared",
+        "clearance_reason": "Invoice paid in full",
+        "cleared_at": "2026-12-19T10:05:00+00:00",
+        "clinical_notes": null,
+        "covering_for": "Amina Ordering",
+        "covers_delegator_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "created_at": "2026-12-19T09:33:58.341507+00:00",
+        "id": "5c650083-fa47-4284-925a-2dd9363fc509",
+        "invoice": {
+          "balance_minor": 0,
+          "currency": "KES",
+          "id": "b31a3076-44f5-47ab-bd07-651eb37cb559",
+          "invoice_number": "INV-2026-000007",
+          "status": "PAID",
+          "total_minor": 60000
+        },
+        "items": [
+          {
+            "cancel_reason": null,
+            "cancelled_at": null,
+            "cleared_at": "2026-12-19T10:05:00+00:00",
+            "code": null,
+            "collected_at": "2026-12-19T10:05:00+00:00",
+            "critical_alert": null,
+            "id": "6f55db08-c08d-492a-b444-ecceb8427506",
+            "is_sensitive": true,
+            "name": "Restricted test",
+            "panel_id": null,
+            "pregnancy_status": "unknown",
+            "processing_at": "2026-12-19T10:05:00+00:00",
+            "received_at": "2026-12-19T10:05:00+00:00",
+            "released_at": "2026-12-19T10:05:00+00:00",
+            "result_state": "released",
+            "results": [],
+            "results_entered_at": "2026-12-19T10:05:00+00:00",
+            "specimen_id": "01c9064e-f1b3-4142-be35-54fe708e45ba",
+            "specimen_type": "Serum",
+            "status": "verified",
+            "status_changed_at": "2026-12-19T10:05:00+00:00",
+            "test_id": null,
+            "version_number": 1
+          }
+        ],
+        "lock_reason": null,
+        "locked": false,
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "f658a7dc-d78d-4c7c-b9fe-a1a036c7b487",
+        "override_by": null,
+        "override_justification": null,
+        "patient_id": "4cdfba2b-7983-4cf8-b31b-52c04047528d",
+        "patient_name": "C3 Sensitive",
+        "patient_number": "MF-2026-000003",
+        "pregnancy": {
+          "applicable": true,
+          "required": null,
+          "status": "unknown"
+        },
+        "priority": "routine",
+        "reference": "5C650083",
+        "report": {
+          "amended": false,
+          "byte_size": 7809,
+          "generated_at": "2026-12-19T10:05:00+00:00",
+          "has_sensitive": true,
+          "id": "d9ff8090-7795-43ee-9942-544535fe8b7a",
+          "kind": "original",
+          "order_id": "5c650083-fa47-4284-925a-2dd9363fc509",
+          "page_count": 1,
+          "patient_id": "4cdfba2b-7983-4cf8-b31b-52c04047528d",
+          "reference": "LAB-RPT-2026-000007",
+          "released_at": "2026-12-19T10:05:00+00:00",
+          "sha256": "7d3793f8ec13be5c74c13d7ab5c11b1d890b19da426f5c18bf9adb306a639851",
+          "supersedes": null,
+          "verification_code": "A159C105393C63F0",
+          "version_number": 1
+        },
+        "review_note": "Delegate without sensitive scope attempts review",
+        "reviewed_at": "2026-12-19T10:09:00+00:00",
+        "reviewed_by": "Brian Delegate",
+        "reviewed_on_behalf_of_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "share": null,
+        "signed_at": "2026-12-19T10:05:00+00:00",
+        "specimens": [
+          {
+            "accession_id": "LAB-20261219-0002",
+            "collected_at": "2026-12-19T10:05:00+00:00",
+            "collected_by": "Faith Technician",
+            "container": "Red or gold top (plain or SST)",
+            "created_at": "2026-12-19T09:33:59.340633+00:00",
+            "id": "01c9064e-f1b3-4142-be35-54fe708e45ba",
+            "order_id": "5c650083-fa47-4284-925a-2dd9363fc509",
+            "processing_at": "2026-12-19T10:05:00+00:00",
+            "received_at": "2026-12-19T10:05:00+00:00",
+            "received_by": "Faith Technician",
+            "recollection_of": null,
+            "rejected_at": null,
+            "rejection_code": null,
+            "rejection_reason": null,
+            "specimen_type": "Serum",
+            "specimen_type_code": "SERUM",
+            "status": "in_processing",
+            "tests": [
+              "Restricted test"
+            ]
+          }
+        ],
+        "status": "verified",
+        "visit_id": "8af4d626-dcd5-4252-ae55-ba568ebe37fd"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 09:43:36 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3101",
+      "X-Request-Id": "75eada8f-b12b-49eb-8dd3-77db74b7721c",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  }
+}
