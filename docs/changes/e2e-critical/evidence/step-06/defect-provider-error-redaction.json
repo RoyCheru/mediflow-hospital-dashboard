@@ -1,0 +1,14 @@
+{
+  "delivery_id": "4e8e691e-e5d1-4fff-a509-8d0befbe5615",
+  "admin_api_found": true,
+  "api_last_error_contains_raw_phone": true,
+  "api_last_error_contains_raw_token": true,
+  "db_last_error_contains_raw_phone": true,
+  "db_last_error_contains_raw_token": true,
+  "masked_last_error": "Invalid destination +2*********01 token=[synthetic-token]",
+  "redaction_note": "Raw synthetic phone/token strings in this evidence file are replaced with masked markers; booleans were computed before replacement.",
+  "code_paths": [
+    "app/notifications/service.py:update_delivery_status sets delivery.last_error=(error or normalized)[:500] without redacted_error()",
+    "app/notifications/service.py:_complete_delivery_failure stores delivery.last_error via redacted_error() but notifies integration.failure with raw str(error)[:160]"
+  ]
+}

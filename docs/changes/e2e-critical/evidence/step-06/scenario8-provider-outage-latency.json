@@ -1,0 +1,477 @@
+{
+  "chain": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "whatsapp"
+            ],
+            "level": 2,
+            "recipient_rule": "department_head",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 3,
+            "recipient_rule": "role:admin",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": null,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:58:26 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "471",
+      "X-Request-Id": "9d0daca4-8034-4092-9df1-975277809144",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "channels_before": {
+    "status": 200,
+    "body": {
+      "data": {
+        "items": [
+          {
+            "channel": "EMAIL",
+            "configured": true,
+            "configured_secrets": [],
+            "enabled": true,
+            "last_error": null,
+            "last_success_at": "2026-12-19T10:22:14.055253+00:00",
+            "provider": "console",
+            "settings": {}
+          },
+          {
+            "channel": "SMS",
+            "configured": true,
+            "configured_secrets": [],
+            "enabled": true,
+            "last_error": null,
+            "last_success_at": "2026-12-18T12:48:05.396208+00:00",
+            "provider": "console",
+            "settings": {}
+          },
+          {
+            "channel": "WHATSAPP",
+            "configured": true,
+            "configured_secrets": [],
+            "enabled": true,
+            "last_error": null,
+            "last_success_at": "2026-12-19T17:14:00+00:00",
+            "provider": "console",
+            "settings": {}
+          }
+        ]
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:58:26 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "564",
+      "X-Request-Id": "d1ed88e7-d47e-47f6-bcef-5e7fe5376ad4",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "baseline": [
+    {
+      "label": "baseline",
+      "index": 1,
+      "channels_down": false,
+      "order_id": "acb9e10b-2cb5-4218-90aa-4118adaf5149",
+      "item_id": "95ce6049-17aa-4396-9ce2-8c729fabca93",
+      "verify_status": 200,
+      "verify_elapsed_ms": 439.68,
+      "alert_id": "8ca58016-a6c8-4fb7-8846-73469bf704f4",
+      "alert_level": 1,
+      "delivery_state": "delivered",
+      "history_outcomes": [
+        [
+          1,
+          "ordering_doctor",
+          "notified",
+          null
+        ]
+      ],
+      "inapp_critical_notifications": 1,
+      "external_deliveries_created": 1,
+      "delivery_statuses": [
+        "QUEUED"
+      ],
+      "cleanup_ack_status": 200
+    },
+    {
+      "label": "baseline",
+      "index": 2,
+      "channels_down": false,
+      "order_id": "62d50781-9ea3-45d9-9bde-32f44b7afa3f",
+      "item_id": "7411af40-f249-494b-bfb7-77ce876c5cf2",
+      "verify_status": 200,
+      "verify_elapsed_ms": 840.74,
+      "alert_id": "8cc876f2-2c62-474a-836f-ce83927e11f5",
+      "alert_level": 1,
+      "delivery_state": "delivered",
+      "history_outcomes": [
+        [
+          1,
+          "ordering_doctor",
+          "notified",
+          null
+        ]
+      ],
+      "inapp_critical_notifications": 1,
+      "external_deliveries_created": 1,
+      "delivery_statuses": [
+        "QUEUED"
+      ],
+      "cleanup_ack_status": 200
+    },
+    {
+      "label": "baseline",
+      "index": 3,
+      "channels_down": false,
+      "order_id": "1947a33a-2434-4ee0-af3d-768168e990ff",
+      "item_id": "ccef7821-7c97-495e-8f4f-7f74e913aa18",
+      "verify_status": 200,
+      "verify_elapsed_ms": 298.03,
+      "alert_id": "f98c65ab-cfeb-4634-8284-5493c67e250c",
+      "alert_level": 1,
+      "delivery_state": "delivered",
+      "history_outcomes": [
+        [
+          1,
+          "ordering_doctor",
+          "notified",
+          null
+        ]
+      ],
+      "inapp_critical_notifications": 1,
+      "external_deliveries_created": 1,
+      "delivery_statuses": [
+        "QUEUED"
+      ],
+      "cleanup_ack_status": 200
+    }
+  ],
+  "channels_disabled": [
+    {
+      "channel": "WHATSAPP",
+      "status": 200,
+      "data": {
+        "channel": "WHATSAPP",
+        "configured": true,
+        "configured_secrets": [],
+        "enabled": false,
+        "last_error": null,
+        "last_success_at": "2026-12-19T17:14:00+00:00",
+        "provider": "console",
+        "settings": {}
+      }
+    },
+    {
+      "channel": "SMS",
+      "status": 200,
+      "data": {
+        "channel": "SMS",
+        "configured": true,
+        "configured_secrets": [],
+        "enabled": false,
+        "last_error": null,
+        "last_success_at": "2026-12-18T12:48:05.396208+00:00",
+        "provider": "console",
+        "settings": {}
+      }
+    },
+    {
+      "channel": "EMAIL",
+      "status": 200,
+      "data": {
+        "channel": "EMAIL",
+        "configured": true,
+        "configured_secrets": [],
+        "enabled": false,
+        "last_error": null,
+        "last_success_at": "2026-12-19T10:22:14.055253+00:00",
+        "provider": "console",
+        "settings": {}
+      }
+    }
+  ],
+  "outage": [
+    {
+      "label": "provider_outage",
+      "index": 1,
+      "channels_down": true,
+      "order_id": "b798f402-82f2-4ec7-9b3a-37a0f09c2b93",
+      "item_id": "3483b241-e115-4ec3-9b15-de4c0a4dddb1",
+      "verify_status": 200,
+      "verify_elapsed_ms": 551.63,
+      "alert_id": "d737571a-ebe3-41fb-8232-9444ff8dd39a",
+      "alert_level": 1,
+      "delivery_state": "delivered",
+      "history_outcomes": [
+        [
+          1,
+          "ordering_doctor",
+          "notified",
+          null
+        ]
+      ],
+      "inapp_critical_notifications": 1,
+      "external_deliveries_created": 0,
+      "delivery_statuses": [],
+      "cleanup_ack_status": 200
+    },
+    {
+      "label": "provider_outage",
+      "index": 2,
+      "channels_down": true,
+      "order_id": "d5dd0f9d-c3ce-431f-90ae-e460bed4135b",
+      "item_id": "0e98aef7-e0cf-4165-90a8-6704ff54648e",
+      "verify_status": 200,
+      "verify_elapsed_ms": 281.8,
+      "alert_id": "7b335d6b-8f8c-456e-8c13-71d70e6aed5e",
+      "alert_level": 1,
+      "delivery_state": "delivered",
+      "history_outcomes": [
+        [
+          1,
+          "ordering_doctor",
+          "notified",
+          null
+        ]
+      ],
+      "inapp_critical_notifications": 1,
+      "external_deliveries_created": 0,
+      "delivery_statuses": [],
+      "cleanup_ack_status": 200
+    },
+    {
+      "label": "provider_outage",
+      "index": 3,
+      "channels_down": true,
+      "order_id": "6cee161c-6e93-4184-ae33-7cb648ad2e41",
+      "item_id": "41def513-19aa-4bd8-b601-794cad259862",
+      "verify_status": 200,
+      "verify_elapsed_ms": 507.22,
+      "alert_id": "e84851e4-12c4-4cdb-a5a7-20855e7671e3",
+      "alert_level": 1,
+      "delivery_state": "delivered",
+      "history_outcomes": [
+        [
+          1,
+          "ordering_doctor",
+          "notified",
+          null
+        ]
+      ],
+      "inapp_critical_notifications": 1,
+      "external_deliveries_created": 0,
+      "delivery_statuses": [],
+      "cleanup_ack_status": 200
+    }
+  ],
+  "channels_during_outage": {
+    "status": 200,
+    "body": {
+      "data": {
+        "items": [
+          {
+            "channel": "EMAIL",
+            "configured": true,
+            "configured_secrets": [],
+            "enabled": false,
+            "last_error": null,
+            "last_success_at": "2026-12-19T10:22:14.055253+00:00",
+            "provider": "console",
+            "settings": {}
+          },
+          {
+            "channel": "SMS",
+            "configured": true,
+            "configured_secrets": [],
+            "enabled": false,
+            "last_error": null,
+            "last_success_at": "2026-12-18T12:48:05.396208+00:00",
+            "provider": "console",
+            "settings": {}
+          },
+          {
+            "channel": "WHATSAPP",
+            "configured": true,
+            "configured_secrets": [],
+            "enabled": false,
+            "last_error": null,
+            "last_success_at": "2026-12-19T17:14:00+00:00",
+            "provider": "console",
+            "settings": {}
+          }
+        ]
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:58:37 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "567",
+      "X-Request-Id": "35d47098-0390-470c-ae7e-7009f7b50107",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "channels_restored": [
+    {
+      "channel": "WHATSAPP",
+      "status": 200,
+      "data": {
+        "channel": "WHATSAPP",
+        "configured": true,
+        "configured_secrets": [],
+        "enabled": true,
+        "last_error": null,
+        "last_success_at": "2026-12-19T17:14:00+00:00",
+        "provider": "console",
+        "settings": {}
+      }
+    },
+    {
+      "channel": "SMS",
+      "status": 200,
+      "data": {
+        "channel": "SMS",
+        "configured": true,
+        "configured_secrets": [],
+        "enabled": true,
+        "last_error": null,
+        "last_success_at": "2026-12-18T12:48:05.396208+00:00",
+        "provider": "console",
+        "settings": {}
+      }
+    },
+    {
+      "channel": "EMAIL",
+      "status": 200,
+      "data": {
+        "channel": "EMAIL",
+        "configured": true,
+        "configured_secrets": [],
+        "enabled": true,
+        "last_error": null,
+        "last_success_at": "2026-12-19T10:22:14.055253+00:00",
+        "provider": "console",
+        "settings": {}
+      }
+    }
+  ],
+  "channels_after": {
+    "status": 200,
+    "body": {
+      "data": {
+        "items": [
+          {
+            "channel": "EMAIL",
+            "configured": true,
+            "configured_secrets": [],
+            "enabled": true,
+            "last_error": null,
+            "last_success_at": "2026-12-19T10:22:14.055253+00:00",
+            "provider": "console",
+            "settings": {}
+          },
+          {
+            "channel": "SMS",
+            "configured": true,
+            "configured_secrets": [],
+            "enabled": true,
+            "last_error": null,
+            "last_success_at": "2026-12-18T12:48:05.396208+00:00",
+            "provider": "console",
+            "settings": {}
+          },
+          {
+            "channel": "WHATSAPP",
+            "configured": true,
+            "configured_secrets": [],
+            "enabled": true,
+            "last_error": null,
+            "last_success_at": "2026-12-19T17:14:00+00:00",
+            "provider": "console",
+            "settings": {}
+          }
+        ]
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:58:47 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "564",
+      "X-Request-Id": "0e305417-2373-42d2-886a-e325e6229d29",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "summary": {
+    "baseline": {
+      "n": 3,
+      "min_ms": 298.03,
+      "median_ms": 439.68,
+      "mean_ms": 526.15,
+      "max_ms": 840.74,
+      "all_http_200": true,
+      "all_alerts_created": true,
+      "all_inapp_notified": true
+    },
+    "outage": {
+      "n": 3,
+      "min_ms": 281.8,
+      "median_ms": 507.22,
+      "mean_ms": 446.88,
+      "max_ms": 551.63,
+      "all_http_200": true,
+      "all_alerts_created": true,
+      "all_inapp_notified": true
+    },
+    "outage_median_vs_baseline_ratio": 1.15
+  }
+}

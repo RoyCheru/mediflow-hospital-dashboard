@@ -1,0 +1,30 @@
+{
+  "fake_now": "2026-12-19T17:14:00+00:00",
+  "checks": {
+    "open_queue_rows": [
+      "Critical\nC2 Critical\nMF-2026-000002 · E2E TEST – NOT CLINICAL · order AAD658B2 · Amina Ordering\nNot Reached\nLevel 2\nNot Reached\nReleased 14 min ago · last notified 19 Dec 2026, 20:12\nEscalated 19 Dec 2026, 20:01\nEscalation history (4)\nLevel 1 · Amina Ordering · in_app, whatsapp · notified · 19 Dec 2026, 20:00\nLevel 2 · David Head · in_app, whatsapp · notified · 19 Dec 2026, 20:01\nLevel 2 · Hellen Manager · in_app · not_reached · 19 Dec 2026, 20:02\nLevel 2 · Hellen Manager · in_app · notified · 19 Dec 2026, 20:12\nLevel 2 · Not reached\nOpen\nAcknowledge\nClose on doctor's behalf",
+      "Critical\nC2 Critical\nMF-2026-000002 · E2E TEST – NOT CLINICAL · order 8C4A18DB · Amina Ordering\nLevel 1\nRecipient: Amina Ordering\nDelivered\nReleased 0 min ago · last notified 19 Dec 2026, 20:14\nEscalation history (1)\nLevel 1 · Amina Ordering · in_app, whatsapp · notified · 19 Dec 2026, 20:14\nLevel 1 · Amina Ordering · Delivered\nOpen\nAcknowledge\nClose on doctor's behalf"
+    ],
+    "open_queue_count": 2,
+    "first_row_has_order": true,
+    "first_row_has_not_reached": true,
+    "first_row_has_level2": true,
+    "first_row_history": true,
+    "second_row_has_order": true,
+    "second_row_delivered": true,
+    "second_row_recipient": true,
+    "not_reached_filter_rows": [
+      "Critical\nC2 Critical\nMF-2026-000002 · E2E TEST – NOT CLINICAL · order AAD658B2 · Amina Ordering\nNot Reached\nLevel 2\nNot Reached\nReleased 14 min ago · last notified 19 Dec 2026, 20:12\nEscalated 19 Dec 2026, 20:01\nEscalation history (4)\nLevel 1 · Amina Ordering · in_app, whatsapp · notified · 19 Dec 2026, 20:00\nLevel 2 · David Head · in_app, whatsapp · notified · 19 Dec 2026, 20:01\nLevel 2 · Hellen Manager · in_app · not_reached · 19 Dec 2026, 20:02\nLevel 2 · Hellen Manager · in_app · notified · 19 Dec 2026, 20:12\nLevel 2 · Not reached\nOpen\nAcknowledge"
+    ],
+    "not_reached_filter_count": 1,
+    "not_reached_filter_only_outage": true,
+    "not_reached_filter_history_4": true,
+    "lab_manager_unread_dot": 1,
+    "lab_manager_notification_popover_text": "Notifications\n\n27 unread\n\nLab order ready for collection\n\nROUTINE lab order 8C4A18DB for C2 Critical is cleared for collection.\n\n19 Dec 2026, 13:54\n\nCritical lab result not reached\n\nCritical lab result for C2 Critical (order 99B7E2DF) has not reached any clinician or administrator.\n\n19 Dec 2026, 13:50\n\nCritical lab result not reached\n\nCritical lab result for C2 Critical (order AAD658B2) has not reached any clinician or administrator.\n\n19 Dec 2026, 13:50\n\nCritical lab result not reached\n\nCritical lab result for C2 Critical (order AAD658B2) has not reached any clinician or administrator.\n\n19 Dec 2026, 13:50\n\nLab order ready for collection\n\nROUTINE lab order AAD658B2 for C2 Critical is cleared for collection.\n\n19 Dec 2026, 13:50\n\nLab order ready for collection\n\nROUTINE lab order 99B7E2DF for C2 Critical is cleared for collection.\n\n19 Dec 2026, 13:49\n\nLab order ready for collection\n\nROUTINE lab order BEDC12F3 for C2 Critical is cleared for collection.\n\n19 Dec 2026, 13:43\n\nLab order ready for collection\n\nROUTINE lab order 013B338D for C2 Critical is cleared for collection.\n\n19 Dec 2026, 13:42\n\nYour delivery history\n\nView all",
+    "lab_manager_has_not_reached_notification": true,
+    "lab_manager_has_order": true,
+    "first_row_has_age_14_min": true,
+    "first_row_history_includes_lab_manager_rows": true,
+    "not_reached_filter_age_14_min": true
+  }
+}

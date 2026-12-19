@@ -1,0 +1,1434 @@
+{
+  "new_control_cleanup": {
+    "status": 200,
+    "body": {
+      "data": {
+        "acknowledged_at": "2026-12-19T17:15:00+00:00",
+        "acknowledged_by": "Amina Ordering",
+        "acknowledged_by_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf": false,
+        "acknowledged_on_behalf_of": null,
+        "acknowledged_on_behalf_of_name": null,
+        "acknowledgment_note": null,
+        "action_taken": "Step 6 UI control cleanup",
+        "age_minutes": 1,
+        "covering_for": null,
+        "current_level": 1,
+        "current_recipient": "Amina Ordering",
+        "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "delivery_state": "delivered",
+        "escalated_at": null,
+        "escalated_to": [],
+        "escalation_history": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "error": null,
+            "id": "d8c5b270-f9b1-46e1-8b1d-219ecea6b06f",
+            "level": 1,
+            "notified_at": "2026-12-19T17:14:00+00:00",
+            "outcome": "notified",
+            "recipient_name": "Amina Ordering",
+            "recipient_rule": "ordering_doctor",
+            "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "error": null,
+            "id": "2996c6bc-733b-4f66-bfb9-b22c776b0fbb",
+            "level": 1,
+            "notified_at": "2026-12-19T17:15:00+00:00",
+            "outcome": "acknowledged",
+            "recipient_name": "Amina Ordering",
+            "recipient_rule": "acknowledged",
+            "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          }
+        ],
+        "id": "778da028-ffe9-4de5-b069-d7957915df0c",
+        "is_covering": false,
+        "is_sensitive": false,
+        "item_id": "523fb0b0-3f33-4e97-a9e6-5967528f113d",
+        "last_notified_at": "2026-12-19T17:14:00+00:00",
+        "order_id": "8c4a18db-fe0d-4cf5-a0be-ffb71798a303",
+        "order_reference": "8C4A18DB",
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "previous_alert_id": null,
+        "released_at": "2026-12-19T17:14:00+00:00",
+        "test_name": "E2E TEST – NOT CLINICAL",
+        "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:55:40 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "1721",
+      "X-Request-Id": "8cc4ff77-52c2-4a40-b6bf-1cb46ad89675",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "open_after_control_cleanup": {
+    "status": 200,
+    "body": {
+      "data": {
+        "items": [
+          {
+            "acknowledged_at": null,
+            "acknowledged_by": null,
+            "acknowledged_by_id": null,
+            "acknowledged_on_behalf": false,
+            "acknowledged_on_behalf_of": null,
+            "acknowledged_on_behalf_of_name": null,
+            "acknowledgment_note": null,
+            "action_taken": null,
+            "age_minutes": 15,
+            "covering_for": null,
+            "current_level": 2,
+            "current_recipient": null,
+            "current_recipient_id": null,
+            "delivery_state": "not_reached",
+            "escalated_at": "2026-12-19T17:01:00+00:00",
+            "escalated_to": [
+              "8b51580f-71aa-4bbd-8e0a-8a5edef49209"
+            ],
+            "escalation_history": [
+              {
+                "channels": [
+                  "in_app",
+                  "whatsapp"
+                ],
+                "error": null,
+                "id": "042cc23e-c4ec-423f-b352-3c6bca800464",
+                "level": 1,
+                "notified_at": "2026-12-19T17:00:00+00:00",
+                "outcome": "notified",
+                "recipient_name": "Amina Ordering",
+                "recipient_rule": "ordering_doctor",
+                "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+              },
+              {
+                "channels": [
+                  "in_app",
+                  "whatsapp"
+                ],
+                "error": null,
+                "id": "bd5a5557-49ed-4c0e-a3f5-6f301c13c3c8",
+                "level": 2,
+                "notified_at": "2026-12-19T17:01:00+00:00",
+                "outcome": "notified",
+                "recipient_name": "David Head",
+                "recipient_rule": "department_head",
+                "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209"
+              },
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": null,
+                "id": "77c7167f-c514-44cb-a8b5-dc1ebf943a5b",
+                "level": 2,
+                "notified_at": "2026-12-19T17:02:00+00:00",
+                "outcome": "not_reached",
+                "recipient_name": "Hellen Manager",
+                "recipient_rule": "role:lab_manager",
+                "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630"
+              },
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": null,
+                "id": "fff36257-9571-428e-b14f-92215470f2ec",
+                "level": 2,
+                "notified_at": "2026-12-19T17:12:00+00:00",
+                "outcome": "notified",
+                "recipient_name": "Hellen Manager",
+                "recipient_rule": "role:lab_manager",
+                "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630"
+              }
+            ],
+            "id": "abf05631-4f76-437f-afc2-fd9faa2905d3",
+            "is_covering": false,
+            "is_sensitive": false,
+            "item_id": "0e6244f5-9ad7-4641-886d-aaabfc53e763",
+            "last_notified_at": "2026-12-19T17:12:00+00:00",
+            "order_id": "aad658b2-6fde-4b6c-a85c-2ddd1b0fb1a7",
+            "order_reference": "AAD658B2",
+            "ordering_doctor": "Amina Ordering",
+            "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "previous_alert_id": null,
+            "released_at": "2026-12-19T17:00:00+00:00",
+            "test_name": "E2E TEST – NOT CLINICAL",
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          }
+        ]
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:55:40 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "2234",
+      "X-Request-Id": "78a4fcb2-daa6-4934-832b-bafed4fedc93",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "set_repeat_10_again": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 2,
+            "recipient_rule": "department_head",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": 10,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:55:40 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "382",
+      "X-Request-Id": "8a7952a8-b8ae-4ceb-af68-5e0afafe5f02",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "settings_before_repeat2": {
+    "status": 200,
+    "body": {
+      "data": {
+        "critical_escalation_minutes": 30,
+        "is_default": false,
+        "levels": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 1,
+            "recipient_rule": "ordering_doctor",
+            "timeout_minutes": 15
+          },
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "level": 2,
+            "recipient_rule": "department_head",
+            "timeout_minutes": 15
+          }
+        ],
+        "repeat_interval_minutes": 10,
+        "require_action_note": false,
+        "unreviewed_overdue_minutes": null,
+        "warning": null
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:55:40 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "382",
+      "X-Request-Id": "2fd5f72e-ead3-4443-8d1a-6996126b2b40",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "job_174300": {
+    "escalated": 0,
+    "minutes": 30
+  },
+  "notif_count_before_repeat2": 2,
+  "notif_count_after_repeat2": 3,
+  "after_174300": {
+    "id": "abf05631-4f76-437f-afc2-fd9faa2905d3",
+    "order_id": "aad658b2-6fde-4b6c-a85c-2ddd1b0fb1a7",
+    "current_level": 2,
+    "delivery_state": "not_reached",
+    "current_recipient_id": null,
+    "last_notified_at": "2026-12-19T17:43:00+00:00",
+    "acknowledged_at": null,
+    "acknowledged_by_id": null,
+    "acknowledged_on_behalf": false,
+    "action_taken": null,
+    "escalation_history": [
+      {
+        "id": "042cc23e-c4ec-423f-b352-3c6bca800464",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T17:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "bd5a5557-49ed-4c0e-a3f5-6f301c13c3c8",
+        "level": 2,
+        "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+        "recipient_rule": "department_head",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T17:01:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "77c7167f-c514-44cb-a8b5-dc1ebf943a5b",
+        "level": 2,
+        "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+        "recipient_rule": "role:lab_manager",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T17:02:00+00:00",
+        "outcome": "not_reached",
+        "error": null
+      },
+      {
+        "id": "fff36257-9571-428e-b14f-92215470f2ec",
+        "level": 2,
+        "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+        "recipient_rule": "role:lab_manager",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T17:12:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "37ea351f-0e7e-4533-8119-684a74cb7fd4",
+        "level": 2,
+        "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+        "recipient_rule": "role:lab_manager",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T17:43:00+00:00",
+        "outcome": "notified",
+        "error": null
+      }
+    ]
+  },
+  "after_174300_db": {
+    "id": "abf05631-4f76-437f-afc2-fd9faa2905d3",
+    "current_level": 2,
+    "delivery_state": "not_reached",
+    "current_recipient_id": null,
+    "last_notified_at": "2026-12-19T17:43:00+00:00",
+    "released_at": "2026-12-19T17:00:00+00:00",
+    "acknowledged_at": null,
+    "acknowledged_by_id": null,
+    "acknowledged_on_behalf": false,
+    "acknowledged_on_behalf_of": null,
+    "action_taken": null,
+    "acknowledgment_note": null,
+    "escalation_rows": 5
+  },
+  "notifications_after_repeat2": [
+    {
+      "id": "d9dabef5-d951-4475-a48b-756fcf60b2b8",
+      "recipient_user_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+      "event_type": "lab.order_cleared",
+      "title": "Lab order ready for collection",
+      "body": "ROUTINE lab order AAD658B2 for C2 Critical is cleared for collection.",
+      "dedupe_key": "lab.order_cleared:aad658b2-6fde-4b6c-a85c-2ddd1b0fb1a7:f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+      "resolved_at": null,
+      "created_at": "2026-12-19T10:50:25.721664+00:00"
+    },
+    {
+      "id": "6bb3ca45-7298-43bb-afe9-f3844f94eb0d",
+      "recipient_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+      "event_type": "lab.order_cleared",
+      "title": "Lab order ready for collection",
+      "body": "ROUTINE lab order AAD658B2 for C2 Critical is cleared for collection.",
+      "dedupe_key": "lab.order_cleared:aad658b2-6fde-4b6c-a85c-2ddd1b0fb1a7:64726aec-2261-4552-b764-920cb5b91213",
+      "resolved_at": null,
+      "created_at": "2026-12-19T10:50:25.740540+00:00"
+    },
+    {
+      "id": "1d1ce411-9324-41ae-82c2-5ad2c5cdf901",
+      "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "event_type": "lab.order_cleared",
+      "title": "Lab order ready for collection",
+      "body": "ROUTINE lab order AAD658B2 for C2 Critical is cleared for collection.",
+      "dedupe_key": "lab.order_cleared:aad658b2-6fde-4b6c-a85c-2ddd1b0fb1a7:ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "resolved_at": null,
+      "created_at": "2026-12-19T10:50:25.758622+00:00"
+    },
+    {
+      "id": "bfd68f58-fd61-4508-bea4-f888d4317f46",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "event_type": "lab.results_released",
+      "title": "Lab report ready",
+      "body": "A lab report is ready for C2 Critical (order AAD658B2).",
+      "dedupe_key": "lab.results_released:763791626a919ff4eef5331b07e809d9:d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "resolved_at": null,
+      "created_at": "2026-12-19T10:50:28.980054+00:00"
+    },
+    {
+      "id": "1a3a8304-abfd-4b8b-af29-797b590887cc",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "event_type": "lab.critical_result",
+      "title": "Critical lab result",
+      "body": "Critical lab result awaiting your acknowledgment for C2 Critical (order AAD658B2).",
+      "dedupe_key": "lab.critical_result:abf05631-4f76-437f-afc2-fd9faa2905d3:d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "resolved_at": null,
+      "created_at": "2026-12-19T10:50:29.153333+00:00"
+    },
+    {
+      "id": "40578d5a-6652-4d72-8af3-206602dcfffb",
+      "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+      "event_type": "lab.critical_escalated",
+      "title": "Critical lab result not acknowledged",
+      "body": "A critical lab result for C2 Critical (order AAD658B2) has not been acknowledged by Amina Ordering after 15 minutes.",
+      "dedupe_key": "lab.critical_escalated:abf05631-4f76-437f-afc2-fd9faa2905d3:level2:8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+      "resolved_at": null,
+      "created_at": "2026-12-19T10:50:40.665236+00:00"
+    },
+    {
+      "id": "7b8963d1-0431-44c9-bca6-e89a4f509418",
+      "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "event_type": "lab.critical_not_reached",
+      "title": "Critical lab result not reached",
+      "body": "Critical lab result for C2 Critical (order AAD658B2) has not reached any clinician or administrator.",
+      "dedupe_key": "lab.critical_not_reached:abf05631-4f76-437f-afc2-fd9faa2905d3:ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "resolved_at": null,
+      "created_at": "2026-12-19T10:50:44.962334+00:00"
+    },
+    {
+      "id": "d310ca31-d7ec-4723-bcd9-6a7a4494ce91",
+      "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "event_type": "lab.critical_not_reached",
+      "title": "Critical lab result not reached",
+      "body": "Critical lab result for C2 Critical (order AAD658B2) has not reached any clinician or administrator.",
+      "dedupe_key": "lab.critical_not_reached:abf05631-4f76-437f-afc2-fd9faa2905d3:repeat1:ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "resolved_at": null,
+      "created_at": "2026-12-19T10:50:50.627288+00:00"
+    },
+    {
+      "id": "b716c97d-f75b-447b-b28d-1f21e47250db",
+      "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "event_type": "lab.critical_not_reached",
+      "title": "Critical lab result not reached",
+      "body": "Critical lab result for C2 Critical (order AAD658B2) has not reached any clinician or administrator.",
+      "dedupe_key": "lab.critical_not_reached:abf05631-4f76-437f-afc2-fd9faa2905d3:repeat2:ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "resolved_at": null,
+      "created_at": "2026-12-19T10:55:42.547311+00:00"
+    }
+  ],
+  "ack_not_reached": {
+    "status": 200,
+    "body": {
+      "data": {
+        "acknowledged_at": "2026-12-19T17:44:00+00:00",
+        "acknowledged_by": "E2E Admin",
+        "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+        "acknowledged_on_behalf": true,
+        "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "acknowledged_on_behalf_of_name": "Amina Ordering",
+        "acknowledgment_note": "Provider outage reviewed; critical result acknowledged on the ordering doctor's behalf.",
+        "action_taken": "Spoke to ordering doctor and reviewed critical result",
+        "age_minutes": 44,
+        "covering_for": null,
+        "current_level": 2,
+        "current_recipient": null,
+        "current_recipient_id": null,
+        "delivery_state": "not_reached",
+        "escalated_at": "2026-12-19T17:01:00+00:00",
+        "escalated_to": [
+          "8b51580f-71aa-4bbd-8e0a-8a5edef49209"
+        ],
+        "escalation_history": [
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "error": null,
+            "id": "042cc23e-c4ec-423f-b352-3c6bca800464",
+            "level": 1,
+            "notified_at": "2026-12-19T17:00:00+00:00",
+            "outcome": "notified",
+            "recipient_name": "Amina Ordering",
+            "recipient_rule": "ordering_doctor",
+            "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+          },
+          {
+            "channels": [
+              "in_app",
+              "whatsapp"
+            ],
+            "error": null,
+            "id": "bd5a5557-49ed-4c0e-a3f5-6f301c13c3c8",
+            "level": 2,
+            "notified_at": "2026-12-19T17:01:00+00:00",
+            "outcome": "notified",
+            "recipient_name": "David Head",
+            "recipient_rule": "department_head",
+            "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209"
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "error": null,
+            "id": "77c7167f-c514-44cb-a8b5-dc1ebf943a5b",
+            "level": 2,
+            "notified_at": "2026-12-19T17:02:00+00:00",
+            "outcome": "not_reached",
+            "recipient_name": "Hellen Manager",
+            "recipient_rule": "role:lab_manager",
+            "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630"
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "error": null,
+            "id": "fff36257-9571-428e-b14f-92215470f2ec",
+            "level": 2,
+            "notified_at": "2026-12-19T17:12:00+00:00",
+            "outcome": "notified",
+            "recipient_name": "Hellen Manager",
+            "recipient_rule": "role:lab_manager",
+            "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630"
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "error": null,
+            "id": "37ea351f-0e7e-4533-8119-684a74cb7fd4",
+            "level": 2,
+            "notified_at": "2026-12-19T17:43:00+00:00",
+            "outcome": "notified",
+            "recipient_name": "Hellen Manager",
+            "recipient_rule": "role:lab_manager",
+            "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630"
+          },
+          {
+            "channels": [
+              "in_app"
+            ],
+            "error": null,
+            "id": "8718a7a1-1e10-44ea-b132-9469e5c5466d",
+            "level": 2,
+            "notified_at": "2026-12-19T17:44:00+00:00",
+            "outcome": "acknowledged",
+            "recipient_name": "E2E Admin",
+            "recipient_rule": "acknowledged",
+            "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+          }
+        ],
+        "id": "abf05631-4f76-437f-afc2-fd9faa2905d3",
+        "is_covering": false,
+        "is_sensitive": false,
+        "item_id": "0e6244f5-9ad7-4641-886d-aaabfc53e763",
+        "last_notified_at": "2026-12-19T17:43:00+00:00",
+        "order_id": "aad658b2-6fde-4b6c-a85c-2ddd1b0fb1a7",
+        "order_reference": "AAD658B2",
+        "ordering_doctor": "Amina Ordering",
+        "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "previous_alert_id": null,
+        "released_at": "2026-12-19T17:00:00+00:00",
+        "test_name": "E2E TEST – NOT CLINICAL",
+        "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:55:44 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "3028",
+      "X-Request-Id": "56b87c23-4ef8-412a-a82c-25a81c31e1b1",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "after_ack_alert_state": {
+    "id": "abf05631-4f76-437f-afc2-fd9faa2905d3",
+    "order_id": "aad658b2-6fde-4b6c-a85c-2ddd1b0fb1a7",
+    "current_level": 2,
+    "delivery_state": "not_reached",
+    "current_recipient_id": null,
+    "last_notified_at": "2026-12-19T17:43:00+00:00",
+    "acknowledged_at": "2026-12-19T17:44:00+00:00",
+    "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+    "acknowledged_on_behalf": true,
+    "action_taken": "Spoke to ordering doctor and reviewed critical result",
+    "escalation_history": [
+      {
+        "id": "042cc23e-c4ec-423f-b352-3c6bca800464",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T17:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "bd5a5557-49ed-4c0e-a3f5-6f301c13c3c8",
+        "level": 2,
+        "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+        "recipient_rule": "department_head",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T17:01:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "77c7167f-c514-44cb-a8b5-dc1ebf943a5b",
+        "level": 2,
+        "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+        "recipient_rule": "role:lab_manager",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T17:02:00+00:00",
+        "outcome": "not_reached",
+        "error": null
+      },
+      {
+        "id": "fff36257-9571-428e-b14f-92215470f2ec",
+        "level": 2,
+        "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+        "recipient_rule": "role:lab_manager",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T17:12:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "37ea351f-0e7e-4533-8119-684a74cb7fd4",
+        "level": 2,
+        "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+        "recipient_rule": "role:lab_manager",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T17:43:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "8718a7a1-1e10-44ea-b132-9469e5c5466d",
+        "level": 2,
+        "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+        "recipient_rule": "acknowledged",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T17:44:00+00:00",
+        "outcome": "acknowledged",
+        "error": null
+      }
+    ]
+  },
+  "after_ack_db": {
+    "id": "abf05631-4f76-437f-afc2-fd9faa2905d3",
+    "current_level": 2,
+    "delivery_state": "not_reached",
+    "current_recipient_id": null,
+    "last_notified_at": "2026-12-19T17:43:00+00:00",
+    "released_at": "2026-12-19T17:00:00+00:00",
+    "acknowledged_at": "2026-12-19T17:44:00+00:00",
+    "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+    "acknowledged_on_behalf": true,
+    "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "action_taken": "Spoke to ordering doctor and reviewed critical result",
+    "acknowledgment_note": "Provider outage reviewed; critical result acknowledged on the ordering doctor's behalf.",
+    "escalation_rows": 6
+  },
+  "after_ack_notifications": [
+    {
+      "id": "d9dabef5-d951-4475-a48b-756fcf60b2b8",
+      "recipient_user_id": "f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+      "event_type": "lab.order_cleared",
+      "title": "Lab order ready for collection",
+      "body": "ROUTINE lab order AAD658B2 for C2 Critical is cleared for collection.",
+      "dedupe_key": "lab.order_cleared:aad658b2-6fde-4b6c-a85c-2ddd1b0fb1a7:f29ab540-60c5-4c8d-9948-5c40cbf9510f",
+      "resolved_at": null,
+      "created_at": "2026-12-19T10:50:25.721664+00:00"
+    },
+    {
+      "id": "6bb3ca45-7298-43bb-afe9-f3844f94eb0d",
+      "recipient_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+      "event_type": "lab.order_cleared",
+      "title": "Lab order ready for collection",
+      "body": "ROUTINE lab order AAD658B2 for C2 Critical is cleared for collection.",
+      "dedupe_key": "lab.order_cleared:aad658b2-6fde-4b6c-a85c-2ddd1b0fb1a7:64726aec-2261-4552-b764-920cb5b91213",
+      "resolved_at": null,
+      "created_at": "2026-12-19T10:50:25.740540+00:00"
+    },
+    {
+      "id": "1d1ce411-9324-41ae-82c2-5ad2c5cdf901",
+      "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "event_type": "lab.order_cleared",
+      "title": "Lab order ready for collection",
+      "body": "ROUTINE lab order AAD658B2 for C2 Critical is cleared for collection.",
+      "dedupe_key": "lab.order_cleared:aad658b2-6fde-4b6c-a85c-2ddd1b0fb1a7:ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "resolved_at": null,
+      "created_at": "2026-12-19T10:50:25.758622+00:00"
+    },
+    {
+      "id": "bfd68f58-fd61-4508-bea4-f888d4317f46",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "event_type": "lab.results_released",
+      "title": "Lab report ready",
+      "body": "A lab report is ready for C2 Critical (order AAD658B2).",
+      "dedupe_key": "lab.results_released:763791626a919ff4eef5331b07e809d9:d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "resolved_at": null,
+      "created_at": "2026-12-19T10:50:28.980054+00:00"
+    },
+    {
+      "id": "1a3a8304-abfd-4b8b-af29-797b590887cc",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "event_type": "lab.critical_result",
+      "title": "Critical lab result",
+      "body": "Critical lab result awaiting your acknowledgment for C2 Critical (order AAD658B2).",
+      "dedupe_key": "lab.critical_result:abf05631-4f76-437f-afc2-fd9faa2905d3:d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "resolved_at": "2026-12-19T17:44:00+00:00",
+      "created_at": "2026-12-19T10:50:29.153333+00:00"
+    },
+    {
+      "id": "40578d5a-6652-4d72-8af3-206602dcfffb",
+      "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+      "event_type": "lab.critical_escalated",
+      "title": "Critical lab result not acknowledged",
+      "body": "A critical lab result for C2 Critical (order AAD658B2) has not been acknowledged by Amina Ordering after 15 minutes.",
+      "dedupe_key": "lab.critical_escalated:abf05631-4f76-437f-afc2-fd9faa2905d3:level2:8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+      "resolved_at": "2026-12-19T17:44:00+00:00",
+      "created_at": "2026-12-19T10:50:40.665236+00:00"
+    },
+    {
+      "id": "7b8963d1-0431-44c9-bca6-e89a4f509418",
+      "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "event_type": "lab.critical_not_reached",
+      "title": "Critical lab result not reached",
+      "body": "Critical lab result for C2 Critical (order AAD658B2) has not reached any clinician or administrator.",
+      "dedupe_key": "lab.critical_not_reached:abf05631-4f76-437f-afc2-fd9faa2905d3:ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "resolved_at": "2026-12-19T17:44:00+00:00",
+      "created_at": "2026-12-19T10:50:44.962334+00:00"
+    },
+    {
+      "id": "d310ca31-d7ec-4723-bcd9-6a7a4494ce91",
+      "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "event_type": "lab.critical_not_reached",
+      "title": "Critical lab result not reached",
+      "body": "Critical lab result for C2 Critical (order AAD658B2) has not reached any clinician or administrator.",
+      "dedupe_key": "lab.critical_not_reached:abf05631-4f76-437f-afc2-fd9faa2905d3:repeat1:ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "resolved_at": "2026-12-19T17:44:00+00:00",
+      "created_at": "2026-12-19T10:50:50.627288+00:00"
+    },
+    {
+      "id": "b716c97d-f75b-447b-b28d-1f21e47250db",
+      "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "event_type": "lab.critical_not_reached",
+      "title": "Critical lab result not reached",
+      "body": "Critical lab result for C2 Critical (order AAD658B2) has not reached any clinician or administrator.",
+      "dedupe_key": "lab.critical_not_reached:abf05631-4f76-437f-afc2-fd9faa2905d3:repeat2:ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "resolved_at": "2026-12-19T17:44:00+00:00",
+      "created_at": "2026-12-19T10:55:42.547311+00:00"
+    }
+  ],
+  "job_180000": {
+    "escalated": 0,
+    "minutes": 30
+  },
+  "notif_count_after_180000": 3,
+  "notif_count_after_ack": 3,
+  "after_180000_state": {
+    "id": "abf05631-4f76-437f-afc2-fd9faa2905d3",
+    "order_id": "aad658b2-6fde-4b6c-a85c-2ddd1b0fb1a7",
+    "current_level": 2,
+    "delivery_state": "not_reached",
+    "current_recipient_id": null,
+    "last_notified_at": "2026-12-19T17:43:00+00:00",
+    "acknowledged_at": "2026-12-19T17:44:00+00:00",
+    "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+    "acknowledged_on_behalf": true,
+    "action_taken": "Spoke to ordering doctor and reviewed critical result",
+    "escalation_history": [
+      {
+        "id": "042cc23e-c4ec-423f-b352-3c6bca800464",
+        "level": 1,
+        "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+        "recipient_rule": "ordering_doctor",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T17:00:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "bd5a5557-49ed-4c0e-a3f5-6f301c13c3c8",
+        "level": 2,
+        "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+        "recipient_rule": "department_head",
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "notified_at": "2026-12-19T17:01:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "77c7167f-c514-44cb-a8b5-dc1ebf943a5b",
+        "level": 2,
+        "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+        "recipient_rule": "role:lab_manager",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T17:02:00+00:00",
+        "outcome": "not_reached",
+        "error": null
+      },
+      {
+        "id": "fff36257-9571-428e-b14f-92215470f2ec",
+        "level": 2,
+        "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+        "recipient_rule": "role:lab_manager",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T17:12:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "37ea351f-0e7e-4533-8119-684a74cb7fd4",
+        "level": 2,
+        "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+        "recipient_rule": "role:lab_manager",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T17:43:00+00:00",
+        "outcome": "notified",
+        "error": null
+      },
+      {
+        "id": "8718a7a1-1e10-44ea-b132-9469e5c5466d",
+        "level": 2,
+        "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+        "recipient_rule": "acknowledged",
+        "channels": [
+          "in_app"
+        ],
+        "notified_at": "2026-12-19T17:44:00+00:00",
+        "outcome": "acknowledged",
+        "error": null
+      }
+    ]
+  },
+  "escalation_after_180000": [
+    {
+      "id": "042cc23e-c4ec-423f-b352-3c6bca800464",
+      "level": 1,
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "recipient_rule": "ordering_doctor",
+      "channels": [
+        "in_app",
+        "whatsapp"
+      ],
+      "notified_at": "2026-12-19T17:00:00+00:00",
+      "outcome": "notified",
+      "error": null
+    },
+    {
+      "id": "bd5a5557-49ed-4c0e-a3f5-6f301c13c3c8",
+      "level": 2,
+      "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209",
+      "recipient_rule": "department_head",
+      "channels": [
+        "in_app",
+        "whatsapp"
+      ],
+      "notified_at": "2026-12-19T17:01:00+00:00",
+      "outcome": "notified",
+      "error": null
+    },
+    {
+      "id": "77c7167f-c514-44cb-a8b5-dc1ebf943a5b",
+      "level": 2,
+      "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "recipient_rule": "role:lab_manager",
+      "channels": [
+        "in_app"
+      ],
+      "notified_at": "2026-12-19T17:02:00+00:00",
+      "outcome": "not_reached",
+      "error": null
+    },
+    {
+      "id": "fff36257-9571-428e-b14f-92215470f2ec",
+      "level": 2,
+      "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "recipient_rule": "role:lab_manager",
+      "channels": [
+        "in_app"
+      ],
+      "notified_at": "2026-12-19T17:12:00+00:00",
+      "outcome": "notified",
+      "error": null
+    },
+    {
+      "id": "37ea351f-0e7e-4533-8119-684a74cb7fd4",
+      "level": 2,
+      "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630",
+      "recipient_rule": "role:lab_manager",
+      "channels": [
+        "in_app"
+      ],
+      "notified_at": "2026-12-19T17:43:00+00:00",
+      "outcome": "notified",
+      "error": null
+    },
+    {
+      "id": "8718a7a1-1e10-44ea-b132-9469e5c5466d",
+      "level": 2,
+      "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "recipient_rule": "acknowledged",
+      "channels": [
+        "in_app"
+      ],
+      "notified_at": "2026-12-19T17:44:00+00:00",
+      "outcome": "acknowledged",
+      "error": null
+    }
+  ],
+  "queue_not_reached_after_ack": {
+    "status": 200,
+    "body": {
+      "data": {
+        "items": []
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:55:46 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "22",
+      "X-Request-Id": "e14439f6-81e2-4e8c-a62c-65732afe14d5",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "queue_admin_closures": {
+    "status": 200,
+    "body": {
+      "data": {
+        "items": [
+          {
+            "acknowledged_at": "2026-12-19T17:44:00+00:00",
+            "acknowledged_by": "E2E Admin",
+            "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+            "acknowledged_on_behalf": true,
+            "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "acknowledged_on_behalf_of_name": "Amina Ordering",
+            "acknowledgment_note": "Provider outage reviewed; critical result acknowledged on the ordering doctor's behalf.",
+            "action_taken": "Spoke to ordering doctor and reviewed critical result",
+            "age_minutes": 44,
+            "covering_for": null,
+            "current_level": 2,
+            "current_recipient": null,
+            "current_recipient_id": null,
+            "delivery_state": "not_reached",
+            "escalated_at": "2026-12-19T17:01:00+00:00",
+            "escalated_to": [
+              "8b51580f-71aa-4bbd-8e0a-8a5edef49209"
+            ],
+            "escalation_history": [
+              {
+                "channels": [
+                  "in_app",
+                  "whatsapp"
+                ],
+                "error": null,
+                "id": "042cc23e-c4ec-423f-b352-3c6bca800464",
+                "level": 1,
+                "notified_at": "2026-12-19T17:00:00+00:00",
+                "outcome": "notified",
+                "recipient_name": "Amina Ordering",
+                "recipient_rule": "ordering_doctor",
+                "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+              },
+              {
+                "channels": [
+                  "in_app",
+                  "whatsapp"
+                ],
+                "error": null,
+                "id": "bd5a5557-49ed-4c0e-a3f5-6f301c13c3c8",
+                "level": 2,
+                "notified_at": "2026-12-19T17:01:00+00:00",
+                "outcome": "notified",
+                "recipient_name": "David Head",
+                "recipient_rule": "department_head",
+                "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209"
+              },
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": null,
+                "id": "77c7167f-c514-44cb-a8b5-dc1ebf943a5b",
+                "level": 2,
+                "notified_at": "2026-12-19T17:02:00+00:00",
+                "outcome": "not_reached",
+                "recipient_name": "Hellen Manager",
+                "recipient_rule": "role:lab_manager",
+                "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630"
+              },
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": null,
+                "id": "fff36257-9571-428e-b14f-92215470f2ec",
+                "level": 2,
+                "notified_at": "2026-12-19T17:12:00+00:00",
+                "outcome": "notified",
+                "recipient_name": "Hellen Manager",
+                "recipient_rule": "role:lab_manager",
+                "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630"
+              },
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": null,
+                "id": "37ea351f-0e7e-4533-8119-684a74cb7fd4",
+                "level": 2,
+                "notified_at": "2026-12-19T17:43:00+00:00",
+                "outcome": "notified",
+                "recipient_name": "Hellen Manager",
+                "recipient_rule": "role:lab_manager",
+                "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630"
+              },
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": null,
+                "id": "8718a7a1-1e10-44ea-b132-9469e5c5466d",
+                "level": 2,
+                "notified_at": "2026-12-19T17:44:00+00:00",
+                "outcome": "acknowledged",
+                "recipient_name": "E2E Admin",
+                "recipient_rule": "acknowledged",
+                "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+              }
+            ],
+            "id": "abf05631-4f76-437f-afc2-fd9faa2905d3",
+            "is_covering": false,
+            "is_sensitive": false,
+            "item_id": "0e6244f5-9ad7-4641-886d-aaabfc53e763",
+            "last_notified_at": "2026-12-19T17:43:00+00:00",
+            "order_id": "aad658b2-6fde-4b6c-a85c-2ddd1b0fb1a7",
+            "order_reference": "AAD658B2",
+            "ordering_doctor": "Amina Ordering",
+            "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "previous_alert_id": null,
+            "released_at": "2026-12-19T17:00:00+00:00",
+            "test_name": "E2E TEST – NOT CLINICAL",
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          },
+          {
+            "acknowledged_at": "2026-12-19T11:00:00+00:00",
+            "acknowledged_by": "E2E Admin",
+            "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+            "acknowledged_on_behalf": true,
+            "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "acknowledged_on_behalf_of_name": "Amina Ordering",
+            "acknowledgment_note": "Step 5 fixture cleanup before escalation chain tests",
+            "action_taken": "Step 5 fixture cleanup before escalation chain tests",
+            "age_minutes": 1294,
+            "covering_for": null,
+            "current_level": 2,
+            "current_recipient": "E2E Admin",
+            "current_recipient_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+            "delivery_state": "delivered",
+            "escalated_at": "2026-12-18T21:00:25.876841+00:00",
+            "escalated_to": [
+              "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+            ],
+            "escalation_history": [
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": null,
+                "id": "78d934b7-c2b8-43a3-97bc-e7461df67cbe",
+                "level": 1,
+                "notified_at": "2026-12-18T20:10:00+00:00",
+                "outcome": "notified",
+                "recipient_name": "Brian Delegate",
+                "recipient_rule": "covering_doctor",
+                "recipient_user_id": "f7421485-0d54-48bc-908f-bae049fe1cb3"
+              },
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": "Covering doctor access ended",
+                "id": "6a6fcb53-c83e-4f43-a7df-3f8843aa4727",
+                "level": 1,
+                "notified_at": "2026-12-18T20:30:00+00:00",
+                "outcome": "reassigned",
+                "recipient_name": "Amina Ordering",
+                "recipient_rule": "ordering_doctor",
+                "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+              },
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": null,
+                "id": "f3195247-3ce7-45c2-adc0-859dd1d55711",
+                "level": 2,
+                "notified_at": "2026-12-18T21:00:25.876841+00:00",
+                "outcome": "notified",
+                "recipient_name": "E2E Admin",
+                "recipient_rule": "role:admin",
+                "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+              },
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": null,
+                "id": "a3030d00-6a06-41c5-8ca0-941785eb135e",
+                "level": 2,
+                "notified_at": "2026-12-19T11:00:00+00:00",
+                "outcome": "acknowledged",
+                "recipient_name": "E2E Admin",
+                "recipient_rule": "acknowledged",
+                "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+              }
+            ],
+            "id": "5d29555d-1af4-40fe-ac6b-7827f87408a9",
+            "is_covering": false,
+            "is_sensitive": false,
+            "item_id": "05223ba3-64db-4fd0-ba5b-9f4d6d158cec",
+            "last_notified_at": "2026-12-18T21:00:25.876841+00:00",
+            "order_id": "a631a682-4f5c-4b13-9ad3-3399565cf579",
+            "order_reference": "A631A682",
+            "ordering_doctor": "Amina Ordering",
+            "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "patient_name": "C2 Critical",
+            "patient_number": "MF-2026-000002",
+            "previous_alert_id": null,
+            "released_at": "2026-12-18T20:10:00+00:00",
+            "test_name": "E2E TEST – NOT CLINICAL",
+            "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+          },
+          {
+            "acknowledged_at": "2026-12-19T11:00:00+00:00",
+            "acknowledged_by": "E2E Admin",
+            "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+            "acknowledged_on_behalf": true,
+            "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "acknowledged_on_behalf_of_name": "Amina Ordering",
+            "acknowledgment_note": "Step 5 fixture cleanup before escalation chain tests",
+            "action_taken": "Step 5 fixture cleanup before escalation chain tests",
+            "age_minutes": 459,
+            "covering_for": null,
+            "current_level": 2,
+            "current_recipient": "E2E Admin",
+            "current_recipient_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+            "delivery_state": "delivered",
+            "escalated_at": "2026-12-19T10:05:00+00:00",
+            "escalated_to": [
+              "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+            ],
+            "escalation_history": [
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": "No active covering doctor",
+                "id": "f0be4c81-ea17-49b2-8cac-84810193dd7d",
+                "level": 1,
+                "notified_at": "2026-12-19T10:05:00+00:00",
+                "outcome": "skipped",
+                "recipient_name": null,
+                "recipient_rule": "covering_doctor",
+                "recipient_user_id": null
+              },
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": null,
+                "id": "265349d5-7f98-4e08-89f8-283599cac3d2",
+                "level": 2,
+                "notified_at": "2026-12-19T10:05:00+00:00",
+                "outcome": "notified",
+                "recipient_name": "E2E Admin",
+                "recipient_rule": "role:admin",
+                "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+              },
+              {
+                "channels": [
+                  "in_app"
+                ],
+                "error": null,
+                "id": "47741b19-6faa-4c1b-9743-7bbd2c817a23",
+                "level": 2,
+                "notified_at": "2026-12-19T11:00:00+00:00",
+                "outcome": "acknowledged",
+                "recipient_name": "E2E Admin",
+                "recipient_rule": "acknowledged",
+                "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+              }
+            ],
+            "id": "0fe9e4e7-ab4b-4ed2-ba2e-5a903a7e2223",
+            "is_covering": false,
+            "is_sensitive": true,
+            "item_id": "129b5466-d47d-4b74-a10b-85054a5f6186",
+            "last_notified_at": "2026-12-19T10:05:00+00:00",
+            "order_id": "ecc107ac-0f52-43e5-8b07-dd005700c978",
+            "order_reference": "ECC107AC",
+            "ordering_doctor": "Amina Ordering",
+            "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+            "patient_name": "C3 Sensitive",
+            "patient_number": "MF-2026-000003",
+            "previous_alert_id": null,
+            "released_at": "2026-12-19T10:05:00+00:00",
+            "test_name": "Restricted test",
+            "visit_id": "8af4d626-dcd5-4252-ae55-ba568ebe37fd"
+          }
+        ]
+      }
+    },
+    "headers": {
+      "Server": "Werkzeug/3.1.9 Python/3.14.4",
+      "Date": "Sat, 19 Dec 2026 10:55:46 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "7621",
+      "X-Request-Id": "775a8175-8f44-44bf-82f9-5b9c354ea225",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:8085",
+      "Vary": "Origin",
+      "Connection": "close"
+    }
+  },
+  "queue_columns_after_ack": {
+    "api": {
+      "id": "abf05631-4f76-437f-afc2-fd9faa2905d3",
+      "order_reference": "AAD658B2",
+      "patient_number": "MF-2026-000002",
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "ordering_doctor": "Amina Ordering",
+      "current_level": 2,
+      "current_recipient_id": null,
+      "current_recipient": null,
+      "delivery_state": "not_reached",
+      "age_minutes": 44,
+      "released_at": "2026-12-19T17:00:00+00:00",
+      "last_notified_at": "2026-12-19T17:43:00+00:00",
+      "escalated_at": "2026-12-19T17:01:00+00:00",
+      "acknowledged_at": "2026-12-19T17:44:00+00:00",
+      "acknowledged_by": "E2E Admin",
+      "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf_of_name": "Amina Ordering",
+      "action_taken": "Spoke to ordering doctor and reviewed critical result",
+      "acknowledgment_note": "Provider outage reviewed; critical result acknowledged on the ordering doctor's behalf.",
+      "escalation_history": [
+        {
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ],
+          "error": null,
+          "id": "042cc23e-c4ec-423f-b352-3c6bca800464",
+          "level": 1,
+          "notified_at": "2026-12-19T17:00:00+00:00",
+          "outcome": "notified",
+          "recipient_name": "Amina Ordering",
+          "recipient_rule": "ordering_doctor",
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+        },
+        {
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ],
+          "error": null,
+          "id": "bd5a5557-49ed-4c0e-a3f5-6f301c13c3c8",
+          "level": 2,
+          "notified_at": "2026-12-19T17:01:00+00:00",
+          "outcome": "notified",
+          "recipient_name": "David Head",
+          "recipient_rule": "department_head",
+          "recipient_user_id": "8b51580f-71aa-4bbd-8e0a-8a5edef49209"
+        },
+        {
+          "channels": [
+            "in_app"
+          ],
+          "error": null,
+          "id": "77c7167f-c514-44cb-a8b5-dc1ebf943a5b",
+          "level": 2,
+          "notified_at": "2026-12-19T17:02:00+00:00",
+          "outcome": "not_reached",
+          "recipient_name": "Hellen Manager",
+          "recipient_rule": "role:lab_manager",
+          "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630"
+        },
+        {
+          "channels": [
+            "in_app"
+          ],
+          "error": null,
+          "id": "fff36257-9571-428e-b14f-92215470f2ec",
+          "level": 2,
+          "notified_at": "2026-12-19T17:12:00+00:00",
+          "outcome": "notified",
+          "recipient_name": "Hellen Manager",
+          "recipient_rule": "role:lab_manager",
+          "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630"
+        },
+        {
+          "channels": [
+            "in_app"
+          ],
+          "error": null,
+          "id": "37ea351f-0e7e-4533-8119-684a74cb7fd4",
+          "level": 2,
+          "notified_at": "2026-12-19T17:43:00+00:00",
+          "outcome": "notified",
+          "recipient_name": "Hellen Manager",
+          "recipient_rule": "role:lab_manager",
+          "recipient_user_id": "ad86c4a9-b498-49ec-ae08-0a39fa2d7630"
+        },
+        {
+          "channels": [
+            "in_app"
+          ],
+          "error": null,
+          "id": "8718a7a1-1e10-44ea-b132-9469e5c5466d",
+          "level": 2,
+          "notified_at": "2026-12-19T17:44:00+00:00",
+          "outcome": "acknowledged",
+          "recipient_name": "E2E Admin",
+          "recipient_rule": "acknowledged",
+          "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+        }
+      ]
+    },
+    "db": {
+      "id": "abf05631-4f76-437f-afc2-fd9faa2905d3",
+      "current_level": 2,
+      "delivery_state": "not_reached",
+      "current_recipient_id": null,
+      "last_notified_at": "2026-12-19T17:43:00+00:00",
+      "released_at": "2026-12-19T17:00:00+00:00",
+      "acknowledged_at": "2026-12-19T17:44:00+00:00",
+      "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "action_taken": "Spoke to ordering doctor and reviewed critical result",
+      "acknowledgment_note": "Provider outage reviewed; critical result acknowledged on the ordering doctor's behalf.",
+      "escalation_rows": 6
+    },
+    "admin_closures_count": 3,
+    "admin_closures_refs": [
+      "AAD658B2",
+      "A631A682",
+      "ECC107AC"
+    ]
+  },
+  "ui_17_44": {
+    "alert_id": "abf05631-4f76-437f-afc2-fd9faa2905d3",
+    "order_reference": "AAD658B2",
+    "expected_history_count": 6
+  }
+}
