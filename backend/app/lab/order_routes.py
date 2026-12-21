@@ -41,7 +41,7 @@ def list_orders():
 @bp.get("/lab/orders/<uuid:order_id>")
 @auth_required(*P.ORDER_VIEW)
 def get_order(order_id):
-    return ok(_order(orders.get_order_for(order_id, current_user())))
+    return ok(_order(orders.get_order_for(order_id, current_user(), "view")))
 
 
 @bp.patch("/lab/orders/<uuid:order_id>")

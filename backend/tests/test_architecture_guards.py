@@ -63,3 +63,156 @@ def test_lab_critical_alert_is_constructed_only_by_open_critical_alert():
                         release_calls.add(owner)
     assert sites == {("app/lab/alert_lifecycle.py", "open_critical_alert"): 1}
     assert release_calls == {"_release"}
+
+
+ROUTE_MODULES = (
+    "app/lab/order_routes.py",
+    "app/lab/result_routes.py",
+    "app/lab/report_routes.py",
+    "app/lab/covering_routes.py",
+)
+
+NAMED_ACTION_ROUTES = {
+    "list_orders": "view",
+    "get_order": "view",
+    "recent_results": "view",
+    "list_critical_alerts": "view",
+    "list_order_reports": "view",
+    "latest_order_report": "view",
+    "get_report": "view",
+    "critical_admin_closures": "view",
+    "awaiting_review": "view",
+    "order_report_pdf": "print",
+    "report_pdf": "export",
+    "share_order": "share",
+    "unshare_order": "unshare",
+    "resend_report_notice": "resend",
+    "acknowledge_critical": "acknowledge",
+    "review_order": "review",
+    "review_result": "review",
+    "update_order": "manage",
+    "add_order_items": "manage",
+    "remove_order_item": "manage",
+    "sign_order": "manage",
+    "cancel_order": "manage",
+    "cancel_order_item": "manage",
+    "change_pregnancy_status": "manage",
+    "override_order": "manage",
+}
+
+DOCUMENTED_ROUTE_EXCEPTIONS = {
+    "create_order": "role-gated order creation; visit ownership checked in service",
+    "order_context": "role-gated order creation visit context; no existing order",
+    "collect_specimen": "lab-role specimen worklist action",
+    "receive_specimen": "lab-role specimen worklist action",
+    "process_specimen": "lab-role specimen worklist action",
+    "reject_specimen": "lab-role specimen worklist action",
+    "specimen_label": "lab/admin label lookup; no result values",
+    "rejection_reasons": "static enum lookup",
+    "worklist_summary": "role-gated worklist aggregate counts",
+    "worklist_incoming": "role-gated lab worklist",
+    "worklist_processing": "role-gated lab worklist",
+    "link_billing": "admin-only catalog billing link",
+    "get_worksheet": "lab-side worksheet; sensitive helper",
+    "save_results": "lab-side result entry; sensitive helper",
+    "submit_results": "lab-side result submit; sensitive helper",
+    "add_attachment": "lab-side attachment; sensitive helper",
+    "get_attachment": "lab-side attachment; sensitive helper",
+    "amendment_reasons": "static enum lookup",
+    "list_amendments": "lab-side amendment list; sensitive helper",
+    "start_amendment": "lab-side amendment start; sensitive helper",
+    "result_versions": "lab-side versions; sensitive helper",
+    "amendment_worksheet": "lab-side amendment worksheet; sensitive helper",
+    "save_amendment": "lab-side amendment entry; sensitive helper",
+    "submit_amendment": "lab-side amendment submit; sensitive helper",
+    "verify_amendment": "lab-side amendment verify; sensitive helper",
+    "cancel_amendment": "lab-side amendment cancel; sensitive helper",
+    "amendment_communication": "lab-side critical communication; sensitive helper",
+    "verify_item": "lab-side verify; sensitive helper",
+    "verify_order": "lab-side verify; sensitive helper",
+    "bulk_verify": "lab-side verify; sensitive helper",
+    "return_results": "lab-side return; sensitive helper",
+    "record_communication": "lab-side critical communication; sensitive helper",
+    "worklist_verification": "lab-role worklist view",
+    "worklist_completed": "lab-role worklist view",
+    "verify_report": "public-safe report verification code",
+    "my_lab_reports": "patient portal own shared reports",
+    "my_lab_report_pdf": "patient portal own shared report PDF",
+    "list_delegations": "delegation management/list scope",
+    "doctor_list_delegations": "delegation management/list scope alias",
+    "create_delegation": "delegation management",
+    "doctor_create_delegation": "delegation management alias",
+    "revoke_delegation": "delegation management",
+    "doctor_revoke_delegation": "delegation management alias",
+    "delegation_candidates": "delegation management directory",
+    "covering_delegations": "covering delegation list",
+    "doctor_covering": "covering delegation list alias",
+    "get_escalation_settings": "escalation settings admin/lab-manager role gate",
+    "update_escalation_settings": "escalation settings admin/lab-manager role gate",
+    "admin_get_escalation_settings": "escalation settings alias",
+    "admin_update_escalation_settings": "escalation settings alias",
+    "overdue_review": "admin/lab-manager aggregate overdue list",
+}
+
+REQUIRED_NAMED_ACTIONS = {
+    "view",
+    "review",
+    "acknowledge",
+    "share",
+    "unshare",
+    "resend",
+    "print",
+    "export",
+    "add_note",
+}
+
+
+def _route_handlers():
+    handlers = set()
+    for name in ROUTE_MODULES:
+        tree = ast.parse((BACKEND / name).read_text())
+        for node in tree.body:
+            if not isinstance(node, ast.FunctionDef):
+                continue
+            for decorator in node.decorator_list:
+                if (
+                    isinstance(decorator, ast.Call)
+                    and isinstance(decorator.func, ast.Attribute)
+                    and decorator.func.attr in {"get", "post", "put", "patch", "delete"}
+                ):
+                    handlers.add(node.name)
+                    break
+    return handlers
+
+
+def _function_string_literals(relative_path, function_name):
+    tree = ast.parse((BACKEND / relative_path).read_text())
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef) and node.name == function_name:
+            return {
+                child.value
+                for child in ast.walk(node)
+                if isinstance(child, ast.Constant) and isinstance(child.value, str)
+            }
+    raise AssertionError(f"{function_name} not found in {relative_path}")
+
+
+def test_lab_routes_have_explicit_named_access_actions():
+    handlers = _route_handlers()
+    assert handlers == set(NAMED_ACTION_ROUTES) | set(DOCUMENTED_ROUTE_EXCEPTIONS)
+    assert REQUIRED_NAMED_ACTIONS <= set(NAMED_ACTION_ROUTES.values()) | {"add_note"}
+
+    # Named actions are enforced in the one access function/service paths.
+    from app.lab import access
+
+    assert REQUIRED_NAMED_ACTIONS - {"view"} <= set(access.SENSITIVE_SCOPED_ACTIONS)
+    assert "view" in access.DELEGATE_ACTIONS
+    assert "add_note" in access.DELEGATE_ACTIONS
+    assert {"review", "add_note"} <= _function_string_literals("app/lab/results.py", "review_order")
+    assert "acknowledge" in _function_string_literals("app/lab/results.py", "acknowledge_alert")
+    assert "share" in _function_string_literals("app/lab/reports.py", "share_order")
+    assert "unshare" in _function_string_literals("app/lab/reports.py", "unshare_order")
+    assert "resend" in _function_string_literals("app/lab/reports.py", "resend_notice")
+    assert "view" in _function_string_literals("app/lab/reports.py", "report_for_download")
+    assert "print" in _function_string_literals("app/lab/report_routes.py", "order_report_pdf")
+    assert "export" in _function_string_literals("app/lab/report_routes.py", "report_pdf")

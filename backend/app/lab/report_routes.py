@@ -15,7 +15,7 @@ from app.lab.routes import _body, bp
 
 
 def _order(order_id):
-    return orders.get_order_for(order_id, current_user())
+    return orders.get_order_for(order_id, current_user(), "view")
 
 
 def _report(report_id):
@@ -65,7 +65,7 @@ def latest_order_report(order_id):
 def order_report_pdf(order_id):
     order = _order(order_id)
     report = reports.ensure_report_for_order(order, current_user())
-    allowed = reports.report_for_download(report.id, current_user())
+    allowed = reports.report_for_download(report.id, current_user(), action="print")
     from app.common.audit import record_audit
 
     record_audit("lab.report_download", "lab_report", allowed.id, actor=current_user())
@@ -83,7 +83,7 @@ def get_report(report_id):
 @bp.get("/lab/reports/<uuid:report_id>/pdf")
 @auth_required(*P.REPORT_VIEW)
 def report_pdf(report_id):
-    report = reports.report_for_download(report_id, current_user())
+    report = reports.report_for_download(report_id, current_user(), action="export")
     from app.common.audit import record_audit
 
     record_audit("lab.report_download", "lab_report", report.id, actor=current_user())

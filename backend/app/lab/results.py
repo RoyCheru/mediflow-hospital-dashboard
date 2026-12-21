@@ -2009,15 +2009,25 @@ def overdue_unreviewed_results(user, now=None):
 
 def review_order(order_id, data, actor):
     from app.common.locking import lock_row
-    from app.lab.access import delegation_acting_for
+    from app.lab.access import can_act_for_order, delegation_acting_for
     from app.lab.order_models import LabOrder
 
     if actor is None or actor.role != Role.DOCTOR:
         raise forbidden()
-    order = get_order_for(order_id, actor, "review")
+    order = get_order_for(order_id, actor, "view")
     lock_row(LabOrder, order.id)
     db.session.refresh(order)
     note = _text(data.get("note"), 1000)
+    if not can_act_for_order(actor, order, "review"):
+        raise forbidden(
+            "Only the ordering doctor or a covering doctor with sensitive-results "
+            "scope can review this result"
+        )
+    if note and not can_act_for_order(actor, order, "add_note"):
+        raise forbidden(
+            "Only the ordering doctor or a covering doctor with sensitive-results "
+            "scope can add a review note"
+        )
     now = utcnow()
     delegation = delegation_acting_for(actor, order, "review")
     order.reviewed_at = now

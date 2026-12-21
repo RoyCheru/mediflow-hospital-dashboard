@@ -69,6 +69,25 @@ def active_delegations_for_delegator(delegator_id, now=None):
     )
 
 
+DELEGATE_ACTIONS = frozenset(
+    {
+        "view",
+        "review",
+        "acknowledge",
+        "share",
+        "unshare",
+        "resend",
+        "print",
+        "export",
+        "add_note",
+    }
+)
+SENSITIVE_SCOPED_ACTIONS = frozenset(
+    {"review", "acknowledge", "share", "unshare", "resend", "print", "export", "add_note"}
+)
+LAB_SENSITIVE_ACTIONS = frozenset({"view", "print", "export"})
+
+
 def order_has_sensitive_items(order):
     """True when any order item is flagged sensitive (clinical scope required)."""
     return any(
@@ -107,14 +126,27 @@ def can_act_for_order(user, order, action="view", now=None):
                 is not None
             )
         return False
-    if action == "acknowledge" and order_has_sensitive_items(order):
-        if user.role != Role.DOCTOR:
-            return False
-        if order_doctor_id == user.id:
+    if action in SENSITIVE_SCOPED_ACTIONS and order_has_sensitive_items(order):
+        if user.role == Role.DOCTOR:
+            if order_doctor_id == user.id:
+                return True
+            return action in DELEGATE_ACTIONS and (
+                active_delegation(order_doctor_id, user.id, now=now, include_sensitive=True)
+                is not None
+            )
+        if user.role in (Role.LAB_TECHNICIAN, Role.SENIOR_LAB_TECHNOLOGIST, Role.LAB_MANAGER):
+            return action in LAB_SENSITIVE_ACTIONS
+        return False
+    if action == "view":
+        if user.role == Role.ADMIN:
             return True
-        return (
-            active_delegation(order_doctor_id, user.id, now=now, include_sensitive=True) is not None
-        )
+        if user.role in (Role.LAB_TECHNICIAN, Role.SENIOR_LAB_TECHNOLOGIST, Role.LAB_MANAGER):
+            return True
+        if user.role == Role.DOCTOR:
+            if order_doctor_id == user.id:
+                return True
+            return active_delegation(order_doctor_id, user.id, now=now) is not None
+        return False
     if user.role == Role.ADMIN:
         return True
     if user.role in (Role.LAB_TECHNICIAN, Role.SENIOR_LAB_TECHNOLOGIST, Role.LAB_MANAGER):
@@ -122,7 +154,7 @@ def can_act_for_order(user, order, action="view", now=None):
     if user.role == Role.DOCTOR:
         if order_doctor_id == user.id:
             return True
-        if action in ("view", "acknowledge", "review", "share", "unshare"):
+        if action in DELEGATE_ACTIONS:
             return active_delegation(order_doctor_id, user.id, now=now) is not None
     return False
 
@@ -133,11 +165,14 @@ def delegation_acting_for(user, order, action="view", now=None):
         return None
     if order_doctor_user_id(order) == user.id:
         return None
+    sensitive_required = action == "sensitive" or (
+        action in SENSITIVE_SCOPED_ACTIONS and order_has_sensitive_items(order)
+    )
     return active_delegation(
         order_doctor_user_id(order),
         user.id,
         now=now,
-        include_sensitive=True if action == "sensitive" else None,
+        include_sensitive=True if sensitive_required else None,
     )
 
 

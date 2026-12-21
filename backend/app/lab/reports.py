@@ -463,9 +463,20 @@ def share_order(order, data, actor):
 
     if actor.role not in (Role.DOCTOR, Role.ADMIN):
         raise forbidden("Only a doctor or an administrator can share a lab report")
+    sensitive = _released_sensitive_ids(order)
     if actor.role == Role.DOCTOR and not _can_manage_order(order, actor, "share"):
+        if sensitive:
+            raise forbidden(
+                "This report contains a restricted test; "
+                "the delegation does not include sensitive results"
+            )
         raise not_found("Lab order not found")
     if actor.role == Role.ADMIN and not _can_manage_order(order, actor, "share"):
+        if sensitive:
+            raise forbidden(
+                "Admins cannot share a report containing a restricted test; "
+                "the ordering doctor must share it"
+            )
         raise forbidden()
     delegation = delegation_acting_for(actor, order, "share") if actor.role == Role.DOCTOR else None
     if order.status not in (ItemStatus.VERIFIED, ItemStatus.AMENDED) and not _released_items(order):
@@ -473,17 +484,6 @@ def share_order(order, data, actor):
     report = latest_report(order.id) or generate_for_order(order, actor)
     if report is None:
         raise conflict("Nothing has been released for this order", {"code": "LAB_NOT_RELEASED"})
-    sensitive = _released_sensitive_ids(order)
-    if sensitive and actor.role == Role.ADMIN:
-        raise forbidden(
-            "Admins cannot share a report containing a restricted test; "
-            "the ordering doctor must share it"
-        )
-    if sensitive and actor.role == Role.DOCTOR and not _can_manage_order(order, actor, "sensitive"):
-        raise forbidden(
-            "This report contains a restricted test; "
-            "the delegation does not include sensitive results"
-        )
     confirmed = {str(value) for value in (data.get("sensitive_item_ids") or [])}
     if sensitive and confirmed != sensitive:
         raise unprocessable(
@@ -561,8 +561,8 @@ def unshare_order(order, data, actor):
 
     if not _can_manage_order(order, actor, "unshare"):
         raise forbidden(
-            "Only the ordering doctor, an administrator or a covering doctor "
-            "can unshare this report"
+            "Only the ordering doctor or a covering doctor with sensitive-results "
+            "scope can unshare this report"
         )
     delegation = (
         delegation_acting_for(actor, order, "unshare") if actor.role == Role.DOCTOR else None
@@ -677,7 +677,7 @@ def patient_reports(patient_id):
     return result
 
 
-def report_for_download(report_id, user):
+def report_for_download(report_id, user, action="print"):
     report = db.session.get(LabReport, report_id)
     if report is None:
         raise not_found("Lab report not found")
@@ -701,7 +701,7 @@ def report_for_download(report_id, user):
 
         if not can_act_for_order(user, order, "view"):
             raise not_found("Lab report not found")
-        if report.has_sensitive and not can_act_for_order(user, order, "sensitive"):
+        if not can_act_for_order(user, order, action):
             raise forbidden("This report contains restricted tests")
         delegation = (
             delegation_acting_for(user, order, "sensitive") if report.has_sensitive else None
@@ -720,9 +720,15 @@ def report_for_download(report_id, user):
             db.session.commit()
         return report
     if user.role in (Role.LAB_TECHNICIAN, Role.SENIOR_LAB_TECHNOLOGIST, Role.LAB_MANAGER):
+        from app.lab.access import can_act_for_order
+
+        if not can_act_for_order(user, order, action):
+            raise forbidden()
         return report
     if user.role == Role.ADMIN:
-        if report.has_sensitive:
+        from app.lab.access import can_act_for_order
+
+        if report.has_sensitive or not can_act_for_order(user, order, action):
             raise forbidden(
                 "A restricted report is available only to the laboratory and the ordering doctor"
             )
@@ -826,8 +832,11 @@ def notify_amended(order, report):
 
 
 def resend_notice(order, report, actor):
-    if not _can_manage_order(order, actor):
-        raise forbidden("Only the ordering doctor or an administrator can resend the notice")
+    if not _can_manage_order(order, actor, "resend"):
+        raise forbidden(
+            "Only the ordering doctor or a covering doctor with sensitive-results "
+            "scope can resend the notice"
+        )
     share = share_for_order(order)
     if share is None:
         raise conflict("The report is not shared", {"code": "LAB_REPORT_NOT_SHARED"})
