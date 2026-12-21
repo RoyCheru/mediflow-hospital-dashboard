@@ -31,6 +31,7 @@ import {
   alertDeliverySummary,
   deliveryStateLabel,
   deliveryStateTone,
+  escalationOutcomeLabel,
   reviewAgeLabel,
 } from "@/lib/labDelegation";
 import type { CompletedRow, CriticalAlert, ItemFlags, VerificationRow } from "@/types/lab";
@@ -730,7 +731,7 @@ export function CriticalAlertsView() {
                         <li key={entry.id}>
                           Level {entry.level} ·{" "}
                           {entry.recipient_name ?? entry.recipient_rule ?? "—"} ·{" "}
-                          {entry.channels.join(", ") || "—"} · {entry.outcome}
+                          {entry.channels.join(", ") || "—"} · {escalationOutcomeLabel(entry.outcome)}
                           {entry.error ? ` (${entry.error})` : ""} ·{" "}
                           {formatDateTime(entry.notified_at)}
                         </li>

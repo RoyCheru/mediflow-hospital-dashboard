@@ -11,6 +11,11 @@ from app.common.enums import Role, UserStatus
 from app.common.errors import forbidden, unprocessable
 from app.extensions import db
 from app.lab.access import active_delegation, active_delegations_for_delegator
+from app.lab.alert_constants import (
+    AlertDeliveryState,
+    EscalationOutcome,
+    EscalationRecipientRule,
+)
 from app.lab.delegation_models import DoctorDelegation, LabCriticalAlertEscalation
 from app.lab.order_models import LabOrder, LabOrderItem
 from app.lab.result_models import LabCriticalAlert
@@ -21,7 +26,12 @@ REQUIRE_ACTION_NOTE_KEY = "lab.critical_require_action_note"
 REPEAT_INTERVAL_KEY = "lab.critical_chain_repeat_minutes"
 UNREVIEWED_OVERDUE_KEY = "lab.unreviewed_overdue_minutes"
 ALLOWED_CHANNELS = ("in_app", "whatsapp", "sms")
-CLINICIAN_RULES = ("ordering_doctor", "covering_doctor", "department_head", "role:DOCTOR")
+CLINICIAN_RULES = (
+    EscalationRecipientRule.ORDERING_DOCTOR,
+    EscalationRecipientRule.COVERING_DOCTOR,
+    EscalationRecipientRule.DEPARTMENT_HEAD,
+    "role:DOCTOR",
+)
 
 
 def _setting(key, default=None):
@@ -50,13 +60,13 @@ def default_chain():
     return [
         {
             "level": 1,
-            "recipient_rule": "ordering_doctor",
+            "recipient_rule": EscalationRecipientRule.ORDERING_DOCTOR,
             "timeout_minutes": _critical_minutes(),
             "channels": ["in_app", "whatsapp", "sms"],
         },
         {
             "level": 2,
-            "recipient_rule": "role:admin",
+            "recipient_rule": EscalationRecipientRule.ROLE_ADMIN,
             "timeout_minutes": None,
             "channels": ["in_app"],
         },
@@ -114,7 +124,11 @@ def _validate_levels(levels):
                 "Each level needs a recipient rule",
                 {"levels": [f"Level {level} recipient_rule is required"]},
             )
-        if rule not in ("ordering_doctor", "covering_doctor", "department_head"):
+        if rule not in (
+            EscalationRecipientRule.ORDERING_DOCTOR,
+            EscalationRecipientRule.COVERING_DOCTOR,
+            EscalationRecipientRule.DEPARTMENT_HEAD,
+        ):
             if rule.startswith("role:"):
                 role_value = rule.split(":", 1)[1].strip().upper()
                 try:
@@ -328,7 +342,7 @@ def _resolve_rule(rule, alert, order, now):
     order_doctor = _active_user(
         alert.doctor_user_id or (order.doctor.user_id if order.doctor else None)
     )
-    if rule == "ordering_doctor":
+    if rule == EscalationRecipientRule.ORDERING_DOCTOR:
         users = [order_doctor] if order_doctor and order_doctor.role == Role.DOCTOR else []
         if order_doctor:
             for delegation in active_delegations_for_delegator(order_doctor.id, now=now):
@@ -340,7 +354,7 @@ def _resolve_rule(rule, alert, order, now):
         if not users:
             return [], "The ordering doctor is not an active doctor"
         return users, None
-    if rule == "covering_doctor":
+    if rule == EscalationRecipientRule.COVERING_DOCTOR:
         if order_doctor is None:
             return [], "The ordering doctor is not available"
         users = []
@@ -353,7 +367,7 @@ def _resolve_rule(rule, alert, order, now):
         if not users:
             return [], "No active covering doctor"
         return users, None
-    if rule == "department_head":
+    if rule == EscalationRecipientRule.DEPARTMENT_HEAD:
         profile = (
             DoctorProfile.query.filter_by(user_id=alert.doctor_user_id).first()
             if alert.doctor_user_id
@@ -487,13 +501,18 @@ def _notify_level(
             None,
             level_cfg.get("recipient_rule"),
             channels,
-            "skipped",
+            EscalationOutcome.SKIPPED,
             reason,
             now,
         )
-        alert.delivery_state = "failed"
+        alert.delivery_state = AlertDeliveryState.FAILED
         alert.current_recipient_id = None
-        return {"state": "failed", "recipients": [], "reason": reason, "created": []}
+        return {
+            "state": AlertDeliveryState.FAILED,
+            "recipients": [],
+            "reason": reason,
+            "created": [],
+        }
     created_all = []
     ok_count = 0
     errors = []
@@ -518,23 +537,23 @@ def _notify_level(
             user.id,
             level_cfg.get("recipient_rule"),
             channels,
-            "notified" if ok else "failed",
+            EscalationOutcome.NOTIFIED if ok else EscalationOutcome.FAILED,
             error,
             now,
         )
         created_all.append(user.id)
     alert.current_recipient_id = recipients[0].id
     if ok_count == 0:
-        alert.delivery_state = "failed"
+        alert.delivery_state = AlertDeliveryState.FAILED
         return {
-            "state": "failed",
+            "state": AlertDeliveryState.FAILED,
             "recipients": [str(user.id) for user in recipients],
             "reason": "; ".join(filter(None, errors)) or "Delivery failed",
             "created": created_all,
         }
-    alert.delivery_state = "delivered"
+    alert.delivery_state = AlertDeliveryState.DELIVERED
     return {
-        "state": "delivered",
+        "state": AlertDeliveryState.DELIVERED,
         "recipients": [str(user.id) for user in recipients],
         "reason": None,
         "created": created_all,
@@ -575,9 +594,9 @@ def _notify_lab_managers(alert, order, now, repeat_index=0):
             alert,
             alert.current_level,
             None,
-            "role:lab_manager",
+            EscalationRecipientRule.LAB_MANAGER,
             ["in_app"],
-            "failed",
+            EscalationOutcome.FAILED,
             f"{exc.__class__.__name__}: {str(exc)[:300]}",
             now,
         )
@@ -588,9 +607,9 @@ def _notify_lab_managers(alert, order, now, repeat_index=0):
             alert,
             alert.current_level,
             None,
-            "role:lab_manager",
+            EscalationRecipientRule.LAB_MANAGER,
             ["in_app"],
-            "failed",
+            EscalationOutcome.FAILED,
             "No active lab manager was notified",
             now,
         )
@@ -600,9 +619,9 @@ def _notify_lab_managers(alert, order, now, repeat_index=0):
             alert,
             alert.current_level,
             item.recipient_user_id,
-            "role:lab_manager",
+            EscalationRecipientRule.LAB_MANAGER,
             ["in_app"],
-            "not_reached" if repeat_index == 0 else "notified",
+            EscalationOutcome.NOT_REACHED if repeat_index == 0 else EscalationOutcome.NOTIFIED,
             None,
             now,
         )
@@ -610,11 +629,11 @@ def _notify_lab_managers(alert, order, now, repeat_index=0):
 
 
 def _exhaust_chain(alert, order, now, reason):
-    alert.delivery_state = "not_reached"
+    alert.delivery_state = AlertDeliveryState.NOT_REACHED
     alert.current_recipient_id = None
     alert.last_notified_at = now
     count = LabCriticalAlertEscalation.query.filter_by(
-        alert_id=alert.id, recipient_rule="role:lab_manager"
+        alert_id=alert.id, recipient_rule=EscalationRecipientRule.LAB_MANAGER
     ).count()
     _notify_lab_managers(alert, order, now, repeat_index=0 if count == 0 else count)
     record_audit(
@@ -648,7 +667,7 @@ def _advance_chain(alert, now, *, reason=None, count_state=None):
                 after={
                     "level": alert.current_level,
                     "previous_level": alert.current_level,
-                    "outcome": "not_reached",
+                    "outcome": EscalationOutcome.NOT_REACHED,
                     "reason": reason or "Chain exhausted",
                     "channels": previous.get("channels", []),
                 },
@@ -686,7 +705,7 @@ def _advance_chain(alert, now, *, reason=None, count_state=None):
             },
         )
         escalated += 1
-        if result["state"] == "delivered":
+        if result["state"] == AlertDeliveryState.DELIVERED:
             return escalated
         index = next_index
         reason = result.get("reason") or "Delivery failed"
@@ -703,9 +722,9 @@ def start_alert_chain(alert, now=None):
     if order is None:
         return None
     alert.current_level = levels[0]["level"]
-    alert.delivery_state = "pending"
+    alert.delivery_state = AlertDeliveryState.PENDING
     result = _notify_level(alert, order, levels[0], levels[0]["level"], now)
-    if result["state"] == "failed":
+    if result["state"] == AlertDeliveryState.FAILED:
         _advance_chain(alert, now, reason=result.get("reason") or "Delivery failed")
     db.session.commit()
     return alert
@@ -740,7 +759,11 @@ def reassign_pending_alerts_for_delegation(delegation, now=None, actor=None):
     first = (
         levels[0]
         if levels
-        else {"level": 1, "recipient_rule": "ordering_doctor", "channels": ["in_app"]}
+        else {
+            "level": 1,
+            "recipient_rule": EscalationRecipientRule.ORDERING_DOCTOR,
+            "channels": ["in_app"],
+        }
     )
     for alert in alerts:
         order = _alert_order(alert)
@@ -750,14 +773,14 @@ def reassign_pending_alerts_for_delegation(delegation, now=None, actor=None):
         alert.current_level = first["level"]
         alert.current_recipient_id = delegation.delegator_id
         alert.last_notified_at = now
-        alert.delivery_state = "pending"
+        alert.delivery_state = AlertDeliveryState.PENDING
         _escalation_row(
             alert,
             first["level"],
             delegation.delegator_id,
-            "ordering_doctor",
+            EscalationRecipientRule.ORDERING_DOCTOR,
             first.get("channels", ["in_app"]),
-            "reassigned",
+            EscalationOutcome.REASSIGNED,
             "Covering doctor access ended",
             now,
         )
@@ -784,9 +807,9 @@ def reassign_pending_alerts_for_delegation(delegation, now=None, actor=None):
                         "dedupe_key": f"lab.critical_result:{alert.id}:reassigned:{delegation.id}",
                     },
                 )
-                alert.delivery_state = "delivered"
+                alert.delivery_state = AlertDeliveryState.DELIVERED
         except Exception:  # noqa: BLE001
-            alert.delivery_state = "failed"
+            alert.delivery_state = AlertDeliveryState.FAILED
         record_audit(
             "lab.critical_alert_reassigned",
             "lab_critical_alert",
@@ -896,10 +919,11 @@ def run_critical_escalations(now=None):
             index = 0
             alert.current_level = levels[0]["level"] if levels else 1
         current_cfg = levels[index] if levels else {}
-        if alert.delivery_state == "delivered" and _current_level_deliveries_failed(
-            alert, current_cfg
+        if (
+            alert.delivery_state == AlertDeliveryState.DELIVERED
+            and _current_level_deliveries_failed(alert, current_cfg)
         ):
-            alert.delivery_state = "failed"
+            alert.delivery_state = AlertDeliveryState.FAILED
             record_audit(
                 "lab.critical_delivery_failed",
                 "lab_critical_alert",
@@ -907,17 +931,17 @@ def run_critical_escalations(now=None):
                 actor_role="SYSTEM",
                 after={"level": alert.current_level, "reason": "External delivery failed"},
             )
-        if alert.delivery_state == "failed":
+        if alert.delivery_state == AlertDeliveryState.FAILED:
             escalated += _advance_chain(alert, now, reason="Delivery failed")
             continue
-        if alert.delivery_state == "not_reached":
+        if alert.delivery_state == AlertDeliveryState.NOT_REACHED:
             if repeat_minutes:
                 reference = as_utc(
                     alert.last_notified_at or alert.escalated_at or alert.released_at
                 )
                 if now >= reference + timedelta(minutes=int(repeat_minutes)):
                     count = LabCriticalAlertEscalation.query.filter_by(
-                        alert_id=alert.id, recipient_rule="role:lab_manager"
+                        alert_id=alert.id, recipient_rule=EscalationRecipientRule.LAB_MANAGER
                     ).count()
                     _notify_lab_managers(alert, order, now, repeat_index=count)
                     record_audit(

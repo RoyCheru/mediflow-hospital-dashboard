@@ -31,6 +31,9 @@ def create_app(config=None):
 
     # Importing models after extension init registers all metadata for Alembic.
     from app import models as _models  # noqa: F401
+    from app.common.string_limits import install_string_length_checks
+
+    install_string_length_checks()
 
     try:
         from flask_cors import CORS

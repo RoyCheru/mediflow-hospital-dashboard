@@ -18,6 +18,29 @@ export function escalationRuleLabel(rule: string): string {
   return rule;
 }
 
+
+export function escalationOutcomeLabel(outcome: string): string {
+  switch (outcome) {
+    case "closed_amended_normal":
+    case "closed_amended_no_longer_critical":
+      return "Closed — amended result no longer critical";
+    case "notified":
+      return "Notified";
+    case "failed":
+      return "Failed";
+    case "skipped":
+      return "Skipped";
+    case "reassigned":
+      return "Reassigned";
+    case "not_reached":
+      return "Not reached";
+    case "acknowledged":
+      return "Acknowledged";
+    default:
+      return outcome;
+  }
+}
+
 export function reviewAgeLabel(minutes: number): string {
   if (minutes < 60) return `${Math.max(0, Math.round(minutes))} min`;
   const hours = minutes / 60;

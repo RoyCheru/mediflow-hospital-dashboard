@@ -113,7 +113,7 @@ class LabCriticalAlertEscalation(BaseModel, TimestampMixin):
     recipient_rule = db.Column(db.String(80), nullable=True)
     channels = db.Column(db.JSON, nullable=False, default=list)
     notified_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utcnow)
-    outcome = db.Column(db.String(32), nullable=False)
+    outcome = db.Column(db.String(64), nullable=False)
     error = db.Column(db.Text, nullable=True)
 
     __init__ = _uuid_init

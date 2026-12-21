@@ -396,6 +396,27 @@ def register_cli(app):
             )
         click.echo(f"{len(rows)} violation(s).")
 
+    @app.cli.command("report-stuck-critical-amendments")
+    def report_stuck_critical_amendments_command():
+        """Read-only: list submitted amendments with an open critical alert (D-01)."""
+        from app.lab.repair import report_stuck_critical_amendments
+
+        report = report_stuck_critical_amendments()
+        if not report["items"]:
+            click.echo("No stuck critical amendments found.")
+            return
+        for row in report["items"]:
+            alerts = ", ".join(
+                f"{alert['alert_id']} (level {alert['current_level']}, {alert['delivery_state']})"
+                for alert in row["alerts"]
+            )
+            click.echo(
+                f"amendment={row['amendment_id']} order={row['order_reference']} "
+                f"item={row['item_id']} submitted_at={row['submitted_at']} "
+                f"open_alerts={alerts}"
+            )
+        click.echo(f"{report['count']} stuck critical amendment(s).")
+
     @app.cli.command("build-export")
     @click.argument("export_id")
     def build_export_command(export_id):

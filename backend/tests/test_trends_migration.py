@@ -47,7 +47,7 @@ def test_0019_round_trip(tmp_path):
     assert all(row[1] == "draft" and row[2] for row in panels)
     assert items == 29
     assert targets == 0
-    assert head == "0022_covering_doctor_escalation"
+    assert head == "0023_widen_escalation_outcome"
 
     down = runner.invoke(args=["db", "downgrade", "0018_lab_report_notifications"])
     assert down.exit_code == 0, down.output

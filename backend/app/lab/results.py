@@ -26,6 +26,8 @@ import re
 from datetime import timedelta
 from uuid import uuid4
 
+from flask import current_app
+
 from app.common.audit import record_audit
 from app.common.base import as_utc, utcnow
 from app.common.enums import Role
@@ -34,6 +36,12 @@ from app.common.time import hospital_tz
 from app.extensions import db
 from app.lab import engine
 from app.lab import permissions as P
+from app.lab.alert_constants import (
+    AlertDeliveryState,
+    CriticalAlertReason,
+    EscalationOutcome,
+    EscalationRecipientRule,
+)
 from app.lab.models import LabCatalogVersion, LabCoagCalibration
 from app.lab.order_models import ItemStatus, LabOrder, LabOrderItem, Specimen
 from app.lab.orders import (
@@ -1413,7 +1421,7 @@ def _release(item, rows, actor, self_verified, when, amendment=None):
             amendment_id=amendment.id if amendment else None,
             previous_alert_id=previous.id if (previous and amendment) else None,
             current_level=1,
-            delivery_state="pending",
+            delivery_state=AlertDeliveryState.PENDING,
         )
         db.session.add(alert)
         db.session.flush()
@@ -1445,18 +1453,18 @@ def _close_amended_critical_alerts(item, amendment, actor, when):
     )
     for alert in alerts:
         alert.acknowledged_at = when
-        alert.action_taken = "amended, no longer critical"
-        alert.acknowledgment_note = "amended, no longer critical"
-        alert.delivery_state = "delivered"
+        alert.action_taken = CriticalAlertReason.AMENDED_NO_LONGER_CRITICAL
+        alert.acknowledgment_note = CriticalAlertReason.AMENDED_NO_LONGER_CRITICAL
+        alert.delivery_state = AlertDeliveryState.DELIVERED
         db.session.add(
             LabCriticalAlertEscalation(
                 alert_id=alert.id,
                 level=alert.current_level,
                 recipient_user_id=None,
-                recipient_rule="system",
+                recipient_rule=EscalationRecipientRule.SYSTEM,
                 channels=[],
                 notified_at=when,
-                outcome="closed_amended_no_longer_critical",
+                outcome=EscalationOutcome.CLOSED_AMENDED_NORMAL,
                 error=None,
             )
         )
@@ -1467,7 +1475,7 @@ def _close_amended_critical_alerts(item, amendment, actor, when):
             alert.id,
             actor=actor,
             after={
-                "reason": "amended, no longer critical",
+                "reason": CriticalAlertReason.AMENDED_NO_LONGER_CRITICAL,
                 "amendment_id": str(amendment.id),
             },
         )
@@ -1483,7 +1491,7 @@ def _notify_amended_alert_closed(item, amendment, actor):
     alerts = LabCriticalAlert.query.filter_by(
         item_id=item.id,
         acknowledged_at=when,
-        action_taken="amended, no longer critical",
+        action_taken=CriticalAlertReason.AMENDED_NO_LONGER_CRITICAL,
     ).all()
     for alert in alerts:
         recipients = set()
@@ -1512,7 +1520,13 @@ def _notify_amended_alert_closed(item, amendment, actor):
                     "dedupe_key": f"lab.critical_alert_closed:{alert.id}",
                 },
             )
-        except Exception:  # noqa: BLE001 - notifications must not undo an amendment
+        except Exception as exc:  # noqa: BLE001 - notifications must not undo an amendment
+            current_app.logger.error(
+                "Critical alert closure notification failed action=notify_amended_alert_closed "
+                "alert_id=%s error_type=%s",
+                alert.id,
+                type(exc).__name__,
+            )
             db.session.rollback()
 
 
@@ -1566,16 +1580,39 @@ def verify_amendment(amendment, actor):
     settings = get_settings()
     rows, self_verified = _check_verifiable(amendment.item, actor, settings, amendment=amendment)
     now = utcnow()
-    _release(amendment.item, rows, actor, self_verified, now, amendment=amendment)
-    amendment.status = AmendmentStatus.VERIFIED
-    amendment.verified_by_id = actor.id
-    amendment.verified_at = now
-    refresh_order_status(amendment.item.order)
-    report = reports.generate_for_order(amendment.item.order, actor, amendment=amendment)
-    db.session.commit()
+    try:
+        _release(amendment.item, rows, actor, self_verified, now, amendment=amendment)
+        amendment.status = AmendmentStatus.VERIFIED
+        amendment.verified_by_id = actor.id
+        amendment.verified_at = now
+        refresh_order_status(amendment.item.order)
+        report = reports.generate_for_order(amendment.item.order, actor, amendment=amendment)
+        db.session.commit()
+    except ApiError:
+        db.session.rollback()
+        raise
+    except Exception as exc:  # noqa: BLE001 - fail safe on the critical-alert safety path
+        db.session.rollback()
+        current_app.logger.error(
+            "Critical alert update failed action=verify_amendment amendment_id=%s error_type=%s",
+            amendment.id,
+            type(exc).__name__,
+        )
+        raise ApiError(
+            503,
+            "LAB_CRITICAL_UPDATE_FAILED",
+            "The critical alert could not be updated. Nothing was changed; retry the amendment.",
+            {"retryable": True},
+        ) from exc
     try:
         reports.notify_amended(amendment.item.order, report)
-    except Exception:  # noqa: BLE001 - a notification must not undo a release
+    except Exception as exc:  # noqa: BLE001 - a notification must not undo a release
+        current_app.logger.error(
+            "Critical alert report notification failed action=notify_amended "
+            "amendment_id=%s error_type=%s",
+            amendment.id,
+            type(exc).__name__,
+        )
         db.session.rollback()
     _notify_amended_alert_closed(amendment.item, amendment, actor)
     return amendment
@@ -1764,16 +1801,20 @@ def acknowledge_alert(alert, data, actor):
     alert.acknowledged_on_behalf_of = alert.doctor_user_id if on_behalf else None
     alert.acknowledgment_note = note
     alert.action_taken = action_taken or note
-    alert.delivery_state = "delivered" if alert.delivery_state != "not_reached" else "not_reached"
+    alert.delivery_state = (
+        AlertDeliveryState.DELIVERED
+        if alert.delivery_state != AlertDeliveryState.NOT_REACHED
+        else AlertDeliveryState.NOT_REACHED
+    )
     db.session.add(
         LabCriticalAlertEscalation(
             alert_id=alert.id,
             level=alert.current_level or 1,
             recipient_user_id=actor.id,
-            recipient_rule="acknowledged",
+            recipient_rule=EscalationRecipientRule.ACKNOWLEDGED,
             channels=["in_app"],
             notified_at=now,
-            outcome="acknowledged",
+            outcome=EscalationOutcome.ACKNOWLEDGED,
             error=None,
         )
     )

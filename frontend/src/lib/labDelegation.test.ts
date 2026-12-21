@@ -4,6 +4,7 @@ import {
   delegationStatusTone,
   deliveryStateLabel,
   deliveryStateTone,
+  escalationOutcomeLabel,
   escalationRuleLabel,
   reviewAgeLabel,
 } from "./labDelegation";
@@ -38,6 +39,18 @@ describe("covering doctor and escalation display helpers", () => {
     expect(delegationStatusTone("scheduled")).toBe("info");
     expect(delegationStatusTone("revoked")).toBe("danger");
     expect(delegationStatusTone("ended")).toBe("muted");
+  });
+
+  it("labels closed-amended alert history outcomes readably", () => {
+    expect(escalationOutcomeLabel("closed_amended_normal")).toBe(
+      "Closed — amended result no longer critical",
+    );
+    expect(escalationOutcomeLabel("closed_amended_no_longer_critical")).toBe(
+      "Closed — amended result no longer critical",
+    );
+    expect(escalationOutcomeLabel("notified")).toBe("Notified");
+    expect(escalationOutcomeLabel("reassigned")).toBe("Reassigned");
+    expect(escalationOutcomeLabel("custom")).toBe("custom");
   });
 
   it("summarizes the current alert level, recipient and delivery state", () => {
