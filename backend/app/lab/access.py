@@ -69,6 +69,13 @@ def active_delegations_for_delegator(delegator_id, now=None):
     )
 
 
+def order_has_sensitive_items(order):
+    """True when any order item is flagged sensitive (clinical scope required)."""
+    return any(
+        bool(getattr(item, "is_sensitive", False)) for item in (getattr(order, "items", None) or [])
+    )
+
+
 def can_act_for_order(user, order, action="view", now=None):
     """THE single place delegation is evaluated for lab orders/results.
 
@@ -100,6 +107,14 @@ def can_act_for_order(user, order, action="view", now=None):
                 is not None
             )
         return False
+    if action == "acknowledge" and order_has_sensitive_items(order):
+        if user.role != Role.DOCTOR:
+            return False
+        if order_doctor_id == user.id:
+            return True
+        return (
+            active_delegation(order_doctor_id, user.id, now=now, include_sensitive=True) is not None
+        )
     if user.role == Role.ADMIN:
         return True
     if user.role in (Role.LAB_TECHNICIAN, Role.SENIOR_LAB_TECHNOLOGIST, Role.LAB_MANAGER):

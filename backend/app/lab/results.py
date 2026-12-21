@@ -1746,7 +1746,11 @@ def get_alert_for(alert_id, user):
 
 def acknowledge_alert(alert, data, actor):
     from app.common.locking import lock_row
-    from app.lab.access import delegation_acting_for
+    from app.lab.access import (
+        audit_sensitive_delegated_view,
+        can_act_for_order,
+        delegation_acting_for,
+    )
     from app.lab.delegation_models import LabCriticalAlertEscalation
     from app.lab.escalation import get_chain_settings
     from app.lab.order_models import LabOrder
@@ -1757,6 +1761,12 @@ def acknowledge_alert(alert, data, actor):
         raise conflict("Already acknowledged", {"code": "LAB_ALREADY_ACKNOWLEDGED"})
     order = db.session.get(LabOrder, alert.order_id)
     item = db.session.get(LabOrderItem, alert.item_id)
+    if item is not None and item.is_sensitive:
+        if order is None or not can_act_for_order(actor, order, "acknowledge"):
+            raise forbidden(
+                "Only the ordering doctor or a covering doctor with sensitive-results "
+                "scope can acknowledge this critical alert"
+            )
     settings = get_chain_settings()
     action_taken = _text(data.get("action_taken"), 2000)
     note = _text(data.get("note"), 2000)
@@ -1776,6 +1786,22 @@ def acknowledge_alert(alert, data, actor):
         if actor.role == Role.DOCTOR and order is not None
         else None
     )
+    on_behalf_basis = None
+    if on_behalf:
+        if actor.role == Role.ADMIN:
+            on_behalf_basis = "admin_closure"
+        elif delegation is not None:
+            on_behalf_basis = "delegation"
+        else:
+            on_behalf_basis = "chain_recipient"
+    if item is not None and item.is_sensitive and actor.role == Role.DOCTOR and order is not None:
+        audit_sensitive_delegated_view(
+            actor,
+            order,
+            entity_type="lab_critical_alert",
+            entity_id=alert.id,
+            commit=False,
+        )
     alert.acknowledged_at = now
     alert.acknowledged_by_id = actor.id
     alert.acknowledged_on_behalf = on_behalf
@@ -1814,6 +1840,7 @@ def acknowledge_alert(alert, data, actor):
             else None,
             "on_behalf_of_name": _user_name(alert.doctor_user_id) if on_behalf else None,
             "delegation_id": str(delegation.id) if delegation else None,
+            "on_behalf_basis": on_behalf_basis,
             "admin_closure": actor.role == Role.ADMIN,
             "current_level": alert.current_level,
             "action_taken": alert.action_taken,
@@ -2156,13 +2183,13 @@ def _can_access_alert(alert, user, now=None):
     return any(row.recipient_rule not in ("ordering_doctor", "covering_doctor") for row in rows)
 
 
-def serialize_alert(alert, user):
+def serialize_alert(alert, user, *, mask_sensitive=False):
     item = db.session.get(LabOrderItem, alert.item_id)
     order = item.order
     patient = order.patient
     from app.lab.access import delegation_acting_for
 
-    show = can_see_sensitive(order, user)
+    show = False if mask_sensitive and item.is_sensitive else can_see_sensitive(order, user)
     now = utcnow()
     delegator_name = None
     if alert.acknowledged_on_behalf_of:

@@ -252,7 +252,11 @@ def list_critical_alerts():
 def acknowledge_critical(alert_id):
     user = current_user()
     alert = results.get_alert_for(alert_id, user)
-    return ok(results.serialize_alert(results.acknowledge_alert(alert, _body(), user), user))
+    return ok(
+        results.serialize_alert(
+            results.acknowledge_alert(alert, _body(), user), user, mask_sensitive=True
+        )
+    )
 
 
 # --- worklist -------------------------------------------------------------------------

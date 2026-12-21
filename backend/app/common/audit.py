@@ -28,6 +28,8 @@ def record_audit(
         user_agent = user_agent or request.headers.get("User-Agent")
         request_id = request_id or request.headers.get("X-Request-Id")
 
+    _validate_on_behalf_payload(before)
+    _validate_on_behalf_payload(after)
     event = AuditLog(
         actor_user_id=actor_id,
         actor_role=actor_role,
@@ -44,3 +46,20 @@ def record_audit(
 
     db.session.add(event)
     return event
+
+
+def _validate_on_behalf_payload(payload):
+    """Refuse delegated on-behalf audit rows that omit their delegation id.
+
+    Admin closures and explicitly authorized chain-recipient actions have
+    documented non-delegated on-behalf semantics (admin_closure / basis).
+    """
+    if not isinstance(payload, dict) or not payload.get("on_behalf_of"):
+        return
+    if payload.get("delegation_id"):
+        return
+    if payload.get("admin_closure") is True:
+        return
+    if payload.get("on_behalf_basis") == "chain_recipient":
+        return
+    raise ValueError("Audit on_behalf_of requires delegation_id")
