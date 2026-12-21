@@ -1,0 +1,12 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________ test_delegation_access_window_scope_overlap_and_no_chain ___________
+tests/test_covering_doctor_escalation.py:212: in test_delegation_access_window_scope_overlap_and_no_chain
+    assert _call(client, delegate, "get", prefix)[0].status_code == 404
+E   assert 200 == 404
+E    +  where 200 = <WrapperTestResponse 2550 bytes [200 OK]>.status_code
+=========================== short test summary info ============================
+FAILED tests/test_covering_doctor_escalation.py::test_delegation_access_window_scope_overlap_and_no_chain
+1 failed in 4.10s
+
+EXIT=1 ELAPSED=6.4s

@@ -1,0 +1,14 @@
+........................s................s...F...........                [100%]
+=================================== FAILURES ===================================
+_________ test_async_mode_falls_back_to_inline_when_the_broker_is_down _________
+tests/test_report_exports.py:88: in test_async_mode_falls_back_to_inline_when_the_broker_is_down
+    assert response.get_json()["data"]["status"] == "COMPLETED"
+E   AssertionError: assert 'QUEUED' == 'COMPLETED'
+E     
+E     - COMPLETED
+E     + QUEUED
+=========================== short test summary info ============================
+FAILED tests/test_report_exports.py::test_async_mode_falls_back_to_inline_when_the_broker_is_down
+1 failed, 54 passed, 2 skipped in 236.27s (0:03:56)
+
+CHUNK2_EXIT=1 ELAPSED=318.8s

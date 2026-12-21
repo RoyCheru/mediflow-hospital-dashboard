@@ -1,0 +1,12 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______ test_delegation_notifications_cover_ack_share_and_sensitive_scope _______
+tests/test_covering_doctor_escalation.py:330: in test_delegation_notifications_cover_ack_share_and_sensitive_scope
+    assert audit.after["on_behalf_of"] == str(doctor_user_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'on_behalf_of'
+=========================== short test summary info ============================
+FAILED tests/test_covering_doctor_escalation.py::test_delegation_notifications_cover_ack_share_and_sensitive_scope
+1 failed in 3.40s
+
+EXIT=1 ELAPSED=5.6s

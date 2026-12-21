@@ -1,0 +1,14 @@
+checked_at_real_utc=2026-12-21T06:50:17Z
+clock_file=2026-12-21T06:49:21+00:00
+backend_health={"service":"mediflow-api","status":"ok","version":"1"}
+frontend_http=200
+open_alerts=0
+orders=405
+chain=[{"level": 1, "recipient_rule": "ordering_doctor", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}, {"level": 2, "recipient_rule": "department_head", "timeout_minutes": 15, "channels": ["whatsapp"]}, {"level": 3, "recipient_rule": "role:admin", "timeout_minutes": 15, "channels": ["in_app", "whatsapp"]}]
+channel=EMAIL|console|t
+channel=SMS|console|t
+channel=WHATSAPP|console|t
+smoke_rejection_ref=4309E1A8
+smoke_noncritical_ref=D0C82A7F
+smoke_critical_ref=25A3064B
+smoke_appointment_id=cdc63fe3-a457-464c-91b8-3ffab60e4278

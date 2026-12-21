@@ -1,0 +1,556 @@
+{
+  "clock_real_start": "2026-12-21T06:45:03.959050+00:00",
+  "clock_harness_start": "2026-12-21T06:44:43+00:00",
+  "sandbox_channels": [
+    {
+      "channel": "EMAIL",
+      "provider": "console",
+      "enabled": true,
+      "configured": true
+    },
+    {
+      "channel": "SMS",
+      "provider": "console",
+      "enabled": true,
+      "configured": true
+    },
+    {
+      "channel": "WHATSAPP",
+      "provider": "console",
+      "enabled": true,
+      "configured": true
+    }
+  ],
+  "settings_before": {
+    "critical_escalation_minutes": 30,
+    "is_default": false,
+    "levels": [
+      {
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "level": 1,
+        "recipient_rule": "ordering_doctor",
+        "timeout_minutes": 15
+      },
+      {
+        "channels": [
+          "whatsapp"
+        ],
+        "level": 2,
+        "recipient_rule": "department_head",
+        "timeout_minutes": 15
+      },
+      {
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "level": 3,
+        "recipient_rule": "role:admin",
+        "timeout_minutes": 15
+      }
+    ],
+    "repeat_interval_minutes": null,
+    "require_action_note": false,
+    "unreviewed_overdue_minutes": null,
+    "warning": null
+  },
+  "open_alerts_start": 0,
+  "delegations_non_revoked_start": 7,
+  "lab_flow": {
+    "order_id": "d0c82a7f-6f54-4f06-96ca-0e73e93d2c78",
+    "order_reference": "D0C82A7F",
+    "item_id": "d523e790-044f-44b8-8b92-b7bd6d1118c3",
+    "specimen_id": "ad4dbe4c-bcd1-4c26-8add-be45ceda7231",
+    "invoice_id": "8505f703-ee03-43ed-80c6-e285b0e61fe4",
+    "value": 4.6,
+    "critical": false,
+    "label": "Step 14 smoke non-critical",
+    "released_item_status": "verified",
+    "released_at": "2026-12-21T06:44:43+00:00",
+    "report_id": "6a79a4c1-7222-4c42-84d6-3bdb80dffc65",
+    "report_reference": "LAB-RPT-2026-000405"
+  },
+  "lab_flow_release_counts": {
+    "alerts_total": 87,
+    "alerts_item": 0,
+    "observations_total": 407,
+    "observations_item": 1,
+    "results_item": 1,
+    "open_alerts": 0
+  },
+  "share_response": {
+    "status": 200,
+    "body": {
+      "data": {
+        "auto_amendment": false,
+        "comment": "Step 14 smoke shared report",
+        "critical_confirmed": false,
+        "id": "ed89dd53-bc7a-4530-80cb-df79657132b4",
+        "on_behalf": false,
+        "reason": null,
+        "report_id": "6a79a4c1-7222-4c42-84d6-3bdb80dffc65",
+        "sensitive_item_ids": [],
+        "shared_at": "2026-12-21T06:44:43+00:00",
+        "shared_by": "Amina Ordering"
+      }
+    }
+  },
+  "patient_reports_after_share": [
+    {
+      "order_reference": "D0C82A7F",
+      "report_reference": "LAB-RPT-2026-000405",
+      "comment": "Step 14 smoke shared report",
+      "report_id": "6a79a4c1-7222-4c42-84d6-3bdb80dffc65"
+    },
+    {
+      "order_reference": "9CE67249",
+      "report_reference": "LAB-RPT-2026-000079",
+      "comment": "Shared on behalf of the ordering doctor",
+      "report_id": "c4bdc4f2-4bec-4544-ba8f-d15badd42ef1"
+    },
+    {
+      "order_reference": "46817B68",
+      "report_reference": "LAB-RPT-2026-000078",
+      "comment": "Shared by covering doctor",
+      "report_id": "b62b365b-751e-491e-980d-36d8f6bb118d"
+    },
+    {
+      "order_reference": "E05E254B",
+      "report_reference": "LAB-RPT-2026-000077",
+      "comment": "Reshared after discussion with patient",
+      "report_id": "56e44386-830c-489c-82a0-622ed27949cb"
+    }
+  ],
+  "patient_pdf": {
+    "status": 200,
+    "body": {
+      "content_type": "application/pdf",
+      "bytes": 7396,
+      "sha256_prefix": "e97a02fac8ad76c6",
+      "pdf_header_ok": true
+    }
+  },
+  "unshare_response": {
+    "revoked": 1
+  },
+  "patient_reports_after_unshare": [
+    "9CE67249",
+    "46817B68",
+    "E05E254B"
+  ],
+  "partial_appointment_cancel": {
+    "status": 200
+  },
+  "partial_appointment_notifications_after_cancel": [
+    {
+      "id": "101bb06b-1dff-4b30-901c-244df47036d5",
+      "event_type": "appointment.booked",
+      "template_key": "appointment_booked_staff",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "title": "New appointment booked",
+      "body": "C2 Critical booked 2026-12-22T09:00:00+00:00 with Amina Ordering.",
+      "status": "SENT"
+    },
+    {
+      "id": "eae9a035-756c-440f-b503-b08b1629a38f",
+      "event_type": "appointment.cancelled",
+      "template_key": "appointment_cancelled",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "title": "Appointment cancelled",
+      "body": "C2 Critical's appointment with Amina Ordering was cancelled.",
+      "status": "SENT"
+    }
+  ],
+  "appointment_book": {
+    "status": 201,
+    "data": {
+      "arrived_at": null,
+      "cancellation_reason": null,
+      "cancelled_at": null,
+      "checked_in_at": null,
+      "completed_at": null,
+      "created_at": "2026-12-21T06:45:06.854028+00:00",
+      "department_id": "2377c249-4d1f-48e0-98d1-50429eea0ec8",
+      "department_name": "E2E Clinical Department",
+      "doctor_id": "f658a7dc-d78d-4c7c-b9fe-a1a036c7b487",
+      "doctor_name": "Amina Ordering",
+      "follow_up_of_visit_id": null,
+      "id": "cdc63fe3-a457-464c-91b8-3ffab60e4278",
+      "no_show_overridden_at": null,
+      "no_show_overridden_by_id": null,
+      "no_show_score": null,
+      "notes": null,
+      "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+      "patient_name": "C2 Critical",
+      "patient_number": "MF-2026-000002",
+      "rescheduled_from_id": null,
+      "scheduled_end": "2027-01-07T09:30:00+00:00",
+      "scheduled_start": "2027-01-07T09:00:00+00:00",
+      "service_id": "2a2db884-ae6c-41e1-8688-433f153a71ae",
+      "service_name": "E2E consultation",
+      "source": "ONLINE",
+      "started_at": null,
+      "status": "SCHEDULED",
+      "urgency": "ROUTINE"
+    }
+  },
+  "appointment_id": "cdc63fe3-a457-464c-91b8-3ffab60e4278",
+  "appointment_scheduled_start": "2027-01-07T09:00:00+00:00",
+  "appointment_notifications_after_book": [
+    {
+      "id": "91e94354-f99c-4a47-9a89-52c9f05b9efb",
+      "event_type": "appointment.booked",
+      "template_key": "appointment_booked_staff",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "title": "New appointment booked",
+      "body": "C2 Critical booked 2027-01-07T09:00:00+00:00 with Amina Ordering.",
+      "status": "SENT"
+    }
+  ],
+  "appointment_cancel": {
+    "status": 200,
+    "body": {
+      "data": {
+        "arrived_at": null,
+        "cancellation_reason": "Step 14 smoke cleanup",
+        "cancelled_at": "2026-12-21T06:44:43+00:00",
+        "checked_in_at": null,
+        "completed_at": null,
+        "created_at": "2026-12-21T06:45:06.854028+00:00",
+        "department_id": "2377c249-4d1f-48e0-98d1-50429eea0ec8",
+        "department_name": "E2E Clinical Department",
+        "doctor_id": "f658a7dc-d78d-4c7c-b9fe-a1a036c7b487",
+        "doctor_name": "Amina Ordering",
+        "follow_up_of_visit_id": null,
+        "id": "cdc63fe3-a457-464c-91b8-3ffab60e4278",
+        "no_show_overridden_at": null,
+        "no_show_overridden_by_id": null,
+        "no_show_score": null,
+        "notes": null,
+        "patient_id": "3a3c7821-c235-4468-828b-c18606cbbe1e",
+        "patient_name": "C2 Critical",
+        "patient_number": "MF-2026-000002",
+        "rescheduled_from_id": null,
+        "scheduled_end": "2027-01-07T09:30:00+00:00",
+        "scheduled_start": "2027-01-07T09:00:00+00:00",
+        "service_id": "2a2db884-ae6c-41e1-8688-433f153a71ae",
+        "service_name": "E2E consultation",
+        "source": "ONLINE",
+        "started_at": null,
+        "status": "CANCELLED",
+        "urgency": "ROUTINE"
+      }
+    }
+  },
+  "appointment_notifications_after_cancel": [
+    {
+      "id": "91e94354-f99c-4a47-9a89-52c9f05b9efb",
+      "event_type": "appointment.booked",
+      "template_key": "appointment_booked_staff",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "title": "New appointment booked",
+      "body": "C2 Critical booked 2027-01-07T09:00:00+00:00 with Amina Ordering.",
+      "status": "SENT"
+    },
+    {
+      "id": "28e70ba3-5704-4e97-9416-73839ef2b758",
+      "event_type": "appointment.cancelled",
+      "template_key": "appointment_cancelled",
+      "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "title": "Appointment cancelled",
+      "body": "C2 Critical's appointment with Amina Ordering was cancelled.",
+      "status": "SENT"
+    }
+  ],
+  "admin_ack": {
+    "status": 200,
+    "data": {
+      "acknowledged_at": "2026-12-21T06:44:43+00:00",
+      "acknowledged_by": "E2E Admin",
+      "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "acknowledged_on_behalf_of_name": "Amina Ordering",
+      "acknowledgment_note": "Step 14 smoke admin acknowledgement",
+      "action_taken": "Step 14 smoke admin acknowledgement",
+      "age_minutes": 0,
+      "covering_for": null,
+      "current_level": 1,
+      "current_recipient": "Amina Ordering",
+      "current_recipient_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "delivery_state": "delivered",
+      "escalated_at": null,
+      "escalated_to": [],
+      "escalation_history": [
+        {
+          "channels": [
+            "in_app",
+            "whatsapp"
+          ],
+          "error": null,
+          "id": "d8b581ce-4ea0-4288-b442-1be62b1c30ee",
+          "level": 1,
+          "notified_at": "2026-12-21T06:44:43+00:00",
+          "outcome": "notified",
+          "recipient_name": "Amina Ordering",
+          "recipient_rule": "ordering_doctor",
+          "recipient_user_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6"
+        },
+        {
+          "channels": [
+            "in_app"
+          ],
+          "error": null,
+          "id": "5c2640a4-2def-430a-a995-a8d63dee3d95",
+          "level": 1,
+          "notified_at": "2026-12-21T06:44:43+00:00",
+          "outcome": "acknowledged",
+          "recipient_name": "E2E Admin",
+          "recipient_rule": "acknowledged",
+          "recipient_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9"
+        }
+      ],
+      "id": "a7f238c3-3667-4741-8039-3e81afe84a92",
+      "is_covering": false,
+      "is_sensitive": false,
+      "item_id": "5e1bd7ef-b112-413b-a5d3-89f4fac34053",
+      "last_notified_at": "2026-12-21T06:44:43+00:00",
+      "order_id": "25a3064b-8b60-460b-b159-082a369f360c",
+      "order_reference": "25A3064B",
+      "ordering_doctor": "Amina Ordering",
+      "ordering_doctor_id": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "patient_name": "C2 Critical",
+      "patient_number": "MF-2026-000002",
+      "previous_alert_id": null,
+      "released_at": "2026-12-21T06:44:43+00:00",
+      "test_name": "E2E TEST – NOT CLINICAL",
+      "visit_id": "41ebab82-eac9-48ff-872d-5f40aa71881e"
+    }
+  },
+  "critical_admin_ack": {
+    "order_id": "25a3064b-8b60-460b-b159-082a369f360c",
+    "order_reference": "25A3064B",
+    "item_id": "5e1bd7ef-b112-413b-a5d3-89f4fac34053",
+    "specimen_id": "d252d916-109e-43ec-81b3-4e2fad103285",
+    "invoice_id": "1b2086e9-ce77-4c49-839f-99c96061973e",
+    "value": 2.1,
+    "critical": true,
+    "label": "Step 14 smoke critical admin-ack",
+    "alert_id": "a7f238c3-3667-4741-8039-3e81afe84a92",
+    "alert_at_release": {
+      "current_level": 1,
+      "delivery_state": "delivered",
+      "acknowledged_at": null
+    },
+    "alert_after_ack": {
+      "acknowledged_at": "2026-12-21T06:44:43+00:00",
+      "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+      "acknowledged_on_behalf": true,
+      "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+      "action_taken": "Step 14 smoke admin acknowledgement",
+      "acknowledgment_note": "Step 14 smoke admin acknowledgement",
+      "delivery_state": "delivered"
+    },
+    "ack_audits": [
+      {
+        "action": "lab.critical_alert_raised",
+        "actor_user_id": "64726aec-2261-4552-b764-920cb5b91213",
+        "actor_role": "SENIOR_LAB_TECHNOLOGIST",
+        "after": {
+          "item_id": "5e1bd7ef-b112-413b-a5d3-89f4fac34053",
+          "released_at": "2026-12-21T06:44:43+00:00",
+          "previous_alert_id": null
+        }
+      },
+      {
+        "action": "lab.critical_acknowledged_on_behalf",
+        "actor_user_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+        "actor_role": "ADMIN",
+        "after": {
+          "acknowledged_at": "2026-12-21T06:44:43+00:00",
+          "on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+          "on_behalf_of_name": "Amina Ordering",
+          "delegation_id": null,
+          "admin_closure": true,
+          "current_level": 1,
+          "action_taken": "Step 14 smoke admin acknowledgement",
+          "note": "Step 14 smoke admin acknowledgement",
+          "acknowledged_on_behalf": true
+        }
+      }
+    ]
+  },
+  "alerts_count_after_admin_ack": {
+    "alerts_total": 88,
+    "alerts_item": 1,
+    "observations_total": 408,
+    "observations_item": 1,
+    "results_item": 1,
+    "open_alerts": 0
+  },
+  "admin_closures_after_ack": {
+    "count": 16,
+    "contains_smoke_alert": true
+  },
+  "rejection": {
+    "status": 200,
+    "rejected": {
+      "accession_id": "LAB-20261221-0008",
+      "collected_at": "2026-12-21T06:44:43+00:00",
+      "collected_by": "Faith Technician",
+      "container": "Red or gold top (plain or SST)",
+      "created_at": "2026-12-21T06:45:08.870588+00:00",
+      "id": "483a9fba-a852-482e-823d-fbc3dea1b36f",
+      "order_id": "4309e1a8-181c-4949-89b5-a61908904b05",
+      "processing_at": "2026-12-21T06:44:43+00:00",
+      "received_at": "2026-12-21T06:44:43+00:00",
+      "received_by": "Faith Technician",
+      "recollection_of": null,
+      "rejected_at": "2026-12-21T06:44:43+00:00",
+      "rejection_code": "hemolyzed",
+      "rejection_reason": "Hemolyzed",
+      "specimen_type": "Serum",
+      "specimen_type_code": "SERUM",
+      "status": "rejected",
+      "tests": []
+    },
+    "recollection": {
+      "accession_id": null,
+      "collected_at": null,
+      "collected_by": null,
+      "container": "Red or gold top (plain or SST)",
+      "created_at": "2026-12-21T06:45:09.572212+00:00",
+      "id": "d57e5239-5d7d-4024-b3f5-facf7a5c3a6b",
+      "order_id": "4309e1a8-181c-4949-89b5-a61908904b05",
+      "processing_at": null,
+      "received_at": null,
+      "received_by": null,
+      "recollection_of": "483a9fba-a852-482e-823d-fbc3dea1b36f",
+      "rejected_at": null,
+      "rejection_code": null,
+      "rejection_reason": null,
+      "specimen_type": "Serum",
+      "specimen_type_code": "SERUM",
+      "status": "awaiting_collection",
+      "tests": [
+        "E2E TEST – NOT CLINICAL"
+      ]
+    },
+    "order_id": "4309e1a8-181c-4949-89b5-a61908904b05",
+    "order_reference": "4309E1A8",
+    "item_id": "a71d2628-a589-4f7c-8b8f-dd8d694fa913",
+    "first_specimen_id": "483a9fba-a852-482e-823d-fbc3dea1b36f",
+    "recollection_specimen_id": "d57e5239-5d7d-4024-b3f5-facf7a5c3a6b"
+  },
+  "counts_after_rejection_before_recollect": {
+    "alerts_total": 88,
+    "alerts_item": 0,
+    "observations_total": 408,
+    "observations_item": 0,
+    "results_item": 0,
+    "open_alerts": 0
+  },
+  "item_after_rejection": {
+    "status": "cleared_for_lab",
+    "specimen_id": "d57e5239-5d7d-4024-b3f5-facf7a5c3a6b",
+    "released_at": null
+  },
+  "recollection_steps": [
+    {
+      "step": "collect",
+      "status": 200
+    },
+    {
+      "step": "receive",
+      "status": 200
+    },
+    {
+      "step": "process",
+      "status": 200
+    },
+    {
+      "step": "put_results",
+      "status": 200
+    },
+    {
+      "step": "submit",
+      "status": 200
+    },
+    {
+      "step": "verify",
+      "status": 200
+    }
+  ],
+  "item_after_recollection_release": {
+    "status": "verified",
+    "released_at": "2026-12-21T06:44:43+00:00",
+    "specimen_id": "d57e5239-5d7d-4024-b3f5-facf7a5c3a6b"
+  },
+  "counts_after_recollection_release": {
+    "alerts_total": 88,
+    "alerts_item": 0,
+    "observations_total": 409,
+    "observations_item": 1,
+    "results_item": 1,
+    "open_alerts": 0
+  },
+  "observations_for_recollection_item": [
+    {
+      "id": "222fcbca-6c3d-4b84-98cf-eaf71d5dca65",
+      "value_numeric": 4.4,
+      "status": "final",
+      "observed_at": "2026-12-21T06:44:43+00:00"
+    }
+  ],
+  "final_counts": {
+    "alerts_total": 88,
+    "alerts_item": 0,
+    "observations_total": 409,
+    "observations_item": 1,
+    "results_item": 1,
+    "open_alerts": 0
+  },
+  "settings_after": {
+    "critical_escalation_minutes": 30,
+    "is_default": false,
+    "levels": [
+      {
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "level": 1,
+        "recipient_rule": "ordering_doctor",
+        "timeout_minutes": 15
+      },
+      {
+        "channels": [
+          "whatsapp"
+        ],
+        "level": 2,
+        "recipient_rule": "department_head",
+        "timeout_minutes": 15
+      },
+      {
+        "channels": [
+          "in_app",
+          "whatsapp"
+        ],
+        "level": 3,
+        "recipient_rule": "role:admin",
+        "timeout_minutes": 15
+      }
+    ],
+    "repeat_interval_minutes": null,
+    "require_action_note": false,
+    "unreviewed_overdue_minutes": null,
+    "warning": null
+  },
+  "open_alerts_end": 0,
+  "delegations_non_revoked_end": 7,
+  "clock_harness_end": "2026-12-21T06:44:43+00:00",
+  "clock_real_end": "2026-12-21T06:45:10.669052+00:00"
+}

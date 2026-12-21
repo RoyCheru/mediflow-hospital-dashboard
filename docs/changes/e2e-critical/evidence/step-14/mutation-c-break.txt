@@ -1,0 +1,12 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_escalation_chain_levels_skip_unresolvable_and_ack_stops _________
+tests/test_covering_doctor_escalation.py:463: in test_escalation_chain_levels_skip_unresolvable_and_ack_stops
+    assert alert.current_level == 3
+E   assert 1 == 3
+E    +  where 1 = <LabCriticalAlert f7c18187-a2cb-4b7a-a2f9-5d5d11a74704>.current_level
+=========================== short test summary info ============================
+FAILED tests/test_covering_doctor_escalation.py::test_escalation_chain_levels_skip_unresolvable_and_ack_stops
+1 failed in 3.26s
+
+EXIT=1 ELAPSED=5.5s

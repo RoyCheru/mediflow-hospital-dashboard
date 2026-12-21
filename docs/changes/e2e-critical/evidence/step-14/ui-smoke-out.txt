@@ -1,0 +1,22 @@
+{
+  "lab_order_reference": "D0C82A7F",
+  "order_id": "d0c82a7f-6f54-4f06-96ca-0e73e93d2c78",
+  "checks": {
+    "url": "http://127.0.0.1:8085/doctor",
+    "dashboard_loaded": true,
+    "smoke_order_ref_visible_on_dashboard": true,
+    "awaiting_widget_present": true,
+    "awaiting_rows_count": 11,
+    "awaiting_rows_sample": [
+      "C2 Critical\nMF-2026-000002 · order 07D1D434\n41.0 H\n\nOwner: Amina Ordering · Released 19 Dec 2026, 16:47\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C2 Critical\nMF-2026-000002 · order 4309E1A8\n0 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 09:44\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C2 Critical\nMF-2026-000002 · order 7061F878\n0 Min\n\nOwner: Amina Ordering · Released 23 Dec 2026, 12:00\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C2 Critical\nMF-2026-000002 · order 95583685\n0 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:00\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C2 Critical\nMF-2026-000002 · order A0B9CD8B\n0 Min\n\nOwner: Amina Ordering · Released 23 Dec 2026, 12:00\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C4 Amend\nMF-2026-000004 · order A3A8A305\n0 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:05\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C2 Critical\nMF-2026-000002 · order A3BCD003\n0 Min\n\nOwner: Amina Ordering · Released 21 Dec 2026, 20:15\n\nE2E SENSITIVE TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results",
+      "C2 Critical\nMF-2026-000002 · order A4BFDB1E\n0 Min\n\nOwner: Amina Ordering · Released 23 Dec 2026, 12:00\n\nE2E TEST – NOT CLINICAL\n\n1 normal\n\nMark reviewed\nOpen results"
+    ],
+    "body_sample": "MediFlow\n\nCLINIC\n\nDashboard\nToday's Queue\nAppointments\nMy Patients\nConsultations\nAwaiting review\nCover my results\nMonitoring review\nMy Availability\n\nINSIGHTS\n\nReports & Stats\nAI Assistant\n\nSYSTEM\n\nNotifications\nSettings\nLog out\nAO\nAmina Ordering\nDoctor\nHabari, Amina 👋\n\n21 Dec 2026\n\nManage availability\nOpen queue\nWaiting now\n0\n—\n\nno comparison\n\nIn consultation\n0\n—\n\nno comparison\n\nCompleted today\n0\n—\n\nno comparison\n\nOpen visits\n3\n—\n\nno comparison\n\nToday's queue\nOpen queue\n\nNo patients waiting.\n\nRecent consultations\nView all\n\nC4 Amend\n\nMF-2026-000004 · 20 Dec 2026, 11:50\n\nIn Progress\n\nC3 Sensitive\n\nMF-2026-000003 · 19 Dec 2026, 12:25\n\nIn Progress\n\nC2 Critical\n\nMF-2026-000002 · 18 Dec 2026, 16:23\n\nIn Progress\nMy week\nReports\nTue\nWed\nThu\nFri\nSat\nSun\nMon\n0\n1\n2\n3\n4\n\nPatients seen\n\n3\n\nAvg. consul"
+  }
+}

@@ -1,0 +1,212 @@
+2026-12-21 09:45:03,959 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:03,986 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "GET /api/v1/admin/notification-channels HTTP/1.1" 200 571
+2026-12-21 09:45:03,987 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:04,011 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "GET /api/v1/lab/escalation-settings HTTP/1.1" 200 471
+2026-12-21 09:45:04,287 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:04,535 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/orders HTTP/1.1" 201 1462
+2026-12-21 09:45:04,536 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:04,949 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/orders/d0c82a7f-6f54-4f06-96ca-0e73e93d2c78/sign HTTP/1.1" 200 2306
+2026-12-21 09:45:04,951 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:05,376 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/invoices/8505f703-ee03-43ed-80c6-e285b0e61fe4/transactions HTTP/1.1" 201 466
+2026-12-21 09:45:05,377 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:05,465 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/specimens/ad4dbe4c-bcd1-4c26-8add-be45ceda7231/collect HTTP/1.1" 200 572
+2026-12-21 09:45:05,466 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:05,529 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/specimens/ad4dbe4c-bcd1-4c26-8add-be45ceda7231/receive HTTP/1.1" 200 608
+2026-12-21 09:45:05,531 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:05,590 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/specimens/ad4dbe4c-bcd1-4c26-8add-be45ceda7231/process HTTP/1.1" 200 636
+2026-12-21 09:45:05,591 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:05,782 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "PUT /api/v1/lab/items/d523e790-044f-44b8-8b92-b7bd6d1118c3/results HTTP/1.1" 200 2583
+2026-12-21 09:45:05,784 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:05,884 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/items/d523e790-044f-44b8-8b92-b7bd6d1118c3/submit HTTP/1.1" 200 2623
+2026-12-21 09:45:05,885 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:06,148 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/items/d523e790-044f-44b8-8b92-b7bd6d1118c3/verify HTTP/1.1" 200 2713
+2026-12-21 09:45:06,150 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:06,200 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "GET /api/v1/lab/orders/d0c82a7f-6f54-4f06-96ca-0e73e93d2c78 HTTP/1.1" 200 4394
+2026-12-21 09:45:06,266 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:06,383 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/orders/d0c82a7f-6f54-4f06-96ca-0e73e93d2c78/share HTTP/1.1" 200 321
+2026-12-21 09:45:06,384 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:06,495 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "GET /api/v1/patients/me/lab-reports HTTP/1.1" 200 2138
+2026-12-21 09:45:06,496 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:06,533 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "GET /api/v1/patients/me/lab-reports/6a79a4c1-7222-4c42-84d6-3bdb80dffc65/pdf HTTP/1.1" 200 7396
+2026-12-21 09:45:06,534 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:06,568 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/orders/d0c82a7f-6f54-4f06-96ca-0e73e93d2c78/unshare HTTP/1.1" 200 23
+2026-12-21 09:45:06,569 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:06,634 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "GET /api/v1/patients/me/lab-reports HTTP/1.1" 200 1614
+2026-12-21 09:45:06,635 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:06,781 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/appointments/7903daf6-20fc-4650-9b42-11f730cf4b99/cancel HTTP/1.1" 200 971
+2026-12-21 09:45:06,808 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:06,901 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/appointments HTTP/1.1" 201 909
+2026-12-21 09:45:06,910 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:06,979 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/appointments/cdc63fe3-a457-464c-91b8-3ffab60e4278/cancel HTTP/1.1" 200 951
+2026-12-21 09:45:06,988 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:07,054 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/orders HTTP/1.1" 201 1462
+2026-12-21 09:45:07,055 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:07,246 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/orders/25a3064b-8b60-460b-b159-082a369f360c/sign HTTP/1.1" 200 2306
+2026-12-21 09:45:07,248 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:07,509 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/invoices/1b2086e9-ce77-4c49-839f-99c96061973e/transactions HTTP/1.1" 201 466
+2026-12-21 09:45:07,510 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:07,569 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/specimens/d252d916-109e-43ec-81b3-4e2fad103285/collect HTTP/1.1" 200 572
+2026-12-21 09:45:07,570 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:07,626 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/specimens/d252d916-109e-43ec-81b3-4e2fad103285/receive HTTP/1.1" 200 608
+2026-12-21 09:45:07,627 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:07,684 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/specimens/d252d916-109e-43ec-81b3-4e2fad103285/process HTTP/1.1" 200 636
+2026-12-21 09:45:07,685 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:07,825 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "PUT /api/v1/lab/items/5e1bd7ef-b112-413b-a5d3-89f4fac34053/results HTTP/1.1" 200 2585
+2026-12-21 09:45:07,827 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:07,927 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/items/5e1bd7ef-b112-413b-a5d3-89f4fac34053/submit HTTP/1.1" 200 2625
+2026-12-21 09:45:07,928 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:07,986 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/items/5e1bd7ef-b112-413b-a5d3-89f4fac34053/communications HTTP/1.1" 201 311
+2026-12-21 09:45:07,988 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:08,304 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/items/5e1bd7ef-b112-413b-a5d3-89f4fac34053/verify HTTP/1.1" 200 3017
+2026-12-21 09:45:08,313 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:08,376 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/critical-alerts/a7f238c3-3667-4741-8039-3e81afe84a92/acknowledge HTTP/1.1" 200 1799
+2026-12-21 09:45:08,415 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:08,684 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "GET /api/v1/lab/critical-alerts/admin-closures HTTP/1.1" 200 39229
+2026-12-21 09:45:08,689 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:08,754 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/orders HTTP/1.1" 201 1462
+2026-12-21 09:45:08,756 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:08,936 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/orders/4309e1a8-181c-4949-89b5-a61908904b05/sign HTTP/1.1" 200 2306
+2026-12-21 09:45:08,938 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:09,190 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/invoices/108c2988-46ff-4389-b87f-1dd3071982a2/transactions HTTP/1.1" 201 466
+2026-12-21 09:45:09,191 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:09,251 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/specimens/483a9fba-a852-482e-823d-fbc3dea1b36f/collect HTTP/1.1" 200 572
+2026-12-21 09:45:09,252 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:09,307 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/specimens/483a9fba-a852-482e-823d-fbc3dea1b36f/receive HTTP/1.1" 200 608
+2026-12-21 09:45:09,308 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:09,367 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/specimens/483a9fba-a852-482e-823d-fbc3dea1b36f/process HTTP/1.1" 200 636
+2026-12-21 09:45:09,369 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:09,531 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "PUT /api/v1/lab/items/a71d2628-a589-4f7c-8b8f-dd8d694fa913/results HTTP/1.1" 200 2583
+2026-12-21 09:45:09,533 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:09,713 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/specimens/483a9fba-a852-482e-823d-fbc3dea1b36f/reject HTTP/1.1" 200 1221
+2026-12-21 09:45:09,741 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:09,801 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/specimens/d57e5239-5d7d-4024-b3f5-facf7a5c3a6b/collect HTTP/1.1" 200 606
+2026-12-21 09:45:09,803 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:09,869 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/specimens/d57e5239-5d7d-4024-b3f5-facf7a5c3a6b/receive HTTP/1.1" 200 642
+2026-12-21 09:45:09,870 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:09,958 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/specimens/d57e5239-5d7d-4024-b3f5-facf7a5c3a6b/process HTTP/1.1" 200 670
+2026-12-21 09:45:09,959 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:10,107 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "PUT /api/v1/lab/items/a71d2628-a589-4f7c-8b8f-dd8d694fa913/results HTTP/1.1" 200 2583
+2026-12-21 09:45:10,111 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:10,268 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/items/a71d2628-a589-4f7c-8b8f-dd8d694fa913/submit HTTP/1.1" 200 2623
+2026-12-21 09:45:10,270 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:10,602 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "POST /api/v1/lab/items/a71d2628-a589-4f7c-8b8f-dd8d694fa913/verify HTTP/1.1" 200 2713
+2026-12-21 09:45:10,646 DEBUG urllib3.connectionpool Resetting dropped connection: 127.0.0.1
+2026-12-21 09:45:10,662 DEBUG urllib3.connectionpool http://127.0.0.1:5050 "GET /api/v1/lab/escalation-settings HTTP/1.1" 200 471
+{
+  "sandbox_channels": [
+    {
+      "channel": "EMAIL",
+      "provider": "console",
+      "enabled": true,
+      "configured": true
+    },
+    {
+      "channel": "SMS",
+      "provider": "console",
+      "enabled": true,
+      "configured": true
+    },
+    {
+      "channel": "WHATSAPP",
+      "provider": "console",
+      "enabled": true,
+      "configured": true
+    }
+  ],
+  "open_alerts_start": 0,
+  "lab_flow": {
+    "order_id": "d0c82a7f-6f54-4f06-96ca-0e73e93d2c78",
+    "order_reference": "D0C82A7F",
+    "item_id": "d523e790-044f-44b8-8b92-b7bd6d1118c3",
+    "specimen_id": "ad4dbe4c-bcd1-4c26-8add-be45ceda7231",
+    "invoice_id": "8505f703-ee03-43ed-80c6-e285b0e61fe4",
+    "value": 4.6,
+    "critical": false,
+    "label": "Step 14 smoke non-critical",
+    "released_item_status": "verified",
+    "released_at": "2026-12-21T06:44:43+00:00",
+    "report_id": "6a79a4c1-7222-4c42-84d6-3bdb80dffc65",
+    "report_reference": "LAB-RPT-2026-000405"
+  },
+  "lab_flow_release_counts": {
+    "alerts_total": 87,
+    "alerts_item": 0,
+    "observations_total": 407,
+    "observations_item": 1,
+    "results_item": 1,
+    "open_alerts": 0
+  },
+  "patient_pdf": {
+    "status": 200,
+    "body": {
+      "content_type": "application/pdf",
+      "bytes": 7396,
+      "sha256_prefix": "e97a02fac8ad76c6",
+      "pdf_header_ok": true
+    }
+  },
+  "patient_reports_after_unshare": [
+    "9CE67249",
+    "46817B68",
+    "E05E254B"
+  ],
+  "appointment_book_status": 201,
+  "appointment_notifications_after_book": [
+    "appointment.booked"
+  ],
+  "appointment_notifications_after_cancel": [
+    "appointment.booked",
+    "appointment.cancelled"
+  ],
+  "critical_alert_at_release": {
+    "current_level": 1,
+    "delivery_state": "delivered",
+    "acknowledged_at": null
+  },
+  "critical_alert_after_ack": {
+    "acknowledged_at": "2026-12-21T06:44:43+00:00",
+    "acknowledged_by_id": "bba309a1-5e13-4e4a-9310-3eee3d696af9",
+    "acknowledged_on_behalf": true,
+    "acknowledged_on_behalf_of": "d4a4cb48-aabf-4206-8081-bbb1a35e06c6",
+    "action_taken": "Step 14 smoke admin acknowledgement",
+    "acknowledgment_note": "Step 14 smoke admin acknowledgement",
+    "delivery_state": "delivered"
+  },
+  "admin_closures_after_ack": {
+    "count": 16,
+    "contains_smoke_alert": true
+  },
+  "rejection_statuses": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "counts_after_rejection_before_recollect": {
+    "alerts_total": 88,
+    "alerts_item": 0,
+    "observations_total": 408,
+    "observations_item": 0,
+    "results_item": 0,
+    "open_alerts": 0
+  },
+  "counts_after_recollection_release": {
+    "alerts_total": 88,
+    "alerts_item": 0,
+    "observations_total": 409,
+    "observations_item": 1,
+    "results_item": 1,
+    "open_alerts": 0
+  },
+  "item_after_recollection_release": {
+    "status": "verified",
+    "released_at": "2026-12-21T06:44:43+00:00",
+    "specimen_id": "d57e5239-5d7d-4024-b3f5-facf7a5c3a6b"
+  },
+  "open_alerts_end": 0,
+  "delegations_non_revoked_end": 7,
+  "settings_unchanged": true,
+  "clock_unchanged": true
+}

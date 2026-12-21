@@ -1,0 +1,13 @@
+
+> test
+> vitest run
+
+
+ RUN  v4.1.12 /home/rcheruiyot/projects/r-projects/mediflow-hospital-dashboard/frontend
+
+
+ Test Files  17 passed (17)
+      Tests  74 passed (74)
+   Start at  19:36:48
+   Duration  83.70s (transform 66.48s, setup 37.88s, import 86.74s, tests 3.99s, environment 217.86s)
+

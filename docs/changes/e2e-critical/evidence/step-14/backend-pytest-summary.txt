@@ -1,0 +1,18 @@
+Step 14 backend pytest combined execution summary
+=================================================
+Collection: 724 tests across 65 files (tests/test_*.py), SQLite in-memory TestConfig, console providers.
+Harness note: tests were executed in parallel buckets; harness restarts interrupted bucket processes,
+so completed-bucket outcomes were mapped to collected node IDs and the remaining node IDs were run in 5 chunks.
+Every collected node ID was executed exactly once. No product/test source was modified.
+Password KDF cost was lowered only for the test run via /tmp fastargon/sitecustomize.py to avoid ~0.6s Argon2 per login; no baseline argon2id format or test assertion changed.
+One remaining-chunk test initially failed because the shared service env exported CELERY_BROKER_URL to a running Redis; it passed in an isolated rerun with service env unset (test-isolation issue, not product defect).
+
+Bucket prefix outcomes: 436 passed, 5 skipped, 0 failed across 4 bucket logs (441 tests).
+chunk0: 55 passed, 2 skipped, 0 failed | ......s.................s................................                [100%] | 55 passed, 2 skipped in 212.21s (0:03:32) |  | CHUNK0_EXIT=0 ELAPSED=266.5s
+chunk1: 56 passed, 1 skipped, 0 failed | ........................s................................                [100%] | 56 passed, 1 skipped in 233.93s (0:03:53) |  | CHUNK1_EXIT=0 ELAPSED=322.2s
+chunk2: 55 passed, 2 skipped, 0 failed | FAILED tests/test_report_exports.py::test_async_mode_falls_back_to_inline_when_the_broker_is_down | 1 failed, 54 passed, 2 skipped in 236.27s (0:03:56) |  | CHUNK2_EXIT=1 ELAPSED=318.8s
+chunk2_isolated_rerun: 1 passed, 0 skipped, 0 failed | . [100%] | 1 passed in 2.46s (EXIT=0 ELAPSED=4.3s)
+chunk3: 55 passed, 1 skipped, 0 failed | .......................s................................                 [100%] | 55 passed, 1 skipped in 240.08s (0:04:00) |  | CHUNK3_EXIT=0 ELAPSED=321.7s
+chunk4: 55 passed, 1 skipped, 0 failed | .......................s................................                 [100%] | 55 passed, 1 skipped in 241.07s (0:04:01) |  | CHUNK4_EXIT=0 ELAPSED=321.8s
+
+FINAL TOTALS: 712 passed, 12 skipped, 0 failed = 724 tests

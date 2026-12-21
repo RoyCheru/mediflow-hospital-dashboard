@@ -1,0 +1,21 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_critical_report_sharing_requires_contact_confirmation __________
+tests/test_lab_reports.py:224: in test_critical_report_sharing_requires_contact_confirmation
+    _share(client, doctor, order["id"], status=422)
+tests/test_lab_reports.py:42: in _share
+    return _post(client, token, f"/lab/orders/{order_id}/share", body or {}, status=status)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_lab_results.py:35: in _post
+    return _ok(*_call(client, token, "post", url, body), status=status)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_lab_orders.py:42: in _ok
+    assert response.status_code == status, response.get_json()
+E   AssertionError: {'data': {'auto_amendment': False, 'comment': None, 'critical_confirmed': True, 'id': '8152e41a-78dd-493a-9c19-c4555ba30953', ...}}
+E   assert 200 == 422
+E    +  where 200 = <WrapperTestResponse 298 bytes [200 OK]>.status_code
+=========================== short test summary info ============================
+FAILED tests/test_lab_reports.py::test_critical_report_sharing_requires_contact_confirmation
+1 failed in 3.59s
+
+EXIT=1 ELAPSED=6.0s

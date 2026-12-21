@@ -1,0 +1,14 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______ test_delegation_notifications_cover_ack_share_and_sensitive_scope _______
+tests/test_covering_doctor_escalation.py:384: in test_delegation_notifications_cover_ack_share_and_sensitive_scope
+    assert locked_order["items"][0]["name"] == "Restricted test"
+E   AssertionError: assert 'Chemistry HIVX' == 'Restricted test'
+E     
+E     - Restricted test
+E     + Chemistry HIVX
+=========================== short test summary info ============================
+FAILED tests/test_covering_doctor_escalation.py::test_delegation_notifications_cover_ack_share_and_sensitive_scope
+1 failed in 4.26s
+
+EXIT=1 ELAPSED=6.4s

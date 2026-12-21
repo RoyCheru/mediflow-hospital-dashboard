@@ -1,0 +1,14 @@
+..........                                                               [100%]
+============================= slowest 10 durations =============================
+6.18s setup    tests/test_covering_doctor_escalation.py::test_delegation_access_window_scope_overlap_and_no_chain
+5.49s setup    tests/test_covering_doctor_escalation.py::test_unreviewed_results_cover_sensitive_overdue_review_and_overdue_queue
+5.30s setup    tests/test_covering_doctor_escalation.py::test_delegation_notifications_cover_ack_share_and_sensitive_scope
+3.74s call     tests/test_covering_doctor_escalation.py::test_admin_closure_review_and_amendments_close_or_link_alerts
+3.56s call     tests/test_covering_doctor_escalation.py::test_delegation_notifications_cover_ack_share_and_sensitive_scope
+2.54s call     tests/test_covering_doctor_escalation.py::test_unreviewed_results_cover_sensitive_overdue_review_and_overdue_queue
+2.53s setup    tests/test_covering_doctor_escalation.py::test_admin_closure_review_and_amendments_close_or_link_alerts
+2.46s setup    tests/test_covering_doctor_escalation.py::test_delivery_failure_escalates_immediately_and_exhausted_chain_repeats
+2.44s setup    tests/test_covering_doctor_escalation.py::test_escalation_chain_levels_skip_unresolvable_and_ack_stops
+2.13s setup    tests/test_covering_doctor_escalation.py::test_escalation_settings_validation_and_authorization
+10 passed in 51.37s
+elapsed=62.10 maxrss=394580KB
