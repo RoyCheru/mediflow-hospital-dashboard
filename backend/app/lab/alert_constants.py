@@ -41,6 +41,12 @@ class CriticalAlertReason:
     AMENDED_NO_LONGER_CRITICAL = "amended, no longer critical"
 
 
+class CriticalAlertSource:
+    RELEASE = "release"
+    AMENDMENT = "amendment"
+    ALL = (RELEASE, AMENDMENT)
+
+
 class EscalationRecipientRule:
     ORDERING_DOCTOR = "ordering_doctor"
     COVERING_DOCTOR = "covering_doctor"

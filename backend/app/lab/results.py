@@ -1406,37 +1406,23 @@ def _release(item, rows, actor, self_verified, when, amendment=None):
         },
     )
     if item_flags(item, rows)["critical"]:
-        order = item.order
+        from app.lab.alert_constants import CriticalAlertSource
+        from app.lab.alert_lifecycle import open_critical_alert
+
         previous = (
             LabCriticalAlert.query.filter_by(item_id=item.id)
             .order_by(LabCriticalAlert.created_at.desc())
             .first()
         )
-        alert = LabCriticalAlert(
-            item_id=item.id,
-            order_id=order.id,
-            patient_id=order.patient_id,
-            doctor_user_id=order.doctor.user_id if order.doctor is not None else None,
-            released_at=when,
-            amendment_id=amendment.id if amendment else None,
-            previous_alert_id=previous.id if (previous and amendment) else None,
-            current_level=1,
-            delivery_state=AlertDeliveryState.PENDING,
-        )
-        db.session.add(alert)
-        db.session.flush()
-        record_audit(
-            "lab.critical_alert_raised",
-            "lab_critical_alert",
-            alert.id,
+        return open_critical_alert(
+            item,
+            CriticalAlertSource.AMENDMENT if amendment else CriticalAlertSource.RELEASE,
+            linked_alert=previous if amendment else None,
+            amendment=amendment,
             actor=actor,
-            after={
-                "item_id": str(item.id),
-                "released_at": _iso(when),
-                "previous_alert_id": str(previous.id) if previous and amendment else None,
-            },
+            when=when,
+            commit=False,
         )
-        return alert
     if amendment is not None:
         _close_amended_critical_alerts(item, amendment, actor, when)
     return None
@@ -1551,11 +1537,8 @@ def verify_items(items, actor, require_unflagged=False):
             )
         checked.append((item, rows, self_verified))
     now = utcnow()
-    alerts = []
     for item, rows, self_verified in checked:
-        alert = _release(item, rows, actor, self_verified, now)
-        if alert is not None:
-            alerts.append(alert)
+        _release(item, rows, actor, self_verified, now)
     orders = {item.order for item in items}
     for order in orders:
         refresh_order_status(order)
@@ -1565,8 +1548,6 @@ def verify_items(items, actor, require_unflagged=False):
         reports.generate_for_order(order, actor)
     db.session.commit()
     _notify_released(items)
-    for alert in alerts:
-        _notify_critical(alert)
     return items
 
 
@@ -2315,15 +2296,6 @@ def _notify_released(items):
                 + hashlib.sha256(key.encode()).hexdigest()[:32],
             },
         )
-
-
-def _notify_critical(alert):
-    try:
-        from app.lab.escalation import start_alert_chain
-
-        start_alert_chain(alert)
-    except Exception:  # noqa: BLE001 - notification failures must not undo a release
-        db.session.rollback()
 
 
 # --- attachments (MinIO) ------------------------------------------------------------------

@@ -464,7 +464,7 @@ def _queue_staff_deliveries(event_type, rule, users, context):
     return created
 
 
-def notify(event_type, entity=None, context=None):
+def notify(event_type, entity=None, context=None, *, commit=True):
     """Create in-app notifications and queue external deliveries for an event.
 
     Emitters call this after their business transaction has committed. The
@@ -559,7 +559,7 @@ def notify(event_type, entity=None, context=None):
         )
     if context.get("staff_external"):
         created.extend(_queue_staff_deliveries(event_type, rule, recipient_users, context))
-    if created:
+    if created and commit:
         db.session.commit()
     return created
 

@@ -417,6 +417,27 @@ def register_cli(app):
             )
         click.echo(f"{report['count']} stuck critical amendment(s).")
 
+    @app.cli.command("backfill-amended-alert-chains")
+    @click.option(
+        "--dry-run",
+        is_flag=True,
+        help="Report candidate amended alerts without starting level 1.",
+    )
+    def backfill_amended_alert_chains_command(dry_run):
+        """Start missing level-1 chain for open amended alerts (D-02)."""
+        from app.lab.repair import backfill_amended_alert_chains
+
+        report = backfill_amended_alert_chains(dry_run=dry_run)
+        click.echo(
+            "dry_run={dry_run} candidates={candidates} started={started} "
+            "skipped_with_history={skipped_with_history}".format(
+                dry_run="true" if report["dry_run"] else "false",
+                **{k: report[k] for k in ("candidates", "started", "skipped_with_history")},
+            )
+        )
+        for alert_id in report["alert_ids"]:
+            click.echo(f"alert={alert_id}")
+
     @app.cli.command("build-export")
     @click.argument("export_id")
     def build_export_command(export_id):

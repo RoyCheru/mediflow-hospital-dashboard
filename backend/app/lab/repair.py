@@ -60,3 +60,32 @@ def report_stuck_critical_amendments():
         "count": len(rows),
         "items": rows,
     }
+
+
+def backfill_amended_alert_chains(dry_run=False, now=None):
+    """Start missing level 1 for pre-existing open amended alerts (idempotent).
+
+    Only alerts with no escalation history are candidates; reruns skip alerts
+    that already have any history and never send duplicates.
+    """
+    from app.extensions import db
+    from app.lab.alert_lifecycle import (
+        alert_chain_recovery_candidates,
+        recover_open_alert_level_one,
+    )
+
+    candidates, skipped = alert_chain_recovery_candidates()
+    started = 0
+    if not dry_run:
+        for alert in candidates:
+            if recover_open_alert_level_one(alert, now=now, source="backfill_command"):
+                started += 1
+        db.session.commit()
+    return {
+        "generated_at": utcnow().isoformat(),
+        "dry_run": bool(dry_run),
+        "candidates": len(candidates),
+        "started": started,
+        "skipped_with_history": skipped,
+        "alert_ids": [str(alert.id) for alert in candidates],
+    }

@@ -26,6 +26,7 @@ REQUIRE_ACTION_NOTE_KEY = "lab.critical_require_action_note"
 REPEAT_INTERVAL_KEY = "lab.critical_chain_repeat_minutes"
 UNREVIEWED_OVERDUE_KEY = "lab.unreviewed_overdue_minutes"
 ALLOWED_CHANNELS = ("in_app", "whatsapp", "sms")
+CHAIN_START_GRACE_SECONDS = 120
 CLINICIAN_RULES = (
     EscalationRecipientRule.ORDERING_DOCTOR,
     EscalationRecipientRule.COVERING_DOCTOR,
@@ -432,7 +433,15 @@ def _covering_text(user, alert, order, now):
 
 
 def _deliver_recipient(
-    alert, order, level_cfg, level_number, user, now, repeat_index=0, previous_minutes=0
+    alert,
+    order,
+    level_cfg,
+    level_number,
+    user,
+    now,
+    repeat_index=0,
+    previous_minutes=0,
+    commit=True,
 ):
     from app.notifications.service import notify
 
@@ -462,7 +471,7 @@ def _deliver_recipient(
         else f"lab.critical_escalated:{alert.id}:level{level_number}{suffix}"
     )
     try:
-        created = notify(event_type, order, context)
+        created = notify(event_type, order, context, commit=commit)
     except Exception as exc:  # noqa: BLE001 - provider errors are recorded, not raised
         return False, f"{exc.__class__.__name__}: {str(exc)[:300]}"
     notifications = [item for item in created if isinstance(item, Notification)]
@@ -488,7 +497,15 @@ def _deliver_recipient(
 
 
 def _notify_level(
-    alert, order, level_cfg, level_number, now, *, repeat_index=0, previous_minutes=0
+    alert,
+    order,
+    level_cfg,
+    level_number,
+    now,
+    *,
+    repeat_index=0,
+    previous_minutes=0,
+    commit=True,
 ):
     recipients, reason = _resolve_rule(level_cfg.get("recipient_rule", ""), alert, order, now)
     channels = list(level_cfg.get("channels") or ["in_app"])
@@ -526,6 +543,7 @@ def _notify_level(
             now,
             repeat_index=repeat_index,
             previous_minutes=previous_minutes,
+            commit=commit,
         )
         if ok:
             ok_count += 1
@@ -570,7 +588,7 @@ def _chain_index(levels, level):
     return None
 
 
-def _notify_lab_managers(alert, order, now, repeat_index=0):
+def _notify_lab_managers(alert, order, now, repeat_index=0, commit=True):
     from app.notifications.service import notify
 
     context = {
@@ -588,7 +606,7 @@ def _notify_lab_managers(alert, order, now, repeat_index=0):
         + (f":repeat{repeat_index}" if repeat_index else ""),
     }
     try:
-        created = notify("lab.critical_not_reached", order, context)
+        created = notify("lab.critical_not_reached", order, context, commit=commit)
     except Exception as exc:  # noqa: BLE001
         _escalation_row(
             alert,
@@ -628,14 +646,14 @@ def _notify_lab_managers(alert, order, now, repeat_index=0):
     alert.last_notified_at = now
 
 
-def _exhaust_chain(alert, order, now, reason):
+def _exhaust_chain(alert, order, now, reason, commit=True):
     alert.delivery_state = AlertDeliveryState.NOT_REACHED
     alert.current_recipient_id = None
     alert.last_notified_at = now
     count = LabCriticalAlertEscalation.query.filter_by(
         alert_id=alert.id, recipient_rule=EscalationRecipientRule.LAB_MANAGER
     ).count()
-    _notify_lab_managers(alert, order, now, repeat_index=0 if count == 0 else count)
+    _notify_lab_managers(alert, order, now, repeat_index=0 if count == 0 else count, commit=commit)
     record_audit(
         "lab.critical_not_reached",
         "lab_critical_alert",
@@ -645,8 +663,12 @@ def _exhaust_chain(alert, order, now, reason):
     )
 
 
-def _advance_chain(alert, now, *, reason=None, count_state=None):
+def _advance_chain(alert, now, *, reason=None, count_state=None, commit=True):
     """Advance to next level; returns number of level transitions fired."""
+    from app.lab.alert_lifecycle import has_level_one_history
+
+    if not has_level_one_history(alert.id):
+        return 0
     order = _alert_order(alert)
     if order is None:
         return 0
@@ -672,7 +694,7 @@ def _advance_chain(alert, now, *, reason=None, count_state=None):
                     "channels": previous.get("channels", []),
                 },
             )
-            _exhaust_chain(alert, order, now, reason or "Chain exhausted")
+            _exhaust_chain(alert, order, now, reason or "Chain exhausted", commit=commit)
             return escalated
         next_index = index + 1
         next_cfg = levels[next_index]
@@ -684,6 +706,7 @@ def _advance_chain(alert, now, *, reason=None, count_state=None):
             next_cfg["level"],
             now,
             previous_minutes=previous_cfg.get("timeout_minutes"),
+            commit=commit,
         )
         alert.escalated_at = now
         alert.escalated_to = result["recipients"]
@@ -711,7 +734,7 @@ def _advance_chain(alert, now, *, reason=None, count_state=None):
         reason = result.get("reason") or "Delivery failed"
 
 
-def start_alert_chain(alert, now=None):
+def start_alert_chain(alert, now=None, commit=True):
     """Start level 1 and immediately escalate through failed/unresolved levels."""
     from app.lab.service import get_settings  # noqa: F401
 
@@ -723,10 +746,13 @@ def start_alert_chain(alert, now=None):
         return None
     alert.current_level = levels[0]["level"]
     alert.delivery_state = AlertDeliveryState.PENDING
-    result = _notify_level(alert, order, levels[0], levels[0]["level"], now)
+    result = _notify_level(alert, order, levels[0], levels[0]["level"], now, commit=commit)
     if result["state"] == AlertDeliveryState.FAILED:
-        _advance_chain(alert, now, reason=result.get("reason") or "Delivery failed")
-    db.session.commit()
+        _advance_chain(alert, now, reason=result.get("reason") or "Delivery failed", commit=commit)
+    if commit:
+        db.session.commit()
+    else:
+        db.session.flush()
     return alert
 
 
@@ -914,6 +940,12 @@ def run_critical_escalations(now=None):
                 if delegation is not None:
                     reassign_pending_alerts_for_delegation(delegation, now=now)
                     continue
+        from app.lab.alert_lifecycle import has_level_one_history, recover_open_alert_level_one
+
+        if not has_level_one_history(alert.id):
+            if now >= as_utc(alert.released_at) + timedelta(seconds=CHAIN_START_GRACE_SECONDS):
+                recover_open_alert_level_one(alert, now=now, source="escalation_job")
+            continue
         index = _chain_index(levels, alert.current_level)
         if index is None:
             index = 0
@@ -932,7 +964,7 @@ def run_critical_escalations(now=None):
                 after={"level": alert.current_level, "reason": "External delivery failed"},
             )
         if alert.delivery_state == AlertDeliveryState.FAILED:
-            escalated += _advance_chain(alert, now, reason="Delivery failed")
+            escalated += _advance_chain(alert, now, reason="Delivery failed", commit=False)
             continue
         if alert.delivery_state == AlertDeliveryState.NOT_REACHED:
             if repeat_minutes:
@@ -943,7 +975,7 @@ def run_critical_escalations(now=None):
                     count = LabCriticalAlertEscalation.query.filter_by(
                         alert_id=alert.id, recipient_rule=EscalationRecipientRule.LAB_MANAGER
                     ).count()
-                    _notify_lab_managers(alert, order, now, repeat_index=count)
+                    _notify_lab_managers(alert, order, now, repeat_index=count, commit=False)
                     record_audit(
                         "lab.critical_not_reached_repeat",
                         "lab_critical_alert",
@@ -957,12 +989,14 @@ def run_critical_escalations(now=None):
             if timeout is not None:
                 reference = as_utc(alert.last_notified_at or alert.released_at)
                 if now >= reference + timedelta(minutes=int(timeout)):
-                    escalated += _advance_chain(alert, now, reason="Timeout")
+                    escalated += _advance_chain(alert, now, reason="Timeout", commit=False)
         else:
             timeout = current_cfg.get("timeout_minutes")
             if timeout is not None:
                 reference = as_utc(alert.last_notified_at or alert.released_at)
                 if now >= reference + timedelta(minutes=int(timeout)):
-                    _exhaust_chain(alert, order, now, "Chain exhausted without acknowledgment")
+                    _exhaust_chain(
+                        alert, order, now, "Chain exhausted without acknowledgment", commit=False
+                    )
     db.session.commit()
     return {"escalated": escalated, "minutes": minutes}
