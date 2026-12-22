@@ -216,3 +216,107 @@ def test_lab_routes_have_explicit_named_access_actions():
     assert "view" in _function_string_literals("app/lab/reports.py", "report_for_download")
     assert "print" in _function_string_literals("app/lab/report_routes.py", "order_report_pdf")
     assert "export" in _function_string_literals("app/lab/report_routes.py", "report_pdf")
+
+
+def _function_def(path, name):
+    tree = ast.parse(path.read_text())
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef) and node.name == name:
+            return node
+    raise AssertionError(f"{name} not found in {path}")
+
+
+def _called_names(node):
+    names = set()
+    for child in ast.walk(node):
+        if isinstance(child, ast.Call):
+            func = child.func
+            if isinstance(func, ast.Name):
+                names.add(func.id)
+            elif isinstance(func, ast.Attribute):
+                names.add(func.attr)
+    return names
+
+
+def _direct_status_writers(path):
+    tree = ast.parse(path.read_text())
+    found = set()
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        for child in ast.walk(node):
+            if isinstance(child, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+                targets = child.targets if isinstance(child, ast.Assign) else [child.target]
+                if any(
+                    isinstance(target, ast.Attribute) and target.attr == "status"
+                    for target in targets
+                ):
+                    found.add((path.name, node.name))
+    return found
+
+
+def test_every_lab_transition_writes_a_stage_event_or_uses_the_stage_helper():
+    required = {
+        ("orders.py", "_set_item_status"): "record_stage_event",
+        ("orders.py", "_set_specimen_status"): "record_stage_event",
+        ("orders.py", "sign_order"): "record_stage_event",
+        ("orders.py", "reject_specimen"): "record_stage_event",
+        ("results.py", "submit_item"): "_set_item_status",
+        ("results.py", "return_item"): "_set_item_status",
+        ("results.py", "start_amendment"): "record_stage_event",
+        ("results.py", "submit_amendment"): "record_stage_event",
+        ("results.py", "cancel_amendment"): "record_stage_event",
+        ("results.py", "_release"): "record_stage_event",
+        ("results.py", "acknowledge_alert"): "record_stage_event",
+        ("results.py", "review_order"): "record_stage_event",
+        ("reports.py", "share_order"): "record_stage_event",
+        ("reports.py", "notify_amended"): "record_stage_event",
+    }
+    for (filename, function_name), expected_call in required.items():
+        node = _function_def(APP / "lab" / filename, function_name)
+        assert expected_call in _called_names(node), (filename, function_name, expected_call)
+    # verify_amendment delegates its release event write to _release.
+    verify_amendment = _function_def(APP / "lab" / "results.py", "verify_amendment")
+    assert "_release" in _called_names(verify_amendment)
+
+    allowed_direct = {
+        ("orders.py", "_set_item_status"),
+        ("orders.py", "_set_specimen_status"),
+        ("orders.py", "refresh_order_status"),  # derived aggregate order status
+        ("orders.py", "sign_order"),
+        ("results.py", "_release"),
+        ("results.py", "submit_amendment"),
+        ("results.py", "cancel_amendment"),
+        ("results.py", "verify_amendment"),
+    }
+    actual = _direct_status_writers(APP / "lab" / "orders.py") | _direct_status_writers(
+        APP / "lab" / "results.py"
+    )
+    assert actual == allowed_direct
+
+    # Only the stage helper constructs event rows in application code.
+    constructor_sites = set()
+    for path in sorted(APP.rglob("*.py")):
+        tree = ast.parse(path.read_text())
+        for node in ast.walk(tree):
+            if (
+                isinstance(node, ast.Call)
+                and isinstance(node.func, ast.Name)
+                and node.func.id == "LabOrderItemEvent"
+            ):
+                constructor_sites.add(path.relative_to(BACKEND).as_posix())
+    assert constructor_sites == {"app/lab/stage_events.py"}
+
+
+def test_stage_constants_cover_status_maps():
+    from app.lab.stage_constants import (
+        ITEM_STATUS_STAGE,
+        METRIC_DEFINITIONS,
+        SPECIMEN_STATUS_STAGE,
+        Stage,
+    )
+
+    assert set(ITEM_STATUS_STAGE.values()) <= set(Stage.ALL)
+    assert set(SPECIMEN_STATUS_STAGE.values()) <= set(Stage.ALL)
+    for definition in METRIC_DEFINITIONS.values():
+        assert definition["start"] in Stage.ALL and definition["end"] in Stage.ALL

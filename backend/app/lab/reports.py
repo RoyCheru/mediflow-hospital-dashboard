@@ -21,6 +21,8 @@ from app.integrations.object_storage import get_object_storage
 from app.lab.order_models import ItemStatus, LabOrder
 from app.lab.report_models import LabReport, LabReportShare, ReportKind
 from app.lab.result_models import Flag, LabResult, ResultStatus
+from app.lab.stage_constants import EventSource, Stage
+from app.lab.stage_events import record_stage_event
 
 MIN_REASON = 10
 MAX_COMMENT = 1000
@@ -551,6 +553,8 @@ def share_order(order, data, actor):
             "comment": bool(comment),
         },
     )
+    for item in _released_items(order):
+        record_stage_event(item, Stage.SHARED, occurred_at=now, actor=actor)
     db.session.commit()
     notify_report_ready(order, report, share, amended=False)
     return share
@@ -826,6 +830,14 @@ def notify_amended(order, report):
         actor=None,
         after={"report_id": str(report.id), "order_id": str(order.id)},
     )
+    for item in _released_items(order):
+        record_stage_event(
+            item,
+            Stage.SHARED,
+            occurred_at=now,
+            actor=None,
+            source=EventSource.SYSTEM,
+        )
     db.session.commit()
     notify_report_ready(order, report, share, amended=True)
     return [share]

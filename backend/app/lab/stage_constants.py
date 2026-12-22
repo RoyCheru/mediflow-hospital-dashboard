@@ -20,6 +20,9 @@ class Stage:
     CANCELLED = "cancelled"
     CRITICAL_ACKNOWLEDGED = "critical_acknowledged"
     AMENDED = "amended"
+    AMENDMENT_STARTED = "amendment_started"
+    AMENDMENT_SUBMITTED = "amendment_submitted"
+    AMENDMENT_CANCELLED = "amendment_cancelled"
     ALL = (
         ORDERED,
         BILLING_CLEARED,
@@ -37,6 +40,9 @@ class Stage:
         CANCELLED,
         CRITICAL_ACKNOWLEDGED,
         AMENDED,
+        AMENDMENT_STARTED,
+        AMENDMENT_SUBMITTED,
+        AMENDMENT_CANCELLED,
     )
 
 

@@ -4,7 +4,7 @@ Branch: `feature/lab-portal-improvement` (from `fix/critical-batch-1` / `e88df69
 includes D-01 to D-05 safety fixes; local `main` is stale and `test/critical-e2e` lacks
 the fix batch).
 
-Status: **Stage 1a completed — awaiting review before Stage 1b.**
+Status: **Stage 1b completed — awaiting review.**
 
 ## Pre-Stage 1 performance fix: awaiting-review list
 
@@ -21,6 +21,12 @@ Status: **Stage 1a completed — awaiting review before Stage 1b.**
   unchanged.
 - After: 300 results in **0.128 s with 13 queries** and 1,000 results in
   **0.145 s with 16 queries** (same benchmark, target <1 s).
+- Five-sample medians on the same fixtures:
+  - Before (`12723b2`): 300 -> **0.414 s median, 611 queries**; 1,000 -> **1.297 s
+    median, 2,013 queries**.
+  - After: 300 -> **0.051 s median, 13 queries**; 1,000 -> **0.137 s median, 16 queries**.
+  - Browser UI timing after this fix is still pending (previous E2E at 300:
+    8,742 ms widget / 6,415 ms full list; that measurement included the slow API).
 - Regression: new `tests/test_awaiting_review_performance.py` (300 and 1,000,
   asserts <1 s) plus the covering-doctor awaiting-review test and sensitive-scope
   review tests pass (5 passed).
@@ -135,6 +141,74 @@ Status: **Stage 1a completed — awaiting review before Stage 1b.**
     `mediflow_fixbatch1_test`.
   - Stage 1b full suites/Postgres critical-flow regression are still pending.
 
+## Stage 1b — result, amendment, alert, report and review transitions
+
+- Event writes wrap existing logic without changing side-effect order; every write is in
+  the caller's transaction (no commit inside `record_stage_event`):
+  - `results._release`: explicit `Stage.VERIFIED` and `Stage.RELEASED` events at
+    `when` (normal release and amendment release); `_set_item_status` emits `verified`
+    for a normal item and `amended` for an amendment item (deduped through the shared
+    key for the normal `verified` event).
+  - `results.start_amendment` -> `amendment_started` at `started_at`;
+    `submit_amendment` -> `amendment_submitted` at `submitted_at`;
+    `cancel_amendment` -> `amendment_cancelled` at `cancelled_at`.
+  - `results.acknowledge_alert` -> `critical_acknowledged` at `now` with `alert_id`
+    and actor; amendment system closures (`acknowledged_by_id` null) do not emit it.
+  - `results.review_order` -> `reviewed` for each released (VERIFIED/AMENDED with
+    `released_at`) item at `now`/actor.
+  - `reports.share_order` -> `shared` for each released item at `shared_at`/actor;
+    `reports.notify_amended` auto-share -> `shared` with source `system` at
+    `shared_at` for each released item.
+  - Result submit/return remain routed through `_set_item_status` (`resulted` /
+    `processing_started`); cancellation remains the same helper route.
+- Shared idempotency key scheme: `canonical_idempotency_key` is now
+  `"{item_id}|{stage}|{occurred_at UTC ISO}"`; related IDs and reason codes stay on
+  the event but are not part of the key so a live transition and its backfill match.
+  `reject_specimen` audit after payloads now include `"at"` (metadata, allowed by
+  audit redaction) so live rejection/recollection times and backfilled times converge.
+- Backfill extended to amendments (`amendment_started/submitted/cancelled`, and
+  `verified/released/amended` at `verified_at`), alert acknowledgements (only real
+  user acknowledgements; `acknowledged_by_id` required), reviews, shares
+  (including auto-amendment shares) and live release events, using the model
+  timestamps for exact transition instants. Current backfill never sets
+  `expected_ready_at`.
+- New tests added in this part:
+  - `tests/test_lab_stage_events.py`:
+    `test_expected_ready_at` behaviour extended inside
+    `test_catalog_tat_target_sets_expected_ready_at_and_priority_path`;
+    `test_result_submit_and_release_write_resulted_verified_released_once`;
+    `test_amendment_events_add_without_rewriting_history`;
+    `test_amendment_cancel_writes_event_and_keeps_history`;
+    `test_critical_acknowledgement_writes_event`;
+    `test_review_and_share_write_events_once`;
+    `test_verification_failure_rolls_back_release_events`;
+    `test_backfill_after_live_full_flow_creates_nothing`;
+    `test_live_event_after_backfill_reuses_key_and_creates_no_duplicate`;
+    `test_transition_failure_rolls_back_event_with_transition`.
+  - `tests/test_architecture_guards.py`:
+    `test_every_lab_transition_writes_a_stage_event_or_uses_the_stage_helper`,
+    `test_stage_constants_cover_status_maps`.
+  - Fixed `tests/test_lab_reports.py::test_amendment_requires_a_senior_and_a_different_verifier`
+    to select the `k` result row by parameter code for version 1/2 (PostgreSQL row
+    order exposed an ordering assumption in the test; product behaviour unchanged).
+- Verification:
+  - Full SQLite backend suite: **802 collected -> 790 passed, 12 skipped, 0 failed**
+    after solo reruns of 4 load-induced parallel-chunk failures (perf 1,000 timing,
+    2 `test_lab_results` fixture errors, 1 lab-engine error) and 67 tests recovered
+    from interrupted parallel chunk list files; all 802 node IDs accounted for.
+  - Full frontend suite: **18 files / 77 tests passed**.
+  - PostgreSQL regression set (`test_lab_stage_events.py`,
+    `test_architecture_guards.py`, `test_critical_alert_amendments.py`,
+    `test_lab_reports.py`, `test_covering_doctor_escalation.py`,
+    `test_sensitive_scope_policy.py`): **80 tests**, 79 passed in parallel chunks and
+    the one order-dependent `test_lab_reports` test passed solo after the test fix
+    (effective **80/80**).
+  - Postgres migration `0024` fresh upgrade/downgrade/re-upgrade verified earlier;
+    `LabOrderItemEvent` FKs are all `ON DELETE RESTRICT` (`confdeltype='r'` on
+    Postgres).
+  - Seeded TAT/delta cleanup + demo seed script are explicitly deferred to the start
+    of Stage 2 (before any TAT clock is displayed), per review decisions.
+
 ## Verification
 
 - Stage 0 is documentation-only; no code/test suite rerun warranted. Existing unrelated
@@ -143,5 +217,9 @@ Status: **Stage 1a completed — awaiting review before Stage 1b.**
 
 ## Transition call sites (all stages)
 
-Stage 1a call sites are listed above. Stage 1b and later stages will append their call
-sites here.
+Stage 1a call sites are listed above. Stage 1b call sites:
+`results._release`, `results.start_amendment`, `results.submit_amendment`,
+`results.cancel_amendment`, `results.acknowledge_alert`, `results.review_order`,
+`reports.share_order`, `reports.notify_amended`; result submit/return still route through
+`results.submit_item` / `results.return_item` -> `orders._set_item_status`. Later stages
+will append their call sites here.

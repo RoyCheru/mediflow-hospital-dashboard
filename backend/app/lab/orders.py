@@ -1178,6 +1178,7 @@ def reject_specimen(specimen, data, actor):
             "code": code,
             "reason": specimen.rejection_reason,
             "recollection_id": str(recollection.id),
+            "at": _iso(now),
         },
     )
     record_audit(
@@ -1185,7 +1186,7 @@ def reject_specimen(specimen, data, actor):
         "lab_specimen",
         recollection.id,
         actor=actor,
-        after={"recollection_of": str(specimen.id)},
+        after={"recollection_of": str(specimen.id), "at": _iso(now)},
     )
     db.session.commit()
     _notify_rejected(specimen)

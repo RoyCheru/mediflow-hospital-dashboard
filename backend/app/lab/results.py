@@ -66,6 +66,8 @@ from app.lab.result_models import (
     LabResultAttachment,
     ResultStatus,
 )
+from app.lab.stage_constants import Stage
+from app.lab.stage_events import record_stage_event
 
 MIN_REASON = 5
 TITRE = re.compile(r"^[<>]?1:\d{1,6}$")
@@ -980,6 +982,7 @@ def start_amendment(item, data, actor):
             "reason": reason,
         },
     )
+    record_stage_event(item, Stage.AMENDMENT_STARTED, occurred_at=amendment.started_at, actor=actor)
     db.session.commit()
     return amendment
 
@@ -1043,6 +1046,12 @@ def submit_amendment(amendment, actor):
             "differential": differential,
         },
     )
+    record_stage_event(
+        amendment.item,
+        Stage.AMENDMENT_SUBMITTED,
+        occurred_at=amendment.submitted_at,
+        actor=actor,
+    )
     db.session.commit()
     return amendment
 
@@ -1071,6 +1080,12 @@ def cancel_amendment(amendment, data, actor):
         amendment.id,
         actor=actor,
         after={"reason": reason},
+    )
+    record_stage_event(
+        amendment.item,
+        Stage.AMENDMENT_CANCELLED,
+        occurred_at=amendment.cancelled_at,
+        actor=actor,
     )
     db.session.commit()
     return amendment
@@ -1405,6 +1420,8 @@ def _release(item, rows, actor, self_verified, when, amendment=None):
             "results": {code: row.snapshot for code, row in rows.items()},
         },
     )
+    record_stage_event(item, Stage.VERIFIED, occurred_at=when, actor=actor)
+    record_stage_event(item, Stage.RELEASED, occurred_at=when, actor=actor)
     if item_flags(item, rows)["critical"]:
         from app.lab.alert_constants import CriticalAlertSource
         from app.lab.alert_lifecycle import open_critical_alert
@@ -1848,6 +1865,14 @@ def acknowledge_alert(alert, data, actor):
             "acknowledged_on_behalf": alert.acknowledged_on_behalf,
         },
     )
+    if item is not None:
+        record_stage_event(
+            item,
+            Stage.CRITICAL_ACKNOWLEDGED,
+            occurred_at=now,
+            actor=actor,
+            alert_id=alert.id,
+        )
     db.session.commit()
     return alert
 
@@ -2230,6 +2255,9 @@ def review_order(order_id, data, actor):
             "delegation_id": str(delegation.id) if delegation else None,
         },
     )
+    for item in order.items:
+        if item.status in (ItemStatus.VERIFIED, ItemStatus.AMENDED) and item.released_at:
+            record_stage_event(item, Stage.REVIEWED, occurred_at=now, actor=actor)
     db.session.commit()
     return order
 

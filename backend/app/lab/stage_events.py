@@ -28,17 +28,13 @@ def canonical_idempotency_key(
     alert_id=None,
     reason_code=None,
 ):
-    raw = "|".join(
-        [
-            str(item_id),
-            str(stage),
-            as_utc(occurred_at).isoformat(),
-            str(specimen_id) if specimen_id else "",
-            str(result_id) if result_id else "",
-            str(alert_id) if alert_id else "",
-            str(reason_code) if reason_code else "",
-        ]
-    )
+    """Shared live/backfill transition key: one item + stage + instant.
+
+    Related ids and reason code are stored on the event and are deliberately
+    not part of the key so a backfilled transition and its live counterpart
+    converge on the same key even when an old audit row lacks a related id.
+    """
+    raw = f"{item_id}|{stage}|{as_utc(occurred_at).isoformat()}"
     if len(raw) > 255:
         return "sha256:" + hashlib.sha256(raw.encode()).hexdigest()
     return raw

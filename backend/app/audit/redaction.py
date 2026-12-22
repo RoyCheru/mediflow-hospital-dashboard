@@ -93,6 +93,7 @@ SAFE_KEYS = frozenset(
         "acknowledged_at",
         "last_notified_at",
         "escalated_at",
+        "at",
         "started_at",
         "cancelled_at",
         "revoked_at",

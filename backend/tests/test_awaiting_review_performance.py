@@ -121,17 +121,27 @@ def test_awaiting_review_responds_under_one_second(client, lab, count):
         queries.append(statement)
 
     event.listen(db.engine, "before_cursor_execute", before_cursor_execute)
+    durations = []
+    query_counts = []
     try:
-        started = time.monotonic()
-        response, body = _call(
-            client, lab["tokens"]["doctor"], "get", "/lab/results/awaiting-review"
-        )
-        elapsed = time.monotonic() - started
+        for _ in range(5):
+            queries.clear()
+            started = time.monotonic()
+            response, body = _call(
+                client, lab["tokens"]["doctor"], "get", "/lab/results/awaiting-review"
+            )
+            durations.append(time.monotonic() - started)
+            query_counts.append(len(queries))
+            assert response.status_code == 200, body
+            assert len(body["items"]) == count
+            assert body["items"][0]["age_minutes"] >= body["items"][-1]["age_minutes"]
+            assert body["items"][0]["patient_number"] and body["items"][0]["ordering_doctor"]
     finally:
         event.remove(db.engine, "before_cursor_execute", before_cursor_execute)
-    assert response.status_code == 200, body
-    assert len(body["items"]) == count
-    assert body["items"][0]["age_minutes"] >= body["items"][-1]["age_minutes"]
-    assert body["items"][0]["patient_number"] and body["items"][0]["ordering_doctor"]
-    print(f"awaiting_review count={count} elapsed={elapsed:.3f}s queries={len(queries)}")
-    assert elapsed < 1.0, f"awaiting-review took {elapsed:.3f}s with {len(queries)} queries"
+    median = sorted(durations)[len(durations) // 2]
+    print(
+        f"awaiting_review count={count} median={median:.3f}s "
+        f"durations={[round(value, 3) for value in durations]} "
+        f"queries={set(query_counts)}"
+    )
+    assert median < 1.0, f"awaiting-review median took {median:.3f}s with {query_counts}"

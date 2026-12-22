@@ -280,9 +280,9 @@ def test_amendment_requires_a_senior_and_a_different_verifier(client, lab):
     assert item.status == ItemStatus.AMENDED
     versions = LabResult.query.filter_by(item_id=item.id, status=ResultStatus.RELEASED).all()
     assert {row.version_number for row in versions} == {1, 2}
-    old = next(row for row in versions if row.version_number == 1)
+    old = next(row for row in versions if row.version_number == 1 and row.parameter_code == "k")
     assert old.snapshot["display_value"] == "4.2"
-    new = next(row for row in versions if row.version_number == 2)
+    new = next(row for row in versions if row.version_number == 2 and row.parameter_code == "k")
     assert new.snapshot["display_value"] == "4.4"
 
     history = _ok(*_call(client, senior, "get", f"/lab/items/{item_id}/result-versions"))

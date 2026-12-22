@@ -31,7 +31,7 @@ def _key(item_id, stage, moment):
     return (item_id, stage, as_utc(moment))
 
 
-def _expected_stages(item, order, specimen_chain):
+def _expected_stages(item, order, specimen_chain, amendments=None):
     if order is None or order.signed_at is None:
         return set()
     expected = {Stage.ORDERED}
@@ -62,6 +62,23 @@ def _expected_stages(item, order, specimen_chain):
         expected.add(Stage.CANCELLED)
     if len(specimen_chain) > 1:
         expected.update({Stage.REJECTED, Stage.RECOLLECTION_REQUESTED, Stage.COLLECTED})
+    for amendment in amendments or []:
+        if amendment.started_at is not None:
+            expected.add(Stage.AMENDMENT_STARTED)
+        if amendment.submitted_at is not None:
+            expected.add(Stage.AMENDMENT_SUBMITTED)
+        if amendment.cancelled_at is not None:
+            expected.add(Stage.AMENDMENT_CANCELLED)
+        if amendment.verified_at is not None:
+            expected.update(
+                {
+                    Stage.VERIFIED,
+                    Stage.RELEASED,
+                    Stage.AMENDED,
+                    Stage.AMENDMENT_STARTED,
+                    Stage.AMENDMENT_SUBMITTED,
+                }
+            )
     return expected
 
 
@@ -70,7 +87,7 @@ def backfill_lab_events(dry_run=False):
     from app.auth.models import User
     from app.lab.event_models import LabOrderItemEvent
     from app.lab.order_models import LabOrder, LabOrderItem, Specimen
-    from app.lab.report_models import LabReportShare
+    from app.lab.report_models import LabReportShare, LabResultAmendment
     from app.lab.result_models import LabCriticalAlert
     from app.lab.stage_events import record_stage_event
 
@@ -85,6 +102,14 @@ def backfill_lab_events(dry_run=False):
     specimens = Specimen.query.filter(Specimen.order_id.in_(order_ids)).all() if order_ids else []
     specimen_by_id = {specimen.id: specimen for specimen in specimens}
     orders_by_id = orders
+    amendments = (
+        LabResultAmendment.query.filter(LabResultAmendment.item_id.in_(item_ids)).all()
+        if item_ids
+        else []
+    )
+    amendments_by_item = {}
+    for amendment in amendments:
+        amendments_by_item.setdefault(amendment.item_id, []).append(amendment)
 
     def specimen_chain(item):
         chain = []
@@ -256,20 +281,68 @@ def backfill_lab_events(dry_run=False):
                     continue
                 add(item, stage, _audit_moment(row), actor_id=row.actor_user_id)
             elif row.action == "lab.results_submitted":
-                add(item, Stage.RESULTED, _audit_moment(row), actor_id=row.actor_user_id)
+                add(
+                    item,
+                    Stage.RESULTED,
+                    item.results_entered_at or _audit_moment(row),
+                    actor_id=row.actor_user_id or item.submitted_by_id,
+                )
             elif row.action == "lab.results_verified":
-                add(item, Stage.VERIFIED, _audit_moment(row), actor_id=row.actor_user_id)
+                add(
+                    item,
+                    Stage.VERIFIED,
+                    item.verified_at or _audit_moment(row),
+                    actor_id=row.actor_user_id or item.verified_by_id,
+                )
             elif row.action == "lab.results_released":
                 add(
                     item,
                     Stage.RELEASED,
-                    _audit_moment(row),
-                    actor_id=row.actor_user_id,
+                    item.released_at or _audit_moment(row),
+                    actor_id=row.actor_user_id or item.verified_by_id,
                     result_id=(row.after or {}).get("result_id"),
                 )
-            elif row.action == "lab.amendment_verified":
-                add(item, Stage.VERIFIED, _audit_moment(row), actor_id=row.actor_user_id)
-                add(item, Stage.AMENDED, _audit_moment(row), actor_id=row.actor_user_id)
+        for amendment in amendments_by_item.get(item.id, []):
+            if amendment.started_at is not None:
+                add(
+                    item,
+                    Stage.AMENDMENT_STARTED,
+                    amendment.started_at,
+                    actor_id=amendment.started_by_id,
+                )
+            if amendment.submitted_at is not None:
+                add(
+                    item,
+                    Stage.AMENDMENT_SUBMITTED,
+                    amendment.submitted_at,
+                    actor_id=amendment.submitted_by_id,
+                )
+            if amendment.cancelled_at is not None:
+                add(
+                    item,
+                    Stage.AMENDMENT_CANCELLED,
+                    amendment.cancelled_at,
+                    actor_id=amendment.cancelled_by_id,
+                )
+            if amendment.verified_at is not None:
+                add(
+                    item,
+                    Stage.VERIFIED,
+                    amendment.verified_at,
+                    actor_id=amendment.verified_by_id,
+                )
+                add(
+                    item,
+                    Stage.RELEASED,
+                    amendment.verified_at,
+                    actor_id=amendment.verified_by_id,
+                )
+                add(
+                    item,
+                    Stage.AMENDED,
+                    amendment.verified_at,
+                    actor_id=amendment.verified_by_id,
+                )
 
         # Specimen events through the recollection chain.
         for specimen_id in specimen_ids:
@@ -349,7 +422,7 @@ def backfill_lab_events(dry_run=False):
         for share in shares_by_order.get(item.order_id, []):
             add(item, Stage.SHARED, share.shared_at, actor_id=share.shared_by_id)
         for alert in alerts_by_item.get(item.id, []):
-            if alert.acknowledged_at is not None:
+            if alert.acknowledged_at is not None and alert.acknowledged_by_id is not None:
                 add(
                     item,
                     Stage.CRITICAL_ACKNOWLEDGED,
@@ -361,7 +434,9 @@ def backfill_lab_events(dry_run=False):
     incomplete = 0
     for item in items:
         order = orders_by_id.get(item.order_id)
-        expected = _expected_stages(item, order, chains[item.id])
+        expected = _expected_stages(
+            item, order, chains[item.id], amendments_by_item.get(item.id, [])
+        )
         stages = stages_by_item.get(item.id, set())
         if not expected <= stages:
             incomplete += 1
