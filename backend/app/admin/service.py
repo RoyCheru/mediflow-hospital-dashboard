@@ -255,12 +255,12 @@ def _recent_claims(limit=5):
     return [serialize_claim(item) for item in claims]
 
 
-def _recent_audit(limit=6):
+def _recent_audit(limit=6, viewer=None):
     entries = AuditLog.query.order_by(AuditLog.created_at.desc()).limit(limit).all()
-    return [serialize_audit(item) for item in entries]
+    return [serialize_audit(item, viewer) for item in entries]
 
 
-def dashboard_summary(today=None):
+def dashboard_summary(today=None, viewer=None):
     target = today or hospital_today()
     month_start, next_month_start = _month_bounds(target)
     return {
@@ -271,7 +271,7 @@ def dashboard_summary(today=None):
         "today_schedule": _today_schedule(target),
         "today_counts": _today_counts(target),
         "recent_claims": _recent_claims(),
-        "recent_audit": _recent_audit(),
+        "recent_audit": _recent_audit(viewer=viewer),
     }
 
 

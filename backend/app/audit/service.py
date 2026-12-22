@@ -9,7 +9,9 @@ from app.common.time import hospital_day_bounds
 from app.extensions import db
 
 
-def serialize_audit(item):
+def serialize_audit(item, viewer=None):
+    from app.audit.redaction import redact_for_viewer
+
     actor = getattr(item, "actor", None)
     return {
         "id": str(item.id),
@@ -22,8 +24,12 @@ def serialize_audit(item):
         "action": item.action,
         "entity_type": item.entity_type,
         "entity_id": str(item.entity_id) if item.entity_id else None,
-        "before": item.before,
-        "after": item.after,
+        "before": redact_for_viewer(
+            item.action, item.entity_type, item.entity_id, item.before, viewer
+        ),
+        "after": redact_for_viewer(
+            item.action, item.entity_type, item.entity_id, item.after, viewer
+        ),
         "request_id": item.request_id,
         "ip_address": item.ip_address,
         "user_agent": item.user_agent,

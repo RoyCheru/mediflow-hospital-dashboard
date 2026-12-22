@@ -126,7 +126,9 @@ def upload_hospital_logo():
 @bp.get("/admin/dashboard/summary")
 @auth_required(Role.ADMIN)
 def dashboard_summary():
-    return ok(service.dashboard_summary())
+    from app.common.decorators import current_user
+
+    return ok(service.dashboard_summary(viewer=current_user()))
 
 
 @bp.get("/admin/dashboard/pending-approvals")

@@ -18,6 +18,7 @@ import {
   tbodyRow,
   theadRow,
 } from "@/components/kit";
+import { AuditPayload } from "@/components/AuditPayload";
 import { ErrorBlock, LoadingRows } from "@/components/DataState";
 import { Button } from "@/components/ui/button";
 import { auditKeys, exportAuditCsv, listAuditEvents } from "@/lib/api/audit";
@@ -308,22 +309,8 @@ function AuditLog() {
               <DetailRow label="User agent" value={selected.user_agent ?? "—"} />
             </div>
             <div className="grid gap-3 lg:grid-cols-2">
-              <div>
-                <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Before
-                </p>
-                <pre className="max-h-64 overflow-auto rounded-xl bg-secondary/60 p-3 text-xs">
-                  {selected.before ? JSON.stringify(selected.before, null, 2) : "—"}
-                </pre>
-              </div>
-              <div>
-                <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  After
-                </p>
-                <pre className="max-h-64 overflow-auto rounded-xl bg-secondary/60 p-3 text-xs">
-                  {selected.after ? JSON.stringify(selected.after, null, 2) : "—"}
-                </pre>
-              </div>
+              <AuditPayload payload={selected.before} label="Before" />
+              <AuditPayload payload={selected.after} label="After" />
             </div>
           </div>
         )}

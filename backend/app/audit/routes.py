@@ -28,7 +28,7 @@ def _filters():
 @auth_required(Role.ADMIN)
 def list_audit_events():
     query = service.filtered_query(**_filters())
-    return ok(paginated(query, service.serialize_audit))
+    return ok(paginated(query, lambda item: service.serialize_audit(item, current_user())))
 
 
 @bp.post("/admin/audit-exports")

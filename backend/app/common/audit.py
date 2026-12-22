@@ -28,6 +28,10 @@ def record_audit(
         user_agent = user_agent or request.headers.get("User-Agent")
         request_id = request_id or request.headers.get("X-Request-Id")
 
+    from app.audit.redaction import sanitize_for_write
+
+    before = sanitize_for_write(action, entity_type, entity_id, before)
+    after = sanitize_for_write(action, entity_type, entity_id, after)
     _validate_on_behalf_payload(before)
     _validate_on_behalf_payload(after)
     event = AuditLog(
