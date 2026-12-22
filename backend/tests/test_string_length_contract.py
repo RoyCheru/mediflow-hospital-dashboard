@@ -23,6 +23,7 @@ from app.lab.alert_constants import (
     EscalationRecipientRule,
 )
 from app.lab.delegation_models import DELEGATION_STATUSES, LabCriticalAlertEscalation
+from app.lab.stage_constants import EventSource, Stage
 
 APP_DIR = Path(__file__).resolve().parents[1] / "app"
 
@@ -186,3 +187,13 @@ def test_model_layer_refuses_overlong_strings_on_sqlite_and_postgres(app):
         ):
             db.session.flush()
         db.session.rollback()
+
+
+def test_stage_constants_fit_their_database_columns():
+    columns = _string_columns()
+    assert columns[("lab_order_item_events", "stage")] >= max(len(value) for value in Stage.ALL)
+    assert columns[("lab_order_item_events", "source")] >= max(
+        len(value) for value in EventSource.ALL
+    )
+    assert columns[("lab_order_item_events", "reason_code")] >= 64
+    assert columns[("lab_order_item_events", "idempotency_key")] >= 64

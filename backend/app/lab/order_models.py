@@ -241,6 +241,8 @@ class LabOrderItem(BaseModel, TimestampMixin):
     )
     self_verified = db.Column(db.Boolean, nullable=False, default=False)
     released_at = db.Column(db.DateTime(timezone=True), nullable=True)
+    # Nullable TAT target; only set when the pinned test has a configured target.
+    expected_ready_at = db.Column(db.DateTime(timezone=True), nullable=True)
 
     order = db.relationship("LabOrder", back_populates="items")
 

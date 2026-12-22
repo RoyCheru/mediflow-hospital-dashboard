@@ -4,7 +4,7 @@ Branch: `feature/lab-portal-improvement` (from `fix/critical-batch-1` / `e88df69
 includes D-01 to D-05 safety fixes; local `main` is stale and `test/critical-e2e` lacks
 the fix batch).
 
-Status: **Stage 0 completed — audit only; waiting for go-ahead before Stage 1.**
+Status: **Stage 1a completed — awaiting review before Stage 1b.**
 
 ## Pre-Stage 1 performance fix: awaiting-review list
 
@@ -52,14 +52,96 @@ Status: **Stage 0 completed — audit only; waiting for go-ahead before Stage 1.
   rule; legacy delta config vs DeltaRule; existing escalation default preservation;
   seeded TAT values; conditional Stage 6 patient card.
 
+## Stage 1a — stage events, metrics and backfill
+
+- Decisions applied:
+  - TAT is in minutes. Metrics in `app/lab/stage_constants.py`:
+    `collected_to_verified` (catalog target metric), `received_to_verified`, and
+    `verified_to_critical_acknowledged`. `verified_to_released` is not defined as a
+    separate metric because current `_release` verifies and releases in one step with
+    the same timestamp (item status goes directly to `verified`/`amended`).
+  - Catalog targets use the pinned test version's `tat_routine_minutes` /
+    `tat_stat_minutes` by order priority, applied to `collected_at -> verified`.
+    `LabOrderItem.expected_ready_at` is nullable and only set when a target exists.
+    Seeded TAT values remain untouched in this part; decision 10 cleanup/demo seed
+    will land with the DeltaRule/demo seed work in Stage 2 (no new hardcoded values).
+- Model/migration `0024_lab_order_item_events`:
+  - New `app/lab/event_models.py::LabOrderItemEvent` (`lab_order_item_events`):
+    `item_id`, `stage`, `occurred_at`, nullable `actor_user_id`, `source`
+    (`user`/`system`/`backfill`), nullable `specimen_id`/`result_id`/`alert_id`,
+    optional `reason_code`, unique `idempotency_key`; indexes on
+    `(item_id, occurred_at)` and `(stage, occurred_at)`.
+  - Append-only ORM listeners plus database triggers through `make_append_only`
+    (`trg_lab_order_item_events_*`), enforced on SQLite and PostgreSQL.
+  - Adds nullable `lab_order_items.expected_ready_at` (`DateTime(timezone=True)`).
+- Helper and TAT:
+  - `app/lab/stage_events.py::record_stage_event` is the one append-only writer:
+    validates stage/source, canonicalizes IDs, deterministic idempotency key
+    (including related IDs and reason code), checks pending/DB duplicates, adds the
+    event in the caller transaction (no commit). `source` defaults to `user` when
+    an actor is supplied and `system` otherwise.
+  - `app/lab/stage_tat.py`: `catalog_tat_minutes`, `expected_ready_at`,
+    `compute_tat`/`compute_tat_metrics`; handles recollection restart boundary,
+    missing stages returning `"unknown"`, UTC elapsed durations across DST.
+  - `app/cli.py`: `flask backfill-lab-events [--dry-run]`, backed by
+    `app/lab/stage_backfill.py::backfill_lab_events`; reconstructs events from
+    audit rows, specimen recollection chains and status timestamps, never guesses
+    missing times, reports `items`, `events_created`, `events_would_create`,
+    `events_existing`, `items_incomplete`; dry-run writes nothing; idempotent by
+    event signature/reference even when live event timestamps differ slightly
+    (rejection/recollection).
+- Transition call sites routed through `record_stage_event` in Stage 1a:
+  - `app/lab/orders.py::sign_order` — `ordered` per item at signing.
+  - `app/lab/orders.py::_set_item_status` — status mapping
+    (`cleared_for_lab`→`billing_cleared`, `sample_collected`→`collected`,
+    `sample_received`→`received`, `in_processing`→`processing_started`,
+    `results_entered`→`resulted`, `verified`→`verified`, `amended`→`amended`,
+    `cancelled`→`cancelled`); supports `event_stage=None` for the rejection reset.
+    Call sites: `_clear_items` (payment/claim/override clearance),
+    `cancel_item`/`cancel_order`, `collect_specimen`, `receive_specimen`,
+    `process_specimen`, `reject_specimen`, `results.submit_item`,
+    `results.return_item`, `results._release`.
+  - `app/lab/orders.py::_set_specimen_status` — maps `collected`→`collected`,
+    `received`→`received`, `in_processing`→`processing_started`,
+    `rejected`→`rejected`; call sites `collect_specimen`, `receive_specimen`,
+    `process_specimen`, `reject_specimen`, `_close_empty_specimens` (cancelled
+    specimen itself has no item stage). Duplicate specimen/item writes in the same
+    transition collapse through the idempotency key.
+  - `app/lab/orders.py::reject_specimen` — `rejected` (rejected specimen id,
+    rejection code) and `recollection_requested` (recollection specimen id,
+    rejection code) per affected item; the status reset back to
+    `cleared_for_lab` deliberately suppresses a second `billing_cleared`.
+  - `collect_specimen` sets `expected_ready_at` from the pinned catalog target.
+  - Stage 1b will add result/amendment/alert/report/review/shared transitions and
+    the transition architecture guard.
+- Tests:
+  - New `tests/test_lab_stage_events.py` (8 tests): exactly one event per
+    item/specimen transition, actor/source/related IDs, duplicate/double-collect
+    and rollback, ORM + DB append-only refusal, rejection/recollection/cancel
+    stages, catalog TAT/priority target, TAT rework/missing/DST, backfill dry-run,
+    idempotence, live-event dedupe and incomplete-history count.
+  - New `tests/test_lab_stage_events_migration.py`: 0024 upgrade/downgrade/upgrade
+    round trip, indexes, append-only triggers and `expected_ready_at`.
+  - `tests/test_string_length_contract.py`: stage/source constants fit columns.
+  - All existing migration-head assertions updated to `0024_lab_order_item_events`
+    (including the 0023 downgrade-refusal test expecting 0023 after 0024 downgrade).
+- Verification:
+  - SQLite new suite + migration + string contract: 15 passed; final targeted
+    (including all migration head tests): 21 passed; lab orders regression:
+    28 passed, 1 skipped; lab results regression: 43 passed.
+  - PostgreSQL: fresh migration upgrade to 0024, downgrade to 0023 (table and
+    column removed), re-upgrade passed against disposable
+    `mediflow_stage1a_migtest`; `tests/test_lab_stage_events.py` 8 passed on
+    `mediflow_fixbatch1_test`.
+  - Stage 1b full suites/Postgres critical-flow regression are still pending.
+
 ## Verification
 
 - Stage 0 is documentation-only; no code/test suite rerun warranted. Existing unrelated
   workspace files (`backend/docs/PRD.md` deletion, `backend/docs/MediFlow-PRD.md`,
   phase5/uat evidence) were left untouched.
 
-## Transition call sites (Stage 1 to update later)
+## Transition call sites (all stages)
 
-Not yet implemented; Stage 1 will route all item/order/specimen/result/amendment/alert/
-report/review/sharing transitions through `record_stage_event` and list every call site
-here.
+Stage 1a call sites are listed above. Stage 1b and later stages will append their call
+sites here.

@@ -450,6 +450,31 @@ def register_cli(app):
         build_export(export)
         click.echo(f"Export {export.id} is {export.status.value}")
 
+    @app.cli.command("backfill-lab-events")
+    @click.option("--dry-run", is_flag=True, help="Report candidates without writing events.")
+    def backfill_lab_events_command(dry_run):
+        """Build lab order-item stage events from audit history and timestamps."""
+        from app.lab.stage_backfill import backfill_lab_events
+
+        report = backfill_lab_events(dry_run=dry_run)
+        click.echo(
+            "dry_run={dry_run} items={items} events_created={events_created} "
+            "events_would_create={events_would_create} "
+            "events_existing={events_existing} items_incomplete={items_incomplete}".format(
+                dry_run="true" if report["dry_run"] else "false",
+                **{
+                    key: report[key]
+                    for key in (
+                        "items",
+                        "events_created",
+                        "events_would_create",
+                        "events_existing",
+                        "items_incomplete",
+                    )
+                },
+            )
+        )
+
     @app.cli.command("backfill-observations")
     @click.option("--dry-run", is_flag=True, help="Report what would be created, change nothing.")
     def backfill_observations_command(dry_run):

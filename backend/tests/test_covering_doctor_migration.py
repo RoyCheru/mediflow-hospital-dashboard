@@ -76,7 +76,7 @@ def test_0022_covering_doctor_round_trip(tmp_path):
                 == 1
             )
         head = connection.execute(sa.text("SELECT version_num FROM alembic_version")).scalar()
-    assert head == "0023_widen_escalation_outcome"
+    assert head == "0024_lab_order_item_events"
 
     down = runner.invoke(args=["db", "downgrade", "0021_lab_catalog_bulk"])
     assert down.exit_code == 0, down.output

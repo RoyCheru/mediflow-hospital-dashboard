@@ -24,6 +24,8 @@ from app.clinical_records.models import (
 )
 from app.common.models import IdempotencyKey, NumberSequence, OutboxEvent
 from app.integrations.models import StorageConfig
+from app.lab.delegation_models import DoctorDelegation, LabCriticalAlertEscalation
+from app.lab.event_models import LabOrderItemEvent
 from app.lab.models import (
     LabCatalogVersion,
     LabCoagCalibration,
@@ -42,7 +44,6 @@ from app.lab.models import (
     LoincTerm,
 )
 from app.lab.order_models import LabOrder, LabOrderItem, Specimen
-from app.lab.delegation_models import DoctorDelegation, LabCriticalAlertEscalation
 from app.lab.report_models import (
     LabReport,
     LabReportShare,
@@ -166,6 +167,7 @@ __all__ = [
     "LoincTerm",
     "LabOrder",
     "LabOrderItem",
+    "LabOrderItemEvent",
     "Specimen",
     "DoctorDelegation",
     "LabCriticalAlertEscalation",

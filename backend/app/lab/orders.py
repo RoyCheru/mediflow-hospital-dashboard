@@ -36,6 +36,9 @@ from app.lab.order_models import (
     Specimen,
     SpecimenStatus,
 )
+from app.lab.stage_constants import ITEM_STATUS_STAGE, SPECIMEN_STATUS_STAGE, Stage
+from app.lab.stage_events import record_stage_event
+from app.lab.stage_tat import expected_ready_at as calculate_expected_ready_at
 
 MIN_JUSTIFICATION = 10
 MIN_REASON = 5
@@ -75,6 +78,7 @@ _ITEM_TIMESTAMP = {
     ItemStatus.CANCELLED: "cancelled_at",
 }
 BEFORE_COLLECTION = (ItemStatus.ORDERED, ItemStatus.CLEARED_FOR_LAB)
+_UNSET = object()
 
 
 # --- helpers --------------------------------------------------------------------------
@@ -183,7 +187,17 @@ def _actor_fields(actor, trigger=None):
     return fields, ({"triggered_by": trigger} if trigger else {})
 
 
-def _set_item_status(item, new_status, actor=None, when=None, stamp=True, trigger=None):
+def _set_item_status(
+    item,
+    new_status,
+    actor=None,
+    when=None,
+    stamp=True,
+    trigger=None,
+    *,
+    event_stage=_UNSET,
+    reason_code=None,
+):
     """``stamp=False`` keeps the step's first timestamp (a return to the
     technician must not rewrite when processing started). Without an actor the
     change is recorded as made by the system."""
@@ -209,9 +223,20 @@ def _set_item_status(item, new_status, actor=None, when=None, stamp=True, trigge
         before={"status": before},
         after={"status": new_status, "order_id": str(item.order_id), "at": _iso(when), **extra},
     )
+    if event_stage is _UNSET:
+        event_stage = ITEM_STATUS_STAGE.get(new_status)
+    if event_stage is not None:
+        record_stage_event(
+            item,
+            event_stage,
+            occurred_at=when,
+            actor=actor,
+            specimen_id=item.specimen_id,
+            reason_code=reason_code,
+        )
 
 
-def _set_specimen_status(specimen, new_status):
+def _set_specimen_status(specimen, new_status, *, actor=None, when=None, reason_code=None):
     allowed = SPECIMEN_TRANSITIONS.get(specimen.status, set())
     if new_status not in allowed:
         raise conflict(
@@ -219,6 +244,18 @@ def _set_specimen_status(specimen, new_status):
             {"code": "INVALID_SPECIMEN_TRANSITION", "from": specimen.status, "to": new_status},
         )
     specimen.status = new_status
+    stage = SPECIMEN_STATUS_STAGE.get(new_status)
+    if stage is not None:
+        moment = when or utcnow()
+        for item in _specimen_items(specimen):
+            record_stage_event(
+                item,
+                stage,
+                occurred_at=moment,
+                actor=actor,
+                specimen_id=specimen.id,
+                reason_code=reason_code,
+            )
 
 
 def refresh_order_status(order):
@@ -705,6 +742,7 @@ def sign_order(order, actor):
     for item in order.items:
         item.status_changed_at = now
         item.pregnancy_status = pregnancy
+        record_stage_event(item, Stage.ORDERED, occurred_at=now, actor=actor)
     invoice = _create_invoice(order, actor)
     _create_specimens(order)
     record_audit(
@@ -1015,15 +1053,16 @@ def collect_specimen(specimen, actor):
             {"code": "LAB_NOT_CLEARED", "clearance": order.clearance},
         )
     if specimen.status != SpecimenStatus.AWAITING_COLLECTION:
-        _set_specimen_status(specimen, SpecimenStatus.COLLECTED)  # raises the 409
+        _set_specimen_status(specimen, SpecimenStatus.COLLECTED, actor=actor)  # raises the 409
     now = utcnow()
     # The ID first: the row must never be "collected" without one (DB check).
     specimen.accession_id = next_accession_id(now)
-    _set_specimen_status(specimen, SpecimenStatus.COLLECTED)
+    _set_specimen_status(specimen, SpecimenStatus.COLLECTED, actor=actor, when=now)
     specimen.collected_by_id = actor.id
     specimen.collected_at = now
     for item in _specimen_items(specimen):
         _set_item_status(item, ItemStatus.SAMPLE_COLLECTED, actor=actor, when=now)
+        item.expected_ready_at = calculate_expected_ready_at(item, now)
     refresh_order_status(order)
     record_audit(
         "lab.specimen_collected",
@@ -1038,8 +1077,8 @@ def collect_specimen(specimen, actor):
 
 def receive_specimen(specimen, actor):
     _lock_specimen(specimen)
-    _set_specimen_status(specimen, SpecimenStatus.RECEIVED)
     now = utcnow()
+    _set_specimen_status(specimen, SpecimenStatus.RECEIVED, actor=actor, when=now)
     specimen.received_by_id = actor.id
     specimen.received_at = now
     for item in _specimen_items(specimen):
@@ -1058,8 +1097,8 @@ def receive_specimen(specimen, actor):
 
 def process_specimen(specimen, actor):
     _lock_specimen(specimen)
-    _set_specimen_status(specimen, SpecimenStatus.IN_PROCESSING)
     now = utcnow()
+    _set_specimen_status(specimen, SpecimenStatus.IN_PROCESSING, actor=actor, when=now)
     specimen.processing_by_id = actor.id
     specimen.processing_at = now
     for item in _specimen_items(specimen):
@@ -1086,8 +1125,9 @@ def reject_specimen(specimen, data, actor):
             "Describe the reason", {"reason": [f"At least {MIN_REASON} characters"]}
         )
     _lock_specimen(specimen)
-    _set_specimen_status(specimen, SpecimenStatus.REJECTED)
     now = utcnow()
+    affected = _specimen_items(specimen)
+    _set_specimen_status(specimen, SpecimenStatus.REJECTED, actor=actor, when=now, reason_code=code)
     specimen.rejection_code = code
     specimen.rejection_reason = detail or REJECTION_CODES[code]
     specimen.rejected_by_id = actor.id
@@ -1109,9 +1149,24 @@ def reject_specimen(specimen, data, actor):
     discard_drafts_for_rejection(
         [i for i in _specimen_items(specimen) if i.status == ItemStatus.IN_PROCESSING], actor
     )
-    for item in _specimen_items(specimen):
-        _set_item_status(item, ItemStatus.CLEARED_FOR_LAB, actor=actor, when=now)
+    for item in affected:
+        _set_item_status(
+            item,
+            ItemStatus.CLEARED_FOR_LAB,
+            actor=actor,
+            when=now,
+            event_stage=None,
+        )
         item.specimen_id = recollection.id
+    for item in affected:
+        record_stage_event(
+            item,
+            Stage.RECOLLECTION_REQUESTED,
+            occurred_at=now,
+            actor=actor,
+            specimen_id=recollection.id,
+            reason_code=code,
+        )
     refresh_order_status(specimen.order)
     record_audit(
         "lab.specimen_rejected",
@@ -1196,6 +1251,7 @@ def serialize_item(item, show_sensitive):
         "cancel_reason": item.cancel_reason,
         "cancelled_at": _iso(item.cancelled_at),
         "results_entered_at": _iso(item.results_entered_at),
+        "expected_ready_at": _iso(item.expected_ready_at),
     }
 
 
