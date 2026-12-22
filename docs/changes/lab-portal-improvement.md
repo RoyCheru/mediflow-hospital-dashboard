@@ -6,6 +6,25 @@ the fix batch).
 
 Status: **Stage 0 completed — audit only; waiting for go-ahead before Stage 1.**
 
+## Pre-Stage 1 performance fix: awaiting-review list
+
+- Defect: `GET /lab/results/awaiting-review` issued per-order delegation, alert and
+  result queries (N+1). The SQLite benchmark before the fix returned 300 results in
+  **0.805 s with 611 queries** and 1,000 results in **2.690 s with 2,013 queries**
+  (the existing E2E PostgreSQL measurement was 2.49–4.45 s with ~688 queries at 300).
+- Fix (no behaviour change): `access.active_delegation_index` preloads active
+  delegations once per list query and `can_act_for_order`/`delegation_acting_for`
+  accept an optional preloaded index; `unreviewed_results` now uses projected SQL
+  queries for orders/items, batch alert and result-snapshot maps (SQLAlchemy column
+  projections), and no longer loads unrelated specimens. Access still runs through
+  the single `can_act_for_order` function; sensitive audit rows and sorting are
+  unchanged.
+- After: 300 results in **0.128 s with 13 queries** and 1,000 results in
+  **0.145 s with 16 queries** (same benchmark, target <1 s).
+- Regression: new `tests/test_awaiting_review_performance.py` (300 and 1,000,
+  asserts <1 s) plus the covering-doctor awaiting-review test and sensitive-scope
+  review tests pass (5 passed).
+
 ## Stage 0 audit
 
 - Decision: no application code, migrations, tests or fixtures changed; all findings and

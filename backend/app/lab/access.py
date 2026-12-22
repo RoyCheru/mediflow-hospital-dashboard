@@ -69,6 +69,38 @@ def active_delegations_for_delegator(delegator_id, now=None):
     )
 
 
+def active_delegation_index(delegate_id, now=None):
+    """Preload active delegations for one delegate for list/queue queries.
+
+    Keys are the delegator user id. ``any`` is the same match as
+    ``active_delegation``; ``sensitive`` additionally requires the sensitive
+    opt-in. Returning a preloaded index avoids one/two queries per order in
+    list views while ``can_act_for_order`` remains the single policy function.
+    """
+    index = {"any": {}, "sensitive": {}}
+    if delegate_id is None:
+        return index
+    moment = as_utc(now or utcnow())
+    rows = (
+        DoctorDelegation.query.filter(
+            DoctorDelegation.delegate_id == delegate_id,
+            DoctorDelegation.lab_results_and_alerts.is_(True),
+            DoctorDelegation.revoked_at.is_(None),
+            DoctorDelegation.start_at <= moment,
+            DoctorDelegation.end_at > moment,
+        )
+        .order_by(DoctorDelegation.created_at.desc())
+        .all()
+    )
+    for row in rows:
+        if str(row.delegator_id) == str(row.delegate_id):
+            continue
+        index["any"].setdefault(row.delegator_id, row)
+        if row.include_sensitive_results:
+            index["sensitive"].setdefault(row.delegator_id, row)
+    return index
+
+
 DELEGATE_ACTIONS = frozenset(
     {
         "view",
@@ -95,12 +127,13 @@ def order_has_sensitive_items(order):
     )
 
 
-def can_act_for_order(user, order, action="view", now=None):
+def can_act_for_order(user, order, action="view", now=None, *, delegations=None):
     """THE single place delegation is evaluated for lab orders/results.
 
     ``action`` is ``view`` (orders/results/reports/alerts), ``sensitive`` for
     restricted results, ``acknowledge``/``review``/``share``/``unshare`` for
-    clinician actions, or ``manage`` for order edits.
+    clinician actions, or ``manage`` for order edits. ``delegations`` is an
+    optional preloaded ``active_delegation_index`` for list/queue queries.
     """
     if user is None or order is None:
         return False
@@ -116,6 +149,8 @@ def can_act_for_order(user, order, action="view", now=None):
         if user.role == Role.DOCTOR:
             if order_doctor_id == user.id:
                 return True
+            if delegations is not None:
+                return delegations["sensitive"].get(order_doctor_id) is not None
             return (
                 active_delegation(
                     order_doctor_id,
@@ -130,7 +165,11 @@ def can_act_for_order(user, order, action="view", now=None):
         if user.role == Role.DOCTOR:
             if order_doctor_id == user.id:
                 return True
-            return action in DELEGATE_ACTIONS and (
+            if action not in DELEGATE_ACTIONS:
+                return False
+            if delegations is not None:
+                return delegations["sensitive"].get(order_doctor_id) is not None
+            return (
                 active_delegation(order_doctor_id, user.id, now=now, include_sensitive=True)
                 is not None
             )
@@ -145,6 +184,8 @@ def can_act_for_order(user, order, action="view", now=None):
         if user.role == Role.DOCTOR:
             if order_doctor_id == user.id:
                 return True
+            if delegations is not None:
+                return delegations["any"].get(order_doctor_id) is not None
             return active_delegation(order_doctor_id, user.id, now=now) is not None
         return False
     if user.role == Role.ADMIN:
@@ -155,21 +196,27 @@ def can_act_for_order(user, order, action="view", now=None):
         if order_doctor_id == user.id:
             return True
         if action in DELEGATE_ACTIONS:
+            if delegations is not None:
+                return delegations["any"].get(order_doctor_id) is not None
             return active_delegation(order_doctor_id, user.id, now=now) is not None
     return False
 
 
-def delegation_acting_for(user, order, action="view", now=None):
+def delegation_acting_for(user, order, action="view", now=None, *, delegations=None):
     """The delegation authorising ``user`` for ``order``, or None for direct/own."""
     if user is None or order is None or user.role != Role.DOCTOR:
         return None
-    if order_doctor_user_id(order) == user.id:
+    order_doctor_id = order_doctor_user_id(order)
+    if order_doctor_id == user.id:
         return None
     sensitive_required = action == "sensitive" or (
         action in SENSITIVE_SCOPED_ACTIONS and order_has_sensitive_items(order)
     )
+    if delegations is not None:
+        key = "sensitive" if sensitive_required else "any"
+        return delegations[key].get(order_doctor_id)
     return active_delegation(
-        order_doctor_user_id(order),
+        order_doctor_id,
         user.id,
         now=now,
         include_sensitive=True if sensitive_required else None,
@@ -230,10 +277,10 @@ def active_delegates_for_order(order, action="view", now=None):
 
 
 def audit_sensitive_delegated_view(
-    user, order, *, entity_type="lab_order", entity_id=None, commit=False
+    user, order, *, entity_type="lab_order", entity_id=None, commit=False, delegations=None
 ):
     """Record a delegated sensitive-result view when the delegation includes it."""
-    delegation = delegation_acting_for(user, order, "sensitive")
+    delegation = delegation_acting_for(user, order, "sensitive", delegations=delegations)
     if delegation is None:
         return None
     from app.common.audit import record_audit

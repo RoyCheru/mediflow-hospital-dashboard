@@ -1858,45 +1858,137 @@ def run_critical_escalations(now=None):
     return run_chain(now=now)
 
 
-def _order_visible_for_review(order, user, now=None):
-    from app.lab.access import can_act_for_order
-
-    if not can_act_for_order(user, order, "view", now=now):
-        return False, False
-    sensitive_ok = can_act_for_order(user, order, "sensitive", now=now)
-    return True, sensitive_ok
-
-
-def _unreviewed_row(order, user, now, threshold):
-
-    released_items = [
+def _released_items_for_review(order):
+    return [
         item
         for item in order.items
         if item.status in (ItemStatus.VERIFIED, ItemStatus.AMENDED) and item.released_at is not None
     ]
+
+
+def _order_visible_for_review(order, user, now=None, *, delegations=None):
+    from app.lab.access import can_act_for_order
+
+    if not can_act_for_order(user, order, "view", now=now, delegations=delegations):
+        return False, False
+    sensitive_ok = can_act_for_order(user, order, "sensitive", now=now, delegations=delegations)
+    return True, sensitive_ok
+
+
+def _in_id_chunks(values, size=500):
+    for index in range(0, len(values), size):
+        yield values[index : index + size]
+
+
+def _alerts_by_item(item_ids):
+    alerts = {}
+    for chunk in _in_id_chunks(item_ids):
+        rows = (
+            db.session.query(LabCriticalAlert.item_id, LabCriticalAlert.acknowledged_at)
+            .filter(LabCriticalAlert.item_id.in_(chunk))
+            .all()
+        )
+        for item_id, acknowledged_at in rows:
+            alerts.setdefault(item_id, []).append(acknowledged_at)
+    return alerts
+
+
+def _released_snapshots_by_item(items):
+    """Batch equivalent of released_results(item), keyed by item id."""
+    if not items:
+        return {}
+    latest = {}
+    for chunk in _in_id_chunks([item.id for item in items]):
+        rows = (
+            db.session.query(
+                LabResult.item_id,
+                LabResult.parameter_code,
+                LabResult.version_number,
+                LabResult.snapshot,
+            )
+            .filter(LabResult.item_id.in_(chunk), LabResult.status == ResultStatus.RELEASED)
+            .order_by(LabResult.version_number)
+            .all()
+        )
+        for item_id, code, version_number, snapshot in rows:
+            item_latest = latest.setdefault(item_id, {})
+            current = item_latest.get(code)
+            if current is None or (version_number or 1) >= (current[0] or 1):
+                item_latest[code] = (version_number, snapshot)
+    snapshots = {}
+    for item in items:
+        if item.status not in (ItemStatus.VERIFIED, ItemStatus.AMENDED):
+            snapshots[item.id] = []
+            continue
+        shown = [
+            snapshot
+            for _, snapshot in latest.get(item.id, {}).values()
+            if snapshot and snapshot["parameter"].get("visibility", "printed") == "printed"
+        ]
+        snapshots[item.id] = sorted(
+            shown,
+            key=lambda value: (
+                value["parameter"].get("display_order", 0),
+                value["parameter"]["code"],
+            ),
+        )
+    return snapshots
+
+
+def _unreviewed_row(
+    order,
+    user,
+    now,
+    threshold,
+    *,
+    delegations=None,
+    alerts_by_item=None,
+    snapshots_by_item=None,
+    ordering_doctor_name=None,
+):
+
+    released_items = _released_items_for_review(order)
     if not released_items:
         return None
-    visible, sensitive_ok = _order_visible_for_review(order, user, now=now)
+    visible, sensitive_ok = _order_visible_for_review(order, user, now=now, delegations=delegations)
     if not visible:
         return None
     if not sensitive_ok and all(item.is_sensitive for item in released_items):
         return None
-    alert_rows = LabCriticalAlert.query.filter(
-        LabCriticalAlert.item_id.in_([item.id for item in released_items])
-    ).all()
+    if alerts_by_item is not None:
+        alert_rows = [
+            acknowledged
+            for item in released_items
+            for acknowledged in alerts_by_item.get(item.id, [])
+        ]
+        every_item_alerted = all(bool(alerts_by_item.get(item.id)) for item in released_items)
+    else:
+        rows = LabCriticalAlert.query.filter(
+            LabCriticalAlert.item_id.in_([item.id for item in released_items])
+        ).all()
+        alert_rows = [alert.acknowledged_at for alert in rows]
+        every_item_alerted = all(
+            any(alert.item_id == item.id for alert in rows) for item in released_items
+        )
     latest_released = max(as_utc(item.released_at) for item in released_items)
     reviewed = order.reviewed_at is not None and as_utc(order.reviewed_at) >= latest_released
     if reviewed:
         return None
-    if alert_rows and all(alert.acknowledged_at is not None for alert in alert_rows):
-        if all(any(alert.item_id == item.id for alert in alert_rows) for item in released_items):
+    if alert_rows and all(acknowledged is not None for acknowledged in alert_rows):
+        if every_item_alerted:
             return None
     ordering_user_id = order.doctor.user_id if order.doctor is not None else None
-    covering_for = (
-        _user_name(ordering_user_id) if ordering_user_id and ordering_user_id != user.id else None
+    doctor_name = (
+        ordering_doctor_name if ordering_doctor_name is not None else _user_name(ordering_user_id)
     )
+    covering_for = ordering_user_id and ordering_user_id != user.id and doctor_name or None
     visible_items = [item for item in released_items if sensitive_ok or not item.is_sensitive]
-    snapshots = [snapshot for item in visible_items for snapshot in released_results(item)]
+    if snapshots_by_item is not None:
+        snapshots = [
+            snapshot for item in visible_items for snapshot in snapshots_by_item.get(item.id, [])
+        ]
+    else:
+        snapshots = [snapshot for item in visible_items for snapshot in released_results(item)]
     age_minutes = max(int((now - latest_released).total_seconds() // 60), 0)
     patient = order.patient
     return {
@@ -1906,7 +1998,7 @@ def _unreviewed_row(order, user, now, threshold):
         "patient_id": str(order.patient_id),
         "patient_name": f"{patient.first_name} {patient.last_name}".strip(),
         "patient_number": patient.patient_number,
-        "ordering_doctor": _user_name(ordering_user_id),
+        "ordering_doctor": doctor_name,
         "ordering_doctor_id": str(ordering_user_id) if ordering_user_id else None,
         "covering_for": covering_for,
         "is_covering": covering_for is not None,
@@ -1926,28 +2018,120 @@ def _unreviewed_row(order, user, now, threshold):
 
 
 def unreviewed_results(user, now=None):
+    from types import SimpleNamespace
+
+    from app.auth.models import User
+    from app.lab.access import (
+        active_delegation_index,
+        audit_sensitive_delegated_view,
+        can_act_for_order,
+    )
     from app.lab.escalation import get_chain_settings
+    from app.patients.models import PatientProfile
+    from app.scheduling.models import DoctorProfile
 
     if user is None or user.role != Role.DOCTOR:
         raise forbidden()
     now = as_utc(now or utcnow())
     threshold = get_chain_settings().get("unreviewed_overdue_minutes")
-    orders = LabOrder.query.order_by(LabOrder.created_at.desc()).limit(1000).all()
+    order_rows = (
+        db.session.query(
+            LabOrder.id,
+            LabOrder.visit_id,
+            LabOrder.patient_id,
+            LabOrder.ordering_doctor_id,
+            LabOrder.reviewed_at,
+            PatientProfile.first_name,
+            PatientProfile.last_name,
+            PatientProfile.patient_number,
+            DoctorProfile.user_id,
+            User.first_name,
+            User.last_name,
+        )
+        .outerjoin(PatientProfile, PatientProfile.id == LabOrder.patient_id)
+        .outerjoin(DoctorProfile, DoctorProfile.id == LabOrder.ordering_doctor_id)
+        .outerjoin(User, User.id == DoctorProfile.user_id)
+        .order_by(LabOrder.created_at.desc())
+        .limit(1000)
+        .all()
+    )
+    order_ids = [row[0] for row in order_rows]
+    item_rows = []
+    for chunk in _in_id_chunks(order_ids):
+        item_rows.extend(
+            db.session.query(
+                LabOrderItem.id,
+                LabOrderItem.order_id,
+                LabOrderItem.status,
+                LabOrderItem.released_at,
+                LabOrderItem.is_sensitive,
+                LabOrderItem.name,
+                LabOrderItem.specimen_id,
+                LabOrderItem.created_at,
+            )
+            .filter(
+                LabOrderItem.order_id.in_(chunk),
+                LabOrderItem.status.in_([ItemStatus.VERIFIED, ItemStatus.AMENDED]),
+                LabOrderItem.released_at.isnot(None),
+            )
+            .all()
+        )
+    items_by_order = {}
+    for row in sorted(item_rows, key=lambda value: value[7] or now):
+        items_by_order.setdefault(row[1], []).append(
+            SimpleNamespace(
+                id=row[0],
+                order_id=row[1],
+                status=row[2],
+                released_at=row[3],
+                is_sensitive=row[4],
+                name=row[5],
+                specimen_id=row[6],
+            )
+        )
+    released_items = [item for items in items_by_order.values() for item in items]
+    alerts_by_item = _alerts_by_item([item.id for item in released_items])
+    snapshots_by_item = _released_snapshots_by_item(released_items)
+    delegations = active_delegation_index(user.id, now=now)
     rows = []
-    from app.lab.access import audit_sensitive_delegated_view, can_act_for_order
-
     audited = False
-    for order in orders:
-        row = _unreviewed_row(order, user, now, threshold)
-        if row is not None:
-            rows.append(row)
-            if can_act_for_order(user, order, "sensitive", now=now) and any(
-                item.is_sensitive
-                and item.status in (ItemStatus.VERIFIED, ItemStatus.AMENDED)
-                and item.released_at is not None
-                for item in order.items
+    for row in order_rows:
+        order_id = row[0]
+        doctor_user_id = row[8]
+        doctor_name = " ".join(part for part in (row[9], row[10]) if part) or None
+        items = items_by_order.get(order_id, [])
+        order = SimpleNamespace(
+            id=order_id,
+            visit_id=row[1],
+            patient_id=row[2],
+            reviewed_at=row[4],
+            patient=SimpleNamespace(
+                first_name=row[5] or "",
+                last_name=row[6] or "",
+                patient_number=row[7],
+            ),
+            doctor=SimpleNamespace(user_id=doctor_user_id),
+            items=items,
+        )
+        result = _unreviewed_row(
+            order,
+            user,
+            now,
+            threshold,
+            delegations=delegations,
+            alerts_by_item=alerts_by_item,
+            snapshots_by_item=snapshots_by_item,
+            ordering_doctor_name=doctor_name,
+        )
+        if result is not None:
+            rows.append(result)
+            if can_act_for_order(
+                user, order, "sensitive", now=now, delegations=delegations
+            ) and any(
+                item.is_sensitive and item.status in (ItemStatus.VERIFIED, ItemStatus.AMENDED)
+                for item in items
             ):
-                if audit_sensitive_delegated_view(user, order) is not None:
+                if audit_sensitive_delegated_view(user, order, delegations=delegations) is not None:
                     audited = True
     if audited:
         db.session.commit()
